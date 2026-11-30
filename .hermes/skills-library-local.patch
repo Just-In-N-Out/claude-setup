@@ -286,7 +286,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..59e8a02 100644
+index f2d882d..72a13a3 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -394,7 +394,7 @@ index f2d882d..59e8a02 100644
 +matching test names by regex leaves `#` out of the pattern, since node's TAP reporter
 +writes it `\#` and real kills grade as "other"; site-menu fixer 1; a value taken from one
 +of two sources that usually agree, a published page's box or a capture's, is killed only by a
-+fixture where the sources disagree; staging-fit-renderer fixer 4; a pinned count is shown
++fixture where the sources disagree; staging-fit-renderer fixer 4; a 'most common value wins' rule is killed only by a fixture whose first value is not the majority, plus a tie, and a counts report only by a recount of the output, never bounds (heading-classes-plugin auditor: first-wins, last-wins-tie and miscount mutants passed); a pinned count is shown
 +able to fail by a production mutant that keeps every per-item check passing while the count
 +drops, run against the old test and the new; site-native-structure fixer 2), an unreached
 +fixture (a history walk that stops once every queried key is resolved never reaches
