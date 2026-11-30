@@ -708,3 +708,6 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - 2026-11-26: heading-classes-plugin planner (Fable high) dispatched from main 0737d20d (paste check 3gb)
 - 2026-11-26: Build 2026-11-26.4 d60f7dec pushed (heading-classes importer half, 3ga owed); lock released; CLAUDE.md date fixed
 - 2026-11-26: heading-classes-plugin plan c56219ce (11 ACs, AC11 live 3gb) installed; auto-go builder (Opus xhigh) dispatched; lesson -> implementation-planning
+- 2026-11-26: heading-classes-plugin builder 10316051 ready (AC1-10 green, AC11 live 3gb); lessons saved, 2 enforce offered; round-1 review (Fable high) dispatched
+- 2026-11-26: heading-classes-plugin review-1 MOVE ON at 10316051 (6 P3); follow-ups written; asking Justin on size-follow trade
+- 2026-11-26: Justin 'Merge as is' (sizes stay on headings); heading-classes-plugin verifier + auditor dispatched side by side
