@@ -7,10 +7,25 @@ line, one line per new feature, a new standing rule, a user decision or a gotcha
 
 ## Status (2026-11-18)
 
-- **Current build `2026-11-26.4`** (read `src/shared/build.ts`; another session may have bumped it). The latest
+- **Current build `2026-11-26.5`** (read `src/shared/build.ts`; another session may have bumped it). The latest
   features, each with its HANDOFF section:
-  - **2026-11-26.4 heading-classes (website importer only; the Figma plugin half is its own job,
-    heading-classes-plugin, Justin's "Importer first"):** every heading h1–h6 (a heading-text-link Block too) carries
+  - **2026-11-26.5 heading-classes-plugin (Figma plugin and panel):** every Heading (a heading-text-link Block too)
+    carries `<prefix>-h<N>` first (the prefix from the Figma file's name; hydraulics `at`), the class holding family,
+    size, weight and line height, each the value most of the first page's headings of that level write (the first
+    heading on a tie), the first page converted from the file deciding; a heading that differs keeps its difference on
+    itself; text-style and look classes leave headings; the file's list is kept in the Figma file's plugin data
+    `f2b-site-classes`, so every page converted from the file uses the same names, ids and settings (a later page only
+    adds a level the list lacks); the panel line "Heading classes kept in this Figma file: …" with **Start again**; a
+    level whose name an existing class holds is left out with one warning; `npm run replay` writes `site-classes.json`
+    and `styles.txt` lists them (`--site-classes` reuses one); `asBefore.headings` byte for byte as before (520 pins),
+    website captures unchanged; Justin's "Merge as is": Figma heading sizes stay on each heading (a size class per look
+    is a follow-up); Q1–Q9 ⭐ A and builder rulings B1–B6 not yet confirmed. Paste check **3gb** (AC11, live: in Figma
+    convert two pages of one file and paste both on darksalmon: Bricks asks nothing about the `<prefix>-h<N>` classes
+    on the second paste; each page's headings show their level class first; both look as before at 1440 and 390;
+    change one level class's font in Bricks and the headings of both pages change, change it back; the panel line
+    names the classes).
+  - **2026-11-26.4 heading-classes (website importer; the Figma plugin carries level classes too since Build
+    2026-11-26.5, heading-classes-plugin):** every heading h1–h6 (a heading-text-link Block too) carries
     `<prefix>-h<N>` first and body Rich Texts drawing the body look `<prefix>-text` (B-Dry: `bd-h1`, `bd-h2`, `bd-h3`,
     `bd-h6`, `bd-text`), one name, id (the hash of the name) and settings on every page of a site
     (`src/core/site/level-classes.ts`); the class holds the font only, a heading that differs keeps its difference on
@@ -842,6 +857,9 @@ wrong") as one example of a whole class of designs, and change the logic so the 
 - **A site paste's headings and body text carry the site's level classes only through `src/core/site/level-classes.ts`,
   one name and id per site read from `~/.config/figma-to-bricks/site-classes/<host>.json`; a test run never writes that
   real folder (`F2B_SITE_CLASSES_DIR`), and the gate runs with no `F2B_*` variable exported.** (heading-classes)
+- **A Figma paste's headings carry the file's level classes only through `src/core/emit/level-classes.ts`, the list
+  read from and saved to the file's plugin data `f2b-site-classes` (`src/plugin/site-classes.ts`); `asBefore.headings`
+  and website captures are byte for byte as before.** (heading-classes-plugin)
 - **A site part's root is the theme's frame around the builder's document when the part holds extras or a wrapper that
   draws** (legal-pages, rule F, `src/core/site/frame.ts`, `WebPart.frame`): never read a part's root from `partRoot`
   without it.
@@ -1260,7 +1278,8 @@ wrong") as one example of a whole class of designs, and change the logic so the 
      spacing and layout); same-looking elements share one, different-looking ones get their own; a one-off tweak sits on
      the element; names read by purpose with a short site prefix (`bd-h1`, `bd-button-primary`, `bd-card`; Justin
      asked for "easy for a Bricks pro", 2026-11-13, replacing the `<page>__` names; one class per heading level and one
-     for body text, `bd-h1` … `bd-h6` and `bd-text`, Justin 2026-11-26, heading-classes, importer only so far), the same
+     for body text, `bd-h1` … `bd-h6` and `bd-text`, Justin 2026-11-26, heading-classes; both tools carry the heading level classes, the plugin `<prefix>-h<N>` from
+     the Figma file's name since Build 2026-11-26.5, heading-classes-plugin; `<prefix>-text` importer only so far), the same
      name and id on every page of a site; never two classes writing one property; no class per element where a shared one fits.
      **The same button shares one class** (Justin, 2026-11-13: "all call me buttons should change … identify them by name"):
      copies of one button, heading or card (the same Figma component, the site's own class names, or the same words and link)
@@ -1504,4 +1523,5 @@ wrong") as one example of a whole class of designs, and change the logic so the 
     - a Block with a heading custom tag (`customTag: h2`) and the plugin's Text link (heading-text-link, until paste
       check 3fx);
     - one global class (a level class `bd-h2`) pasted from two pages with the same name, id and settings, Bricks
-      asking nothing on the second paste (heading-classes, until paste check 3ga).
+      asking nothing on the second paste (heading-classes, until paste check 3ga; the plugin's `<prefix>-h<N>` from
+      two pages of one Figma file, heading-classes-plugin, until paste check 3gb).
