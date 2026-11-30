@@ -711,3 +711,5 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - 2026-11-26: heading-classes-plugin builder 10316051 ready (AC1-10 green, AC11 live 3gb); lessons saved, 2 enforce offered; round-1 review (Fable high) dispatched
 - 2026-11-26: heading-classes-plugin review-1 MOVE ON at 10316051 (6 P3); follow-ups written; asking Justin on size-follow trade
 - 2026-11-26: Justin 'Merge as is' (sizes stay on headings); heading-classes-plugin verifier + auditor dispatched side by side
+- 2026-11-30: session restarted; heading-classes-plugin verifier + auditor resumed by SendMessage
+- 2026-11-30: heading-classes-plugin verifier clean (10/11, AC11 live 3gb); waiting on auditor; lesson -> testing-pitfalls, enforce offered

@@ -440,3 +440,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-11-26 | heading-classes | requesting-code-review | script: the pipeline's gate step runs npm run check with every F2B_* job variable unset before a builder or fixer reports ready-for-review | offered
 - 2026-11-26 | heading-classes-plugin | figma-to-bricks testing-pitfalls | script: npm run test:browser runs its glob inside a loopback-only network namespace so no browser test reaches the internet (site-tests-offline rule) | offered
 - 2026-11-26 | heading-classes-plugin | figma-to-bricks testing-pitfalls | script: the builder's gate runs every test/browser file containing asBefore on base and head before ready-for-review | offered
+- 2026-11-30 | heading-classes-plugin | feature-dispatch ac-verification | script: ac-check.sh refuses a base_log whose only failure is ERR_INVALID_PACKAGE_CONFIG or 'invalid gitfile format' | offered
