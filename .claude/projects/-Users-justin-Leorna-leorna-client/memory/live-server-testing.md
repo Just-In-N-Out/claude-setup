@@ -5,10 +5,12 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 748ba66f-4c02-494d-836a-b694ca1101f2
-  modified: 2026-10-22T23:55:33.430Z
+  modified: 2026-12-02T23:30:00.000Z
 ---
 
 Justin's test control plane is where client stories get proven end to end; install, domain and teardown are in [[own-control-plane-install]]. On 2026-10-06 a live run caught a Codex bug that every offline test missed (86bbu3xmt, client PR #14). So any client story that talks to the server should get a live check before the PR.
+
+**Status 2026-12-02 (Claude Code check, planner of 1k5ntztwv8w):** since control-plane PR #132 there is a **shared team DEV server**, deployed by main's CI and used by the Windows smoke test (`docs/deploy/dev-control-plane-cd.md` on `origin/main` at cde98ce). It runs in dev mode. PI-3 cards that say "on DEV" mean this server. The Rules below were written for personal servers and say nothing about it: no rule from Justin yet on what agents may do there (asked in the 1k5ntztwv8w plan, Q1); until he answers, agents don't contact it, and its address is never printed. PI-3 intake in ClickUp: Bugs list `901423340470` (task type Bug), Improvement Ideas list `901423340471` (task type User Story), Workflow field `e67f4c73-d50e-4794-9658-007c4f4f0de9`; the "Report a bug" form is inactive, so tasks are created directly in the list.
 
 **Update 2026-10-15:** Justin has a NEW live server for his admin demo video (`leornafed4e439-…`, details in [[own-control-plane-install]] → Servers). It was installed from main, not the old test branch. Ask Justin before using it for client tests.
 
