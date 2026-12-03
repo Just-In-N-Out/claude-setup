@@ -1,0 +1,19 @@
+# Finisher brief: after-merge steps for reviews-title-colour (website importer, words only; Mini pipeline)
+
+**Role:** after-merge finisher (Opus 5.5, high), in the **main folder** `/home/justin/Documents/FigmaToBricksV2` (not a worktree). The session fast-forwarded local `main` from `20c32ed9` to `5fab0c1f` (`reviews-title-colour`: review-1 MOVE ON, verifier and blind auditor clean, ac-check READY FOR THE USER with REVIEWS CLEAN, AC4 live). Never stop to ask. Never load any live site; no logins; never write to WordPress; never read `~/.config/figma-to-bricks/site-passwords.json` or `alttext-key`; touch nothing under `~/Downloads`. Start no agents; touch no other agent's processes, worktrees or branches, nor the merge lock. Files only with Write/Edit (no heredocs, no `sed -i`); plain `git`, each command alone. Leave the untracked `site-check-out/` alone. Quick: 20 minutes. TMPDIR `~/.cache/rtcmf/t1` (create it).
+
+**Skills:** load `git-commit-rules`; read the repo `CLAUDE.md` "Finish" step 3.
+
+## Steps
+1. Confirm `git rev-parse HEAD` starts `5fab0c1f`, branch `main`, clean but for `site-check-out/`.
+2. `src/shared/build.ts` is `2026-11-26.5`: set the next free build of today, `2026-12-03.1` (read it first; another session may have bumped it). `npm run build`.
+3. Same commit (docs and `build.ts` only): `git mv .superpowers/sdd/2026-12-03-reviews-title-colour/progress.md docs/plans/2026-12-03-reviews-title-colour-ledger.md` plus a closing "Merged" line (build, paste check 3gd); in HANDOFF's reviews-title-colour section put the BUILD in its heading as neighbours do; check 3gd sits once in "End-of-run check list".
+4. Commit `Build <BUILD>: the importer's Import classes words say accept every new class (reviews-title-colour)` (no author override, no AI or Co-Authored-By lines; `git diff --cached --name-only` without CLAUDE.md). Run `npm run check` under `systemd-run --user --scope -p MemoryMax=9G -p MemorySwapMax=0 --working-directory=<repo> /bin/bash -c 'export PATH="/home/justin/.local/node-v22.23.3/bin:$PATH"; npm run check'` with no `F2B_*` variable exported; a red in `test/unit/importer-app-commands.test.ts` AC15 alone under heavy load is a known flake: rerun that file alone before calling it real. On a real failure stop before pushing and report. Then `git push` (`main` only).
+5. Repo `CLAUDE.md` (not in git):
+   - the build line `**Current build `<BUILD>`**`;
+   - one compact line at the top of the feature list, written from the plan `docs/plans/2026-12-03-reviews-title-colour.md`, the ledger and HANDOFF's section: website importer, words only; every paste step `site:import` prints and the importer app's line under its Copy buttons say one Import classes text (`tools/lib/site-import/next.ts` `IMPORT_CLASSES`): accept every row (a new class above all), answer every row instead of closing the window, reject only a conflict for a class you changed yourself; no paste changes by a byte; Justin's Q1 B: he saw no Import classes window, so B-Dry staging's dark "Customer Reviews" heading is a site clean-up (3fv's recovery steps), not this job's code; the words name Bricks 2.2's row labels, 2.4.2 shows New / Conflict with Accept all / Reject all (a follow-up needing his go); Q2–Q3 ⭐ A not yet confirmed; paste check **3gd** (AC4, live: after the 3fv recovery, Make pastes again, paste the footer on B-Dry staging; if Bricks shows Import classes, Accept every row; the "Customer Reviews" heading is white as on bdryswi.com, in the editor and live).
+   If writing is refused, leave the lines in `~/.hermes/plans/figma-to-bricks/reviews-title-colour-claude-md-pending.md`.
+6. Verify `git log --oneline -2 main`, author `Justin <issajustin04@gmail.com>`, `origin/main` = `main`.
+
+## Report (as text)
+Build SHA and BUILD; push; check; CLAUDE.md written or pending; `skill_lessons[{skill, lesson, evidence, enforce}]` (empty is normal), ending with: `MAIN SESSION: check and save these skill_lessons now.`

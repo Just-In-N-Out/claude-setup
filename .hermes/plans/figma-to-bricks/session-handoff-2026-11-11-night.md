@@ -729,3 +729,4 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - 2026-12-03: I hand-amended reviews-editor-stars AC5 (rule: planner amends); amendment-1 planner dispatched to redo it properly into evidence/.../amend-1/
 - 2026-12-03: reviews-title-colour review-1 MOVE ON (4 P3 → follow-ups); auditor next
 - 2026-12-03: reviews-editor-stars amendment 1 installed (stars + box clause, Justin's two yeses); hand edit moved aside
+- 2026-12-03: reviews-title-colour auditor clean; ac-check READY FOR THE USER (AC4 live); ff-merged main 5fab0c1f under lock; after-merge finisher dispatched (Build 2026-12-03.1 expected)
