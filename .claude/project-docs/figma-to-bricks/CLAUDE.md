@@ -7,8 +7,19 @@ line, one line per new feature, a new standing rule, a user decision or a gotcha
 
 ## Status (2026-11-18)
 
-- **Current build `2026-11-26.5`** (read `src/shared/build.ts`; another session may have bumped it). The latest
+- **Current build `2026-12-03.1`** (read `src/shared/build.ts`; another session may have bumped it). The latest
   features, each with its HANDOFF section:
+  - **2026-12-03.1 reviews-title-colour (website importer, words only):** every paste step `site:import` prints and the
+    importer app's line under its Copy buttons say one Import classes text (`tools/lib/site-import/next.ts`
+    `IMPORT_CLASSES`): accept every row (a new class above all), answer every row instead of closing the window, reject
+    only a conflict for a class you changed yourself; no paste changes by a byte. Justin's Q1 B: he saw no Import
+    classes window, so B-Dry staging's dark "Customer Reviews" heading is a site clean-up (3fv's recovery steps), not
+    this job's code; the words name Bricks 2.2's row labels, 2.4.2 shows New / Conflict with Accept all / Reject all (a
+    follow-up needing his go); Q2–Q3 ⭐ A not yet confirmed. Paste check **3gd** (AC4, live: after 3fv's recovery if
+    staging lost classes, `npm run importer` → B-Dry's home → Make pastes again → Copy footer → in B-Dry staging's
+    Footer template delete the footer's sections and paste; if Bricks shows Import classes, accept every row; save and
+    reload; "Customer Reviews" is white, centred and 48 px on the blue band at 1440 and 390, in the editor and live;
+    Regenerate code signatures once).
   - **2026-11-26.5 heading-classes-plugin (Figma plugin and panel):** every Heading (a heading-text-link Block too)
     carries `<prefix>-h<N>` first (the prefix from the Figma file's name; hydraulics `at`), the class holding family,
     size, weight and line height, each the value most of the first page's headings of that level write (the first
