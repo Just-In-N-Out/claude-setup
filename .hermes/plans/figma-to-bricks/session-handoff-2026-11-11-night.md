@@ -716,3 +716,5 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - 2026-11-30: heading-classes-plugin auditor clean; ac-check READY FOR THE USER (AC11 live 3gb) with REVIEWS CLEAN; main ff d60f7dec -> 10316051 under lock; after-merge finisher next
 - 2026-11-30: Build 2026-11-26.5 heading-classes-plugin 20c32ed9 pushed; lock released; 3gb owed
 - 2026-12-03: Justin footer report -> two Mini jobs: reviews-editor-stars (editor copy giant stars; live fine; paste check 3gc) and reviews-title-colour ('Customer Reviews' dark on dark band; 3gd); planners dispatched (Fable high)
+- 2026-12-03: both footer planners: paste right, staging lost the paste's new classes (Import classes window or class-row save). title-colour = words-only fix (auto-go builder); editor-stars waits on Justin's Q1/Q2
+- 2026-12-03: Justin: no Import classes window seen (Q1 B both jobs: class-row save on staging, 3fv recovery owed); stars fix 'harden it' (Q2 A) -> builder
