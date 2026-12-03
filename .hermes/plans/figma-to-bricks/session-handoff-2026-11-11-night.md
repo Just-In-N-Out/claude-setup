@@ -751,3 +751,4 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - 2026-12-03: avif-reuse finisher-1 dispatched (ledger+rebase on 80acd1dd+receipt)
 - 2026-12-03: avif-reuse finisher-1 head 42922b7f (HANDOFF-only conflict, code identical, receipt green); delta review-3 dispatched
 - 2026-12-03: avif-reuse review-3 MOVE ON 42922b7f; ff-merged main under lock; after-merge finisher dispatched (Build 2026-12-03.4 expected)
+- 2026-12-03: Build 2026-12-03.4 (avif-reuse) d6f3ad45 pushed; lock released; all four jobs merged; 3gc 3gd 3ge 3gf owed

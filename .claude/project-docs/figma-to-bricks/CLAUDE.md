@@ -7,8 +7,22 @@ line, one line per new feature, a new standing rule, a user decision or a gotcha
 
 ## Status (2026-11-18)
 
-- **Current build `2026-12-03.3`** (read `src/shared/build.ts`; another session may have bumped it). The latest
+- **Current build `2026-12-03.4`** (read `src/shared/build.ts`; another session may have bumped it). The latest
   features, each with its HANDOFF section:
+  - **2026-12-03.4 avif-reuse (website importer uploader: `site:upload`, `site:import`, the importer app):** with AVIF
+    on, a still JPEG, PNG or WebP always goes up as this build's AVIF (`tools/lib/site-upload/format.ts`), its
+    as-served copy and its quality-80 AVIF never reused for it (a copy this build made at the step needed or bigger
+    still is); `older-copies.txt` lists both kinds (GET only, nothing in Media changed or deleted); the new AVIF takes
+    the old copy's alt (quality-80 first) where the old site gives no words, so alttext.ai is asked only where all are
+    empty; the run's closing line counts the older copies in `older-copies.txt` and says delete them only once every
+    page and template showing them is pasted again (fixer 1, Justin's "Fix it first"); `--reupload-avif` still
+    accepted, says it is no longer needed; `--as-served` byte for byte as before; reverses media-avif-alt Q4 A and
+    media-reuse Q6 A for the importer's still pictures (B-Dry home: 30 new AVIFs, 4 kept). Q1–Q4 ⭐ A and builder
+    rulings B1–B3 not yet confirmed. Paste check **3gf** (AC11, live: `npm run importer` → B-Dry home scan → Pictures
+    to WordPress with the boxes as they start → Log in and check: "Made N AVIF files" (about 31), the question counts
+    them "as AVIF", two lines name the older copies and `older-copies.txt`; after `yes` Media holds a new truck AVIF of
+    typically 40–110 KB beside the old `untitled-design-image.png` and `.avif`; `older-copies.txt` lists both; the
+    pasted body looks as before at 1440 and on a phone).
   - **2026-12-03.3 photo-image-avif (website importer app):** a scan made again in a folder, and Make pastes again, make
     the pastes with the folder's own `media.json` (and `pages.json` naming the same site) whichever upload or tool wrote
     it (`tools/lib/importer-app/folder-maps.ts`), so photo boxes stay Bricks Images (B-Dry's home map and truck;
@@ -564,7 +578,7 @@ line, one line per new feature, a new standing rule, a user decision or a gotcha
     PNG and WebP a `.avif` before the typed yes (the panel's pinned encoder in an offline Chrome of the tool's own; own
     size up to 2560 px, upright, alpha kept; SVG, GIFs, moving pictures and AVIF stay as served, named; a picture that
     can't be made stops the run, never another format), record keyed `<source>-avif-max2560` (earlier as-served uploads
-    aren't sent again; `--reupload-avif` sends AVIF copies), and after the upload describe every picture whose alt is
+    aren't sent again; `--reupload-avif` sends AVIF copies; both reversed by avif-reuse (Build 2026-12-03.4)), and after the upload describe every picture whose alt is
     still empty in WordPress with alttext.ai (key asked once after the login, tested, saved
     `~/.config/figma-to-bricks/alttext-key` 0600; Enter skips; `--new-ai-key`, `--no-ai-alt`), writing only
     `{alt_text}` on an item this tool uploaded whose file still matches; `--as-served --no-ai-alt` is byte for byte as
@@ -1522,7 +1536,7 @@ wrong") as one example of a whole class of designs, and change the logic so the 
   picture the site's own markup shows, each file once, script-made ones and `data:` left, **except the site's own
   pictures inside a box the capture opened** (every script-made step made by the site's own files; Justin, 2026-11-10,
   "Upload them too"); an address that goes up is never also listed as staying (Q3 A); no file in the
-  capture: its old address (Q4 A); SVG only with `--svg` (Q5 A); files as served, never re-encoded (Q6 A; reversed by media-avif-alt, Justin, 2026-11-11: AVIF for photos and PNGs); the old
+  capture: its old address (Q4 A); SVG only with `--svg` (Q5 A); files as served, never re-encoded (Q6 A; reversed by media-avif-alt, Justin, 2026-11-11: AVIF for photos and PNGs; its "pictures already uploaded as served stay" reversed by avif-reuse (Build 2026-12-03.4)); the old
   site's first alt with words in Media, an alt in WordPress never changed by a re-run (Q7 A); no alttext.ai (Q8 A; reversed by media-avif-alt, Justin, 2026-11-11: AI alt text for pictures with none; a picture found in Media by its mark keeps Media's alt (media-reuse)); a
   record per computer at `~/.config/figma-to-bricks/site-uploads.json` (Q9 A); https, the site read first, a typed yes
   (Q10 A); a stopped run keeps what went up, the next sends the rest (Q11 A).
