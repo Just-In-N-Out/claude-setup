@@ -7,8 +7,18 @@ line, one line per new feature, a new standing rule, a user decision or a gotcha
 
 ## Status (2026-11-18)
 
-- **Current build `2026-12-03.2`** (read `src/shared/build.ts`; another session may have bumped it). The latest
+- **Current build `2026-12-03.3`** (read `src/shared/build.ts`; another session may have bumped it). The latest
   features, each with its HANDOFF section:
+  - **2026-12-03.3 photo-image-avif (website importer app):** a scan made again in a folder, and Make pastes again, make
+    the pastes with the folder's own `media.json` (and `pages.json` naming the same site) whichever upload or tool wrote
+    it (`tools/lib/importer-app/folder-maps.ts`), so photo boxes stay Bricks Images (B-Dry's home map and truck;
+    privacy-policy and terms-conditions 0 → 1); one line names the map's site and date; a file that can't be used is
+    named and left out; a new scan keeps `importer.json`'s upload; a folder with no map, or an upload of this very
+    capture, byte for byte as before; not a photo-rule or AVIF regression (the app had dropped the map). Builder ruling
+    B1 and Q1–Q3 ⭐ A not yet confirmed. Paste check **3ge** (AC6, live: `npm run importer` → B-Dry home in Saved scans
+    → Make pastes again → Copy body → paste on B-Dry staging's home, Save; the Tri-State map and the "Why BDry Works"
+    truck are Images showing their Media item; looks as before at 1440 and on a phone; then scan About Us again and,
+    with no other press, Copy body and paste: its photo boxes are Images, the closing line ends "paste them on … only").
   - **2026-12-03.2 reviews-editor-stars (website importer):** a live widget's editor copy (the Block "`<host>` widget:
     editor copy (not on the live page)") carries its looks on its own elements (settings, else `#brxe-<id>` Custom CSS)
     and brings no class of its own (`src/core/site/convert.ts` `ownLooks`), so it draws like the live widget in the
@@ -874,6 +884,8 @@ wrong") as one example of a whole class of designs, and change the logic so the 
 
 ## Working in this repo
 
+- **Every paste the importer app makes in a scan's folder uses the media.json that folder holds; a new scan never
+  unlinks it (`tools/lib/importer-app/folder-maps.ts`).** (photo-image-avif)
 - **An AVIF upload is sized by how big the page shows it (`src/ui/avif-size.ts`, both tools); its mark names the width
   step and quality, so an older quality-80 copy is never reused; the tools never delete old copies, they list them in
   `older-copies.txt`.** (avif-size)
