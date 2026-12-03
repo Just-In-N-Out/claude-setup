@@ -1,0 +1,18 @@
+# Role: finisher, step 1 (Opus 5.5, high): reviews-editor-stars (Mini pipeline)
+Load `git-commit-rules`; read the repo `CLAUDE.md` "Finish" step 1 and `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/ac-verification.md` (rebase receipt). Follow the machine and safety rules in `/home/justin/.hermes/plans/figma-to-bricks/briefs/_reviewer-common-2026-11-15.md` (ignore its review parts; "Own HOME" line). TMPDIR `~/.cache/resfin1` (create it). Offline only. Never touch the main folder, `main` itself, other worktrees or the merge lock; never push.
+
+## State
+`ac-check.sh` said READY FOR THE USER on head `966f8f3bae1580f1c43e66e2d5d8fc8bf69fc290` (branch `reviews-editor-stars`, checked out in another worktree: don't touch it), base `20c32ed9`. Local `main` has since moved to `99cf4207` (Build 2026-12-03.1, reviews-title-colour: words in `tools/lib/site-import/next.ts`, the app page, one web test, HANDOFF, the ledger). Installed plan (read-only, amendment 1 with Justin's two yeses): `/home/justin/.hermes/plans/figma-to-bricks/evidence/reviews-editor-stars/plan-approved.md`.
+
+## Do
+1. In your own worktree: `git checkout -b reviews-editor-stars-fin 966f8f3bae1580f1c43e66e2d5d8fc8bf69fc290`.
+2. One docs-only commit:
+   - the ledger: copy the untracked `/home/justin/Documents/FigmaToBricksV2/.claude/worktrees/agent-ae88dc7272e33c8a8/.superpowers/sdd/2026-12-03-reviews-editor-stars/progress.md` (read only) to `docs/plans/2026-12-03-reviews-editor-stars-ledger.md`, with a closing "Merged" line (build set at the merge, paste check 3gc);
+   - `docs/plans/2026-12-03-reviews-editor-stars.md` := the installed `plan-approved.md` byte for byte (`cmp` after);
+   - HANDOFF's reviews-editor-stars section: "AC5's wording (for Justin to confirm)" → AC5 amended with Justin's go on 2026-12-03 (stars the old site's size, at most 20 × 20; the box clause left edge, width and height); the line saying every element is hidden "so Bricks prints none of its CSS on live pages": say Bricks 2.2 already skips a hidden parent's whole subtree, the flag on each child is a guard (~11 KB) (review R1-2); paste check 3gc's step "search `editor-copy` lists nothing" → "lists none this paste brought" (Bricks never deletes unused classes; R1-6).
+3. `git rebase 99cf4207` (local main). On a conflict keep both sides' meaning (HANDOFF sections and the End-of-run list both stay; 3gc and 3gd both listed). Record whether any conflict touched a source or test file.
+4. On the new head: `npm run check` (9G, no `F2B_*` exported; the known load flakes are in `references/testing-pitfalls.md`: rerun alone before calling one real) and `npm run corpus` numbers (exit 1 only for v1's missing Mac files is normal). Rerun every agent-run AC's cited test (AC1–AC5; AC5 named-only with `F2B_BDRY_CAPTURE` = the capture under `evidence/reviews-editor-stars/amend-1/receipts/` or `run/`, sha256 f7a8f4da…, and `F2B_BASE_TREE` = your own `git archive` of 20c32ed9 with node_modules linked) into a rebase receipt `/home/justin/.hermes/plans/figma-to-bricks/evidence/reviews-editor-stars/rebase/receipt-<head7>.log` in ac-verification.md's format (HEAD= first, EXIT= last).
+5. Also save the code-identity proof: `git diff 20c32ed9 966f8f3b -- . ':!docs'` vs `git diff 99cf4207 <newhead> -- . ':!docs'` with `^index ` and `^@@ ` lines removed, into `rebase/code-identity.txt`.
+
+## Report (as text)
+New HEAD SHA and branch; conflicts (files); check/corpus results; receipt path and each AC's result; `skill_lessons[{skill, lesson, evidence, enforce}]` (empty is normal; never edit skills or memory), ending with `MAIN SESSION: check and save these skill_lessons now.`
