@@ -742,3 +742,4 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - 2026-12-03: avif-reuse fixer-1 head 19ddb083 (branch avif-reuse-fix1); review-2 (Opus high, fix delta) dispatched
 - 2026-12-03: Build 2026-12-03.2 (reviews-editor-stars) 783b1d02 pushed; lock released; 3gc owed
 - 2026-12-03: photo-image-avif finisher-1 dispatched (ledger+3ge step fix+rebase on 783b1d02+receipt)
+- 2026-12-03: avif-reuse review-2 MOVE ON 19ddb083; verifier-2 (Opus high) + auditor (Opus xhigh) side by side; old verifier/auditor folders moved aside
