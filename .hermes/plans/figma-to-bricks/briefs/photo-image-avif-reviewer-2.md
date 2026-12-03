@@ -1,0 +1,13 @@
+# Role: reviewer round 2 (Opus 5.5, high): photo-image-avif, delta after the rebase (Mini; report only)
+Read and follow `/home/justin/.hermes/plans/figma-to-bricks/briefs/_reviewer-common-2026-11-15.md` (ignore its deadline line). Also read `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/review-loop.md`. TMPDIR `~/.cache/pia-rv2` (create it; it must not exist yet). Short job: about 20 minutes.
+
+## Why
+Review 1, the verifier and the blind auditor accepted head `f5ee5b55` (base `20c32ed9`). A finisher then added one docs-only commit (the ledger moved to `docs/plans/2026-12-03-photo-image-avif-ledger.md` with a Merged line; HANDOFF paste check 3ge step 2 now quotes Make pastes again's real closing line, review 1 R1-1) and rebased onto local main `783b1d02` (Builds 2026-12-03.1 reviews-title-colour and 2026-12-03.2 reviews-editor-stars), with one conflict in `docs/HANDOFF.md` only. New head `84ca90fb5a34ead1f62592d3e9299f9570778c1c` (branch `photo-image-avif-fin`). Justin's rule (notes-only rebase): a short delta review proving code identity and whole notes, plus the receipt of every AC test re-run on the new head; no new verifier or auditor.
+
+## Do
+1. In your own worktree: `git checkout --detach 84ca90fb5a34ead1f62592d3e9299f9570778c1c`.
+2. Prove code identity yourself: `git diff 20c32ed9 f5ee5b55 -- . ':!docs' ':!.superpowers'` against `git diff 783b1d02 84ca90fb -- . ':!docs'` with `^index ` and `^@@ ` lines removed (the finisher's copy is `evidence/photo-image-avif/rebase/code-identity.txt`; redo it).
+3. Review what changed since f5ee5b55: the docs commit and the HANDOFF conflict resolution (`git range-diff 20c32ed9..f5ee5b55 783b1d02..84ca90fb`; `diff3 -m` of old head / old base / new base and each conflict's two orders, one `cmp`-equal to the new HANDOFF): every job's section whole and word for word, newest first; 3ge, 3gd, 3gc, 3gb each once; the 3ge step 2 wording true to `tools/lib/importer-app/chains.ts` on the head.
+4. Check the receipt `/home/justin/.hermes/plans/figma-to-bricks/evidence/photo-image-avif/rebase/receipt-84ca90f.log` (HEAD= first, EXIT=0 last, AC1–AC5 each ok) and rerun AC1 yourself on the new head as a spot check (no `F2B_*` exported, 4G scope).
+5. Write `/home/justin/.hermes/plans/figma-to-bricks/evidence/photo-image-avif/review-2/review.json` (scope: the commits since f5ee5b55) and self-check with `review-check.sh --repo <your worktree> --base 783b1d02 /home/justin/.hermes/plans/figma-to-bricks/evidence/photo-image-avif`; quote its last line. Return `verdict` and `ac_status` (the receipt's AC results).
+Report only; change no source. Offline; never load a live site; Justin's `~/Downloads/bdryswi-com-*/` read-only.
