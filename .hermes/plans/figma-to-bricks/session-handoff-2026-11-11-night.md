@@ -746,3 +746,4 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - 2026-12-03: photo-image-avif finisher-1 head 84ca90fb (HANDOFF-only conflict, code identical); delta review-2 dispatched (brief corrected mid-start)
 - 2026-12-03: avif-reuse auditor clean on 19ddb083; waiting for verifier-2
 - 2026-12-03: photo-image-avif review-2 MOVE ON 84ca90fb; ff-merged main under lock; after-merge finisher dispatched (Build 2026-12-03.3 expected)
+- 2026-12-03: avif-reuse verifier-2 + auditor clean on 19ddb083; ac-check READY FOR THE USER (AC11 live); finisher-1 waits for photo's build commit
