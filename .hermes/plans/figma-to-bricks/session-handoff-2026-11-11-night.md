@@ -721,3 +721,4 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - 2026-12-03: photo-image-avif planner: not a photo-rule regression; importer app drops media.json on re-scan (chains.ts:71/76); fix in tools/lib/importer-app; builder dispatched (auto-go); 3ge
 - 2026-12-03: photo-image-avif Q2: Justin 'oh crap i forgot that' -> no upload after the 3 Dec scans (Q2 A, his)
 - 2026-12-03: Justin: upload on home made no new AVIFs; map points to Nov as-served PNG/JPG (31/35). New Mini job avif-reuse, planner dispatched (3gf). My earlier 'leave Send AVIF copies off' advice was wrong for his site.
+- 2026-12-03: avif-reuse planner: format.ts:74 falls back to as-served when no q50 key; stop-gap = tick Send AVIF copies (proven offline); builder dispatched (auto-go)
