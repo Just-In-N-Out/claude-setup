@@ -718,3 +718,4 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - 2026-12-03: Justin footer report -> two Mini jobs: reviews-editor-stars (editor copy giant stars; live fine; paste check 3gc) and reviews-title-colour ('Customer Reviews' dark on dark band; 3gd); planners dispatched (Fable high)
 - 2026-12-03: both footer planners: paste right, staging lost the paste's new classes (Import classes window or class-row save). title-colour = words-only fix (auto-go builder); editor-stars waits on Justin's Q1/Q2
 - 2026-12-03: Justin: no Import classes window seen (Q1 B both jobs: class-row save on staging, 3fv recovery owed); stars fix 'harden it' (Q2 A) -> builder
+- 2026-12-03: photo-image-avif planner: not a photo-rule regression; importer app drops media.json on re-scan (chains.ts:71/76); fix in tools/lib/importer-app; builder dispatched (auto-go); 3ge
