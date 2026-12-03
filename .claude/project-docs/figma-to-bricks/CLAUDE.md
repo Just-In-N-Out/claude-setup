@@ -7,8 +7,20 @@ line, one line per new feature, a new standing rule, a user decision or a gotcha
 
 ## Status (2026-11-18)
 
-- **Current build `2026-12-03.1`** (read `src/shared/build.ts`; another session may have bumped it). The latest
+- **Current build `2026-12-03.2`** (read `src/shared/build.ts`; another session may have bumped it). The latest
   features, each with its HANDOFF section:
+  - **2026-12-03.2 reviews-editor-stars (website importer):** a live widget's editor copy (the Block "`<host>` widget:
+    editor copy (not on the live page)") carries its looks on its own elements (settings, else `#brxe-<id>` Custom CSS)
+    and brings no class of its own (`src/core/site/convert.ts` `ownLooks`), so it draws like the live widget in the
+    editor even on a site that lost classes (B-Dry's footer reviews: 52 classes fewer, stars 20 px in the rating row
+    and 17 px on the cards, as on bdryswi.com); every element of the copy has Hide on frontend; the live page byte for
+    byte as before; a class another element's rules name stays a class (builder rulings B1–B3 not yet confirmed);
+    footer.json +39%; `ConvertOptions.ownCopy: false` byte for byte as before; AC5 amended twice with Justin's go
+    ("Yes, amend it", "Yes, reword it"); Q1 his, Q2 Justin's, Q3–Q4 ⭐ A not yet confirmed. Paste check **3gc** (AC6,
+    live: `npm run importer` → B-Dry home scan → Make pastes again → Copy footer → paste into B-Dry staging's Footer
+    template after deleting the old footer Sections, Save, Regenerate code signatures once; in a new Bricks tab the
+    still reviews under "Customer Reviews" look like the live ones (logo left, small stars in a row, cards beside);
+    the Class manager lists no `editor-copy` class this paste brought; a private window shows the reviews sliding).
   - **2026-12-03.1 reviews-title-colour (website importer, words only):** every paste step `site:import` prints and the
     importer app's line under its Copy buttons say one Import classes text (`tools/lib/site-import/next.ts`
     `IMPORT_CLASSES`): accept every row (a new class above all), answer every row instead of closing the window, reject
@@ -879,7 +891,8 @@ wrong") as one example of a whole class of designs, and change the logic so the 
   and ignores a failed write, so anything in a class counts against that one row summed over every page).
 - **A site paste shows something only in the Bricks editor or only live through Bricks' own `_hideElementFrontend` /
   `_hideElementBuilder`** (reviews-show, `src/core/site/editor-copy.ts`); a tool that compares a paste with the live
-  page reads it through `test/browser/render.ts` `shownIn`.
+  page reads it through `test/browser/render.ts` `shownIn`. An editor copy carries no class of its own
+  (reviews-editor-stars, `src/core/site/convert.ts` `ownLooks`, `ConvertOptions.ownCopy`).
 - **A value with a Bricks control is that control, at its tab and state, with one writer** (clean-values-2,
   `ConvertOptions.clean`): no property is both a setting and Custom CSS or held by two classes of one element, states
   included (a shared look's own state, `took(state)` in `class-source.ts`, sits on the look class only;
