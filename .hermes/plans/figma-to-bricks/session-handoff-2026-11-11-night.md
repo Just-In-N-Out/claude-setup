@@ -739,3 +739,4 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - 2026-12-03: photo-image-avif auditor clean; ac-check READY on f5ee5b5; waits for editor-stars merge, then finisher-1 rebase
 - 2026-12-03: editor-stars finisher-1 head 3ef43816 (HANDOFF-only conflict, code identical); delta review-2 (Opus high) dispatched per notes-only rule
 - 2026-12-03: editor-stars review-2 MOVE ON 3ef43816; ff-merged main under lock; after-merge finisher dispatched (Build 2026-12-03.2 expected)
+- 2026-12-03: avif-reuse fixer-1 head 19ddb083 (branch avif-reuse-fix1); review-2 (Opus high, fix delta) dispatched
