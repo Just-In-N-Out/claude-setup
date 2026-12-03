@@ -722,3 +722,4 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - 2026-12-03: photo-image-avif Q2: Justin 'oh crap i forgot that' -> no upload after the 3 Dec scans (Q2 A, his)
 - 2026-12-03: Justin: upload on home made no new AVIFs; map points to Nov as-served PNG/JPG (31/35). New Mini job avif-reuse, planner dispatched (3gf). My earlier 'leave Send AVIF copies off' advice was wrong for his site.
 - 2026-12-03: avif-reuse planner: format.ts:74 falls back to as-served when no q50 key; stop-gap = tick Send AVIF copies (proven offline); builder dispatched (auto-go)
+- 2026-12-03: reviews-title-colour builder ready 5fab0c1f; reviewer-1 (Fable, +verifier AC work) dispatched; encoder-HOME lesson saved + _reviewer-common note; enforce offered

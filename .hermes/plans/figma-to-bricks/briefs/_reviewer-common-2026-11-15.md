@@ -33,3 +33,5 @@ after the Bash call's own timeout (120 s unless the call passes `timeout`): wait
 Report (as text; only review.json is written): findings one line each (id, P0–P3, file:line, scenario, measured) or "none"; `verdict`;
 `ac_status`; `skill_lessons[{skill, lesson, evidence, enforce}]` (never edit skills or memory; empty is normal), ending with:
 `MAIN SESSION: check and save these skill_lessons now.`
+
+**Own HOME for test runs (2026-12-03):** link `~/.cache/chrome-for-testing`, `~/.cache/chrome-libs` **and** `~/.cache/figma-to-bricks/avif-encoder-2.1.1` (at the same relative path) into it; without the encoder, importer-app upload tests fail offline on its download.

@@ -1,0 +1,11 @@
+# Role: reviewer round 1 (Fable 5.2, high): reviews-title-colour (Mini pipeline; report only, plus the verifier's AC work)
+Read and follow `/home/justin/.hermes/plans/figma-to-bricks/briefs/_reviewer-common-2026-11-15.md` (ignore its deadline line; note its "Own HOME" line at the end). Also read `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/review-loop.md` and `…/feature-dispatch/references/ac-verification.md` (the VERIFIER part). You never saw the build. TMPDIR ~/.cache/rtcr1.
+
+## What to review
+Repo FigmaToBricksV2. In your own worktree: `git checkout --detach 5fab0c1facb24f4c2c42ae0cd22cd918f146e8ab` (branch `reviews-title-colour`). Base: `20c32ed9` (main, Build 2026-11-26.5). The whole story: `git diff 20c32ed9...5fab0c1f`. Approved plan (read-only): `/home/justin/.hermes/plans/figma-to-bricks/evidence/reviews-title-colour/plan-approved.md`. Don't read the builder's report or `evidence/reviews-title-colour/builder/` as proof.
+
+## Do
+1. One full review (correctness, the plan's rules, the repo CLAUDE.md standing rules, safety: offline, never writing a site). Website importer job: P0–P2 only for bugs a real paste or normal use hits, with a scenario; edge cases P3. Judge whether the new words are true to Bricks 2.4.2's Import classes window (the planner's reading is in `evidence/reviews-title-colour/planner/`; Justin answered Q1 B: he saw no window, so these words are a general fix, not his).
+2. Mini: you also do the verifier's AC work: run each AC's named test on the head and on the base with head's test files (AC3 a keep-as-before pin: `base_exempt`), write `/home/justin/.hermes/plans/figma-to-bricks/evidence/reviews-title-colour/verifier/ac.json` (+ logs in that folder) in `ac-check.sh`'s format, AC4 live (owed to Justin, paste check 3gd). Run `npm run check` (9G scope) with no `F2B_*` exported.
+3. Write `/home/justin/.hermes/plans/figma-to-bricks/evidence/reviews-title-colour/review-1/review.json` and self-check with `review-check.sh --repo <your worktree> --base 20c32ed9 /home/justin/.hermes/plans/figma-to-bricks/evidence/reviews-title-colour`; quote its last line. Return `verdict` and `ac_status`.
+Keep TMPDIR at 24 characters or fewer. Never load a live site.
