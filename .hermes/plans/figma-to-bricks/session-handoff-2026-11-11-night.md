@@ -749,3 +749,4 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - 2026-12-03: avif-reuse verifier-2 + auditor clean on 19ddb083; ac-check READY FOR THE USER (AC11 live); finisher-1 waits for photo's build commit
 - 2026-12-03: Build 2026-12-03.3 (photo-image-avif) 80acd1dd pushed; lock released; 3ge owed
 - 2026-12-03: avif-reuse finisher-1 dispatched (ledger+rebase on 80acd1dd+receipt)
+- 2026-12-03: avif-reuse finisher-1 head 42922b7f (HANDOFF-only conflict, code identical, receipt green); delta review-3 dispatched
