@@ -736,3 +736,5 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - 2026-12-03: avif-reuse review-1 MOVE ON (5 P3); auditor next
 - 2026-12-03: reviews-editor-stars auditor clean; ac-check READY FOR THE USER on 966f8f3b; finisher-1 (ledger+docs+rebase on 99cf4207+receipt) dispatched; then delta review per notes-only rule → merge
 - 2026-12-03: avif-reuse: Justin "Fix it first" (closing line R1-1); auditor stopped; fixer-1 dispatched on branch avif-reuse-fix1 from eb0eb0b4; then round-2 review (Opus high, fix delta) → verifier+auditor
+- 2026-12-03: photo-image-avif auditor clean; ac-check READY on f5ee5b5; waits for editor-stars merge, then finisher-1 rebase
+- 2026-12-03: editor-stars finisher-1 head 3ef43816 (HANDOFF-only conflict, code identical); delta review-2 (Opus high) dispatched per notes-only rule

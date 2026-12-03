@@ -1,0 +1,13 @@
+# Role: reviewer round 2 (Opus 5.5, high): reviews-editor-stars, delta after the rebase (Mini; report only)
+Read and follow `/home/justin/.hermes/plans/figma-to-bricks/briefs/_reviewer-common-2026-11-15.md` (ignore its deadline line). Also read `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/review-loop.md`. TMPDIR `~/.cache/resr2` (create it). Short job: about 20 minutes.
+
+## Why
+Review 1, the verifier and the blind auditor accepted head `966f8f3b` (base `20c32ed9`). A finisher then added one docs-only commit (the ledger, the plan copy = the installed `plan-approved.md`, three HANDOFF lines) and rebased onto local main `99cf4207` (Build 2026-12-03.1, reviews-title-colour), with one conflict in `docs/HANDOFF.md` only. New head `3ef438166d9cba640340a5c9545bc67cb4c7dd96` (branch `reviews-editor-stars-fin`). Justin's rule (notes-only rebase): a short delta review proving code identity and whole notes, plus the receipt of every AC test re-run on the new head; no new verifier or auditor.
+
+## Do
+1. In your own worktree: `git checkout --detach 3ef438166d9cba640340a5c9545bc67cb4c7dd96`.
+2. Prove code identity yourself: `git diff 20c32ed9 966f8f3b -- . ':!docs'` against `git diff 99cf4207 3ef43816 -- . ':!docs'` with `^index ` and `^@@ ` lines removed (the finisher's copy is `evidence/reviews-editor-stars/rebase/code-identity.txt`; redo it).
+3. Review what changed since 966f8f3b: the docs commit and the HANDOFF conflict resolution (`git range-diff 20c32ed9..966f8f3b 99cf4207..3ef43816`, and HANDOFF's top sections and End-of-run list read whole): both jobs' sections whole and word for word, 3gb/3gc/3gd each once, the plan copy `cmp`-equal to `/home/justin/.hermes/plans/figma-to-bricks/evidence/reviews-editor-stars/plan-approved.md`, the three HANDOFF changes true (AC5 amended with Justin's two yeses; Bricks 2.2 skips a hidden element's whole subtree, `assets.php` L3587/L3692 at `evidence/clean-values/planner/bricks-2.2/assets.php`; 3gc step 5 "lists none this paste brought").
+4. Check the receipt `/home/justin/.hermes/plans/figma-to-bricks/evidence/reviews-editor-stars/rebase/receipt-3ef4381.log` (HEAD= first, EXIT=0 last, AC1–AC5 each ok) and rerun AC1 yourself on the new head as a spot check.
+5. Write `/home/justin/.hermes/plans/figma-to-bricks/evidence/reviews-editor-stars/review-2/review.json` (scope: the commits since 966f8f3b) and self-check with `review-check.sh --repo <your worktree> --base 99cf4207 /home/justin/.hermes/plans/figma-to-bricks/evidence/reviews-editor-stars`; quote its last line. Return `verdict` and `ac_status` (the receipt's AC results).
+Report only; change no source. Offline; never load a live site.
