@@ -744,3 +744,5 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - 2026-12-03: photo-image-avif finisher-1 dispatched (ledger+3ge step fix+rebase on 783b1d02+receipt)
 - 2026-12-03: avif-reuse review-2 MOVE ON 19ddb083; verifier-2 (Opus high) + auditor (Opus xhigh) side by side; old verifier/auditor folders moved aside
 - 2026-12-03: photo-image-avif finisher-1 head 84ca90fb (HANDOFF-only conflict, code identical); delta review-2 dispatched (brief corrected mid-start)
+- 2026-12-03: avif-reuse auditor clean on 19ddb083; waiting for verifier-2
+- 2026-12-03: photo-image-avif review-2 MOVE ON 84ca90fb; ff-merged main under lock; after-merge finisher dispatched (Build 2026-12-03.3 expected)
