@@ -728,3 +728,4 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - 2026-12-03: avif-reuse builder ready eb0eb0b4; reviewer-1 dispatched
 - 2026-12-03: I hand-amended reviews-editor-stars AC5 (rule: planner amends); amendment-1 planner dispatched to redo it properly into evidence/.../amend-1/
 - 2026-12-03: reviews-title-colour review-1 MOVE ON (4 P3 → follow-ups); auditor next
+- 2026-12-03: reviews-editor-stars amendment 1 installed (stars + box clause, Justin's two yeses); hand edit moved aside
