@@ -731,3 +731,4 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - 2026-12-03: reviews-editor-stars amendment 1 installed (stars + box clause, Justin's two yeses); hand edit moved aside
 - 2026-12-03: reviews-title-colour auditor clean; ac-check READY FOR THE USER (AC4 live); ff-merged main 5fab0c1f under lock; after-merge finisher dispatched (Build 2026-12-03.1 expected)
 - 2026-12-03: Build 2026-12-03.1 (reviews-title-colour) 99cf4207 pushed; lock released; 3gd owed
+- 2026-12-03: photo-image-avif review-1 MOVE ON (6 P3); auditor next
