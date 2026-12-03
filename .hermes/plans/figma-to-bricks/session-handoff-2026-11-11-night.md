@@ -724,3 +724,4 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - 2026-12-03: avif-reuse planner: format.ts:74 falls back to as-served when no q50 key; stop-gap = tick Send AVIF copies (proven offline); builder dispatched (auto-go)
 - 2026-12-03: reviews-title-colour builder ready 5fab0c1f; reviewer-1 (Fable, +verifier AC work) dispatched; encoder-HOME lesson saved + _reviewer-common note; enforce offered
 - 2026-12-03: photo-image-avif builder ready f5ee5b55; reviewer-1 dispatched
+- 2026-12-03: reviews-editor-stars builder ready 966f8f3b; AC5 amended with Justin's go (stars at old site's size, max 20); reviewer-1 next
