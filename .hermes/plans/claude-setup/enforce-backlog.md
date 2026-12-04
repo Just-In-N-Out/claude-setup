@@ -443,3 +443,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-11-30 | heading-classes-plugin | feature-dispatch ac-verification | script: ac-check.sh refuses a base_log whose only failure is ERR_INVALID_PACKAGE_CONFIG or 'invalid gitfile format' | offered
 - 2026-12-03 | reviews-title-colour | figma-to-bricks testing | script: encoderEnv() falls back to os.userInfo().homedir when homedir() lacks the pinned encoder | offered
 - 2026-12-03 | photo-image-avif | feature-dispatch briefs | script: on brief save, check its TMPDIR is <=24 chars and does not exist yet (main session, before dispatch) | offered
+- 2026-12-04 | paste-speed-seo | mutation-testing-discipline | script: the mutant harness marks a batch SUSPECT when two different mutants fail the same test with an identical actual value or diff, printing both ids | offered
