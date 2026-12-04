@@ -12,3 +12,6 @@ Load the project skill `~/.hermes/skills/software-development/figma-to-bricks/SK
 
 ## Report (as text)
 Plan path, branch and commit; the three-kind sort in a few lines; the ACs one line each (mark `(live)`); questions with ⭐; Justin's site-settings steps as plain numbered steps; `skill_lessons[{skill, lesson, evidence, enforce}]` (empty is normal; never edit skills or memory), ending with: `MAIN SESSION: check and save these skill_lessons now.`
+
+## Added 2026-12-04 (Justin, mid-plan): photo resolution stays the same
+"Make sure any changes we make don't affect the photo resolution. I still want them the same." Hard constraint plus an AC: no change to any picture's pixel size, AVIF quality, avif-size's sizing rule or which file a paste shows; image gains only from how pictures load (lazy, fetchpriority, width/height, preload, srcset of same-or-higher-resolution sizes); prove every picture's file, size and quality byte for byte as before. If "Improve image delivery" needs smaller files, say so and leave it.
