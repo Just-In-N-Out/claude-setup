@@ -7,8 +7,22 @@ line, one line per new feature, a new standing rule, a user decision or a gotcha
 
 ## Status (2026-11-18)
 
-- **Current build `2026-12-03.4`** (read `src/shared/build.ts`; another session may have bumped it). The latest
+- **Current build `2026-12-04.1`** (read `src/shared/build.ts`; another session may have bumped it). The latest
   features, each with its HANDOFF section:
+  - **2026-12-04.1 reviews-code-only (website importer):** another company's live widget (B-Dry's footer Trustindex
+    reviews) pastes as one Code element holding exactly its install code, labelled by its host's name ("Trustindex
+    widget"; a host that gives no name "Widget"), standing for the page builder's box where the boxes inside add
+    nothing (rule C, `src/core/site/live.ts` `codeBox`; a box that adds something of its own stays one Block around
+    it, named in the notes), with no editor copy and no hide flags (reverses reviews-show Q1 A and trustindex-reviews
+    Q1–Q2 A for live widgets: the Bricks editor shows an empty Code element, the live page and Preview the widget once
+    the code is signed); B-Dry's footer 517 → 113 elements, 737 KB → 393 KB, drawn within 0.000 px at 15 widths;
+    `site:check`/`site:live` stand a boxed widget in at its own box; `ConvertOptions.codeOnly: false` byte for byte as
+    before; pages pasted before keep their old structure until the footer is pasted again. Q1–Q5 ⭐ A and builder
+    rulings B1–B5 not yet confirmed. Paste check **3gh** (AC10, live: `npm run importer` → B-Dry's home in Saved scans
+    → Make pastes again → Copy footer → in B-Dry staging's Footer template delete the old footer's Sections, paste,
+    Save, Regenerate code signatures once; Structure shows "Footer · BDry Systems of SW Indiana" › Container holding
+    one Code element "Trustindex widget" and nothing else, its Code field the one Trustindex `loader.js` line; the
+    editor shows it empty; in a private window the reviews slide as on bdryswi.com at 1440 and on a phone, once).
   - **2026-12-03.4 avif-reuse (website importer uploader: `site:upload`, `site:import`, the importer app):** with AVIF
     on, a still JPEG, PNG or WebP always goes up as this build's AVIF (`tools/lib/site-upload/format.ts`), its
     as-served copy and its quality-80 AVIF never reused for it (a copy this build made at the step needed or bigger
@@ -915,10 +929,14 @@ wrong") as one example of a whole class of designs, and change the logic so the 
 - **A site paste never repeats a font file per page: a carried family's faces sit in one host-named class shared by
   every page of the site** (fonts-class-size; Bricks writes the whole global-class list as one database row on Save
   and ignores a failed write, so anything in a class counts against that one row summed over every page).
-- **A site paste shows something only in the Bricks editor or only live through Bricks' own `_hideElementFrontend` /
-  `_hideElementBuilder`** (reviews-show, `src/core/site/editor-copy.ts`); a tool that compares a paste with the live
-  page reads it through `test/browser/render.ts` `shownIn`. An editor copy carries no class of its own
-  (reviews-editor-stars, `src/core/site/convert.ts` `ownLooks`, `ConvertOptions.ownCopy`).
+- **A live widget of another company pastes as one Code element holding only its code, with no editor copy and no
+  hide flag** (reviews-code-only, Build 2026-12-04.1; rule C, `src/core/site/live.ts` `codeBox`,
+  `ConvertOptions.codeOnly`, on unless `false`). The older shape applies only with `codeOnly: false` (a test and
+  diagnosis switch): there a site paste shows something only in the Bricks editor or only live through Bricks' own
+  `_hideElementFrontend` / `_hideElementBuilder` (reviews-show, `src/core/site/editor-copy.ts`), and an editor copy
+  carries no class of its own (reviews-editor-stars, `src/core/site/convert.ts` `ownLooks`, `ConvertOptions.ownCopy`).
+  A tool that compares a paste with the live page reads it through `test/browser/render.ts` `shownIn` and finds a
+  boxed widget through `live.ts` `widgetAt`.
 - **A value with a Bricks control is that control, at its tab and state, with one writer** (clean-values-2,
   `ConvertOptions.clean`): no property is both a setting and Custom CSS or held by two classes of one element, states
   included (a shared look's own state, `took(state)` in `class-source.ts`, sits on the look class only;

@@ -764,3 +764,4 @@ site-scroll-lock (3ed), 11.6 site-menu-motion (3ec). Live checks owed to Justin:
 - reviews-code-only: review 1 (Fable) MOVE ON at fa217ca, 4 P3 → follow-ups.md; verifier (Fable high) and blind auditor (Fable xhigh) dispatched side by side.
 - reviews-code-only: verifier CLEAN (9 of 10, AC10 live), ac.json in verifier/; waiting for auditor.
 - reviews-code-only: auditor READY FOR THE USER; ac-check --reviews READY FOR THE USER (9 of 10, AC10 live 3gh). Merged: lock taken, main ff d6f3ad45 → fa217caf (no rebase; main hadn't moved; ledger move done by the after-merge finisher). After-merge finisher (Fable high) dispatched, BUILD 2026-12-04.1. Auditor lessons saved (scan path + sha in briefs; load-listener data-h; node PNG decode). My brief named the wrong capture path for AC9 (Nov 7 file); both checkers used the Dec 3 scan.
+- reviews-code-only MERGED: Build 2026-12-04.1 ddba25d6 pushed, check 0, CLAUDE.md written; lock released. 3gh owed.
