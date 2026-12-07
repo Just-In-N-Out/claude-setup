@@ -7,8 +7,24 @@ line, one line per new feature, a new standing rule, a user decision or a gotcha
 
 ## Status (2026-11-18)
 
-- **Current build `2026-12-04.2`** (read `src/shared/build.ts`; another session may have bumped it). The latest
+- **Current build `2026-12-07.1`** (read `src/shared/build.ts`; another session may have bumped it). The latest
   features, each with its HANDOFF section:
+  - **2026-12-07.1 hero-photo-first (website importer):** the page's lead picture (rule L, `src/core/site/lead-photo.ts`:
+    the first-screen library picture showing the most area in the scan's window, one a page, only with a media map)
+    gets `fetchpriority=high`; when it is a box's background behind words (rule B) it pastes as the box's first child,
+    a Bricks Image "Background photo" (absolute behind the words, z-index −1, Object fit, pointer events none, the box
+    Isolation; Loading Eager, Attributes `fetchpriority=high` and `sizes=2560px` so every screen takes the same full
+    file as before); a box that can't be drawn the same (hidden at a kept width, an inset shadow, a border image, a
+    photo per breakpoint, a gradient, fixed, tiled, a size of its own…) keeps its background, named in a `Lead photo:`
+    notes line; B-Dry's home hero is an Image (Media 183), drawn within 0.5 px at 48 widths on both Bricks versions;
+    photos untouched; offline the photo is asked for at about the same time (the document was the delay) but at High
+    priority and in the markup; `site:check`/`site:live` take `--media`; `ConvertOptions.leadPhoto: false` byte for byte
+    as before; Q1–Q7 ⭐ A and builder rulings B1–B5 not yet confirmed. Paste check **3gi** (AC12, live: `npm run
+    importer` → B-Dry home scan, tick Fonts as Bricks Custom Fonts → Make pastes again; add the fonts per `fonts.txt`;
+    paste header, body and footer again on B-Dry staging, Regenerate code signatures once, LiteSpeed Purge All (cache
+    on); Structure shows the hero's "Column" › Background photo; looks as before at 1440 and on a phone; PageSpeed on
+    the real address, phone: LCP below 7.0 s, Performance above 65; View Source: the hero's `<img` has
+    `loading="eager" fetchpriority="high" sizes="2560px"`).
   - **2026-12-04.2 paste-speed-seo (website importer, job 1 of 5):** an icon font a page carries is cut per part
     (header, page, footer) to the glyphs that part and the boxes its buttons open draw (`src/core/site/icon-font.ts`,
     `sfnt-cut.ts`; each face written with a `unicode-range` starting U+20; a font that can't be cut stays whole,
@@ -931,6 +947,9 @@ wrong") as one example of a whole class of designs, and change the logic so the 
 
 ## Working in this repo
 
+- **A site paste turns a background photo into an Image only through `src/core/site/lead-photo.ts` (rule B), never for
+  a box hidden at a width the paste keeps or with anything painted between its background and its content; the Image
+  carries its own `sizes` so a phone gets the same file.** (hero-photo-first)
 - **Every paste the importer app makes in a scan's folder uses the media.json that folder holds; a new scan never
   unlinks it (`tools/lib/importer-app/folder-maps.ts`).** (photo-image-avif)
 - **An AVIF upload is sized by how big the page shows it (`src/ui/avif-size.ts`, both tools); its mark names the width
@@ -1615,4 +1634,6 @@ wrong") as one example of a whole class of designs, and change the logic so the 
       asking nothing on the second paste (heading-classes, until paste check 3ga; the plugin's `<prefix>-h<N>` from
       two pages of one Figma file, heading-classes-plugin, until paste check 3gb);
     - an Image's `loading: "eager"` key (Loading: Eager) and a Section's, Container's or Block's `loading = eager`
-      attribute keeping Bricks' lazy class off (paste-speed-seo, until paste check 3gg).
+      attribute keeping Bricks' lazy class off (paste-speed-seo, until paste check 3gg);
+    - an Image's `_attributes` `fetchpriority`/`sizes` reaching its `<img>`, and a z-index −1 Image behind a Block's
+      words (hero-photo-first, until paste check 3gi).
