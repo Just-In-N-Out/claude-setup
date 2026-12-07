@@ -33,7 +33,7 @@ index d8e25dc..545b2f9 100644
  ## Mandatory Validation and Agent Defect Loop
  
 diff --git a/skills/clickup-operations/SKILL.md b/skills/clickup-operations/SKILL.md
-index af95ff7..cb179dc 100644
+index af95ff7..2dc3911 100644
 --- a/skills/clickup-operations/SKILL.md
 +++ b/skills/clickup-operations/SKILL.md
 @@ -211,6 +211,8 @@ Before claiming a ClickUp capability is unsupported:
@@ -41,7 +41,7 @@ index af95ff7..cb179dc 100644
  - Some template endpoints return before nested objects finish creating.
  - Docs API plain/Markdown import/export does not preserve every rich element.
 +- A task's `markdown_description` auto-links bare dotted words that look like domains (`README.md` is stored as `[README.md](http://README.md)`, likewise `domains.Select`), and the link stays; path-prefixed names (`cmd/launcher/README.md`) are left alone. Write file and symbol names in backticks or with a path, and re-read the description after creating (1k5ntztwv8w filer, 3 of 29 tasks).
-+- `clickup_get_task` returns assignee emails, and other people's descriptions can hold server ids: strip both from a read-back before it is committed or shared.
++- `clickup_get_task` returns assignee emails, and other people's descriptions can hold server ids: strip both from a read-back before it is committed or shared. To prove many committed read-backs still match ClickUp, list each List once and compare every task's `date_updated` with its receipt (any edit, field change or upload moves it), then read only a sample in full (1k5ntztwv8w review 3: 35 tasks).
  - Webhooks are tied to the creating user and can stop firing when that user is disabled or loses access.
  - Webhook deliveries can be duplicated, fail, or arrive without normalized Custom Field types; verify signatures and deduplicate.
  - Deleting a task in multiple Lists removes it from all Lists; task time entries can be permanently lost.
