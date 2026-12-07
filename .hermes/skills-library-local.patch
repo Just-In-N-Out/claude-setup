@@ -33,7 +33,7 @@ index d8e25dc..545b2f9 100644
  ## Mandatory Validation and Agent Defect Loop
  
 diff --git a/skills/code-review-practice/SKILL.md b/skills/code-review-practice/SKILL.md
-index d6a2493..9851167 100644
+index d6a2493..248c6d1 100644
 --- a/skills/code-review-practice/SKILL.md
 +++ b/skills/code-review-practice/SKILL.md
 @@ -60,30 +60,44 @@ Read `references/code-review-practice.md` for detailed checklists, comment templ
@@ -115,7 +115,7 @@ index d6a2493..9851167 100644
  - Residual risk:
  ```
 +
-+- **A change that turns a CSS background into an img, or leans on an img's natural size** (`object-fit: none`, auto sizes, aspect ratio): probe the img as WordPress and Bricks print it (`width`, `height`, `srcset`, `sizes`). With `sizes="(max-width: Wpx) 100vw, Wpx"` the natural size is the screen's width below W, so `object-fit: none` draws it smaller; a test renderer's bare `<img src>` hides this (photo-box-image review 1: 79% of pixels off at 390).
++- **A change that turns a CSS background into an img, or leans on an img's natural size** (`object-fit: none`, auto sizes, aspect ratio): probe the img as WordPress and Bricks print it (`width`, `height`, `srcset`, `sizes`). With `sizes="(max-width: Wpx) 100vw, Wpx"` the natural size is the screen's width below W, so `object-fit: none` draws it smaller; a test renderer's bare `<img src>` hides this (photo-box-image review 1: 79% of pixels off at 390). Also compare picture requests per window, off against on, on every saved real input: a background in a box hidden at a width was never fetched, an eager img in a `display: none` box is; and probe what paints between a box's background and its content (an inset box-shadow) and what overlaps a box that becomes positioned, by pixels, since a box-geometry checker reads 0 moved for a paint-order change (hero-photo-first review 1: 516 KB fetched on a phone that draws none; 69% of pixels off with 0 boxes moved).
 +- **A fix in a shared helper for one caller's case:** grep the helper's other callers and run it with their argument shapes on base and head (about-form: Elementor's `merge` is also rule N's, so a plain wrapper's output moved too).
 +- **Figma-to-Bricks: `site:check` draws every box a button opens closed**, so a changed class inside an Offcanvas is compared as bytes only; to draw it, render both pastes with `renderSitePaste`, add `brx-open` to every `.brxe-offcanvas`, compare boxes by Bricks id.
 +- Comparing a job's change set across two bases where a merged job regroups classes: key by element and read it as drawn (its classes merged in order, class names masked, plus its own settings), and compare notes as sets; raw class-id keys put every regrouped class in the diff (site-sticky-cards review 2: 397 false differences of 976, 0 real once read as drawn).
