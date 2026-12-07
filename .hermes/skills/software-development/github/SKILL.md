@@ -62,7 +62,10 @@ Supporting assets: `scripts/gh-env.sh` + `scripts/git-credential-token.py`
 - Read full context before writing: `gh issue view --comments` /
   `gh pr view --comments` — decisions live in threads, not titles.
 - Sweep for duplicates before creating anything:
-  `gh pr list --search` / `gh issue list --search`.
+  `gh pr list --search` / `gh issue list --search`. A search can fail on
+  its own (TLS timeout, exit 1, no JSON): a "no PR names these ids" receipt
+  records each query's exit code and retries failures, or a failed query
+  reads as zero hits.
 
 ## Verification
 
