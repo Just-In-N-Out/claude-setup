@@ -57,3 +57,13 @@ Read `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/ac-verif
 ## Return
 
 `verdict` (clean | not clean), `ac_status[{ac, accepted, test, screenshot, evidence}]` for AC1–AC6, base-versus-head results per AC, the changes you tried and which left a test green, where wording and work differ, `found_else[]` (one line each with evidence and severity; never fixed), `defect_loop_skills[]`, and `skill_lessons[{skill, lesson, evidence, enforce}]`: if you learn something reusable (a gotcha, an approach that worked after one failed, a skill step that was wrong, missing or stale), don't edit any skill or memory file, list it, naming the skill (or `memory` for a fact); `enforce` is `none`, or, when the lesson is about a rule that was broken or nearly broken, a one-line proposal for a check that would have caught it (kind: Claude Code hook, git hook, test, lint, script; what it checks; where it runs). An empty list is the normal answer. End your report with `MAIN SESSION: check and save these skill_lessons now.`
+
+## Update 1 (2026-12-07, after plan Amendment 1): judge AC1 again (sent to the same auditor with SendMessage)
+
+The approved plan was amended after Justin's decision. `evidence/1k5ntztwv8w/plan-approved.md` is now the amended copy; the text before it is kept as `evidence/1k5ntztwv8w/plan-approved-v1-2026-12-07.md` (you may read both plan copies; every other folder stays off limits as before). The repo is unchanged at head `f64289434d2e3f9cf67f651e50fdb02a74f0ee22`.
+
+1. Diff the two plan copies and read the new section "Amendment 1 after approval" and every line tagged `[amended 1]`. Check for yourself that the AC ids, live tags and cited test names are unchanged.
+2. For each AC whose plan text is unchanged, your row, logs, images and read-backs carry over; say which, and rerun nothing for them.
+3. AC1: judge it again, blind, against the amended plan, with your own eyes: whatever the amended plan says stands for a screen, check that the repo's records really are that (run what the plan gives, open the pictures it names, read the notes), and that nothing the amended plan still requires is missing. Decide yourself. If AC1 as now worded is true on this head, accept it and say what your evidence is; if not, refuse it and say exactly what differs.
+4. Update `evidence/1k5ntztwv8w/auditor/ac.json` accordingly (keep the other rows) and self-check on your own file only.
+5. Return: verdict, `ac_status` for AC1–AC6, what you changed, `found_else[]`, `skill_lessons[]`, ending with the usual closing line.

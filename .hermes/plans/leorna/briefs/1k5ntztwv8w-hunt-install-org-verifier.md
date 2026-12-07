@@ -46,3 +46,14 @@
 ## Return
 
 `verdict` (clean | not clean), `ac_status[{ac, accepted, test, screenshot, evidence}]` for AC1–AC6, the gate results, what failed on the base and passed on the head per AC, anything where the wording of an AC and the work differ, `found_else[]` (one line each with evidence and severity; never fixed), `defect_loop_skills[]`, and `skill_lessons[{skill, lesson, evidence, enforce}]`: if you learn something reusable (a gotcha, an approach that worked after one failed, a skill step that was wrong, missing or stale), don't edit any skill or memory file, list it, naming the skill (or `memory` for a fact); `enforce` is `none`, or, when the lesson is about a rule that was broken or nearly broken, a one-line proposal for a check that would have caught it (kind: Claude Code hook, git hook, test, lint, script; what it checks; where it runs). An empty list is the normal answer. End your report with `MAIN SESSION: check and save these skill_lessons now.`
+
+## Update 1 (2026-12-07, after plan Amendment 1): re-judge AC1 only (sent to the same verifier with SendMessage)
+
+The approved plan was amended after Justin's decision (`evidence/1k5ntztwv8w/justin-ac1.json`). `evidence/1k5ntztwv8w/plan-approved.md` is now the amended copy; the text before it is `plan-approved-v1-2026-12-07.md`. The hunt repo is unchanged at head `f64289434d2e3f9cf67f651e50fdb02a74f0ee22`.
+
+1. Diff the two plan copies (AC sections with wraps folded, then the rest) and read the new section "Amendment 1 after approval" and every line tagged `[amended 1]`. Confirm the AC ids, live tags and cited test names are unchanged, and re-run the ac-check name grep.
+2. AC2, AC3, AC5, AC4, AC6: if their plan text is unchanged, your rows, logs, images and read-backs carry over as they are. Say so; rerun nothing.
+3. AC1: judge it again against the amended plan. Do what the amendment says the checkers read (its command, the expected lines and sha256, then by eye the pictures and the notes it names). Decide yourself whether AC1, as the amended plan words it, is true on this head; if the records don't match what the amendment says, AC1 is not accepted and you say exactly what differs.
+4. Recount the filed, duplicate and dropped findings of Install, first-run & Org from `findings/F-*.json` and your read-backs, and correct the AC1 evidence line in your `ac.json` if its count is wrong (your report said 19 filed; count the ids).
+5. Rewrite the AC1 row of `evidence/1k5ntztwv8w/verifier/ac.json` with the evidence you now have, keep the other rows, and self-check as before. Stay within your folder; still don't open the auditor's folder.
+6. Return: verdict, `ac_status` for AC1–AC6, what you changed in `ac.json`, `found_else[]`, `skill_lessons[]`, ending with the usual closing line.
