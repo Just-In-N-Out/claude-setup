@@ -39,8 +39,9 @@ Steps:
 
 ## Record (the builder fills this in)
 
-- Installer file SHA-256: ______  Built from: ______  Started (UTC): ______
-- Dry start, before Justin is called: window visible? ___  welcome page answers 200? ___  second browser can open it? ___
+- Installer file SHA-256: `3028bc3512a762ea5c8fb40059160d0264859c594d572290831ad7007f321264` (version `hunt-cde98ce`, unsigned)  Built from: archive of control plane `cde98ce` with `scripts/dist.sh` (Go 1.27.4), 2026-12-07 16:36Z  Started (UTC): dry start 16:40:14Z; real run: ______
+- Dry start, before Justin is called (2026-12-07 16:40–16:43Z, started from Ubuntu with `powershell.exe` → `driver/win/start-installer.ps1`): window visible? **yes**: one Chrome window of the hunt's profile, visible, not minimised, in the desktop session (`driver/win/window-check.ps1`, process flags only)  welcome page answers 200? **yes** (`started.json`: `httpReady: true`)  second browser can open it? **yes**: a separate headless Chrome (`playwright-core` on Windows Node, own empty profile) opened `/`, pressed "Access Leorna" and pictured `/providers`.
+- Dry start, unexpected: 3 s after the window appeared, its "Access Leorna" and Scaleway tile were pressed by someone at the desktop (not by an agent), and the window went to Scaleway's sign-in (16:40:17Z). Nothing was signed in or minted. Reported to the main session; the agent stopped that installer and its Chrome by process id at 16:43:21Z. The window takes focus when it opens, so whoever sits at the desktop must be told before it opens.
 - Image line in the log names `cde98ce…`? ___  `/healthz` commit after install: ______ (7 characters)
 - Project picked (name only): ______  Region: ______
 
