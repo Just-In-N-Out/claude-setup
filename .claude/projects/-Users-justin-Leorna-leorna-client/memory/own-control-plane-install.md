@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 5c5284b3-7db9-45f0-9917-75e10c4dea95
-  modified: 2026-11-08T00:14:33.000Z
+  modified: 2026-12-07T17:20:00.000Z
 ---
 
 Runbook for a personal control-plane test server, so the desktop client can sign in and sync. Done 2026-10-06 on Justin's Mac (Apple Silicon). Christian said to use the installer, that it costs "a few cents", and to delete everything once the work is tested and merged to main.
