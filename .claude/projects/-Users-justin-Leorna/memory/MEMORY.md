@@ -15,3 +15,4 @@
 - [WSL restart truncates files](wsl-restart-truncates-files.md) — files written just before a WSL restart come back 0 bytes; check size/EXIT= before reusing after an interrupted run
 - [No banner on evidence images](no-banner-on-evidence-images.md) — screenshots show the result only: no 'local rendering', test names, stub, SHA or redaction notes on the image
 - [Desktop stuck mouse under load](desktop-stuck-mouse-under-load.md) — mouse dead outside the terminal at ~95% CPU; Ctrl+Alt+Del then Esc fixed it
+- [Recount before correcting a number](recount-before-correcting-a-number.md) — recount from the source rows before retracting a count given to Justin; one agent's prose total is not enough
