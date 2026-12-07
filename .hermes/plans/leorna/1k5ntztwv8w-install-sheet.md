@@ -65,10 +65,42 @@ Steps:
 - Errors or retries: the PC turning off during run 1 (not a memory kill: memory log 3 GB used, no earlyoom kill); run 2's "Cannot select one verified installation; check the chosen project and retry" with no reason in the log; run 3 clean.
 - Installer closed after the record (so no Delete button stays open): **yes**, run 3 stopped by its process id at 17:10:08Z with its 10 Chrome processes; none left.
 
-## Teardown list (the finisher fills this in for Justin when the hunt is accepted)
+## Teardown list (filled by the finisher, 2026-12-07, for Justin)
 
-- [ ] Installer reopened by the agent on the same folder; its page says "Leorna is installed" for the hunt's project. Justin types `delete`, clicks Delete instance.
-- [ ] Scaleway console, the hunt's project: MongoDB and Data Warehouse (ClickHouse) lists are empty (earlier deletes missed them).
-- [ ] Organisation → IAM: the applications and policies this run made (`leorna-db-…`, `leorna-dir-…`; the count is in the record above) are deleted, policy first.
-- [ ] The project itself, if Justin wants it gone.
-- [ ] Justin says "server deleted".
+Names come from the installer's code at `cde98ce` (`internal/installer/orchestrator/steps.go:68-200`, `internal/installer/scaleway/provisioners.go:119-190`, `registry.go:55`, `internal/launcher/reusekey.go:26-68`, `internal/cloud/scaleway/iam_ensure.go:150-160`): the hunt's install log masks names and gives only kinds. `<project id>` and `<organisation id>` stand for ids shown in the console; they are not written here.
+
+**What the install made, in project Justin-Test, region fr-par** (all tagged as Leorna's):
+
+| # | Kind | Name in the console | Removed by Delete instance? |
+|---|---|---|---|
+| 1 | Serverless container | `control-plane`, in container namespace `leorna` | yes (container, then namespace) |
+| 2 | Managed PostgreSQL | `leorna-cp` (node DB-DEV-S) | yes |
+| 3 | Managed MongoDB | `leorna-mongo` | meant to, but **survived the 2026-10-06 delete** (permission error) |
+| 4 | Data Warehouse (ClickHouse) | `leorna-clickhouse` | meant to, but **survived the 2026-10-06 delete** (permission error) |
+| 5 | Container Registry namespace | `leorna-<project id without dashes>` (empty: the image comes from ghcr) | yes |
+
+**What the install made in Organisation → IAM** (never removed by Delete instance: its code deletes no IAM object, `internal/installer/scaleway/detect.go:102-160`). Each is one application holding one policy (named `<application name>-<8 hex>`) and one API key:
+
+| # | Application | Scope | Note |
+|---|---|---|---|
+| 6 | `leorna-deploy-<project id>` | project Justin-Test | reused by runs 2 and 3, and by the delete run of 22:55Z (log: "Deploy key reused"; no new key) |
+| 7 | `leorna-bootstrap-<project id>` | project Justin-Test | |
+| 8 | `leorna-update-<project id>` | project Justin-Test | |
+| 9 | `leorna-directory-<organisation id>` | **whole organisation** | One per organisation, shared by name with any other install in it made by this installer. Run 1 replaced its key. Delete it only if no other Leorna install in the organisation is still running; otherwise leave it. |
+
+Older-style names (`leorna-db-…`, `leorna-dir-…`) are not this install's: they come from older installers or from the console's own cloud page, which the hunt never used on this server. If one dated 2026-12-07 shows up, it is this hunt's after all; say so.
+
+**Order, after the agent has reopened the installer on the "Leorna is installed" page:**
+
+- [x] 1. In the installer window: check it names project Justin-Test, type `delete`, click **Delete instance**. Read the message it shows (all deleted, or an error naming what failed).
+  - **Done 2026-12-07 by Justin himself (he said so at 22:56Z), not by an agent.** The finisher started the installer at 22:54:36Z and clicked nothing. The installer's own log (`%LOCALAPPDATA%\Leorna-Hunt-20261207\logs\deployment.log`): sign-in remembered 22:55:22Z, project selected 22:55:35Z, deploy key reused 22:55:36Z (the key this folder cached for Justin-Test in run 1, so the project picked was Justin-Test), "Deleting all Leorna resources…" 22:55:52Z, "All Leorna resources deleted" 22:55:59Z; then the window was closed and the installer shut down. "Deleted" there means Scaleway accepted the delete calls; MongoDB and ClickHouse have survived such a run before, so steps 2–7 still matter.
+- [ ] 2. Scaleway console → project Justin-Test, fr-par → **Serverless Containers**: no namespace `leorna` (#1).
+- [ ] 3. **Managed Databases (PostgreSQL)**: no `leorna-cp` (#2).
+- [ ] 4. **MongoDB**: no `leorna-mongo` (#3). If it is still there, delete it by hand.
+- [ ] 5. **Data Warehouse (ClickHouse)**: no `leorna-clickhouse` (#4). If it is still there, delete it by hand.
+- [ ] 6. **Container Registry**: no `leorna-…` namespace (#5).
+- [ ] 7. Organisation → **IAM**: for #6, #7, #8 delete the policy, then the application (its key goes with it). #9 only as its note says.
+- [ ] 8. Only if you want it gone: project Justin-Test → Settings → Delete Project. It refuses while resources remain, and its list does not show MongoDB or ClickHouse, so do 4 and 5 first.
+- [ ] 9. A day later: billing shows nothing still running for the project.
+- [ ] 10. On the desktop, when the delete is done (your call): the Windows folder `%LOCALAPPDATA%\Leorna-Hunt-20261207\` (installer, its saved state and its own browser profile with your Scaleway session) and `~/.cache/1k5n-b/` (the agent's scratch copy of the installer). No agent reads or deletes either.
+- [ ] 11. Say "server deleted". The main session saves your words in `evidence/1k5ntztwv8w/live/teardown.json` and deletes `live/server-address.txt`.
