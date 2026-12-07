@@ -1,6 +1,6 @@
 # 1k5ntztwv8w: Hunt: Install, first-run & Org (Sprint 11 card, run in Sprint 12)
 
-**Status 2026-12-07: approved. Justin said "start it" after Revision 1 was shown (= go, with Q1 A and Q3 A). The Scaleway project's name was not given with it: the builder may do everything up to the real install and waits for the name before it.** At approval nothing was built, installed, filed, pushed or posted. No server was contacted while planning. Planner: Fable 5.2 high. Pipeline: Full.
+**Status 2026-12-07: approved, then amended once on the same day. `[amended 1]` Amendment 1 after approval follows Justin's decision on the first criterion ("Accept the stand-in (Recommended)"); the approval of that amendment is his answer, recorded in `evidence/1k5ntztwv8w/justin-ac1.json`. It changes no criterion, no test name and nothing in the hunt repo (head `f64289434d2e3f9cf67f651e50fdb02a74f0ee22`).** At approval: Justin said "start it" after Revision 1 was shown (= go, with Q1 A and Q3 A). The Scaleway project's name was not given with it: the builder may do everything up to the real install and waits for the name before it. At approval nothing was built, installed, filed, pushed or posted. No server was contacted while planning. Planner: Fable 5.2 high. Pipeline: Full.
 Card: [Hunt: Install, first-run & Org](https://app.clickup.com/t/1k5ntztwv8w) · list Sprint 11 (11/30 – 12/6, ended) · PI-3 · Workflow "Install, first-run & Org" · created by Christian, assigned to Justin · status "to do", no comments (read 2026-12-07).
 Base: control plane `origin/main` = `cde98ce1fae58301a54b585c882151a47a01b46e` (2026-11-25, after PR #154); client `origin/main` = `004242ce943999f570dd10becd4ae28938a874e8` (2026-11-17). Both fetched again read-only on 2026-12-07: unchanged since 2026-12-02. Both local main checkouts are now on those commits (fast-forwarded by the main session on 2026-12-07).
 
@@ -14,6 +14,37 @@ Base: control plane `origin/main` = `cde98ce1fae58301a54b585c882151a47a01b46e` (
 - 2026-12-07, Revision 1: the builder no longer fast-forwards the main checkouts (done). The Go path is corrected to `~/.local/leorna-toolchain/go1.27.4/bin/go` (the path in the first version did not exist).
 - 2026-12-07, Revision 1: build tasks are renamed B1–B13, F1–F2 and H1, so they can't be mixed up with the click-count tasks T0–T4.
 - 2026-12-07, Revision 1: the checker gained tests for the install record, the items already in the queue, the owner, the screenshot, and a search that proves nothing was fixed. Proven by a new dry run with 13 failing probes.
+- 2026-12-07, Amendment 1 after approval: the progress page of the real install was never pictured (the PC turned off during the install), and Justin accepts a stand-in for that one screen: the picture of the real install's own deployment log, together with the pictures of the same page on the simulated cloud. No second install. Nothing in the hunt repo changes. The rule is written out in "Amendment 1 after approval" just below, and every line it changes is tagged `[amended 1]`. The text before it is kept by the main session as `evidence/1k5ntztwv8w/plan-approved-v1-2026-12-07.md` (sha256 `124bd704d4ddfaef70b3729e314c935f309eda30bcda4e7fa84c85d7c5f81cba`; the same bytes are in the private setup repo at commit `525b877f`).
+
+### Amendment 1 after approval (2026-12-07): the progress page of the real install `[amended 1]`
+
+**What happened.** The real install was started at 16:46:47Z (run 1). The agent's once-a-minute picture loop had a wrong command line and took no picture, and the PC turned off between 16:53:21Z and 16:57Z, while the control-plane step was running. Neither rerun showed the progress page again: run 2 stopped with an error before it (finding F-014), and run 3 found the install finished and showed the "installed" page. So no picture of the real install's progress page exists, and none can be made without a second install. On head `f642894` the blind check refused the first criterion for this reason (`evidence/1k5ntztwv8w/auditor/ac.json`, `ac-check-1.txt`): the plan asked for that page on the real install and allowed nothing in its place.
+
+**Justin's decision, 2026-12-07: "Accept the stand-in (Recommended)"** (`evidence/1k5ntztwv8w/justin-ac1.json`; the other option offered was "Redo a real install").
+
+**The rule.** For the one screen `installer-progress` in the happy walk, the record below counts as that screen's pictured step on the real install (`live-install`). Both parts are needed.
+
+1. **The real install's own record.** Happy-walk step 9 (`live-install`, no picture; its note says why none was taken) and happy-walk step 93 (`live-install`, picture `walks/happy/shots/093-installer-progress.png`; its note begins "not the page"). That picture shows the text of `walks/live/deployment-run1.log`, the installer's own deployment log of run 1 (28 lines, sha256 `3a151b3c0f27dd60abed8a983d925cb06b62bef976e6a9a488c6f4d987065081`), with key ids, hosts and the address masked.
+2. **The same page, pictured on the simulated cloud.** Happy-walk steps 88–92 (`walks/happy/shots/088-` to `092-installer-progress.png`, taken during the T0 count: "Starting…", "2 of 6 steps complete", "5 of 6 steps complete" twice, "All steps complete"), and edge-walk steps 25, 31, 39, 40 and 47 (failed at the database, failed at the control plane, reopened while running, reopened when finished, slow network).
+
+**What this proves, and what it does not.**
+- **From the log, about the real install:** every update the installer sent to the page, in order and to the second, and for the six steps that have a tile of their own (registry, image, PostgreSQL, MongoDB, ClickHouse, control plane) the message and the detail line that tile was sent. The log and the tiles are fed by the same stream of events (control plane `cde98ce`: `internal/launcher/deploylog.go:64-74`, `cmd/launcher/main.go:315`, `internal/launcher/server.go:498-509`; the tile messages are in `internal/launcher/installer_bridge.go:7-14`). It runs from the sign-in to "Deploying the control-plane service…" at 16:53:21Z and stops there. Twelve of the thirteen step times in `walks/live/install.json` equal the log's; the thirteenth, the end of the control-plane step, is the time the third run found the server running, and `install.json` says so.
+- **From the simulated cloud, about the page:** how it looks and what it says around those messages (the heading, the counter, the eight tiles with their titles and pills, the finished state, and what a failed step looks like). It is the same page code at `cde98ce`, driven by made-up cloud calls: about 20 seconds instead of minutes, and made-up detail values.
+- **Proven by nothing:** how the page looked during the real install; what it showed while the three databases took 4 minutes and while the control plane deployed; its finished state on the real install ("Control plane is live", "All steps complete", the move to the setup wizard), which was neither pictured nor logged. No filed finding rests on any of these: the two findings filed on this screen (F-013, F-024) were seen on the simulated cloud and are filed with Environment "Local".
+
+**It covers this one screen and nothing else.** No other stand-in is allowed by it. On head `f642894`, step 93 is the only step in any walk whose own note marks its picture as not the page. Every other screen still needs a picture of the page itself on the server `scope.json` names, as before. The card's closing comment says in plain words that the real install's progress page was not pictured and what stands in for it.
+
+**The hunt repo does not change.** Its records already say truthfully what happened: step 9, step 93's note, row 7 of `install/record.md` ("Not pictured"), the line for `093-installer-progress.png` in `report/image-check.md` ("not the page"), and the T0 line of the card comment (the PC turned off during the control-plane step). The cited test of the first criterion keeps its name and its code. It still fails if the happy walk has no pictured `installer-progress` step on `live-install`, or the edge walk none on `fake-cloud`. It has never judged what a picture shows (it checks only that the file is an image), so it does not check that picture 093 shows the log, and it does not ask for happy-walk steps 88–92. Those two points are the checkers' to read, by the rule above:
+
+```
+cd ~/Leorna/1k5ntztwv8w-hunt
+node -e 'const fs=require("fs");for(const w of ["happy","edge"])for(const l of fs.readFileSync("walks/"+w+"/steps.jsonl","utf8").trim().split("\n")){const s=JSON.parse(l);if(s.screen==="installer-progress"&&(s.shot||s.server==="live-install"))console.log(w,s.n,s.server,s.shot||"no picture")}'
+sha256sum walks/live/deployment-run1.log
+```
+
+Expected: twelve lines (happy 9 `live-install` "no picture"; happy 88–92 `fake-cloud`; happy 93 `live-install`; edge 25, 31, 39, 40, 47 `fake-cloud`), then the sha256 above. Then by eye: picture 093 shows the log's 28 lines and no address, key id or host; pictures 088–092 show the progress page in the states named above; steps 9 and 93 carry the notes quoted above.
+
+**Receipts.** Head `f642894`, base `6faa04e` and `check/hunt.test.mjs` are unchanged, and review 3 is still clean on that head, so every run log in `evidence/1k5ntztwv8w/verifier/` and `auditor/` still stands as a run of the test. For the second, third and fifth criteria no plan text changed: both reports' rows, logs, images, read-backs and probe logs carry over as they are. For the first criterion two rows were written against the text before this amendment and are judged again against this one, by reading the walk records as above (its run logs, filing read-backs and probe logs carry over): the auditor's row (refused, for the reason this amendment settles) and the verifier's row (accepted, but its evidence line does not name the stand-in). The two live criteria stay owed to Justin.
 
 ## Justin's answers since the plan was shown (2026-12-02 → 2026-12-07)
 
@@ -26,6 +57,7 @@ Base: control plane `origin/main` = `cde98ce1fae58301a54b585c882151a47a01b46e` (
 | Told that drafts are assigned to the workflow's owner, as the team does; no objection | Drafts for his workflow are assigned to him, drafts for Content & packs to Zayd. |
 | No word on Q2 or Q5 | Assumed unchanged: agents draft, he approves the list, one batch on "file" (Q2 A); five click counts (Q5 A). |
 | "start it" (2026-12-07, after Revision 1 and its two questions were shown) | Go: the plan with Q1 A (agents never contact shared DEV) and Q3 A (the fifth criterion kept, recorded as "none fixed, your decision"). The proposed sixth criterion and both live ones are approved with it. He did not name the Scaleway project; the orchestrator asked for it, and the real install waits for it. |
+| "Accept the stand-in (Recommended)" (2026-12-07, after the blind check refused the first criterion because the installer's progress page was never pictured during the real install; the other option shown was "Redo a real install"; saved in `evidence/1k5ntztwv8w/justin-ac1.json`) | `[amended 1]` Amendment 1 after approval: for that one screen, the picture of the real install's deployment log plus the pictures of the same page on the simulated cloud stand in for the missing picture. No second install; the hunt repo is unchanged. |
 
 ## What only Justin does
 
@@ -76,7 +108,7 @@ The first five are the card's, in the card's order and words. The sixth is propo
 The four tests are `node --test` tests in `check/hunt.test.mjs` of the hunt repo. They read the walk logs, the install record, the findings and the read-backs from ClickUp and GitHub, so they fail until the work is really done.
 
 How the card's words are kept honest:
-- **"on DEV" (first criterion).** Both walks happen on a fresh install of `main` `cde98ce` that the agents make in Justin's own cloud project, in the same dev mode the installer gives every new admin. It is not the shared DEV server. The card comment says exactly that. The test proves the install (the server reports commit `cde98ce`), the coverage of every in-scope screen on the right server, and the filing.
+- **"on DEV" (first criterion).** Both walks happen on a fresh install of `main` `cde98ce` that the agents make in Justin's own cloud project, in the same dev mode the installer gives every new admin. It is not the shared DEV server. The card comment says exactly that. The test proves the install (the server reports commit `cde98ce`), the coverage of every in-scope screen on the right server, and the filing. `[amended 1]` One screen is covered by a stand-in, not by a picture of the page: the progress page of the real install (Amendment 1 after approval, at the top). The closing comment on the card says that too.
 - **"baseline in Sprint 11" (third).** The comment is headed "Baseline for the Sprint 11 hunt" and carries the real measuring date.
 - **The demo (fourth).** The Sprint 11 review has passed. The demo is owed at whichever review he gives it; the PI-3 plan holds reviews on Fridays, so the next is expected on 2026-12-11. Only he can do it.
 - **"Bugs fixed this sprint" (fifth).** See Q3.
@@ -157,7 +189,7 @@ The walk looks for each of the four on purpose and writes `known/known.json`: `[
 | Part of the journey | Where | Walk |
 |---|---|---|
 | What a new admin is told to read first (README, `docs/deploy/packaging.md`, `cmd/launcher/README.md`) | the repo at `cde98ce` | happy |
-| Installer pages: first page, provider, sign-in hand-off, project and region, progress, "installed" | **the real install** the builder runs (B3) | happy |
+| Installer pages: first page, provider, sign-in hand-off, project and region, progress, "installed" | **the real install** the builder runs (B3). `[amended 1]` For progress alone: the picture of the real install's deployment log, with the page itself pictured on the simulated cloud (Amendment 1 after approval) | happy |
 | The same installer pages with wrong input, a project that already has an install, a failing step, a closed window, the delete box | the real installer pages on a **simulated cloud** (B8) | edge |
 | `/admin`, `/admin/setup` as installed, `/admin/quick-start`, `/admin/workspace`, `/admin/sso`, `/login`, `/admin/teams` with members, `/admin/projects`, `/admin/audit`, `/admin/updates`, `/admin/client-versions`, `/admin/cloud` | **the hunt's server** (the fresh install) | happy and edge |
 | `/admin/setup` with nothing done yet; the first-run edge cases (reload during setup, skip and resume the quick start); buttons that would change cloud resources | **local server** | happy and edge |
@@ -173,7 +205,7 @@ The exact settings are on the install record, `~/.hermes/plans/leorna/1k5ntztwv8
 3. **Dry start, before Justin is called (B2).** Prove three things and stop if one fails: the log says the installer is running; the first page answers; a second browser can open it and take a screenshot. The second browser is a separate Chrome started on Windows by a small Node script with `playwright-core` (installed into the hunt folder on Windows), using the installed Chrome with its own empty profile. It records every click to `clicks/T0.jsonl`. It is never the installer's own window. If `playwright-core` can't be set up within 20 minutes, the pages are stepped with `Invoke-WebRequest` and pictured with Chrome's `--headless --screenshot`, and the T0 click count comes from the simulated cloud instead.
 4. **The run (B3).** The second browser clicks "Access Leorna" and the provider. The installer opens Scaleway's sign-in in its own window. The builder sends the main session one message, "The Scaleway sign-in window is open on the desktop: sign in there, touch nothing else", and waits on the installer's log for the sign-in to be captured (reminder to the main session after 15 minutes; stop the installer and report after 30).
 5. **The project.** The builder picks the project whose name equals the one Justin gave, region `fr-par`. If no project or more than one has that name, or the installer says that project already has an install, it picks nothing, stops and reports.
-6. **Progress.** One screenshot a minute and each step's start and end time from the installer's log into `walks/live/install.json`: `{commit, image, started, ready, steps: [{step, started, done}]}`. A step that fails is a finding, with the page as the admin sees it; one retry at most, then stop and report what exists in the project.
+6. **Progress.** Each step's start and end time from the installer's log into `walks/live/install.json`: `{commit, image, started, ready, steps: [{step, started, done}]}`. `[amended 1]` This point also asked for one screenshot a minute. None was taken (the picture loop had a wrong command line, then the PC turned off), and Justin accepted the stand-in of Amendment 1 after approval in their place. A step that fails is a finding, with the page as the admin sees it; one retry at most, then stop and report what exists in the project.
 7. **Ready.** The address is read from the installer's log into a shell variable and written to `<evidence>/live/server-address.txt` (mode 600). It is never echoed, logged, committed or put in an image. `GET /healthz` must report `cde98ce…`; if not, stop.
 8. The "installed" page is read and pictured. Then the builder stops the installer process it started (by its process id), so no Delete button stays open on the desktop.
 
@@ -228,7 +260,7 @@ For the friction pass the builder reads `~/.hermes/skills/dogfood/adversarial-ux
 
 Inside the archive copy, a throwaway `cmd/huntinstaller/main.go` added with `go build -overlay` (never committed anywhere) serves the real installer pages with `launcher.NewInstallerServer` (`internal/launcher/server.go:226`), giving it: an install function that sends the progress steps through the real broker with delays and can be told to fail at a named step; a project picker with two made-up projects, one of which "already has an install"; a state function; the default delete rule. `internal/launcher/server_test.go` and `ui_installer_test.go` show how. Time box: 45 minutes. If it can't be built in that time, the builder stops this task and says so in its report; the orchestrator then asks Justin whether the installer's edge cases are skipped by an amendment. The checker does not let them be skipped silently.
 
-This shows wording, order and error states that the one real run can't. Findings from it carry `"server": "fake-cloud"` and Environment "Local".
+This shows wording, order and error states that the one real run can't. Findings from it carry `"server": "fake-cloud"` and Environment "Local". `[amended 1]` Its pictures of the progress page are also the only pictures of that page in this hunt: with the real install's deployment log they stand in for the picture the real install never got (Amendment 1 after approval).
 
 ### The rotation walk of Content & packs (B11)
 
@@ -336,17 +368,17 @@ Builder, step 1. About 6 hours of agent time. One commit per task in the hunt re
 
 **B2. Installer built and dry start (40 min).** As in "The install", points 1–3. Nothing is clicked that reaches the cloud. Proof: the three dry-start lines of the install record are filled.
 
-**B3. The install (30 min plus Justin's sign-in).** Points 4–8. Proof: `walks/live/install.json` with commit `cde98ce…`; the address file exists with mode 600; happy-walk steps for the five installer screens with `"server": "live-install"`; `install/record.md` filled; the installer process stopped.
+**B3. The install (30 min plus Justin's sign-in).** Points 4–8. Proof: `walks/live/install.json` with commit `cde98ce…`; the address file exists with mode 600; happy-walk steps for the five installer screens with `"server": "live-install"` (`[amended 1]` for the progress screen these are step 9, a note with no picture, and step 93, the picture of the install's own deployment log, as Amendment 1 after approval allows); `install/record.md` filled; the installer process stopped.
 
 **B4. Local servers and walk driver (45 min).** Proof: both instances answer `/healthz`; instance I reaches "Your workspace is ready"; instance M shows setup not done; a three-step smoke walk on the hunt's server writes three lines and three masked screenshots; the driver fails on a page where an email is deliberately left unmasked.
 
-**B5. Happy walk (45 min).** T1 is counted first, before anything else is created on the server. Proof: a screenshot step for every screen whose `walks` include `happy`, on the server `scope.json` names.
+**B5. Happy walk (45 min).** T1 is counted first, before anything else is created on the server. Proof: a screenshot step for every screen whose `walks` include `happy`, on the server `scope.json` names. `[amended 1]` One exception, by Justin's decision: for `installer-progress` the step on `live-install` is the picture of the real install's deployment log (step 93), and the page itself is pictured on the simulated cloud (steps 88–92). See Amendment 1 after approval.
 
 **B6. Edge walk (60 min).** Proof: a screenshot step for every screen whose `walks` include `edge`, on the server `scope.json` names, and each of the five kinds tagged on at least one step.
 
 **B7. The four known items (15 min).** Look for each on the hunt's server; write `known/known.json`.
 
-**B8. Installer pages on a simulated cloud (45 min, time-boxed).** Steps go into the edge walk with `"server": "fake-cloud"`.
+**B8. Installer pages on a simulated cloud (45 min, time-boxed).** Steps go into the edge walk with `"server": "fake-cloud"`. `[amended 1]` As built, the T0 count run on the simulated cloud is also in the happy walk, as steps 81–92 with `"server": "fake-cloud"`; steps 88–92 are the progress pictures Amendment 1 after approval names.
 
 **B9. Shared DEV, read only.** Only under Q1 B.
 
@@ -432,7 +464,7 @@ The walk screenshots stay in the hunt repo as each finding's evidence. `live/ser
 - **An address, email or id leaking** through an image or a log into ClickUp. Covered by masking in the driver, the repo scan test, gitleaks, and looking at every image before it leaves the machine.
 - **Noise in the team's lists, or a refile of Yan's items.** Covered by the known-items check, two list reads, the reviewer's comparison, the exact-name test and Gate J1.
 - **One install shows one run.** Timing and errors can differ next time; the comment says it is one measurement.
-- **Not walked:** a real identity-provider sign-in, a second person with other rights, an in-place server update. Each is named in the card comment.
+- **Not walked:** a real identity-provider sign-in, a second person with other rights, an in-place server update. Each is named in the card comment. `[amended 1]` Not pictured: the progress page of the real install (Amendment 1 after approval); the card comment names it too, with what stands in for it.
 - **Approval prompts.** Each ClickUp create and upload, and each Windows start, may ask Justin; he can allow the tool for the session.
 
 ## Files and areas touched
@@ -464,10 +496,10 @@ The walk screenshots stay in the hunt repo as each finding's evidence. `live/ser
 
 ## Docs & records (build and finish update all of these)
 
-- Plan copy: `evidence/1k5ntztwv8w/plan-approved.md` (the orchestrator, at "go").
+- Plan copy: `evidence/1k5ntztwv8w/plan-approved.md` (the orchestrator, at "go"). `[amended 1]` After Amendment 1 the orchestrator keeps the earlier copy as `evidence/1k5ntztwv8w/plan-approved-v1-2026-12-07.md` and installs this amended plan as `plan-approved.md` before the first criterion is judged again.
 - Install record: `~/.hermes/plans/leorna/1k5ntztwv8w-install-sheet.md` (filled by the builder, copied into the hunt repo as `install/record.md`; its teardown list filled by the finisher).
 - `evidence/1k5ntztwv8w/`: `justin-j1.json`, `live/` (`server-address.txt` until the delete, then `teardown.json`), `review-<n>/`, `verifier/`, `auditor/`, `follow-ups.md`, `handover/` (closing comment draft, image list, team note), `planner/` (already there).
 - Hand-off note: `~/.hermes/plans/leorna/1k5ntztwv8w-handoff.md` (state after each step: hunt repo head, whether the server is up, what is filed, what Justin owes).
 - Shared notes, written by the main session from the agents' reports: a status line and a "Start here" entry in `leorna-workflow.md`; in `own-control-plane-install.md` → Servers, the hunt's server (by date, with the Windows folder and whether it is deleted) and what the agent-run install proved or disproved; in `live-server-testing.md`, the rule Justin gave for shared DEV; the team's filing format and the two list ids where ClickUp facts are kept; `MEMORY.md` one-liners if a summary changes.
 - `~/.hermes/plans/leorna/found-else.md`: the nine items above.
-- The card's closing comment (finisher draft, posted on "post"): WHAT WAS DONE / WHAT WAS VERIFIED with one line per criterion, which server was walked, that nothing was fixed, what was not walked, the images above, and what is still owed. Never a status change.
+- The card's closing comment (finisher draft, posted on "post"): WHAT WAS DONE / WHAT WAS VERIFIED with one line per criterion, which server was walked, that nothing was fixed, what was not walked, the images above, and what is still owed. `[amended 1]` It also says, in one plain sentence, that the progress page of the real install was not pictured because the PC turned off, and that the install's own log and the same page on a simulated cloud stand in for it. Never a status change.
