@@ -446,3 +446,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-04 | paste-speed-seo | mutation-testing-discipline | script: the mutant harness marks a batch SUSPECT when two different mutants fail the same test with an identical actual value or diff, printing both ids | offered
 - 2026-12-04 | paste-speed-seo | figma-to-bricks | script: npm run check (or a pre-step it calls) exits non-zero naming any exported F2B_* variable | offered
 - 2026-12-04 | paste-speed-seo | feature-dispatch | Claude Code PreToolUse hook on Bash denying `sed -i`/`perl -pi` from subagents on files inside a repo, pointing to Edit | offered
+- 2026-12-07 | 1k5ntztwv8w-hunt-install-org | leorna | script: a plan check that runs `test -x` on every tool path a plan names in a command, run by the planner before hand-back | offered
