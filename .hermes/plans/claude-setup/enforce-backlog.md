@@ -445,3 +445,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-03 | photo-image-avif | feature-dispatch briefs | script: on brief save, check its TMPDIR is <=24 chars and does not exist yet (main session, before dispatch) | offered
 - 2026-12-04 | paste-speed-seo | mutation-testing-discipline | script: the mutant harness marks a batch SUSPECT when two different mutants fail the same test with an identical actual value or diff, printing both ids | offered
 - 2026-12-04 | paste-speed-seo | figma-to-bricks | script: npm run check (or a pre-step it calls) exits non-zero naming any exported F2B_* variable | offered
+- 2026-12-04 | paste-speed-seo | feature-dispatch | Claude Code PreToolUse hook on Bash denying `sed -i`/`perl -pi` from subagents on files inside a repo, pointing to Edit | offered

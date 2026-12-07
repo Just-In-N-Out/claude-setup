@@ -7,8 +7,27 @@ line, one line per new feature, a new standing rule, a user decision or a gotcha
 
 ## Status (2026-11-18)
 
-- **Current build `2026-12-04.1`** (read `src/shared/build.ts`; another session may have bumped it). The latest
+- **Current build `2026-12-04.2`** (read `src/shared/build.ts`; another session may have bumped it). The latest
   features, each with its HANDOFF section:
+  - **2026-12-04.2 paste-speed-seo (website importer, job 1 of 5):** an icon font a page carries is cut per part
+    (header, page, footer) to the glyphs that part and the boxes its buttons open draw (`src/core/site/icon-font.ts`,
+    `sfnt-cut.ts`; each face written with a `unicode-range` starting U+20; a font that can't be cut stays whole,
+    named; one `Icon fonts:` notes line); a first-screen library Image is Loading: Eager and a first-screen Section,
+    Container or Block painting a library photo gets Attributes `loading = eager` (`src/core/site/first-screen.ts`,
+    the keys only in `src/core/emit/load-shape.ts`, only with a media map; first screen = what the scan's 900 px
+    window showed at any measured width); new offline measure `npm run site:speed -- <capture> <pastes dir>`; photos
+    untouched (Justin's rule: file, pixel size, quality and the uploader byte for byte); B-Dry's home gzipped 676 →
+    367 KB (138 KB with the Fonts option), its icon font 620 → 25 KB, first paint in the model 0.56×, nothing moved
+    over 0.5 px; saved scans gain both with Make pastes again (paste header, body and footer again, all three);
+    `ConvertOptions.iconFonts`/`firstScreen: false` byte for byte as before; Image `loading` and a box's
+    `loading = eager` unverified in Bricks until 3gg; Q1–Q8 ⭐ A and builder rulings B1–B7 not yet confirmed; later
+    jobs: paste-speed-plugin, paste-seo-words, paste-speed-fonts (needs Justin's yes), icon-font-woff2. Paste check
+    **3gg** (AC11, live: `npm run importer` → B-Dry home scan, tick Fonts as Bricks Custom Fonts → Make pastes again;
+    add the fonts per `fonts.txt` in Bricks → Custom Fonts; paste header, body and footer again on B-Dry staging,
+    Regenerate code signatures once; Bricks → Settings → Performance: CSS loading method External files; LiteSpeed
+    Browser Cache on, Purge All; type the meta description; at the page's real address every icon, the hero and the
+    logos look as before at 1440 and on a phone; View Source shows the hero logo `loading="eager"` with no
+    `bricks-lazy-hidden`; PageSpeed on the real address, phone: Performance above 56, SEO above 58).
   - **2026-12-04.1 reviews-code-only (website importer):** another company's live widget (B-Dry's footer Trustindex
     reviews) pastes as one Code element holding exactly its install code, labelled by its host's name ("Trustindex
     widget"; a host that gives no name "Widget"), standing for the page builder's box where the boxes inside add
@@ -928,7 +947,9 @@ wrong") as one example of a whole class of designs, and change the logic so the 
   without it.
 - **A site paste never repeats a font file per page: a carried family's faces sit in one host-named class shared by
   every page of the site** (fonts-class-size; Bricks writes the whole global-class list as one database row on Save
-  and ignores a failed write, so anything in a class counts against that one row summed over every page).
+  and ignores a failed write, so anything in a class counts against that one row summed over every page). An icon
+  font's class holds the glyphs its part draws, each face with a `unicode-range` that starts with U+20; first-screen
+  library pictures are Loading Eager through `emit/load-shape.ts` (paste-speed-seo, Build 2026-12-04.2).
 - **A live widget of another company pastes as one Code element holding only its code, with no editor copy and no
   hide flag** (reviews-code-only, Build 2026-12-04.1; rule C, `src/core/site/live.ts` `codeBox`,
   `ConvertOptions.codeOnly`, on unless `false`). The older shape applies only with `codeOnly: false` (a test and
@@ -1592,4 +1613,6 @@ wrong") as one example of a whole class of designs, and change the logic so the 
       check 3fx);
     - one global class (a level class `bd-h2`) pasted from two pages with the same name, id and settings, Bricks
       asking nothing on the second paste (heading-classes, until paste check 3ga; the plugin's `<prefix>-h<N>` from
-      two pages of one Figma file, heading-classes-plugin, until paste check 3gb).
+      two pages of one Figma file, heading-classes-plugin, until paste check 3gb);
+    - an Image's `loading: "eager"` key (Loading: Eager) and a Section's, Container's or Block's `loading = eager`
+      attribute keeping Bricks' lazy class off (paste-speed-seo, until paste check 3gg).
