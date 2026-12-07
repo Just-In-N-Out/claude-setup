@@ -1,6 +1,6 @@
 # 1k5ntztwv8w: Hunt: Install, first-run & Org (Sprint 11 card, run in Sprint 12)
 
-**Status 2026-12-07: Revision 1 written, waiting for Justin's "go".** Nothing is built, installed, filed, pushed or posted. No server was contacted while planning. Planner: Fable 5.2 high. Pipeline: Full.
+**Status 2026-12-07: approved. Justin said "start it" after Revision 1 was shown (= go, with Q1 A and Q3 A). The Scaleway project's name was not given with it: the builder may do everything up to the real install and waits for the name before it.** At approval nothing was built, installed, filed, pushed or posted. No server was contacted while planning. Planner: Fable 5.2 high. Pipeline: Full.
 Card: [Hunt: Install, first-run & Org](https://app.clickup.com/t/1k5ntztwv8w) · list Sprint 11 (11/30 – 12/6, ended) · PI-3 · Workflow "Install, first-run & Org" · created by Christian, assigned to Justin · status "to do", no comments (read 2026-12-07).
 Base: control plane `origin/main` = `cde98ce1fae58301a54b585c882151a47a01b46e` (2026-11-25, after PR #154); client `origin/main` = `004242ce943999f570dd10becd4ae28938a874e8` (2026-11-17). Both fetched again read-only on 2026-12-07: unchanged since 2026-12-02. Both local main checkouts are now on those commits (fast-forwarded by the main session on 2026-12-07).
 
@@ -25,6 +25,7 @@ Base: control plane `origin/main` = `cde98ce1fae58301a54b585c882151a47a01b46e` (
 | "i am not going to run anything you do the running" | The agents run the install and everything after it. He was told earlier to count clicks, screenshot what confuses, install from current main and never paste the server address in chat; the first two are now the agent's job, the last two stay rules. |
 | Told that drafts are assigned to the workflow's owner, as the team does; no objection | Drafts for his workflow are assigned to him, drafts for Content & packs to Zayd. |
 | No word on Q2 or Q5 | Assumed unchanged: agents draft, he approves the list, one batch on "file" (Q2 A); five click counts (Q5 A). |
+| "start it" (2026-12-07, after Revision 1 and its two questions were shown) | Go: the plan with Q1 A (agents never contact shared DEV) and Q3 A (the fifth criterion kept, recorded as "none fixed, your decision"). The proposed sixth criterion and both live ones are approved with it. He did not name the Scaleway project; the orchestrator asked for it, and the real install waits for it. |
 
 ## What only Justin does
 
