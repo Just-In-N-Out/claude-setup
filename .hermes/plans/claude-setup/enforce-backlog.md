@@ -447,3 +447,5 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-04 | paste-speed-seo | figma-to-bricks | script: npm run check (or a pre-step it calls) exits non-zero naming any exported F2B_* variable | offered
 - 2026-12-04 | paste-speed-seo | feature-dispatch | Claude Code PreToolUse hook on Bash denying `sed -i`/`perl -pi` from subagents on files inside a repo, pointing to Edit | offered
 - 2026-12-07 | 1k5ntztwv8w-hunt-install-org | leorna | script: a plan check that runs `test -x` on every tool path a plan names in a command, run by the planner before hand-back | offered
+- 2026-12-07 | 1k5ntztwv8w-hunt-install-org | leorna | test: a mask unit test in each hunt or evidence checker that feeds `tenant-<12 hex>` to the screenshot mask and expects it hidden, run in the story's gate | offered
+- 2026-12-07 | 1k5ntztwv8w-hunt-install-org | test-driven-development | script: a gate wrapper that fails when `node --test` reports `# tests 0`, used wherever a story's gate command is node --test | offered

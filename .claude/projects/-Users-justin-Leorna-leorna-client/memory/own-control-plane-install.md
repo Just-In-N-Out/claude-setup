@@ -83,6 +83,7 @@ The rules for testing against the server (only this domain, URL private, tokens,
   7. Update this memory and [[live-server-testing]] to say the server is gone.
 
 ## Gotchas
+- **Interrupted install, 2026-12-07 (1k5ntztwv8w builder, Windows desktop):** the installer saves its resume state only after a run returns, so a run cut off midway (PC off) leaves nothing to resume. A plain rerun is the supported path: it reuses the Leorna-tagged registry, databases and ClickHouse by name and the deploy key through its per-project application, and shows "Leorna is installed" once the container is up. A rerun while the first run's container is still finishing stops with "Cannot select one verified installation; check the chosen project and retry" and logs no reason: wait and run it again. The installer's window takes focus when an agent starts it, so tell whoever sits at the desktop before it opens (twice Justin clicked in it within seconds).
 - **Teardown run, 2026-10-06:**
   - **The launcher won't start while its old Chrome is open.** The error is `chrome failed to start: Opening in existing browser session` (profile lock). Closing the tabs doesn't quit Chrome on macOS. Quit that window (Cmd+Q) or kill the Chrome process whose command line has `Library/Caches/Leorna/chrome-profile`.
   - **"Install Leorna" on a project that already has an install** opens the "installed" page instead of reinstalling (`cmd/launcher/main.go` ~434). If that check errors, though, it falls through to a new install. So if progress tiles appear, close the window at once.
