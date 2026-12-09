@@ -97,4 +97,6 @@ The rules for testing against the server (only this domain, URL private, tokens,
 - `/dev/login?next=` lets `/%5Cevil.example` and `/%09/evil.example` through as an open redirect. It's pre-existing code; Justin told Yan.
 - Yan deployed her own server with the installer the same way; her installer fixes prove it.
 
+**Reading Scaleway's API docs (2026-12-09, 1k5ntztyx6q planner):** the developer documentation site answers 403 to automated reads; use the `scaleway/docs-content` repo on GitHub or the pinned SDK source in the Go module cache (`~/go/pkg/mod/github.com/scaleway/scaleway-sdk-go@<version>`: request structs, doc comments, error types).
+
 **Scaleway has no container rollback (2026-11-10, 86bcxnykn planner, from `scaleway/docs-content` `pages/serverless-containers/reference-content/containers-limitations.mdx` ~261-275):** Serverless Containers have no versioning or rollback. After a failed deployment the previous version keeps serving for up to 24 hours, then both are removed, so an unattended failed install, resume or update turns into an outage a day later.
