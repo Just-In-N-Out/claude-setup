@@ -5,8 +5,10 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 2fe303d7-90b7-4c97-a578-b1d2535f94fa
-  modified: 2026-12-07T23:00:00.000Z
+  modified: 2026-12-09T23:50:00.000Z
 ---
+
+**Status 2026-12-09 ~23:50Z (Claude Code finisher, 1k5ntztyx6q teardown IAM cleanup; newest for this card):** READY FOR THE USER: `ac-check.sh` accepted AC1–AC9 on head `ea92347` (branch `feat/1k5ntztyx6q-teardown-iam-cleanup`, worktree `~/Leorna/1k5ntztyx6q-teardown-iam-cleanup`, base = main `4a3a8fd`, which has not moved); review 2 clean, verifier and blind auditor clean. **AC10 (live) owed to Justin:** the sprint-end Delete instance of the Sprint 12 server, last of the four jobs, with the fixed installer only: `%LOCALAPPDATA%\Leorna-S12-20261209\bin-x6q\leorna-installer.exe` (`s12-x6q-ea92347`, SHA-256 `c5b78a23…33e2`), never `bin\` (steps: `evidence/1k5ntztyx6q/live/ac10-steps.md`). Nothing pushed, no PR, nothing posted; no `stories.json` entry yet (added on "make a PR"). Merge-tree clean against main and the three sibling branches, no file in common. Hand-over: `~/.hermes/plans/leorna/evidence/1k5ntztyx6q/handover/`.
 
 **Status 2026-12-09 ~22:00Z (Claude Code main session, Sprint 12 Polish):** Justin said "go" on four plans, all Full, every ⭐ answer: `1k5ntztyukn-dev-admin-signin`, `1k5ntztyukc-raw-json-errors` (+1k5ntztyn15), `1k5ntztyukj-admin-small-fixes` (+ukh, ukp), `1k5ntztyx6q-teardown-iam-cleanup` (plans and `justin-go.json` under `~/.hermes/plans/leorna/`); four builders running on `feat/<job>` worktrees from `4a3a8fd`. Justin's Sprint 12 live server installed 21:27–21:34Z from main `4a3a8fd` (record `~/.hermes/plans/leorna/live/sprint12-install.md`; resume state saved). Live route: combined local-only build of reviewed heads, redeployed with installer resume by a separate deployer agent; teardown job's delete (AC10, Justin) comes last. The 8 cards were moved to "in progress" at Justin's request.
 
