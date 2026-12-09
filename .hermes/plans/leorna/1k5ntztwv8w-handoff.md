@@ -30,3 +30,5 @@
 - Install record: `~/.hermes/plans/leorna/1k5ntztwv8w-install-sheet.md` (the repo's `install/record.md` differs in one row: row 10 there says F-018 was dropped by review; the sheet still has the older wording).
 - Briefs: `~/.hermes/plans/leorna/briefs/1k5ntztwv8w-hunt-install-org-*.md`.
 - Follow-on card: Sprint 12 "Polish" `1k5ntztwv91` picks improvements from these findings and re-measures the clicks.
+
+- **Rerunning a hunt walk without writing to the hunt repo (2026-12-09, 1k5ntztyukj builder):** copy `driver/` to scratch and set both `HUNT_ROOT` and `HUNT_SCRATCH`: `lib.mjs` writes `walks/` and `clicks/` into the folder above its own file and reads ports from `HUNT_SCRATCH/run/i.port`. Example: `~/.hermes/plans/leorna/evidence/1k5ntztyukj/builder/tools/s12.mjs` (T3 after-count).
