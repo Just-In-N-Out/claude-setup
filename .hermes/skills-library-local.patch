@@ -205,7 +205,7 @@ index 09f5d6e..f1dd0fe 100644
     snapshots merely to get green. A newly created baseline is not comparison PASS.
  4. For changed motion, inspect a short recording or selected frames around the
 diff --git a/skills/implementation-planning/SKILL.md b/skills/implementation-planning/SKILL.md
-index c509c64..dfaa046 100644
+index c509c64..78e2ee6 100644
 --- a/skills/implementation-planning/SKILL.md
 +++ b/skills/implementation-planning/SKILL.md
 @@ -25,10 +25,12 @@ Produce a saved, finite software plan that a context-free implementer can follow
@@ -280,7 +280,7 @@ index c509c64..dfaa046 100644
  - Migration tests preserve independent behavior, not only counts or importability.
  - The plan is saved in the selected workspace; only allowed state changed.
  - The final response is concise and does not start implementation.
-+- **A timing value in an AC** ("200 ms after the box shows") must be one the old code fails at: probe it on the base before writing it, or the builder swaps in another value and the test no longer names the plan's number (offcanvas-wave: base passed at 200 ms; the test used 400 ms).
++- **A timing value in an AC** ("200 ms after the box shows") must be one the old code fails at: probe it on the base before writing it, or the builder swaps in another value and the test no longer names the plan's number (offcanvas-wave: base passed at 200 ms; the test used 400 ms). Likewise a "nothing changes when the mode is off" promise passes on base, so it can't be its own AC (`ac-check.sh` refuses an AC the old code passes): put that clause inside each AC's test; and plan supporting tests that call symbols the fix adds in a separate test file, so the AC file compiles on base and shows real per-test `--- FAIL` lines, not a build failure (1k5ntztyukn planner, `red-base-4a3a8fd.log`).
 diff --git a/skills/implementation-planning/references/plan-validation.md b/skills/implementation-planning/references/plan-validation.md
 index 03d77c8..b2cd256 100644
 --- a/skills/implementation-planning/references/plan-validation.md
