@@ -8,6 +8,8 @@ metadata:
   modified: 2026-12-07T23:00:00.000Z
 ---
 
+**Sprint 12 (2026-12-09, Justin):** the PI-3 Polish cards and Bugs/Improvement Ideas items have no ACs or verification, so the planner writes proposed ACs with a verification line each; Justin is spinning up his own live server so agents check changes live (rules: memory notes `leorna-pi3-cards-planner-writes-acs.md`, `leorna-live-server-for-agent-checks.md` in `~/.claude/projects/-home-justin-Leorna/memory/`).
+
 **Status 2026-12-07 (Claude Code finisher, 1k5ntztwv8w hunt):** READY FOR THE USER (`ac-check.sh` on hunt repo head `f642894`: AC1, AC2, AC3, AC5 accepted; AC4 demo and AC6 server delete owed by Justin). 29 findings filed, nothing fixed, nothing pushed. Justin deleted the hunt's instance (Justin-Test, installed 2026-12-07) from the installer at 22:55:59Z the same day; he still checks the console leftovers (MongoDB, ClickHouse, IAM apps) and says "server deleted". Hand-off: `~/.hermes/plans/leorna/1k5ntztwv8w-handoff.md`.
 
 **Status 2026-11-11 15:00 UTC (Claude Code main session, 86bcm928p; newest, supersedes the line below):** PR #126 MERGED by Justin (merge `d3e7391`, head `6eeeb26`, PR CI run 43035879752 success). ClickUp evidence POSTED (comment 90140280656040 + 8 PNGs from `evidence/86bcm928p/auditor-3/`, read back). Card status left unchanged. Remaining: `check-story-shippable.py 86bcm928p` after main's push CI, then the team message.

@@ -1,0 +1,20 @@
+---
+name: leorna-live-server-for-agent-checks
+description: From Sprint 12 (2026-12-09) Justin plans a live Leorna server of his own so agents check their changes live; rules carried over from the Sprint 11 hunt
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: f787f966-0a4a-44d1-9c65-c94c3179caa5
+  modified: 2026-12-09T20:51:16.956Z
+---
+
+Justin (2026-12-09) plans to spin up a **live server** for Sprint 12 polish work ([Polish: Install, first-run & Org](https://app.clickup.com/t/1k5ntztwv91)) so agents check the changes they make on a real install, not only in tests. Not running yet as of 2026-12-09.
+
+Rules that held on the Sprint 11 hunt (1k5ntztwv8w, server in his own Scaleway project Justin-Test, deleted 2026-12-07) and apply again:
+- His own fresh project, never the shared team DEV server or anyone else's.
+- "I am not going to run anything, you do the running": agents run the installer and the walks; Justin only signs in to Scaleway and picks the project.
+- Agents never delete cloud resources: Justin clicks every delete, then checks leftovers (MongoDB, ClickHouse and the IAM apps survive "Delete instance"; see bug [Launcher teardown leaves IAM apps, API keys and policies behind](https://app.clickup.com/t/1k5ntztyx6q)).
+- The server's address and tenant id live only in a mode-600 file under `~/.hermes/plans/leorna/evidence/<card id>/live/` and never appear in chat, ClickUp, commits, images or team messages.
+- Install gotchas: `own-control-plane-install.md` in the leorna-client memory folder.
+
+**How to apply:** when he says the server is up, give each verifier/auditor brief the live checks the planner wrote ([[leorna-pi3-cards-planner-writes-acs]]). A live check that needs his hands is a `(live)` AC.

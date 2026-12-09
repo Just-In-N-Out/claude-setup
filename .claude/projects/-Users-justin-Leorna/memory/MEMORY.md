@@ -16,3 +16,5 @@
 - [No banner on evidence images](no-banner-on-evidence-images.md) — screenshots show the result only: no 'local rendering', test names, stub, SHA or redaction notes on the image
 - [Desktop stuck mouse under load](desktop-stuck-mouse-under-load.md) — mouse dead outside the terminal at ~95% CPU; Ctrl+Alt+Del then Esc fixed it
 - [Recount before correcting a number](recount-before-correcting-a-number.md) — recount from the source rows before retracting a count given to Justin; one agent's prose total is not enough
+- [PI-3 cards: planner writes ACs](leorna-pi3-cards-planner-writes-acs.md) — Polish cards and Bugs/Ideas items have no ACs; planner writes proposed ACs plus a verification line each
+- [Live server for agent checks](leorna-live-server-for-agent-checks.md) — Sprint 12+: Justin's own live server so agents check changes live; Sprint 11 hunt rules apply
