@@ -2,6 +2,16 @@
 
 One heading per card. Newest facts first inside each heading. No server address, tenant ID, token or email in this file.
 
+## Bug: an installed server signs every visitor in as Dev Admin, so sign-out and company sign-in do nothing (1k5ntztyukn)
+
+**2026-12-10 ~01:00Z, finisher:** ALL ACCEPTED, live included. AC1–AC5 accepted by `ac-check.sh` on head `3156a5ba352537148bf757a92fcab29c55f8502a` (control plane, branch `feat/1k5ntztyukn-dev-admin-signin`, worktree `~/Leorna/1k5ntztyukn-dev-admin-signin`, base `4a3a8fd` = GitHub main, unmoved at 00:57Z). Review 1 clean (P3 follow-ups in `evidence/1k5ntztyukn/follow-ups.md`); verifier and blind auditor each ran AC1–AC5 live on the Sprint 12 server (candidate `test/sprint12-live` `a556915`), all PASS; each removed the placeholder company sign-in it saved for AC4.
+
+- **Nothing pushed, no PR, nothing posted to ClickUp.** No `delivery/stories.json` entry yet: it is added with the PR-number commit when Justin says "make a PR".
+- **Nothing owed live.**
+- **Product call to flag (PR and team note say so):** every dev-mode server, the shared DEV server included, now shows a sign-in page with one "Sign in as Dev Admin (demo)" button instead of signing in silently; the server is still open to anyone with the address. A customer install mode with a real first admin is a follow-up card for Justin to create. Dev mode's code owner is jdiallo-leorna. `/dev/login`'s own return-address check and `/client/login` are unchanged on purpose (PR Assumptions).
+- Merge-tree: clean against main, `feat/1k5ntztyukc-raw-json-errors` and `feat/1k5ntztyx6q-teardown-iam-cleanup`. One conflict with `feat/1k5ntztyukj-admin-small-fixes` in `internal/web/handler.go`: add/add of one field each in `adminPageData` and its literal (this story's `DemoInstall`, that story's `SSO`); keep both, as the combined candidate did. Whichever of the two opens its PR second brings main in first.
+- Hand-over files: `~/.hermes/plans/leorna/evidence/1k5ntztyukn/handover/` (`pr-title.txt`, `pr-body.md`, `review-prompt.md`, `closing-comment.md`, `images.md`, `team-note.md`, `stop-and-show.txt`).
+
 ## Launcher teardown leaves IAM apps, API keys and policies behind (1k5ntztyx6q)
 
 **2026-12-09 ~23:50Z, finisher:** READY FOR THE USER. AC1–AC9 accepted by `ac-check.sh` on head `ea9234714d9ae6af37074d30faaf3f735a848320` (control plane, branch `feat/1k5ntztyx6q-teardown-iam-cleanup`, worktree `~/Leorna/1k5ntztyx6q-teardown-iam-cleanup`, base `4a3a8fd` = GitHub main, unmoved). Review 2 clean (P3 follow-ups in `evidence/1k5ntztyx6q/follow-ups.md`), verifier and blind auditor clean.

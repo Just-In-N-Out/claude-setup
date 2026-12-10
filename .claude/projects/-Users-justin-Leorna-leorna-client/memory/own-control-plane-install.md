@@ -15,7 +15,7 @@ Runbook for a personal control-plane test server, so the desktop client can sign
 - The installer always deploys in **dev mode** (`internal/launcher/installer_secrets.go` sets `DevMode: true`), so the server has no Google OAuth.
 - On main, client sign-in goes `/client/authorize` → `/client/login` → Google. In dev mode that always fails with `{"code":"AUTH_START_FAILED","status":500}`. Christian's server `leornaf73eb3c0-control-plane.functions.fnc.fr-par.scw.cloud` does this; its plain `/v1/auth/google/login` fails too.
 - Yan's commit **53d6abd** makes `/client/login` redirect to `/dev/login?next=/client/authorize?user_code=…` in dev mode. It sits on her unmerged control-plane PR #81 (branch `feat/86bbu3xhc-bundle-content`). Once #81 or the fix is on main, the prebuilt image will have it and these cherry-picks are no longer needed.
-- No-install workaround on any dev-mode server: open `https://<domain>/dev/login` first in the browser the app opens, then click Sign in in the app. The approval page then works.
+- No-install workaround on any dev-mode server: open `https://<domain>/dev/login` first in the browser the app opens, then click Sign in in the app. The approval page then works. *(Once 1k5ntztyukn merges: a dev-mode server's `/admin` and `/` show a sign-in page with a "Sign in as Dev Admin (demo)" button instead of signing in by themselves; `/dev/login` and `/client/login` are unchanged, so this workaround still works. Live on the Sprint 12 server's combined build since 2026-12-10.)*
 
 ## Steps (control-plane repo, ~/Leorna/leorna-control-plane)
 1. Make a local-only branch `test/own-server-dev-signin` from origin/main (`5ccbfdd`). Cherry-pick Yan's three commits; she stays the author:
