@@ -5,8 +5,10 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 2fe303d7-90b7-4c97-a578-b1d2535f94fa
-  modified: 2026-12-09T23:50:00.000Z
+  modified: 2026-12-10T00:57:00.000Z
 ---
+
+**Status 2026-12-10 ~00:57Z (Claude Code finisher, 1k5ntztyukc raw JSON errors + Yan's 1k5ntztyn15; newest for these cards):** ALL ACCEPTED incl. live: `ac-check.sh` accepted AC1–AC9 on head `8bd45c6` (control plane, branch `feat/1k5ntztyukc-raw-json-errors`, worktree `~/Leorna/1k5ntztyukc-raw-json-errors`, base = GitHub main `4a3a8fd`, unmoved at 00:53Z); review 2 clean, verifier and blind auditor clean, and both ran AC1–AC7 live on the Sprint 12 server (combined local candidate `test/sprint12-live` `a556915`), all PASS. **Nothing pushed, no PR, nothing posted**; no `delivery/stories.json` entry yet (both card IDs go in with the PR-number commit on "make a PR"). Merge-tree: clean vs main, `feat/1k5ntztyukn-dev-admin-signin` and `feat/1k5ntztyx6q-teardown-iam-cleanup`; one add/add conflict vs `feat/1k5ntztyukj-admin-small-fixes` in `internal/web/workspace_view.go` (Notice vs SSO field + the one-line template; keep both, as `a556915` did). Hand-over files: `~/.hermes/plans/leorna/evidence/1k5ntztyukc/handover/` (PR text, review prompt, two closing comments, images, team note, stop-and-show). Nothing owed live.
 
 **Status 2026-12-09 ~23:50Z (Claude Code finisher, 1k5ntztyx6q teardown IAM cleanup; newest for this card):** READY FOR THE USER: `ac-check.sh` accepted AC1–AC9 on head `ea92347` (branch `feat/1k5ntztyx6q-teardown-iam-cleanup`, worktree `~/Leorna/1k5ntztyx6q-teardown-iam-cleanup`, base = main `4a3a8fd`, which has not moved); review 2 clean, verifier and blind auditor clean. **AC10 (live) owed to Justin:** the sprint-end Delete instance of the Sprint 12 server, last of the four jobs, with the fixed installer only: `%LOCALAPPDATA%\Leorna-S12-20261209\bin-x6q\leorna-installer.exe` (`s12-x6q-ea92347`, SHA-256 `c5b78a23…33e2`), never `bin\` (steps: `evidence/1k5ntztyx6q/live/ac10-steps.md`). Nothing pushed, no PR, nothing posted; no `stories.json` entry yet (added on "make a PR"). Merge-tree clean against main and the three sibling branches, no file in common. Hand-over: `~/.hermes/plans/leorna/evidence/1k5ntztyx6q/handover/`.
 
