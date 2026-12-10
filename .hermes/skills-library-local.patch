@@ -309,7 +309,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..e9c952e 100644
+index f2d882d..678eee0 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -556,7 +556,7 @@ index f2d882d..e9c952e 100644
 -   compilation, setup or an unrelated guard is not a killed mutation. Inspect
 +   compilation, setup or an unrelated guard is not a killed mutation. With in-memory load-hook
 +   mutants, a run that applied nothing (applied=0, e.g. a shell heredoc ate the
-+   escapes) or leaves a SyntaxError is invalid, not killed. Inspect
++   escapes) or leaves a SyntaxError is invalid, not killed. The reverse trap: a grader that calls "no `--- FAIL` line" SURVIVED misreads a Go mutant that panics at package init (a broken `template.Must`/`regexp.MustCompile` argument: exit 1, no test ran) — grade exit≠0 with no FAIL line as INVALID, and keep template mutants balanced (`{{end}}{{if true}}`, not a bare `{{if true}}` for `{{else}}`) (1k5ntztyukn verifier V15). Inspect
     the catalogue's diagnostic field types before grading a batch: retain the
     distinction between a shared string and a per-method mapping, and bind each
 -   expected diagnostic to its declared method's emitted exception. Match exact
