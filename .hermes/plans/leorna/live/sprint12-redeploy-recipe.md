@@ -62,3 +62,5 @@ Use the candidate deployer's copies, not `~/.cache/s12-dep/`:
   - Deploy log lines: `image source: building the control-plane image from local source with Docker`, image tile `-> <registry>/control-plane:demo`. A resume run does NOT write a new `install state saved for resume` line (the saved state from the install stays as it was).
   - Behaviour proof per job worked as designed (`probe.sh`): each answer changed from main's to the candidate's. Note: its job-1 probe does not follow redirects, so on the candidate it shows 302 to `/login` (not `/dev/login`) with `sign_in_page: false`; `/login` itself answers 200 with "Sign in to Leorna", the demo notice and button, and no session cookie (checked separately).
 - Untried: route (b) back to main's prebuilt image on a resume run; a second local build (how long with a warm cache); a resume run after the cached keys come within 24 h of expiry (then the installer deletes and recreates keys).
+
+- `~/.cache/s12-dep2/mask2.sh` also masks 32-hex runs, so a `HEAD=<sha>` or commit line piped through it loses the SHA: print HEAD/commit lines outside the mask pipe (commit SHAs are not secrets) (1k5ntztyukj verifier).
