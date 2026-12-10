@@ -31,3 +31,13 @@ One heading per card. Newest facts first inside each heading. No server address,
 - **Nothing owed live.**
 - Merge-tree: clean against main, `feat/1k5ntztyukn-dev-admin-signin` and `feat/1k5ntztyx6q-teardown-iam-cleanup`. One conflict with `feat/1k5ntztyukj-admin-small-fixes` in `internal/web/workspace_view.go`: add/add of one field each (this story's `Notice`, that story's `SSO`) plus the one-line template; keep both, as the combined candidate did. Whichever of the two opens its PR second brings main in first.
 - Hand-over files: `~/.hermes/plans/leorna/evidence/1k5ntztyukc/handover/` (`pr-title.txt`, `pr-body.md`, `review-prompt.md`, `closing-comment.md`, `images.md`, `team-note.md`, `stop-and-show.txt`).
+
+## Small admin fixes: company sign-in link, setup count, workspace rename history (1k5ntztyukj, with 1k5ntztyukh and 1k5ntztyukp)
+
+**2026-12-10 ~01:01Z, finisher:** ALL ACCEPTED, live included. AC1–AC8 accepted by `ac-check.sh` on head `f76b40d2d8f04125cb881479724086f0b9de7b1e` (control plane, branch `feat/1k5ntztyukj-admin-small-fixes`, worktree `~/Leorna/1k5ntztyukj-admin-small-fixes`, base `4a3a8fd` = GitHub main, unmoved at 00:59Z). Review 1 clean (P3 follow-ups in `evidence/1k5ntztyukj/follow-ups.md`); verifier and blind auditor each ran L1–L5 live on the Sprint 12 server (candidate `test/sprint12-live` `a556915`), all PASS; the workspace was renamed back.
+
+- **Nothing pushed, no PR, nothing posted to ClickUp.** No `delivery/stories.json` entries yet: one per card (three) with the PR-number commit when Justin says "make a PR". One PR, one closing comment per card, plus the T3 line for the Polish card (Install, first-run & Org).
+- **Nothing owed live.** AC4's live picture can't tell head from base (the redeploy kept data); the fresh local copies prove it.
+- Behaviour change for the team: auto-setup now finishes when an administrator signs in; opening the setup page changes nothing and no longer refreshes itself.
+- Merge-tree: clean against main and `feat/1k5ntztyx6q-teardown-iam-cleanup`. Conflicts: `feat/1k5ntztyukn-dev-admin-signin` in `internal/web/handler.go` (add/add of one field each: `SSO` here, `DemoInstall` there, struct and literal); `feat/1k5ntztyukc-raw-json-errors` in `internal/web/workspace_view.go` (add/add of one field each, `SSO`/`Notice`, plus the one-line template both edit: take that branch's template and add this branch's Company sign-in tile). Both resolved that way in the combined candidate. Dev Admin sign-in adds no new session-issuing route, so no extra `autoSetupAtSignIn` call is needed.
+- Hand-over files: `~/.hermes/plans/leorna/evidence/1k5ntztyukj/handover/` (`pr-title.txt`, `pr-body.md`, `review-prompt.md`, `closing-comment.md`, `images.md`, `team-note.md`, `stop-and-show.txt`).
