@@ -1,6 +1,6 @@
 # Sprint 12 redeploy recipe (Justin's own Sprint 12 server; address never written here)
 
-Status: DRAFT, written 2026-12-09 ~22:45Z by the rehearsal deployer from code on control plane main `4a3a8fd`. Rehearsal (same prebuilt image) not yet run to the end: see "Proven / untried" at the bottom and `sprint12-deploys.md`.
+Status: written 2026-12-09 ~22:45Z by the rehearsal deployer from code on control plane main `4a3a8fd`; route (a) PROVEN end to end on 2026-12-10 00:07Z by the candidate deployer (the rehearsal was dropped). See "Proven / untried" at the bottom and `sprint12-deploys.md`.
 
 ## What a resume run is (read from code on `4a3a8fd`)
 - `LEORNA_RESUME=1` (`cmd/launcher/main.go:341`). The installer still goes the whole front half: welcome page → **Access Leorna** → **Scaleway** tile → Scaleway sign-in captured from the installer's own Chrome profile (no typing if the profile is still signed in) → project/region picker → **Install Leorna**. These clicks are Justin's (agents never click in that window or pick a project).
@@ -30,6 +30,12 @@ powershell.exe -NoProfile -Command "Start-Process powershell.exe -WindowStyle Hi
 Justin then: close any old installer window; in the new one **Access Leorna → Scaleway → (sign in only if asked) → pick the Sprint 12 project + fr-par → Install Leorna**. Tiles: image + control plane only (~2–4 min for prebuilt).
 
 Before/after checks (scripted, address only in a variable; `~/.cache/s12-dep/snap.sh <label>` writes hashes only): `/healthz` status + commit, `/readyz` 200, `/.well-known/leorna` 200 with `backendUrl` == address, tenant id hash (DB-backed: changes only if the data were lost), address hash.
+Use the candidate deployer's copies, not `~/.cache/s12-dep/`:
+- `~/.cache/s12-dep2/snap.sh <label>` → `~/.cache/s12-dep2/snap-<label>.json` (hashes the workspace name too; the old one wrote it in plain text).
+- `~/.cache/s12-dep2/probe.sh <label>` → `probe-<label>.json`: one behaviour probe per Sprint 12 job, yes/no and codes only; signs in with the demo sign-in and signs out again (session refused after).
+- **Masking: use `~/.cache/s12-dep2/mask2.sh`** on any deployment-log line before it reaches a report. The older `~/.cache/s12-dep/mask.sh` leaves the registry namespace (`leorna-<32 hex>` in "Container registry ready"/"Reused" lines) in clear; mask2 also masks any 32-hex id, loopback ports and `tenant-…` handles.
+- Waiter: `~/.cache/s12-dep2/watch.sh` (detached with `setsid nohup`; edit the installer pid inside first) polls the deploy log every 15 s, keeps a masked copy in `watch/deploy-masked.log`, writes `watch/status.json` (`waiting-for-justin|running|deployed|failed|installer-exited|timeout`) and snaps `after-watch` at the end.
+- Before starting, close the previous installer's Chrome gracefully: `close-installer-chrome.ps1` in the Windows folder (`CloseMainWindow()` on the profile's top window; 8 processes gone in <10 s on 2026-12-09). The installer itself stays running on its done page after a run, with its Chrome open: the next start needs that same close.
 
 ## (a) Combined candidate, built locally
 1. Control plane repo: local-only branch `test/sprint12-live` = `origin/main` (`4a3a8fd` or the then-current main) + `git merge --no-ff` of each reviewed head (the SHAs `ac-check.sh` accepted). Never push it; remove its upstream. Record each merged SHA in `sprint12-deploys.md`.
@@ -46,6 +52,13 @@ Before/after checks (scripted, address only in a variable; `~/.cache/s12-dep/sna
 `start-installer-resume.ps1` as is (or a copy with `LEORNA_PREBUILT_IMAGE=ghcr.io/leornaai/control-plane:<full main sha>`; check the tag exists on ghcr first). Proof: `/healthz` commit == that SHA, `/readyz` 200, tenant id hash and address hash unchanged.
 
 ## Proven / untried
-- Proven 2026-12-09: the resume start script runs, the old installer stops by pid, its Chrome stays and blocks the profile.
-- Untried until the rehearsal finishes: the whole resume run, key reuse on a resume, data kept, address kept, timing.
-- Untried: (a) local build from an exported tree with Windows Docker; behaviour proof per job.
+- Proven 2026-12-09: the resume start script runs, the old installer stops by pid, its Chrome stays and blocks the profile; `CloseMainWindow()` on that Chrome's top window closes all its processes within 10 s.
+- **Proven 2026-12-10 00:07Z, route (a), candidate `a556915`** (`sprint12-deploys.md`): the whole resume run with a local build from an exported tree (`git archive` → `src-<sha7>`, Windows Docker Desktop 29.0.1, cwd = that folder).
+  - Justin's clicks took ~25 s (the profile was still signed in: no Scaleway sign-in typed).
+  - **Key reuse: all four keys "reused"** (deploy, bootstrap, directory, update): no new key, no cloud key delete.
+  - Registry, Postgres, MongoDB, ClickHouse tiles: "Reused from the previous install".
+  - Image build + push 2 m 51 s (first build of this tree on this Docker; base images may have been cached); control-plane step 1 m 08 s; ~4 min after Install in all.
+  - Address same, data kept (tenant-id hash and workspace-name hash unchanged), `/readyz` 200, `/healthz` ok with commit `unknown` as expected.
+  - Deploy log lines: `image source: building the control-plane image from local source with Docker`, image tile `-> <registry>/control-plane:demo`. A resume run does NOT write a new `install state saved for resume` line (the saved state from the install stays as it was).
+  - Behaviour proof per job worked as designed (`probe.sh`): each answer changed from main's to the candidate's. Note: its job-1 probe does not follow redirects, so on the candidate it shows 302 to `/login` (not `/dev/login`) with `sign_in_page: false`; `/login` itself answers 200 with "Sign in to Leorna", the demo notice and button, and no session cookie (checked separately).
+- Untried: route (b) back to main's prebuilt image on a resume run; a second local build (how long with a warm cache); a resume run after the cached keys come within 24 h of expiry (then the installer deletes and recreates keys).
