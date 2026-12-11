@@ -4,6 +4,8 @@ One heading per card. Newest facts first inside each heading. No server address,
 
 ## Bug: an installed server signs every visitor in as Dev Admin, so sign-out and company sign-in do nothing (1k5ntztyukn)
 
+**2026-12-10 ~19:50Z, PR finisher:** PR **#168** open (https://github.com/LeornaAI/leorna-control-plane/pull/168), as Justin-Leorna, on Justin's "make a pr for the first one". Head `8034e8813817d1e2e3de62b782afc83fb1eec0c5`: `bde2294` (story `3156a5b` + main `804389d`, review 2 clean) + the `delivery/stories.json` record commit (PR 168). PR gates on `bde2294` all EXIT=0 (`evidence/1k5ntztyukn/pr/gates-bde2294/`). Not merged; nothing posted to ClickUp (post after merge). Closing comment has #168 and the URL; merge facts are still placeholders. Next: fresh verifier and blind auditor on the PR head.
+
 **2026-12-10 ~01:00Z, finisher:** ALL ACCEPTED, live included. AC1–AC5 accepted by `ac-check.sh` on head `3156a5ba352537148bf757a92fcab29c55f8502a` (control plane, branch `feat/1k5ntztyukn-dev-admin-signin`, worktree `~/Leorna/1k5ntztyukn-dev-admin-signin`, base `4a3a8fd` = GitHub main, unmoved at 00:57Z). Review 1 clean (P3 follow-ups in `evidence/1k5ntztyukn/follow-ups.md`); verifier and blind auditor each ran AC1–AC5 live on the Sprint 12 server (candidate `test/sprint12-live` `a556915`), all PASS; each removed the placeholder company sign-in it saved for AC4.
 
 - **Nothing pushed, no PR, nothing posted to ClickUp.** No `delivery/stories.json` entry yet: it is added with the PR-number commit when Justin says "make a PR".
