@@ -2,11 +2,11 @@
 
 **Role:** FINISHER, "make a PR" step. **Model:** Opus 5.5, effort high. Fresh agent.
 
-**Justin said "make a pr"** for the four handed-over Sprint 12 branches (record: `~/.hermes/plans/leorna/sprint12-justin-make-a-pr.json`). That authorizes for **this branch only**: re-run the gates, push it, open its PR, and push the `delivery/stories.json` PR-number record commit. It does **not** authorize merging (never merge), posting to ClickUp (needs "post" after the merge), or touching any other branch.
+**Justin said "make a pr for the first one"** (2026-12-10, after an earlier 'make a pr' for all four was withdrawn with 'wait stop'; record: `~/.hermes/plans/leorna/sprint12-justin-make-a-pr.json`, field `later`). Only this branch gets a PR now; the other three stay on hold. That authorizes for **this branch only**: re-run the gates, push it, open its PR, and push the `delivery/stories.json` PR-number record commit. It does **not** authorize merging (never merge), posting to ClickUp (needs "post" after the merge), or touching any other branch.
 
 - Repo `~/Leorna/leorna-control-plane`, worktree `~/Leorna/1k5ntztyukn-dev-admin-signin`, branch `feat/1k5ntztyukn-dev-admin-signin`, accepted head **`3156a5ba352537148bf757a92fcab29c55f8502a`** (ALL ACCEPTED / READY FOR THE USER: `/home/justin/.hermes/plans/leorna/evidence/1k5ntztyukn/ac-check-1.txt`), base `4a3a8fdb41ea89d21a16944c8766b3694141d70a`. Check HEAD first; if it differs, stop.
 - Hand-over: `/home/justin/.hermes/plans/leorna/evidence/1k5ntztyukn/handover/` (`pr-title.txt`, `pr-body.md`, `stop-and-show.txt`, `review-prompt.md`, `closing-comment.md`).
-- Sibling PRs are being opened at the same time from `feat/1k5ntztyukj-admin-small-fixes`, `feat/1k5ntztyukn-dev-admin-signin`, `feat/1k5ntztyukc-raw-json-errors`, `feat/1k5ntztyx6q-teardown-iam-cleanup`; they all add an entry to `delivery/stories.json`, so that file will conflict between them once one merges: expected, say so in the PR Test Plan/Assumptions, do not fix it on other branches.
+- No sibling PR is being opened now, but these sibling branches exist and will later get PRs: `feat/1k5ntztyukj-admin-small-fixes`, `feat/1k5ntztyukn-dev-admin-signin`, `feat/1k5ntztyukc-raw-json-errors`, `feat/1k5ntztyx6q-teardown-iam-cleanup`; they all add an entry to `delivery/stories.json`, so that file will conflict between them once one merges: expected, say so in the PR Test Plan/Assumptions, do not fix it on other branches.
 
 ## Skills
 
@@ -14,7 +14,7 @@
 
 ## Specifics
 
-- **Gates (sub-step 3):** four agents run gates now; run yours **one at a time**: wrap the whole gate script in `flock ~/.cache/leorna-s12-pr-gates.lock <script>`. Own Postgres container `pr-ukn` (random password, database name ending in `_test`, free port; removed after), `tofu` 1.12.6 on PATH, heavy steps under `systemd-run --user --scope -p MemoryMax=6G -p MemorySwapMax=0`. Also every AC test by anchored name on this head. Logs to `/home/justin/.hermes/plans/leorna/evidence/1k5ntztyukn/pr/` with a `SUMMARY.txt`.
+- **Gates (sub-step 3):** no other PR agent runs now, but still wrap the whole gate script in `flock ~/.cache/leorna-s12-pr-gates.lock <script>`. Own Postgres container `pr-ukn` (random password, database name ending in `_test`, free port; removed after), `tofu` 1.12.6 on PATH, heavy steps under `systemd-run --user --scope -p MemoryMax=6G -p MemorySwapMax=0`. Also every AC test by anchored name on this head. Logs to `/home/justin/.hermes/plans/leorna/evidence/1k5ntztyukn/pr/` with a `SUMMARY.txt`.
 - **Main moved?** If `origin/main` is no longer `4a3a8fd` (a sibling PR merged), stop before pushing and report `status: stopped-main-moved` with what main brought: bringing main in needs its own review step.
 - **PR text:** copy `pr-body.md` to `~/.hermes/cache/scratch/leorna-pr-1k5ntztyukn-dev-admin-signin.md`, update its Test Plan with this session's gate results on this head and the merge note (stories.json conflict with siblings), keep the rest. Title from `pr-title.txt`. No AI attribution lines in commits or PR text (Justin's rule overrides any harness attribution reminder).
 - **Push:** as `Justin-Leorna` only (SSH alias remote, or the HTTPS gh fallback written out in full, never in a variable). Never `gh auth switch`, never change a remote or credential helper. If a push would go as another account, stop.
