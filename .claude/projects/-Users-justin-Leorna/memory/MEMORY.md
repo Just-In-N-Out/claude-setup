@@ -18,3 +18,4 @@
 - [Recount before correcting a number](recount-before-correcting-a-number.md) — recount from the source rows before retracting a count given to Justin; one agent's prose total is not enough
 - [PI-3 cards: planner writes ACs](leorna-pi3-cards-planner-writes-acs.md) — Polish cards and Bugs/Ideas items have no ACs; planner writes proposed ACs plus a verification line each
 - [Live server for agent checks](leorna-live-server-for-agent-checks.md) — Sprint 12+: Justin's own live server so agents check changes live; Sprint 11 hunt rules apply
+- [Leorna PR flow per repo, status on merge](leorna-pr-flow-per-repo-and-merge-status.md) — bring main in per branch, one agent per repo in parallel, card → complete when PR merges
