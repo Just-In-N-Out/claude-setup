@@ -12,6 +12,6 @@ On the Windows desktop, a WSL restart (seen 2026-11-09 at about 18:32, not an ea
 
 **Why it matters:** an empty copied source file gives a false RED or a build failure, not a real result. An empty receipt looks like a run that never finished.
 
-**How to apply:** after an interrupted run, or when you resume a stopped agent, check every file from the last minutes for size 0 or a missing `EXIT=` line before reusing it. Rerun only those files. Tell resumed agents to do the same (86bctmuwy fixer 3 did, and kept its intact `EXIT=0` logs). Running `sync` after writing receipts lowers the risk.
+**How to apply:** after an interrupted run, or when you resume a stopped agent, check every file from the last minutes for size 0 or a missing `EXIT=` line before reusing it. Rerun only those files. A mutation run cut off by the restart can leave its mutant applied in a scratch copy (not empty, so a size check misses it): compare hashes with git or extract a fresh copy first (1k5ntztyuna review 1). Tell resumed agents to do the same (86bctmuwy fixer 3 did, and kept its intact `EXIT=0` logs). Running `sync` after writing receipts lowers the risk.
 
 Related: [[resuming-stopped-sessions]], [[docker-desktop-crash-wsl]]
