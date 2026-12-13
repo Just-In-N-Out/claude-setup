@@ -5,8 +5,10 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 2fe303d7-90b7-4c97-a578-b1d2535f94fa
-  modified: 2026-12-10T01:01:00.000Z
+  modified: 2026-12-13T19:25:00.000Z
 ---
+
+**Status 2026-12-13 ~19:25Z (Claude Code PR finisher, Sprint 12 combined branch: 1k5ntztyukj small admin fixes + 1k5ntztyukh + 1k5ntztyukp, and 1k5ntztyx6q teardown leftovers; newest for these four cards):** PR **#188** open, https://github.com/LeornaAI/leorna-control-plane/pull/188, as Justin-Leorna (Justin: "make a pr" + "combine them all into one main branch"). Branch `feat/1k5ntztyukj-1k5ntztyx6q-admin-fixes-teardown`, head `0011ef0` = `8d014ca` (main `9851218` + merges of `f76b40d` and `ea92347`; each story reviewed, verified and blind-audited on it) + the `delivery/stories.json` record for all four cards. PR gates on `8d014ca` all EXIT=0 (`~/.hermes/plans/leorna/evidence/sprint12-combined/pr/SUMMARY.txt`); CI run 49150758658 on `0011ef0`: Go quality gates pass, mergeStateStatus CLEAN. Original story branches stay local, unpushed. Owed: teardown AC10 (live), Justin's delete at sprint end. Not merged, nothing posted to ClickUp (post waits for the merge).
 
 **Status 2026-12-13 ~01:00Z (Claude Code PR finisher, 1k5ntztyukc raw JSON errors + Yan's 1k5ntztyn15; newest for these cards):** PR **#187** open (Justin: "make next pr and lets do it"), https://github.com/LeornaAI/leorna-control-plane/pull/187, as Justin-Leorna. Head `5df61ec` = `f69a1ab` (story `8bd45c6` + main `85adf08` incl. #168 merged in, `audit.go` conflict kept both sides, review 3 clean, verifier + blind auditor clean live on the Sprint 12 server running `f69a1ab` and locally, ALL ACCEPTED 9/9) + the `delivery/stories.json` record (both cards → [187]). PR gates on `f69a1ab` all EXIT=0 (`evidence/1k5ntztyukc/pr/`). CI run 49047317273 on `5df61ec` success (Go quality gates 12m35s), mergeStateStatus CLEAN, main still `85adf08`. Not merged, nothing posted to ClickUp (post after merge + "post"; on merge move both cards to complete). Siblings `feat/1k5ntztyukj-admin-small-fixes` (conflicts in `workspace_view.go`, keep both) and `feat/1k5ntztyx6q-teardown-iam-cleanup` will also conflict in `delivery/stories.json` once #187 merges.
 
