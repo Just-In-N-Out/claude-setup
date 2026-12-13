@@ -467,3 +467,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-13 | 1k5ntztyukj combined auditor | feature-dispatch | script/PreToolUse hook on Agent: test -e every ~/ and / path the saved brief tells the agent to open or run, print the missing ones before dispatch | offered
 - 2026-12-13 | speak-coach-v1 F1 | git-commit-rules | Claude Code PreToolUse Bash hook: warn or deny a command that runs `git commit` after a gate (tsc, npm test, npm run check, vitest, playwright) joined by `;` instead of `&&` | offered
 - 2026-12-13 | speak-coach-v1 A | test-driven-development | script: mutant.sh <file> <sed-expr> -- <test cmd> in feature-dispatch scripts: copy, mutate, run, restore, cmp, non-zero on any difference | offered
+- 2026-12-13 | 1k5ntztyun2 builder | leorna evidence-capture | script: live-check template's screenshot step refuses a picture unless the step's expected sentences are in the masked page text | offered
