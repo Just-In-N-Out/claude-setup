@@ -28,3 +28,15 @@
 - Fake-mic tests: the clip starts when the page opens the microphone, not when the test clicks; time a stop from an in-app sign the mic is open, or leave a few seconds of margin. Every clip has ~0.8 s of silence first.
 - Mic gain control is off (autoGainControl:false) on purpose: on, it cost a filler.
 - P3 (F2): its spec's readFirstRunNote wrapper is now redundant, comment stale.
+
+## From slice E (head 12d56c6) — for the join (I)
+- Medium, found by E: all 5 tests in tests/e2e/room.spec.ts fail on 1b9e103 (the F2+A merge): the default kind became speech-core's "Read a script", whose Start stays disabled until text is typed, and room.spec's startSession clicks Start without choosing a kind. Suggested fix: startSession clicks `kind-free` before Start (check again once B's own script kind lands).
+- Pipeline: partner's feature.ts claims priority 30 and delegates otherwise; another slice registering ≥30 without delegating would break partner sessions.
+- B's strip must render nothing in partner sessions (the partner strip owns top-centre there).
+- Headphones question: B, D and E each ask their own (E: `partner.headphones`); consider unifying.
+- Orders used: settings 50, toolbar 60 (PartnerDone).
+- partnerTurns rows {sessionId, turns[{who, text}]} via src/features/partner/store.ts (C's review can show them).
+- AC20 tips: seed `partner.use` = built-in (or the 135M TEST_MODEL), `rules.endOfTurnS` = 0, then press Space.
+- AC22: partner setup, room and settings were axe-clean in a throwaway check.
+- Low: tests/unit/scripts/fetch-models.test.ts can time out in afterAll under heavy load; passes alone.
+- AC18 test timeout 150 s (66 s under load 21; normally 11–14 s).

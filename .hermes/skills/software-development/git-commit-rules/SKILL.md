@@ -85,7 +85,7 @@ Hermes has no Claude Code worktree isolation, so run main-folder commands direct
 - Hermes doesn't add `Co-Authored-By` itself, but other tools (Claude Code, Codex) may. Check messages written by delegated agents too.
 - `git commit --amend` keeps the original author. If that author is wrong, tell Justin instead of rewriting history yourself.
 - Rewriting pushed history (`filter-branch`, `--force-with-lease`) needs Justin's explicit OK.
-- Never send a commit in the same parallel batch of tool calls as the gate it depends on (typecheck, tests): wait for the gate's exit first (after-faq-sections fixer 2 committed while its typecheck failed; in a worktree-isolated agent the gate call can be refused as "too complex" while the commit beside it still lands: forms-wpforms move 2). One shell line counts too: `npx tsc --noEmit; git commit …` commits on a failed gate, so join them with `&&` (speak-coach F1 builder).
+- Never send a commit in the same parallel batch of tool calls as the gate it depends on (typecheck, tests): wait for the gate's exit first (after-faq-sections fixer 2 committed while its typecheck failed; in a worktree-isolated agent the gate call can be refused as "too complex" while the commit beside it still lands: forms-wpforms move 2). One shell line counts too: `npx tsc --noEmit; git commit …` commits on a failed gate, so join them with `&&` (speak-coach F1 builder); so does `npm run check 2>&1 | tail -3 && git commit`, whose status is tail's: write the gate's output to a file or `set -o pipefail` (speak-coach E builder).
 
 ## Verification
 

@@ -469,3 +469,5 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-13 | speak-coach-v1 A | test-driven-development | script: mutant.sh <file> <sed-expr> -- <test cmd> in feature-dispatch scripts: copy, mutate, run, restore, cmp, non-zero on any difference | offered
 - 2026-12-13 | 1k5ntztyun2 builder | leorna evidence-capture | script: live-check template's screenshot step refuses a picture unless the step's expected sentences are in the masked page text | offered
 - 2026-12-13 | sprint12-batch2 combine-1 | leorna gates.md | script: gate-script template reads the expected author email with git -C <worktree> config user.email, not the scratch clone's config | offered
+- 2026-12-13 | speak-coach-v1 E | git-commit-rules | Claude Code PreToolUse Bash hook: flag a command with `| tail` or `| head` before `&& git commit` and no `set -o pipefail` (could share the `;`-gate hook offered for F1) | offered
+- 2026-12-13 | speak-coach-v1 E | feature-dispatch | script: a slice-merge step that runs the full e2e suite under the caps and refuses to cut slice branches on a red result | offered

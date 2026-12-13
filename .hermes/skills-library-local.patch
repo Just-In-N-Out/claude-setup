@@ -181,7 +181,7 @@ index 8d8968a..f0855d3 100644
    appear. Inspect incomplete axe results rather than treating them as passes.
    Add keyboard task completion, focus order/visibility/return, dialog escape,
 diff --git a/skills/frontend-testing-workflow/SKILL.md b/skills/frontend-testing-workflow/SKILL.md
-index 09f5d6e..eda90b3 100644
+index 09f5d6e..ba81d78 100644
 --- a/skills/frontend-testing-workflow/SKILL.md
 +++ b/skills/frontend-testing-workflow/SKILL.md
 @@ -38,7 +38,9 @@ contract cannot be declared proven solely by mocked component tests.
@@ -195,7 +195,7 @@ index 09f5d6e..eda90b3 100644
  
  ## Framework migration checks (only when applicable)
  
-@@ -52,8 +54,19 @@ implementation selectors.
+@@ -52,8 +54,21 @@ implementation selectors.
     GREEN; characterization/refactor checks may start green with honest chronology.
  2. Run focused component/browser checks, then affected integration and configured
     required gates. Preserve console/network errors and first failure traces.
@@ -209,6 +209,8 @@ index 09f5d6e..eda90b3 100644
 +   it throws EvalError and the model silently never loads (speak-coach F2: vosk-browser).
 +   Chrome's fake microphone clip starts when the page opens the mic, not at launch or
 +   click: time a stop from an in-app "listening" sign, or leave margin under load.
++   In Chromium, `context.route` and the context `request` event also see a module
++   worker's fetches, so a worker's model load can be failed or counted from the test.
  3. Capture visual evidence for affected rendered states at relevant viewport
 -   boundaries, with pinned browser/fonts/data; do not capture every possible state
 +   boundaries, with pinned browser/fonts/data and `animations: 'disabled'` (a shot
