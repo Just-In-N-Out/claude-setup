@@ -152,7 +152,7 @@ Every feature is a folder with a `feature.ts`. The app finds them with `import.m
 
 ### How the app hears you (the main decision)
 
-Three options were on the table. The probes decided it.
+Four options were on the table. The probes decided it.
 
 | Option | For | Against | Verdict |
 |---|---|---|---|
@@ -265,7 +265,7 @@ Supportive, plain, never blaming. Samples the builders start from (kept in `src/
 | Partner, what is sent | "Only the words of this chat go to Claude. Your voice and video stay here." |
 | Partner, no key | "The practice partner needs a Claude key. 1. Put it in the file `.env.local` in the app's folder. 2. Restart the app." |
 
-Blaming-words list for AC21 (never in screen text): fail, failed, failure, bad, wrong, mistake, error (about speech), poor, worse, cure, fix your, problem, struggle.
+Blaming-words list for AC21 (never in screen text, whole words, any case): fail, failed, failure, bad, wrong, mistake, poor, worse, struggle, "fix your". Claims are handled by the note itself: the only place the word "cure" appears is the sentence saying the app does not.
 
 ## Shared contracts (the base builder writes these first; the others build against them)
 

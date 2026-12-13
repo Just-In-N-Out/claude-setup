@@ -1,6 +1,6 @@
 ---
 name: desktop-docker-gotchas
-description: "Windows desktop (WSL) container gotchas — root-owned bind-mount files, /tmp is RAM, no host Rust, port 5432 taken by leorna-pg"
+description: "Windows desktop (WSL) gotchas — root-owned bind-mount files, /tmp is RAM, no host Rust or Python venv, HF downloads need curl resume, port 5432 taken by leorna-pg"
 metadata:
   node_type: memory
   type: project
@@ -12,7 +12,8 @@ metadata:
 - `/tmp` is a 9.8 GB RAM-backed tmpfs: cargo `target/` dirs and big build output belong in docker volumes or under `/home`, not `/tmp` (it competes with the 20 GB WSL cap, see [[desktop-freezes-under-agent-load]]).
 - coreutils here are uutils 0.8.0 (`/usr/lib/cargo/bin/coreutils`: mkdir, realpath). `mkdir dir` is NOT atomic under contention (two racers both succeeded 29/300; python os.mkdir 0/300), so a mkdir-based shell lock can have two holders. Use bash noclobber `(set -C; printf '%s\n' $$ >lock) 2>/dev/null` (O_EXCL). `~/.claude/setup/sync.sh:86` still uses a mkdir lock (follow-up offered 2026-11-07). uutils `timeout` adds ~100 ms per call even for `true` (it polls): in latency-budgeted hooks bound a child with a sleep-and-kill watchdog instead, and never time a hook under `timeout`: it rounds every measured run up to the next 100 ms (+~4 ms).
 - `$PATH` holds Windows folders with spaces (`Program Files`): an unquoted `env PATH=$D/bin:$PATH cmd` splits and dies with exit 127 (`env: Files/Common: No such file or directory`); always quote `"PATH=..."`.
-- No Rust toolchain on the host; Rust builds run in a capped `rust:*` container.
+- No Rust toolchain on the host; Rust builds run in a capped `rust:*` container. No Python venv either: `python3 -m venv` fails (no ensurepip, pip, uv or pipx), so write probes in Node or in the browser.
+- Large Hugging Face downloads through Node `fetch`/transformers.js get cut off (~85 MB, "terminated"); `curl -L -C - --retry 8 --retry-all-errors` finishes them (~0.25 MB/s) (speak-coach planner, 2026-12-13).
 - Host port 5432 is held by the `leorna-pg` container (leorna-control-plane dev DB); CortexOS's local stack uses 5433 via an untracked `local/docker-compose.dev.yml`.
 
 **Why:** the CortexOS planner (2026-11-06) hit the permission error on artifacts written by a root container, and the first CortexOS start failed on the 5432 clash.

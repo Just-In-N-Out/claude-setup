@@ -2,7 +2,7 @@
 - [Desktop freezes under agent load](desktop-freezes-under-agent-load.md) — 2026-11-02 PC freezes with many agents + Chrome; WSL 26/32 GB; how to diagnose
 - [Commands for Justin to run](commands-for-justin-to-run.md) — name the window (Claude `!` / Ubuntu / PowerShell); sudo as one && line
 - [No card for non-story work](no-card-for-non-story-work.md) — don't ask for a ClickUp card for setup bugs; use nocard-<slug>
-- [Desktop Docker gotchas](desktop-docker-gotchas.md) — uutils mkdir not atomic, root-owned bind mounts, /tmp is RAM, no host Rust, 5432 = leorna-pg
+- [Desktop Docker gotchas](desktop-docker-gotchas.md) — uutils mkdir not atomic, root-owned bind mounts, /tmp is RAM, no host Rust/venv, HF downloads need curl -C -, 5432 = leorna-pg
 - [CortexOS local setup](cortexos-local.md) — start command, untracked stop-gap override, search gate + query logging
 - [Hook payload cwd drift](hook-payload-cwd-drift.md) — hook cwd follows cd/worktrees; use dirname(transcript_path) for the project
 - [Headless Claude, isolated call](headless-claude-isolated-call.md) — flags for `claude -p` with no hooks, CLAUDE.md or transcript, on the subscription login
