@@ -20,7 +20,7 @@ The P3s (R1-2, R1-3) are follow-ups: don't fix them.
 
 - Story tests by exact anchored name, and `go test -count=1 ./internal/web/` with no database URL (Docker Desktop is down after a WSL restart; do not start it). Note the DB-backed package run as not rerun; the change is test-only.
 - `go vet ./internal/web/`, `gofmt -l`.
-- Go: `~/.local/leorna-toolchain/go1.27.5`, `GOTOOLCHAIN=local`. Scratch `~/.cache/b2f1-una/`.
+- Go: `~/.local/leorna-toolchain/go1.27.5`, `GOTOOLCHAIN=local`, and a private `GOCACHE=~/.cache/b2f1-una/gocache` (the shared Go build cache was damaged by the WSL restart). Scratch `~/.cache/b2f1-una/`.
 
 ## Commit
 

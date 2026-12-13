@@ -471,3 +471,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-13 | sprint12-batch2 combine-1 | leorna gates.md | script: gate-script template reads the expected author email with git -C <worktree> config user.email, not the scratch clone's config | offered
 - 2026-12-13 | speak-coach-v1 E | git-commit-rules | Claude Code PreToolUse Bash hook: flag a command with `| tail` or `| head` before `&& git commit` and no `set -o pipefail` (could share the `;`-gate hook offered for F1) | offered
 - 2026-12-13 | speak-coach-v1 E | feature-dispatch | script: a slice-merge step that runs the full e2e suite under the caps and refuses to cut slice branches on a red result | offered
+- 2026-12-13 | 1k5ntztyukv review 1 | memory leorna-control-plane-workflow | script: a role's local-server start script refuses LEORNA_AUTO_SETUP=true with a bootstrap credential unless command -v tofu is empty | offered
