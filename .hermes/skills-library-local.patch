@@ -320,7 +320,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..9db7e84 100644
+index f2d882d..a31aa24 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -361,7 +361,7 @@ index f2d882d..9db7e84 100644
 +  repo's own hook) needs an ordering mutant (hand-over first) and a fixture whose own
 +  hook passes while a check must refuse (harness-guards verifier, M11h).
 +  A mutant that can loop or fork (a hook that execs itself) sends output to a file,
-+  not `$(…)`, because an orphan holding the pipe hangs the run. A mutant removing a
++  not `$(…)`, because an orphan holding the pipe hangs the run. A Go/Postgres mutant that writes a child row on a second pool connection after the function's own `SELECT … FOR UPDATE` on the FK parent hangs (the INSERT waits for KEY SHARE, and Postgres sees no deadlock since the other side waits in the app): place the leaking write before `Begin` instead (PR #188 auditor M7b2). A mutant removing a
 +  wait's limit hangs forever on motion that never ends: run batches with `node --test
 +  --test-timeout=<ms>` sized above each file's normal run (Go `-timeout` too: at least 5× the head run's time under the same load, and no `docker build` alongside; a 180 s cap left a mutant unknown while an image build ran, 86bcm927y verifier 3) (under process isolation it
 +  bounds the whole file, so too small a value records no later kills; web-capture fixer 8). A run that hits its cap with no ok/not-ok lines is "unknown", never "survived"; bound every exit wait in tests that spawn long-lived commands, and kill any child the mutant left holding a port (web-address M10). A mutant that leaves a handle open (stdin readline, a server) can print its test's own `not ok … timed out` and then never exit: judge by that line under a deadline and kill leftover runners by their cwd (web-address auditor M6). A test that awaits one promise before attaching a handler to the next turns a mutant that leaves the first hanging into an unhandledRejection, not an assertion kill: attach settle handlers when each promise is made (`p.then(ok, e => e)`) and race each against a bound (wave-1 fixer 11, FE1M2).
