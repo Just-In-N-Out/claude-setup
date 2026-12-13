@@ -218,7 +218,7 @@ A tracer bullet is one end-to-end behavior slice. It proves the path works, teac
 - Characterization, later-added tests and documented manual checks are useful
   evidence with different scope. Never invent RED, human acceptance or live
   integration proof from them.
-- Use `mutation-testing-discipline` for doubtful sensitivity or critical guards.
+- Use `mutation-testing-discipline` for doubtful sensitivity or critical guards. Even a quick hand-made mutant follows its restore rule: copy the file first and copy it back (then `cmp`), never `git checkout <file>`, which drops uncommitted fixes (speak-coach slice A builder).
   A focused observed regression RED need not trigger another full mutation run.
 - Inspect one hypothesis at a time. The primary skill's time/resource/repair
   allowance is shared, not restarted per test or specialist. Preserve failures
