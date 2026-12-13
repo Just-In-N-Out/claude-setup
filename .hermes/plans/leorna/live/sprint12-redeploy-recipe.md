@@ -71,3 +71,4 @@ Use the candidate deployer's copies, not `~/.cache/s12-dep/`:
 
 - `~/.cache/s12-dep2/mask2.sh` also masks 32-hex runs, so a `HEAD=<sha>` or commit line piped through it loses the SHA: print HEAD/commit lines outside the mask pipe (commit SHAs are not secrets) (1k5ntztyukj verifier).
 - Route (a) runs the prebuilt `bin\\` installer (sha `ed6fc0da…`) and only rebuilds the server image from `src-<sha7>`, so a story that changes installer code (`cmd/launcher`, `internal/launcher`, `internal/installer/...`) is not exercised by it: its live check needs an installer built from that head (1k5ntztyx6q on the combined deploy, 2026-12-13).
+- A data-kept redeploy (resume, `LEORNA_IMAGE_SOURCE=local`) keeps earlier setup state, so a live "first visit shows Setup complete" check shows only the server's state (pack loaded 2026-12-09): such a fix is proven by a local fresh-database head/base pair, and plans should say so (1k5ntztyukj combined verifier, 2026-12-13).

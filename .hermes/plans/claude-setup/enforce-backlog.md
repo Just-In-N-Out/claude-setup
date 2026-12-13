@@ -462,3 +462,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-12 | 1k5ntztyukn PR-update | leorna step 7.8 | script: before a PR finisher reports, compare the PR body's Evidence 'Head:' SHA with gh pr view --json headRefOid and fail on 'to be added|running on push' | offered
 - 2026-12-13 | 1k5ntztyukc auditor | memory live-server-testing | script check in the client-capture .ps1: refuse to write the PNG when UI Automation found no element showing the host | offered
 - 2026-12-13 | sprint12-combined combine-1 | leorna | script: evidence-folder lint before hand-over that greps the evidence folder for an email pattern and refuses any hit outside code | offered
+- 2026-12-13 | 1k5ntztyukj combined verifier | leorna live | script: live-run wrappers fail unless the masked log's first line matches ^HEAD=[0-9a-f]{40}$ (mask2.sh eats SHAs) | offered
