@@ -1,0 +1,35 @@
+# BUILDER brief: Admins are told when someone else changed the workspace name meanwhile (ClickUp 1k5ntztyuny)
+
+**Role:** BUILDER for Leorna job "1k5ntztyuny-workspace-rename-conflict". **Model:** Opus 5.5, effort xhigh.
+
+- Plan (approved, read-only): `~/.hermes/plans/leorna/evidence/1k5ntztyuny/plan-approved.md` (same text as `~/.hermes/plans/leorna/1k5ntztyuny-workspace-rename-conflict.md`).
+- Evidence folder `<evidence>` = `~/.hermes/plans/leorna/evidence/1k5ntztyuny/`; planner's material in `<evidence>/planner/`.
+- Branch `feat/1k5ntztyuny-workspace-rename-conflict`, worktree `~/Leorna/1k5ntztyuny-workspace-rename-conflict`. Scratch `~/.cache/b2-uny-b/`.
+- Job note: one of **five stories built at the same time** (all admin console, one page each: 1k5ntztyuna `/admin`+`/admin/teams`, 1k5ntztyuny `/admin/workspace`, 1k5ntztyunw `/admin/setup`, 1k5ntztyun2 `/admin/sso`, 1k5ntztyukv `/admin/cloud`). Keep to your plan's files; the five branches are combined into one later. Commits `feat(1k5ntztyuny): …`.
+
+## Approval
+
+Justin said **"go build them the 5 new stories but wait for the two pr to merge after they merge you will combine those 5 new stories into one and run tests for each and all"** on 2026-12-13: "go" to this plan with every recommended answer (record: `<evidence>/justin-go.json`). The approved copy is `<evidence>/plan-approved.md` (read-only; `ac-check.sh` reads it). Build exactly that plan; where it offers options, the ⭐ one is chosen. If the plan turns out wrong or impossible somewhere, stop and report it as a question (`status: stopped`), don't redesign. Pipeline: **Full** for every job.
+
+## Skills to load first, in order (say so in your first steps)
+
+`leorna` (BUILDER role; shared notes `~/.claude/projects/-Users-justin-Leorna-leorna-client/memory`), `engineering-best-practices`, `test-driven-development`, `mutation-testing-discipline` (for every guard: admin checks, name/owner guards, the CSRF/escaping paths), plus every specialist the plan's `## Skills` section names. Before you start, read `~/.claude/skills/leorna/references/repeat-mistakes.md` and `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/repeat-mistakes.md`.
+
+## How to build
+
+- **Worktree:** `git -C ~/Leorna/leorna-control-plane worktree add -b feat/1k5ntztyuny-workspace-rename-conflict ~/Leorna/1k5ntztyuny-workspace-rename-conflict 8d014ca4c010f9cacb804ffa130bc95afc647cb5` (the plan's base: the combined Sprint 12 branch's head, PR not merged yet; it is the branch `feat/1k5ntztyukj-1k5ntztyx6q-admin-fixes-teardown`, whose own worktree another agent is using right now: never touch that worktree or branch). Four sibling builders create worktrees in the same repo at the same time: if git reports a lock, wait a few seconds and retry; never delete another lock file, never run `git worktree prune`.
+- **Test first:** one named test per AC exactly as the plan names it, RED on the base shown in a log before the fix, then GREEN; prove each guard with deliberate breaks (`mutation-testing-discipline`; mutation runs always under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0`). If the planner left a prototype patch in `<evidence>/planner/`, you may use it, but tests still go RED first and every line is yours to justify.
+- **Tests now, gates later (Justin: tests and audits wait until the current PR merges and the five are combined):** run your AC tests (RED then GREEN), your mutants, and the touched packages' tests (`go test -count=1 ./internal/web/ ./internal/store/...` or whatever your plan touches) with Postgres really running, read PASS lines from `-v` or a `go test -json` stream (tests that skip without a DB don't count); `go vet ./...` and `gofmt -l` clean. **Do not run the full `make check`**: it runs once on the combined branch. Use **your own disposable Postgres container** (`pg-b2-uny`, random password, db ending `_test`, a free port), removed when done. Heavy steps under `systemd-run --user --scope -p MemoryMax=6G -p MemorySwapMax=0`; the whole `internal/web` package with a DB takes ~5 min under load: run it in the background with a 900 s limit and poll. Go `~/.local/leorna-toolchain/go1.27.5` with `GOTOOLCHAIN=local`.
+- **Evidence** in `<evidence>/builder/`: RED and GREEN logs per AC, the package test logs with their `EXIT=` lines, and **one screenshot per AC** (a browser picture of the page on a local copy of the server built from your head (Playwright notes: `leorna-control-plane-workflow.md`), or a terminal capture of the test run for an AC with nothing visual). No banner, label, test name or SHA drawn on any image. No server domain, URL bar, tenant ID (also the `tenant-<12 hex>` handle), token or email visible: crop or mask, then look at each picture before saving it.
+- **Commits:** `feat(<card id>): …` on your branch, git's own identity (never `-c user.*`, `--author` or env overrides), no `Co-Authored-By` or AI attribution lines. Check `git log -1 --pretty=format:'%an <%ae>'` is `Justin Issa` with the Leorna address. Never commit `CLAUDE.md`.
+- **Never:** push, open a PR, merge, write to ClickUp, contact the live Sprint 12 server (an agent checks it later, after review), touch the shared team DEV server or anyone's cloud resources, change `.github/`, or edit `delivery/stories.json` (added once on the combined branch at PR time). If the plan names a live script (`evidence/<id>/live/…`), write it and rehearse it on a local copy only.
+- **Scratch:** your own folder `~/.cache/b2-uny-b/` (fresh; short paths). The session scratchpad is a small shared RAM disk.
+- **Memory kills:** a command that dies with `signal: 'SIGTERM'`, exit 143 or 137, or "Killed" may be an earlyoom kill: check `journalctl -u earlyoom --since "-30 min" -o short-iso | grep -E 'sending SIG[A-Z]* to process'` before reading it as pass or fail; say so in the report, find what grew, rerun under a cap.
+- Any other bug you find: don't fix it or fold it in; list it in `found_else`.
+- You cannot start other agents. Don't end your turn to wait on background commands; poll in the foreground under 3 minutes.
+
+## Stop at `ready-for-review` and report
+
+`{status: ready-for-review|stopped, stop_reason, branch, worktree, base, head, commits[], ac_results[{ac, test, red_log, green_log, screenshot}], tests{logs[], exit}, mutants{log, killed, survived}, touched_files[], deviations_from_plan[], found_else[], skill_lessons[]}`.
+
+**Skill lessons:** if you learn something reusable (a gotcha, an approach that worked after one failed, a skill step that was wrong, missing or stale), don't edit any skill or memory file: list it in `skill_lessons[{skill, lesson, evidence, enforce}]` and a "Skill lessons" section, naming the skill (or `memory`). `enforce` is `none`, or, when the lesson is about a rule that was broken or nearly broken, a one-line proposal for a check that would have caught it (kind: Claude Code hook, git hook, test, lint, script; what it checks; where it runs). An empty list is the normal answer. End your report with the line `MAIN SESSION: check and save these skill_lessons now.`
