@@ -15,3 +15,16 @@
 - Low (F1): saving at End that throws leaves "Saving your session…" with no error state.
 - Info (A): npm audit "issues need review"; (F1) vosk-browser pulls deprecated uuid@9.
 - Not built (A): recovering a recording after a mid-session crash (chunks stay in media under <id>:chunk:<n>).
+
+## From slice F2 (head d3741f8; merged with A into speak-coach-v1 at 1b9e103)
+- B: use scriptWords(text) from src/speech/words.ts for word indexes; speech:position.index points into that list (hyphens/dashes split words, punctuation-only pieces dropped). A session with scriptText gets the ScriptPipeline; B's own "script" kind hides F2's stand-in "Read a script" kind automatically.
+- B and C, live events: speech:position goes out on every audio batch with waitingMs from the last progress. Fillers and repeats go out as said (ids <sid>:live:<n>); a block goes out once the word after the gap is final. At stop the final events go out with live:false (ids <sid>:<type>:<ms>); those are saved. Fillers added by the loose listen appear only in the final events.
+- C: recompute figures with metrics(words, events, rules) from src/speech/analyse.ts (dismissed events left out; repeat count = number of events). Audio key <id>:audio lines up with session time. Script session on the fake mic saves 4 fillers, 3 repeats, 2 blocks, 150–168 wpm.
+- D: findBlocks(words, {sessionId, rules, script, startAt}) treats startAt as the drill's "Go"; followWords gives the script indexes.
+- E: call FreePipeline.markTurnStart() when a turn begins; to hold the instance, register a pipeline with priority above 10 that creates the FreePipeline. Import src/speech/hf-env.ts first in E's worker (local models only, bundled ORT wasm, wasm cache off: with it on the CSP blocks its blob: import). Use pickDevice(navigator.gpu) from src/speech/gpu.ts. Possible problem on a real GPU: ONNX Runtime's asyncify code has one `new Function` that may throw under the CSP on WebGPU; fall back to the processor (can't be tested headless; the partner model is the most likely to hit it).
+- Engines are shared: sharedVosk() and sharedWhisper() from src/speech/engines.ts.
+- First session after a page load: stop() waits up to 15 s for models still loading.
+- Every slice's browser tests: closeFirstRunNote (tests/e2e/helpers/app.ts) is safe on any profile; call it after any goto.
+- Fake-mic tests: the clip starts when the page opens the microphone, not when the test clicks; time a stop from an in-app sign the mic is open, or leave a few seconds of margin. Every clip has ~0.8 s of silence first.
+- Mic gain control is off (autoGainControl:false) on purpose: on, it cost a filler.
+- P3 (F2): its spec's readFirstRunNote wrapper is now redundant, comment stale.
