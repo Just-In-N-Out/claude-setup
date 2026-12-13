@@ -29,6 +29,8 @@ One heading per card. Newest facts first inside each heading. No server address,
 
 ## Wrong input on the admin forms opens raw JSON error pages (1k5ntztyukc, with Yan's duplicate team name 1k5ntztyn15)
 
+**2026-12-13 ~01:00Z, PR finisher:** PR **#187** open, https://github.com/LeornaAI/leorna-control-plane/pull/187 (as Justin-Leorna). Head `5df61ec` = `f69a1ab` (story + main `85adf08` merged in) + the `delivery/stories.json` record for both cards. PR gates on `f69a1ab` all EXIT=0 (`evidence/1k5ntztyukc/pr/`); CI run 49047317273 on `5df61ec` success; mergeStateStatus CLEAN. Not merged; nothing posted. Closing comment has the PR number and URL; merge facts stay placeholders. The "Nothing pushed, no PR" bullet below is superseded.
+
 **2026-12-10 ~00:57Z, finisher:** ALL ACCEPTED, live included. AC1–AC9 accepted by `ac-check.sh` on head `8bd45c6a197b2642db449d1a5cde8134c660a246` (control plane, branch `feat/1k5ntztyukc-raw-json-errors`, worktree `~/Leorna/1k5ntztyukc-raw-json-errors`, base `4a3a8fd` = GitHub main, unmoved). Review 2 clean (P3 follow-ups in `evidence/1k5ntztyukc/follow-ups.md`); verifier and blind auditor each ran AC1–AC7 live on the Sprint 12 server (candidate `test/sprint12-live` `a556915`), all PASS, their test teams and projects deleted.
 
 - **Nothing pushed, no PR, nothing posted to ClickUp.** No `delivery/stories.json` entry yet: both card IDs are added with the PR-number commit when Justin says "make a PR". One PR, one closing comment per card.
