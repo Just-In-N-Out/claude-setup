@@ -40,3 +40,13 @@
 - AC22: partner setup, room and settings were axe-clean in a throwaway check.
 - Low: tests/unit/scripts/fetch-models.test.ts can time out in afterAll under heavy load; passes alone.
 - AC18 test timeout 150 s (66 s under load 21; normally 11–14 s).
+
+## From slice D (head a7cd350) — for the join (I)
+- Every session now passes the nervousness question before the room and after End, so specs that start/end sessions must skip it. Patch: /home/justin/.hermes/plans/speak-coach/evidence/speak-coach-v1/builder/d/joinfix.diff (git apply -p1 on a7cd350): adds skipNervousQuestion(page) to tests/e2e/helpers/app.ts and calls it after Start and End in base.spec (host), speech-core.spec (runSession, endAndRead), room.spec (startSession, both Ends). B, C and E specs that start or end sessions need it too. The diff also carries the room.spec startSession `kind-free` click (the A/F2 merge fix; pick that or F2 changing its default kind).
+- P2 (pre-existing at 1b9e103): room.spec "recording: ending the session while recording…" expects only <id>:video and <id>:video-start media keys, but F2 also saves <id>:audio; also hit the 15 s "Session saved." timeout under load (free pipeline waits for Whisper).
+- afterSession steps run in feature-folder alphabetical order (delay, nervousness, recording, then B/C/E). SessionRun.patch merges shallowly: whoever writes aids must spread {...session.aids}.
+- Settings keys: user.name (shared; drill writes it), drill.ownIntro, drill.setupSeen, delay.ms (default 75), headphones.confirmed (meant to be shared with B/E's headphones prompt: unify with E's partner.headphones).
+- Orders: delay toolbar 50; nav Warm-up 10, Drill 20. (E's PartnerDone toolbar is 60, settings 50.)
+- Drill data in drillAttempts and wordStats; drill sessions never saved to sessions. "Words I block on" also reads non-dismissed block events from script sessions.
+- practice-aids.spec waitForSaved accepts #/review/<id> (once C adds it) or "Session saved.".
+- Low: an early npm test run on 1b9e103 had 1 file fail to load under load; reruns green.

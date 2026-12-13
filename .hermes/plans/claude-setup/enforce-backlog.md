@@ -472,3 +472,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-13 | speak-coach-v1 E | git-commit-rules | Claude Code PreToolUse Bash hook: flag a command with `| tail` or `| head` before `&& git commit` and no `set -o pipefail` (could share the `;`-gate hook offered for F1) | offered
 - 2026-12-13 | speak-coach-v1 E | feature-dispatch | script: a slice-merge step that runs the full e2e suite under the caps and refuses to cut slice branches on a red result | offered
 - 2026-12-13 | 1k5ntztyukv review 1 | memory leorna-control-plane-workflow | script: a role's local-server start script refuses LEORNA_AUTO_SETUP=true with a bootstrap credential unless command -v tofu is empty | offered
+- 2026-12-13 | speak-coach-v1 D | test-driven-development | script: in ac-check.sh or a builder evidence check, require the first stack frame under 'Error:' in each base_fail_log to be in the AC's own spec file, not tests/e2e/helpers/ | offered
