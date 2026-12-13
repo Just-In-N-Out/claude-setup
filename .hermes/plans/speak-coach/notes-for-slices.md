@@ -63,3 +63,13 @@
 - The 'script' kind keeps label "Read a script" and textarea "Script text" and replaces F2's stand-in.
 - Toolbar orders: Record 10, Share 20 (A), Script 30, Read-along 40 (B), Delay 50 (D), PartnerDone 60 (E).
 - Read-along starts the next phrase only after the position passes the current phrase's end (AC6's wording, followed; the plan's Approach said "within two words of the end").
+
+## From slice C (head bf505d4) — for the join (I)
+- AC7 needs a change to F2's files: /home/justin/.hermes/plans/speak-coach/evidence/speak-coach-v1/builder/c/deviation-f2-live-fillers.diff (applies to bf505d4): (a) src/speech/script-pipeline.ts: the loose listen's partials/finals also go through a second Follower, live fillers deduplicated per script slot; (b) src/features/speech-core/feature.ts: preload sharedVosk().load() at app start (setTimeout 0), since on a fresh page the model loads after the mic opens and queued audio is fed in a burst (first partial at 7.19 s). Loading the model before opening the mic breaks F2's unit test "script pipeline stopped before the model loads still hears everything said". With the patch: AC7 passes, units 90/90. B's teleprompter timing benefits from (b) too.
+- tests/e2e/review.spec.ts helper startScriptSession uses F2's stand-in kind (kind-script + textbox "Script text"); B's real script kind keeps those labels, so check it still works after B merges.
+- The review page shows <p role=status>Session saved.</p> for the session that just ended; the host now goes to #/review/<id>. base/room/speech-core tests wait for that status.
+- Nav: Review 30 (#/review), Progress 40 (D: Warm-up 10, Drill 20). Settings sections: Pause cue 30 (cues.on, default true), Your data 80 (E: partner 50).
+- Delete everything clears sessions, words, events, media, partnerTurns, drillAttempts, wordStats; keeps scripts and settings.
+- Chart colours validated (dataviz) on Paper #F3F6F4: after/single #24876A, before #8C62C9 (dashed). P3: the token --calm #2F7D6B reads grey as a chart line.
+- P3: F2's follower can send a filler first seen in a final at a stale script position as a late live event; C's 2 s recency rule hides it from the cue.
+- Builder C's reusable trees: ~/.cache/speak-coach-v1-c-builder/base-ec1c749 and branchpoint-1b9e103.
