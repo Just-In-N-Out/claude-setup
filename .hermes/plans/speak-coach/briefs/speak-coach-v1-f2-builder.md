@@ -18,3 +18,9 @@ Role: BUILDER for slice **F2 Speech core** of project `speak-coach`, feature "sp
 
 ## Stop and return
 When your slice's tasks are done and `npm test`, `npm run check` and `npm run e2e` all pass in your worktree: stop with status `f2-done` (not ready-for-review: review runs on the joined branch). Return `{status, branch, head_commit, tasks_done[], tests[{name, result}], ac_evidence[{ac, test, screenshot, log}], deviations[], notes_for_later_slices[], found_else[], skill_lessons[]}`. End with `MAIN SESSION: check and save these skill_lessons now.`
+
+## Continuation (main session, 2026-12-13): fix the two F1 test problems you found
+You may now edit these two F1 test files on your branch, and only these: `tests/e2e/base.spec.ts` and `tests/e2e/helpers/app.ts`.
+1. `base.spec.ts` host test: right after `await expect(room).toBeHidden();`, wait for the "Session saved." status (30 s) before the reload, as you proposed.
+2. `helpers/app.ts` `closeFirstRunNote`: wait for the note to become visible (30 s) before closing it, instead of swallowing a 5 s click timeout and asserting hidden at once; keep it working for a profile where the note was already read (check the stored setting the app uses rather than racing the UI).
+One commit `test(base): wait for the save and for the first-run note`, joined to its gate with `&&`. Then rerun `npm test`, `npm run check` and the full `npm run e2e` (under the memory cap) and stop with status `f2-done` once all pass. Return the same schema as before (head_commit, gates and their logs in builder/f2/), plus any new skill_lessons.
