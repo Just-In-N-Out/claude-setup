@@ -9,4 +9,4 @@ When making a Leorna PR, first bring the latest `main` into the story branch (a 
 
 **Why:** Justin, 2026-12-12: "make it so that when merged it will update its status on clickup and make next pr", and "if a user story is in different branches like one is in the client and the other is in the control plane run multiple agents and also make sure branch is updated … merge and all, one for client and one for control plane".
 
-**How to apply:** after opening a PR, watch its state (Monitor polling `gh pr view <n> --json state`) and on MERGED move every card of the story to complete; tell Justin in one line. Related: [[finisher-brief-shared-notes]], [[leorna-no-reverify-while-main-moves]].
+**How to apply:** after opening a PR, watch its state with a Bash `run_in_background` until-loop on `gh pr view <n> --json state` (one notice, no expiry; a Monitor dies after 30 min and needs re-arming) and on MERGED move every card of the story to complete; tell Justin in one line. Related: [[finisher-brief-shared-notes]], [[leorna-no-reverify-while-main-moves]].
