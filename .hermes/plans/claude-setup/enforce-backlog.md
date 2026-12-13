@@ -468,3 +468,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-13 | speak-coach-v1 F1 | git-commit-rules | Claude Code PreToolUse Bash hook: warn or deny a command that runs `git commit` after a gate (tsc, npm test, npm run check, vitest, playwright) joined by `;` instead of `&&` | offered
 - 2026-12-13 | speak-coach-v1 A | test-driven-development | script: mutant.sh <file> <sed-expr> -- <test cmd> in feature-dispatch scripts: copy, mutate, run, restore, cmp, non-zero on any difference | offered
 - 2026-12-13 | 1k5ntztyun2 builder | leorna evidence-capture | script: live-check template's screenshot step refuses a picture unless the step's expected sentences are in the masked page text | offered
+- 2026-12-13 | sprint12-batch2 combine-1 | leorna gates.md | script: gate-script template reads the expected author email with git -C <worktree> config user.email, not the scratch clone's config | offered
