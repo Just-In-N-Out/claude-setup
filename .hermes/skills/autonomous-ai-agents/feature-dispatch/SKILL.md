@@ -60,6 +60,8 @@ Every new bug/feature/story, any repo: play it back in one line, recommend **Ful
 
 ## Stop, pause and notification controls
 
+**Batch requests** ("get N stories we can combine", "combine the user stories into one branch", "do the fix once"): follow `references/batch-combine.md` (one planner and builder per story, combine once, full gates once, reviewer/verifier/auditor per story, one live redeploy, one PR).
+
 Read a stop request, cancel or pause only what it names, hold continuation and acknowledge once: follow `references/stop-controls.md`.
 
 ## The board

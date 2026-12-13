@@ -1,11 +1,11 @@
 ---
 name: leorna-batch-build-then-combine
-description: Justin's batch flow for Leorna stories - pick several combinable cards, one planner/builder each, combine into one branch, then review/verify/audit per story; tests and audits wait for the in-flight PR to merge
+description: Justin's batch method (any project) - one agent per story, combine into one branch, full gates once, review/verify/audit per story, one PR; the full procedure lives in feature-dispatch/references/batch-combine.md
 metadata:
   type: feedback
 ---
-Justin (2026-12-13) wants stories done in batches: pick ~5 combinable ClickUp stories (same repo, one page or area each, so they combine with few conflicts), one planner and one builder per story in parallel, then combine all branches into one branch, then run review, verifier and blind auditor **per story** (separate agents) on the combined head, and open **one PR**. He also asked the same for already-built branches ("combine them all into one main branch so that we just do the fix once").
+When Justin asks to pick several stories to combine, or to put built branches on one branch, follow `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/batch-combine.md` (also named in `~/.claude/CLAUDE.md` and the `leorna` skill). He said on 2026-12-13 to save it and use it every time, for any project and any kind of item, "not only Leorna".
 
-**Why:** fix merge conflicts once instead of per PR, and get one PR per batch.
+**Why:** fix merge conflicts once, run the full gates once, one live check and one PR per batch, while every story keeps its own reviewer, verifier and blind auditor.
 
-**How to apply:** builders may build (test-first, touched packages only) while an earlier PR is still open, branching from that PR's head so they never conflict with it; no review, verifier, auditor, full `make check` or live check until that earlier PR merges and the batch is combined onto the new main. One live redeploy per batch. On merge, move every card to complete ([[leorna-pr-flow-per-repo-and-merge-status]]). Improvement Ideas list has no "in progress"/"complete" statuses (Bugs list does).
+**How to apply:** builders may build while an earlier PR is open, from that PR's head, but no combining, review, verifier, auditor, full gates or live checks until it merges. On merge, move every card to complete ([[leorna-pr-flow-per-repo-and-merge-status]]).
