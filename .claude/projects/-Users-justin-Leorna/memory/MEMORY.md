@@ -20,3 +20,4 @@
 - [Live server for agent checks](leorna-live-server-for-agent-checks.md) — Sprint 12+: Justin's own live server so agents check changes live; Sprint 11 hunt rules apply
 - [Leorna PR flow per repo, status on merge](leorna-pr-flow-per-repo-and-merge-status.md) — bring main in per branch, one agent per repo in parallel, card → complete when PR merges
 - [Batch build, then combine](leorna-batch-build-then-combine.md) — any project: one agent per story, combine once, verify per story, one PR; procedure in feature-dispatch/references/batch-combine.md
+- [Live click-through agents](live-click-through-agents.md) — after a deploy, agents click through the live site per story plus a whole-app walk, beyond scripted checks
