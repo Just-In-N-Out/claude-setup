@@ -465,3 +465,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-13 | 1k5ntztyukj combined verifier | leorna live | script: live-run wrappers fail unless the masked log's first line matches ^HEAD=[0-9a-f]{40}$ (mask2.sh eats SHAs) | offered
 - 2026-12-13 | 1k5ntztyx6q combined verifier | leorna gates | script: the Leorna gate script template stops before make check unless command -v tofu is an absolute path whose tofu version says v1.12.6 | offered
 - 2026-12-13 | 1k5ntztyukj combined auditor | feature-dispatch | script/PreToolUse hook on Agent: test -e every ~/ and / path the saved brief tells the agent to open or run, print the missing ones before dispatch | offered
+- 2026-12-13 | speak-coach-v1 F1 | git-commit-rules | Claude Code PreToolUse Bash hook: warn or deny a command that runs `git commit` after a gate (tsc, npm test, npm run check, vitest, playwright) joined by `;` instead of `&&` | offered

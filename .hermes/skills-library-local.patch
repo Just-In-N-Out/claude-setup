@@ -181,7 +181,7 @@ index 8d8968a..f0855d3 100644
    appear. Inspect incomplete axe results rather than treating them as passes.
    Add keyboard task completion, focus order/visibility/return, dialog escape,
 diff --git a/skills/frontend-testing-workflow/SKILL.md b/skills/frontend-testing-workflow/SKILL.md
-index 09f5d6e..f1dd0fe 100644
+index 09f5d6e..2b89974 100644
 --- a/skills/frontend-testing-workflow/SKILL.md
 +++ b/skills/frontend-testing-workflow/SKILL.md
 @@ -38,7 +38,9 @@ contract cannot be declared proven solely by mocked component tests.
@@ -195,9 +195,13 @@ index 09f5d6e..f1dd0fe 100644
  
  ## Framework migration checks (only when applicable)
  
-@@ -53,7 +55,8 @@ implementation selectors.
+@@ -52,8 +54,12 @@ implementation selectors.
+    GREEN; characterization/refactor checks may start green with honest chronology.
  2. Run focused component/browser checks, then affected integration and configured
     required gates. Preserve console/network errors and first failure traces.
++   Before reusing a cached `~/.cache/ms-playwright` build, check the one the installed
++   Playwright expects (`npx playwright install --dry-run chromium`); with
++   `channel: 'chromium'`, `install --no-shell chromium` skips the headless shell.
  3. Capture visual evidence for affected rendered states at relevant viewport
 -   boundaries, with pinned browser/fonts/data; do not capture every possible state
 +   boundaries, with pinned browser/fonts/data and `animations: 'disabled'` (a shot
