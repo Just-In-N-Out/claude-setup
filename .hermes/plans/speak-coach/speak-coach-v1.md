@@ -612,3 +612,7 @@ Test clips (16 kHz mono WAV, in `planner-probes/clips/`, to be copied to `tests/
 - Installing `@huggingface/transformers` and `kokoro-js` pulled two copies of `onnxruntime-node` with GPU libraries: 1.2 GB and over 8 minutes. Low.
 - The `ant` CLI is not installed and `~/.config/anthropic` does not exist, so "sign in with `ant auth login`" is not available today. Info.
 - The Claude API skill's files do not cover calling Claude from a browser page (the brief expected "browser-access rules" there). Info.
+
+## Justin's answers (2026-12-13)
+- "Just go, go, go with everything": go on the plan and every ⭐ answer: Q3 A (one composited video), Q4 A (one-click dismiss, AC11 kept), Q5 A (base builder, then parallel slices, then a joiner).
+- Q1/Q2 replaced: "I don't want a [Claude] API key. I want it to be free mostly." No paid API and no API key at all. The AI practice partner must be free to run (revise pending).

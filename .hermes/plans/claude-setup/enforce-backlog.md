@@ -463,3 +463,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-13 | 1k5ntztyukc auditor | memory live-server-testing | script check in the client-capture .ps1: refuse to write the PNG when UI Automation found no element showing the host | offered
 - 2026-12-13 | sprint12-combined combine-1 | leorna | script: evidence-folder lint before hand-over that greps the evidence folder for an email pattern and refuses any hit outside code | offered
 - 2026-12-13 | 1k5ntztyukj combined verifier | leorna live | script: live-run wrappers fail unless the masked log's first line matches ^HEAD=[0-9a-f]{40}$ (mask2.sh eats SHAs) | offered
+- 2026-12-13 | 1k5ntztyx6q combined verifier | leorna gates | script: the Leorna gate script template stops before make check unless command -v tofu is an absolute path whose tofu version says v1.12.6 | offered

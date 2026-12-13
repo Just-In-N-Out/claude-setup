@@ -8,7 +8,7 @@ Plan only: nothing built in the repo, no ClickUp write, no server contacted. The
 ## Questions for Justin (the plan is written as if every ⭐ were chosen; "go" approves them)
 
 **Q1. How does the admin confirm after the warning?**
-- A ⭐ Same page: button becomes "Save name anyway", plus a "Keep" link
+- A ⭐ Same page: button "Save name anyway" + a "Keep" link
 - B Same page, the button still says "Save name"
 - C A separate "Are you sure?" page
 
@@ -20,7 +20,7 @@ Plan only: nothing built in the repo, no ClickUp write, no server contacted. The
 - A ⭐ No: only the new name; Change history has who and when
 - B Yes: "<admin> renamed it at <time>" (one more read)
 
-**Q4. The live check renames the Sprint 12 workspace and back** (3 Change history rows that can never be removed, as the rename-history story's live check already left 2).
+**Q4. The live check renames the Sprint 12 workspace and back** (each run leaves 3 Change history rows that can never be removed; the rename-history story's live check left such rows too).
 - A ⭐ Yes: rename, check, rename back
 - B No live rename: local copy only, live check NOT VERIFIED
 
@@ -74,10 +74,13 @@ Wording follows the console's existing sentences ("That team was deleted meanwhi
 - `workspace_rename_conflict_postgres_test.go`: the six AC tests and the supporting test, final text. It names no new symbol and no form field, so it compiles on the old code.
 - `red-base-8d014ca.log`: that file alone on `8d014ca`: AC1 to AC6 FAIL for the reasons above, the supporting test passes.
 - `prototype.patch`: the source and test changes below as one diff against `8d014ca` (`git apply` it in a scratch copy to see them; the builder still works test first).
-- `green-head.log`, `green-store.log`, `green-web-all.log`: with the patch, the seven tests pass, the store's rename tests pass, and the whole `internal/web` package passes.
-- `mutants.log`: each deliberate break in "Task 4" and the test that failed on it.
+- `green-head.log` (the seven tests, three runs in a row, all pass), `green-store.log` (the store's rename tests, old and new, pass), `green-web-all.log` (the whole `internal/web` package passes, 370 s on a busy desktop; run just before the AC6 test's wait query moved to a second pool, after which the seven were run again), `vet-head.log` (`go vet ./...` clean: nothing else calls or implements the changed signature).
+- `mutants.log` and `mutants/`: each deliberate break in "Task 4" and the tests that failed on it (8 of 8 killed).
+- The patch was applied to a fresh export of `8d014ca` and gave the same eight files byte for byte.
 
 ## Tasks (in order; test first; see each RED fail for the reason given)
+
+Size: about 45 to 75 minutes of building (the code exists as a tried patch), plus `make check` and the pictures.
 
 Builder reads first: `leorna/references/repeat-mistakes.md`, `feature-dispatch/references/repeat-mistakes.md`, `leorna-control-plane-workflow.md` (Postgres test container, Playwright notes) and `leorna/references/gates.md`.
 
@@ -182,7 +185,7 @@ Builder: `leorna`, `engineering-best-practices`, `test-driven-development`, `mut
 
 Done when: CI green on the combined PR; the PR merged; `delivery/stories.json` lists `1k5ntztyuny` with that PR; `python3 scripts/check-story-shippable.py 1k5ntztyuny` passes after main's CI (see `delivery/README.md`); the closing comment posted when Justin says "post" (only after the merge). The builder never pushes; nothing is posted unasked.
 
-Draft (finisher fills the brackets; `clickup-evidence.md` format; images only, no log files):
+Draft (finisher fills the brackets and writes each test's full name from the AC list above; `clickup-evidence.md` format; images only, no log files):
 
 ```
 ✅ Merged and done — Admins are told when someone else changed the workspace name meanwhile (1k5ntztyuny)
@@ -193,12 +196,12 @@ WHAT WAS DONE
 WHAT WAS VERIFIED
 | Acceptance criterion | Test / evidence | Result |
 | --- | --- | --- |
-| Saving a name that changed since the page loaded shows the current name and asks to confirm | TestRenameConflictAC1… + ac1-warning.png | ✅ |
-| "Save name anyway" saves; Change history shows both renames | TestRenameConflictAC2… + ac2-history-both.png | ✅ |
-| The warning comes again when the name changes once more | TestRenameConflictAC3… + ac3-warning-again.png | ✅ |
-| A refused name in between does not switch the warning off | TestRenameConflictAC4… + ac4-warning-after-refused.png | ✅ |
-| A page opened before the update asks to confirm | TestRenameConflictAC5… + ac5-out-of-date.png | ✅ |
-| Two saves at the same moment: one saved, one warned | TestRenameConflictAC6… + ac6-same-moment.png | ✅ |
+| Saving a name that changed since the page loaded shows the current name and asks to confirm | the AC1 test + ac1-warning.png | ✅ |
+| "Save name anyway" saves; Change history shows both renames | the AC2 test + ac2-history-both.png | ✅ |
+| The warning comes again when the name changes once more | the AC3 test + ac3-warning-again.png | ✅ |
+| A refused name in between does not switch the warning off | the AC4 test + ac4-warning-after-refused.png | ✅ |
+| A page opened before the update asks to confirm | the AC5 test + ac5-out-of-date.png | ✅ |
+| Two saves at the same moment: one saved, one warned | the AC6 test + ac6-same-moment.png | ✅ |
 - Gates on <sha7>: make check ✅ (gates-<sha7>.png)
 - CI on merge: <checks> — <Actions run URL>
 - Live run (<date>, Justin's Sprint 12 server): two sessions renamed the workspace; the second got the warning, confirmed, and Change history showed both renames; the name was put back — l1-warning.png, l2-history.png.
