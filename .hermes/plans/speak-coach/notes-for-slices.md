@@ -50,3 +50,16 @@
 - Drill data in drillAttempts and wordStats; drill sessions never saved to sessions. "Words I block on" also reads non-dismissed block events from script sessions.
 - practice-aids.spec waitForSaved accepts #/review/<id> (once C adds it) or "Session saved.".
 - Low: an early npm test run on 1b9e103 had 1 file fail to load under load; reruns green.
+
+## From slice B (head 2e3fa8f) — for the join (I)
+- P2 (A layout, exposed by B's strip): in a script session with a shared screen the tile column overlaps (stage 471 px, tiles 137 px in 108.6 px rows). Proposed fix in src/features/room/room.css: `.call-stage[data-sharing="true"] .call-tiles { grid-auto-rows: max-content; }` (column then scrolls). A real person hits it whenever they read a script and share their screen.
+- P2 (A test vs F2): room.spec "recording: ending the session while recording…" expects only <id>:video and <id>:video-start, but F2 saves <id>:audio for every session (src/speech/live.ts:20, free-pipeline.ts:121). Decide: A's test filters to video keys (F2's audio save is planned behaviour).
+- room.spec startSession must choose its kind (`kind-free`); with that the sharing test passes in a scratch run.
+- F1 shared change proposed (src/app/practice.tsx, Choose): a kind button resets the setup even when already chosen; proposed `onClick={() => { if (k.kind !== kind) { setKind(k.kind); setOpts(null); } }}` (B works around it).
+- Low: F1 host can't let a setup turn Start off: with script text cleared the session still starts as kind 'script' with no text (onReady has no "not ready" value).
+- Low: the waiting state can show at the start of the very first script session while Vosk loads (reduced by prewarming).
+- Settings `headphones.confirmed` is shared (B and D use it; E uses `partner.headphones`: unify on `headphones.confirmed`).
+- session.aids.readAlongVolume (0–1, 0 if off) written by afterSession SaveReadAlongVolume, which spreads session.aids (D's delayMs survives).
+- The 'script' kind keeps label "Read a script" and textarea "Script text" and replaces F2's stand-in.
+- Toolbar orders: Record 10, Share 20 (A), Script 30, Read-along 40 (B), Delay 50 (D), PartnerDone 60 (E).
+- Read-along starts the next phrase only after the position passes the current phrase's end (AC6's wording, followed; the plan's Approach said "within two words of the end").

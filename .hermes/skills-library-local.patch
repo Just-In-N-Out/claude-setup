@@ -181,7 +181,7 @@ index 8d8968a..f0855d3 100644
    appear. Inspect incomplete axe results rather than treating them as passes.
    Add keyboard task completion, focus order/visibility/return, dialog escape,
 diff --git a/skills/frontend-testing-workflow/SKILL.md b/skills/frontend-testing-workflow/SKILL.md
-index 09f5d6e..73d066f 100644
+index 09f5d6e..b4bd681 100644
 --- a/skills/frontend-testing-workflow/SKILL.md
 +++ b/skills/frontend-testing-workflow/SKILL.md
 @@ -38,7 +38,9 @@ contract cannot be declared proven solely by mocked component tests.
@@ -195,7 +195,7 @@ index 09f5d6e..73d066f 100644
  
  ## Framework migration checks (only when applicable)
  
-@@ -52,8 +54,23 @@ implementation selectors.
+@@ -52,8 +54,27 @@ implementation selectors.
     GREEN; characterization/refactor checks may start green with honest chronology.
  2. Run focused component/browser checks, then affected integration and configured
     required gates. Preserve console/network errors and first failure traces.
@@ -213,6 +213,10 @@ index 09f5d6e..73d066f 100644
 +   worker's fetches, so a worker's model load can be failed or counted from the test.
 +   `page.clock.fastForward(ms)` fires each due timer once, not every interval tick:
 +   a countdown must derive its state from elapsed time, not by counting ticks.
++   A test running far past its timeout with its worker at 100% CPU is a synchronous
++   loop in the test's own code (e.g. `x ||= a[j++]` skips `j++`): the timeout can't
++   stop it, so `kill -9` the worker. A shared helper chooses the mode its test needs
++   rather than pressing Start on the default: a parallel slice can change the default.
  3. Capture visual evidence for affected rendered states at relevant viewport
 -   boundaries, with pinned browser/fonts/data; do not capture every possible state
 +   boundaries, with pinned browser/fonts/data and `animations: 'disabled'` (a shot
