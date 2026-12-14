@@ -181,7 +181,7 @@ index 8d8968a..f0855d3 100644
    appear. Inspect incomplete axe results rather than treating them as passes.
    Add keyboard task completion, focus order/visibility/return, dialog escape,
 diff --git a/skills/frontend-testing-workflow/SKILL.md b/skills/frontend-testing-workflow/SKILL.md
-index 09f5d6e..eaefb6f 100644
+index 09f5d6e..b277200 100644
 --- a/skills/frontend-testing-workflow/SKILL.md
 +++ b/skills/frontend-testing-workflow/SKILL.md
 @@ -38,7 +38,9 @@ contract cannot be declared proven solely by mocked component tests.
@@ -195,7 +195,7 @@ index 09f5d6e..eaefb6f 100644
  
  ## Framework migration checks (only when applicable)
  
-@@ -52,8 +54,31 @@ implementation selectors.
+@@ -52,8 +54,32 @@ implementation selectors.
     GREEN; characterization/refactor checks may start green with honest chronology.
  2. Run focused component/browser checks, then affected integration and configured
     required gates. Preserve console/network errors and first failure traces.
@@ -204,8 +204,9 @@ index 09f5d6e..eaefb6f 100644
 +   `channel: 'chromium'`, `install --no-shell chromium` skips the headless shell.
 +   To tell camera from screen in a recorded frame, feed the camera a generated
 +   `.y4m` (`--use-file-for-fake-video-capture`); the fake screen share stays green,
-+   with a wedge turning every 0.6 s: assert a region's mean colour, or the max over
-+   several frames, never one frame's detail (speak-coach AC2 flake).
++   with a centre wedge that grows from 0° to 360° every 0.6 s: for a detail check read
++   the top-left band (corner square and clock, region 0,0,640,120), never an area near
++   the wedge (speak-coach AC2 flake: flat in 19 of 59 frames).
 +   Probe a third-party wasm/worker library under the app's real CSP headers, not a
 +   bare page: emscripten/embind code calls `new Function`, so without 'unsafe-eval'
 +   it throws EvalError and the model silently never loads (speak-coach F2: vosk-browser).
@@ -229,7 +230,7 @@ index 09f5d6e..eaefb6f 100644
     snapshots merely to get green. A newly created baseline is not comparison PASS.
  4. For changed motion, inspect a short recording or selected frames around the
 diff --git a/skills/frontend-ui-repair/SKILL.md b/skills/frontend-ui-repair/SKILL.md
-index fb57861..dba0dd2 100644
+index fb57861..954db04 100644
 --- a/skills/frontend-ui-repair/SKILL.md
 +++ b/skills/frontend-ui-repair/SKILL.md
 @@ -27,7 +27,7 @@ Return:
@@ -237,7 +238,7 @@ index fb57861..dba0dd2 100644
  3. Determine failure class:
  - rendering/layout
 -- interaction/event handling
-+- interaction/event handling (Preact: a controlled checkbox whose click calls `preventDefault` can stay visibly checked, as the browser restores the canceled click after the re-render; use `<button role=switch aria-checked>` for a toggle the app may refuse)
++- interaction/event handling (Preact: a controlled checkbox whose click calls `preventDefault` can stay visibly checked, as the browser restores the canceled click after the re-render; use `<button role=switch aria-checked>` for a toggle the app may refuse; in Chrome a key press makes the focused element match `:focus-visible` before keydown handlers run, so tell a mouse-clicked control from a Tab-reached one by noting which element a `pointerdown` focused)
  - state/data flow
  - async/network
  - accessibility/focus
