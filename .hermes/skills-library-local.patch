@@ -1044,3 +1044,15 @@ index 0f0bc69..1bb73c9 100644
  
  ---
  
+diff --git a/skills/webapp-testing/SKILL.md b/skills/webapp-testing/SKILL.md
+index 75d3985..d20fe2e 100644
+--- a/skills/webapp-testing/SKILL.md
++++ b/skills/webapp-testing/SKILL.md
+@@ -90,6 +90,7 @@ with sync_playwright() as p:
+ - Always close the browser when done
+ - Use descriptive selectors: `text=`, `role=`, CSS selectors, or IDs
+ - Add appropriate waits: `page.wait_for_selector()` or `page.wait_for_timeout()`
++- A "nothing a person sees shows X" check (raw ids, a banned word) reads text, tooltips, placeholders and visible field values, but leaves out the `value` of checkbox, radio, button and submit inputs: they are never shown and often hold ids (43 false ids on one list page, Leorna sprint12-batch2 click-through)
+ 
+ ## Reference Files
+ 
