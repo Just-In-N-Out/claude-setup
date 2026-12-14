@@ -46,7 +46,7 @@ The card says what was expected: "The installer finds the half-done install and 
 
 ## Playback
 
-Justin's hunt (2026-12-12) installed Leorna for real. The PC turned off while the control plane was deploying. He started the installer again, signed in, picked the same project and pressed Install. The run stopped at once with "Cannot select one verified installation; check the chosen project and retry". The window kept saying "Starting installation…", the sentence was only in `deployment.log`, and nothing anywhere said why. Two minutes later a third run found a finished install. The installer's window had also opened with Chrome's "Restore pages?" bubble.
+The hunt's real install (2026-12-07) is where this was seen. The PC turned off while the control plane was deploying. He started the installer again, signed in, picked the same project and pressed Install. The run stopped at once with "Cannot select one verified installation; check the chosen project and retry". The window kept saying "Starting installation…", the sentence was only in `deployment.log`, and nothing anywhere said why. Two minutes later a third run found a finished install. The installer's window had also opened with Chrome's "Restore pages?" bubble.
 
 What he asked for (the card): the installer finds the half-done install and finishes it, or says what it found and what to do.
 
@@ -61,7 +61,7 @@ The card was seen on `cde98ce`. Between `cde98ce` and `b348ebc` the installer co
 3. **An interrupted run saves nothing.** The details a rerun needs (the three database addresses and the encryption key) are saved only after the whole run returned (`internal/launcher/installer_flow.go:68-73`). A run cut off inside the control-plane deploy never gets there (`$P/probe-flow-base-b348ebc.log`: "saves when the control-plane deploy started: 0"). The rerun then makes a new encryption key (`main.go:540-549`: it keeps the old key only when a saved state exists) and `launch.bat resume` has nothing to load.
 4. **A half-done control plane is taken for a finished one.** The first deploy boots the control plane on a placeholder address and a second pass sets the real one (`internal/installer/scaleway/container.go:50-57`, `:91-104`). `Detect` reports whatever is configured as the install's address (`detect.go:64-69`) and calls it present (`detect.go:70-76`). A container left on the placeholder, ready or crashed, is therefore shown as "Leorna is installed" with the dead address `https://pending.leorna.invalid` (probe log, cases B and C), and the install is never finished.
 
-**What is not known, said plainly:** the exact error of the hunt's second run. It is nowhere: not in `deployment.log` (run 2's log has two lines), not in the installer's output, not in the screenshots. That is cause 1 itself. The cloud state should not have changed between run 2 and run 3 (run 1 was dead), so the likeliest reason is a read that Scaleway failed or refused once, right after the new sign-in; a container that was still being created is the second candidate. Both are covered: either gives a named sentence, a log line and "Check again". The live check (AC6) may show which one it is; if "Could not check…" appears there, the log now holds the reason.
+**What is not known, said plainly:** the exact error of the hunt's second run. It is nowhere: run 2's `deployment.log` ends with the sentence itself, one second after "Deploy key reused", and has no reason line (hunt `walks/live/deployment-run2.log`, 11 lines); the installer's own output has two lines; the screenshots show the same sentence. That is cause 1 itself. The cloud state should not have changed between run 2 and run 3 (run 1 was dead), so the likeliest reason is a read that Scaleway failed or refused once, right after the new sign-in; a container that was still being created is the second candidate. Both are covered: either gives a named sentence, a log line and "Check again". The live check (AC6) may show which one it is; if "Could not check…" appears there, the log now holds the reason.
 
 Ruled out: the saved install cache (`state.Load`) is not read on this path; the deploy key was reused correctly ("Deploy key reused" is the line before the failure); the teardown hook set just before (`main.go:461`) only stores a function.
 
@@ -96,8 +96,8 @@ Security notes for the builder and reviewers: provider error text can hold reque
 - `$P/red-base-b348ebc-all-tests.log`: the nine test files alone on `b348ebc`: both packages fail to build (`undefined: ProjectCheck`, `launcherChromeFlags`, `DetectFailure`, …). `$P/red-base-b348ebc-ac4.log`: AC4's file alone on `b348ebc` builds and fails with the reason above.
 - `$P/green-prototype-ac-tests.log`: the five AC tests pass by name on the prototype, Chrome set (EXIT=0). `$P/tally-prototype-touched-packages.log` against `$P/tally-base-b348ebc-touched-packages.log`: every touched package passes whole; `internal/launcher` goes from 81 tests to 93, `internal/installer/scaleway` from 83 to 86, nothing else moves, no existing test had to change.
 - `$P/prototype-static-checks.log`, `$P/prototype-lint.log`: `gofmt` clean, `go vet` for Linux and Windows, `GOOS=windows go build ./cmd/launcher`, `golangci-lint` 0 issues on the touched packages.
-- `$P/deliberate-breaks.py` and `$P/deliberate-breaks-prototype.log`: 28 deliberate breaks of the fix, each caught by the named test with a failure of its own (list in Task 7).
-- `$P/replay-tasks.sh` and `$P/replay-tasks.log`: Tasks 1 to 6 replayed on a fresh export of `b348ebc` in the order below: each task's tests fail before its source hunk and pass after it, and the tree after Task 6 equals the prototype.
+- `$P/deliberate-breaks.py` and `$P/deliberate-breaks-prototype.log`: 28 deliberate breaks of the fix, each caught by the named test with a failure of its own, none by a build error or a timeout of the test binary (list in Task 7). The run is from just before one supporting test file was split in three; no line of code or test body changed after it.
+- `$P/replay-tasks.sh` and `$P/replay-tasks.log`: Tasks 1 to 6 replayed on a fresh export of `b348ebc` in the order below, with `git apply --include` per file: each task's tests fail before its source files are applied and pass after, the touched packages pass whole after Tasks 1, 3 and 6 with no test skipped, the race detector is clean on Task 4, and the tree after Task 6 equals the prototype file for file.
 - `$P/prototype-shots/`: the four pictures the AC2 test took on the prototype (failed check, reloaded page, passed check, installed page).
 
 ## Tasks (in order; test first; one commit a task, each commit builds and passes)
@@ -235,7 +235,7 @@ NOT VERIFIED
 
 ## Overlap and merge order (for the combine step)
 
-Saved and read when this plan was finished (2026-12-14 20:35 UTC): `1k5ntztyunx`, `1k5ntztyumy`, `1k5ntztyumu`, `1k5ntztyumn`, `1k5ntztyumc`. Not saved yet: `1k5ntztyumg`; its row is from its card and the others' notes, and the combine agent rereads it against that plan. **With `b348ebc` (batch 3): nothing in common** (it changed `internal/web`, `README.md` and one doc).
+Saved and read when this plan was finished (2026-12-14 20:21 UTC): `1k5ntztyunx`, `1k5ntztyumy`, `1k5ntztyumu`, `1k5ntztyumn`, `1k5ntztyumc`. Not saved yet: `1k5ntztyumg`; its row is from its card and the others' notes, and the combine agent rereads it against that plan. **With `b348ebc` (batch 3): nothing in common** (it changed `internal/web`, `README.md` and one doc).
 
 | Sibling | Where it meets this story | What to do |
 | --- | --- | --- |
@@ -249,7 +249,7 @@ Saved and read when this plan was finished (2026-12-14 20:35 UTC): `1k5ntztyunx`
 
 New names in package `launcher` (a same-named helper in a sibling breaks the combined build with no text conflict: run `go vet ./internal/launcher/` after each merge): `ProjectCheck`, `ProjectCheckRun`, `ProjectCheckStep`, `NextStep`, `NextStop`, `NextShowInstalled`, `NextInstall`, `NewProjectCheck`, `failureMessage`, `beforeStep`, `chromeFlag`, `launcherChromeFlags`; in tests: `fakeProject`, `newFakeProject`, `fakeControlPlane`, `realProjectCheck`, `checkEvents`, `runUntilClosed`, `pickerRig`, `newPickerRig`, the `picker…` constants, `plainSealer`, `cutOffControlPlane`, `readyDatabases`. In package `scaleway`: `DetectError`, `DetectFailure`, the four `Detect…` kinds, `detectFailure`, `readError`, `errNoGeneratedEndpoint`, `pendingPublicURL`; in tests: `detectFake`.
 
-**Suggested order** (the one the saved plans agree on): `1k5ntztyumu`, `1k5ntztyumn`, `1k5ntztyumy`, `1k5ntztyunx`, **this story**, `1k5ntztyumg`, `1k5ntztyumc` last. This story goes after `1k5ntztyunx` so the one shared handler is merged with its change already in place. After the last merge the combine agent runs this story's five AC tests and seven supporting tests by exact name with the Chrome variables, and `1k5ntztyunx`'s two.
+**Suggested order** (the one the saved plans agree on): `1k5ntztyumu`, `1k5ntztyumn`, `1k5ntztyumy`, `1k5ntztyunx`, **this story**, `1k5ntztyumg`, `1k5ntztyumc` last. This story goes after `1k5ntztyunx` so the one shared handler is merged with its change already in place. After the last merge the combine agent runs this story's five AC tests and ten supporting tests (seven in `internal/launcher`, three in `internal/installer/scaleway`) by exact name with the Chrome variables, and `1k5ntztyunx`'s two.
 
 ## Skills
 
@@ -283,4 +283,4 @@ Planner: `leorna`, `engineering-best-practices`, `implementation-planning`, `sys
 
 ## Skill lessons
 
-See the planner's report: three small ones (Go workspace flag, Chrome library path for chromedp tests on this desktop, a tool-side safety refusal of compound commands with variable paths). None changes this plan.
+In the planner's report (`skill_lessons`). None changes this plan.

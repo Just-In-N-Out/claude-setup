@@ -129,9 +129,11 @@ Everything needed is in `~/.hermes/plans/figma-to-bricks/evidence/faq-animations
      layers flow shows as `flex`; `emit/elements.ts`: `transition` beside `expandItem`.
    Run the test file again: 5 passing. Run `npm run typecheck`. Commit.
 4. `npm run check`. Compare every failing test name with the base's by name (run the same on `main` first if unsure).
-   The planner's full unit run on the patched tree is in `unit-suite-prototype.txt`, and whether its failing names
-   also fail on the base is in `unit-suite-base-check.txt`: a name that fails only with the patch is yours to fix
-   (a pin that reads `accordionPairs`' result or a list part's exact shape takes the new optional fields).
+   The planner's full unit run on the patched scratch tree (`unit-suite-prototype.txt`: 4,323 tests, 8 failing) is
+   only half checked: three of the eight names fail on a clean export of the base too
+   (`unit-suite-base-check.txt`); the other five (three offline-tally tests, one "read through its look classes …
+   every fixture and corpus file" test, one Chrome end-of-run test) were NOT run on the base by the planner, so
+   treat them as unknown until your own base run names them. A name that fails only with the patch is yours to fix.
 5. `npm run corpus`: no width worse than the before. The planner's replays of five real files (hydraulics, GRO,
    debug-page-1, brainstorm, the Services page) are byte for byte the base's (`bytes-five-files.txt`).
 6. His file, as the receipt (repo untouched, output outside it):
