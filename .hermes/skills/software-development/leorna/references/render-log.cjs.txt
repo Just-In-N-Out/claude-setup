@@ -1,7 +1,7 @@
 // Render a text log to a PNG: the log's own lines in a <pre>, full height, nothing added.
 // usage: CHROME_BIN=<chrome> LD_LIBRARY_PATH=<libs> node render_log.cjs <log> <png>
 // (copy of 1k5ntztyuny/builder/render_log.cjs.txt, loading this builder's own playwright-core)
-const { chromium } = require(require('os').homedir() + '/.cache/b3-n1a-b/driver/node_modules/playwright-core');
+const { chromium } = require(process.env.PLAYWRIGHT_CORE || [require('os').homedir() + '/.cache/b3-n1a-b/driver/node_modules/playwright-core', require('os').homedir() + '/tennis-booking/node_modules/playwright-core'].find(p => require('fs').existsSync(p)));
 const fs = require('fs');
 const [logPath, png] = process.argv.slice(2);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
