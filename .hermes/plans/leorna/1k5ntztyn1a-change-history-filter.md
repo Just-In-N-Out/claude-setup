@@ -1,7 +1,8 @@
 # Change history in plain words, filtered by picking a person or an object
 
 Card: [Admins can read and filter change history by people and objects](https://app.clickup.com/t/1k5ntztyn1a) (user story by Yan, Improvement Ideas, assigned to Justin; hunt finding F-006 saw the same thing on Justin's own install; page `/admin/audit`).
-Repo: `leorna-control-plane` only. Planned 2026-12-13 on **`819993edb0fd99a955eea3676a1d5216d145d0ce`** (branch `feat/1k5ntztyuna-sprint12-batch2-admin-polish` = GitHub main `e47f61c` + the five batch 2 stories; its PR #190 is open, not merged). GitHub `main` and `origin/main` are `e47f61c`.
+Repo: `leorna-control-plane` only. Planned 2026-12-13 on **`819993edb0fd99a955eea3676a1d5216d145d0ce`** (the batch 2 branch `feat/1k5ntztyuna-sprint12-batch2-admin-polish` as the brief named it).
+**The base moved while this was planned:** PR #190 merged; GitHub `main` is now `ce71984` (read at hand-off, 22:20). `git diff --name-only 819993e ce71984` lists one file, `delivery/stories.json` (batch 2's PR record), which this builder does not touch, so every proof below holds on `ce71984` as it stands. The builder branches from `819993e` as briefed, or from `ce71984` if the main session moves all six there: for this story the two are the same code.
 One of six admin-console stories planned at the same time, built on six branches, then combined into one branch and one PR.
 Plan only: no branch, no worktree, no commit, no ClickUp write, no server contacted. The planner did build and test the change in a scratch copy of `819993e` (see "What the planner proved"); two pictures of that scratch page are in `evidence/1k5ntztyn1a/planner/preview-rows.png` and `preview-filter.png` (made-up people, not for ClickUp).
 
@@ -184,7 +185,7 @@ Not touched: `internal/web/handler.go`, `internal/web/admin_ui.go` (shared CSS),
 
 ## Pipeline and timing (Justin's rule, 2026-12-13)
 
-Full pipeline. The builder builds test-first now (tests are part of the build) and stops at `ready-for-review`. **No review, verifier, auditor or live check runs for this story until the previous batch's PR (#190, batch 2) has merged and the six stories are combined into one branch.** Then, on the combined head: the full gates once (combine step), this story's review → fix until `MOVE ON`, one redeploy to the Sprint 12 server, verifier, blind auditor, `ac-check.sh`, the live click-through, one PR.
+Full pipeline. The builder builds test-first now (tests are part of the build) and stops at `ready-for-review`. **No review, verifier, auditor or live check runs for this story until the previous batch's PR (#190, batch 2) has merged and the six stories are combined into one branch.** (#190 was merged when this plan was handed off; the six are not combined yet.) Then, on the combined head: the full gates once (combine step), this story's review → fix until `MOVE ON`, one redeploy to the Sprint 12 server, verifier, blind auditor, `ac-check.sh`, the live click-through, one PR.
 
 Forecast for the builder: 70-110 minutes (edits and tests about 30, the touched packages with Postgres about 20, mutants about 10, the two browser journeys about 10, local copy, pictures and the live script about 30).
 
@@ -260,12 +261,12 @@ With Q2 B instead: the two browser journey tests are not edited, so the `1k5ntzt
 ## What the planner proved (scratch copy of `819993e`, nothing in the repo touched)
 
 Files in `~/.hermes/plans/leorna/evidence/1k5ntztyn1a/planner/`:
-- `audit_readable_postgres_test.go`: the AC test file for Task 1.
-- `prototype.patch`: every source and test edit of Tasks 1-3 (13 files).
-- `red-base-819993e.log`: the AC test file alone on a clean export of `819993e` with a real Postgres: the five AC tests each FAIL (`EXIT=1`).
+- `audit_readable_postgres_test.go`: the AC test file for Task 1 (sha256 starts `583fe87611806cff`).
+- `prototype.patch`: every source and test edit of Tasks 1-3 (13 files; sha256 starts `dffa8b905aa5bcd8`; checked: applied to a clean export of `819993e` it gives the tested tree exactly).
+- `red-base-819993e.log`: the AC test file alone on a clean export of `819993e` with a real Postgres: the five AC tests each FAIL with their own assertion lines (no build failure, no skip; `EXIT=1`).
 - `green-prototype.log`: with the patch: the five AC tests, the four supporting tests, the adapted tests, `TestTeamsAPIWithPostgres` and the store tests PASS (`WEB_EXIT=0`, `STORE_EXIT=0`).
-- `mutants.py` and `mutants-prototype.log`: the 21 deliberate breaks and who caught each.
-- `web-db-prototype-summary.txt`: the whole `./internal/web` package with the planner's own throwaway Postgres.
+- `mutants.py` and `mutants-prototype.log`: the 21 deliberate breaks and which test caught each: 21 of 21 on the second run. The first run left one alive (M14: the What changed list offering things of every kind), so the AC3 test got one more check; both runs are in the log.
+- `web-db-prototype-summary.txt`: the whole `./internal/web` package with the planner's own throwaway Postgres: 440 tests pass, 0 fail, 17 skip (the ones that need ClickHouse, Chrome or a live address, the two browser journeys among them). STORE_FULL_LINE Without a database the three packages pass too.
 - `perf-100k.txt`: the index queries timed on a large made-up history.
 - `preview-rows.png`, `preview-filter.png`: the prototype page in Chrome at 1280 px (made-up people; not evidence for the card).
 - Checked in Chrome: with the folds closed the page's readable text holds no action code and no ID; the page is 1280 px wide at 1280.
@@ -291,8 +292,7 @@ Every AC accepted on one reviewed head of the combined branch, each with its tes
 3. **Change history still scrolls sideways on a phone**: 771 px wide at 420 px before, 638 px with this change (the Time cell never wraps). Already logged from batch 2's walks (`evidence/1k5ntztyuny/follow-ups.md` CT-2, `evidence/sprint12-batch2/follow-ups.md`). Low.
 4. **The two recorded browser journeys are outside CI** (`integrations_browser_test.go`, `control_plane_update_browser_test.go` skip without their variables), so a change to a page they read breaks them unnoticed. Test gap, low.
 5. **`/v1/audit` gives scripts IDs only**; a script that wants names has to look them up itself. Idea, low.
-6. **The main checkout's local `main` is `40cc7be`, behind GitHub main `e47f61c`.** Not this story's business (it builds from `819993e`); the combine step fast-forwards it when #190 merges.
-7. **Every admin page's back link says "Admin workspace"** while the home's bar now says "Admin console" (known from batch 2's plan). Naming, low.
+6. **Every admin page's back link says "Admin workspace"** while the home's bar now says "Admin console" (known from batch 2's plan). Naming, low.
 
 ## Skill lessons
 
