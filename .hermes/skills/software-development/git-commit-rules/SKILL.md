@@ -63,7 +63,7 @@ Every agent (main chat, `feature-dispatch` builders, `/bg`) follows the policy o
 
 ## Leorna repos (`~/Leorna/leorna-client`, `~/Leorna/leorna-control-plane`)
 
-The team flow replaces the worktree merge below: branch `feat/<clickup-id>-<desc>` from updated main, commits `feat(<id>): ...`, never merge into `main`; on "make a PR" push and open the PR, on "push" push only; never merge PRs (Justin does). When Justin OKs bringing a conflicting PR up to date, merge `origin/main` in (as PRs #85 and #89 did): no rebase, no force-push, and conclude with `git commit -m "Merge branch 'main' into <branch>"`, not `--no-edit`, which without an editor keeps git's `# Conflicts:` comment lines in the message. Load the `leorna` skill for the full rules.
+The team flow replaces the worktree merge below: branch `feat/<clickup-id>-<desc>` from updated main, commits `feat(<id>): ...`, never merge into `main`; on "make a PR" push and open the PR, on "push" push only; never merge PRs (Justin does). When Justin OKs bringing a conflicting PR up to date, merge `origin/main` in (as PRs #85 and #89 did): no rebase, no force-push, and conclude with `git commit -m "Merge branch 'main' into <branch>"` (see Pitfalls on `--no-edit`). Load the `leorna` skill for the full rules.
 
 ## Procedure: finishing a worktree feature
 
@@ -82,6 +82,7 @@ Hermes has no Claude Code worktree isolation, so run main-folder commands direct
 
 ## Pitfalls
 
+- In any repo, conclude a conflicted merge with `git commit -m "…"`, never `--no-edit`: without an editor that keeps git's `# Conflicts:` comment lines in the message (Leorna PRs #85/#89; speak-coach merge 42ed549).
 - Hermes doesn't add `Co-Authored-By` itself, but other tools (Claude Code, Codex) may. Check messages written by delegated agents too.
 - `git commit --amend` keeps the original author. If that author is wrong, tell Justin instead of rewriting history yourself.
 - Rewriting pushed history (`filter-branch`, `--force-with-lease`) needs Justin's explicit OK.

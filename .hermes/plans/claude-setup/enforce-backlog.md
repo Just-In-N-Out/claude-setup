@@ -477,3 +477,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-13 | speak-coach-v1 review 1e | frontend-testing-workflow | lint: typescript-eslint no-floating-promises (or eslint-plugin-playwright missing-playwright-await) over tests/e2e, run by npm run check (speak-coach has no eslint yet) | offered
 - 2026-12-14 | 1k5ntztyuna auditor | leorna evidence-capture | script: shared capture-client-window.ps1 finds address boxes via UI Automation and writes nothing until they are filled; briefs point to it | offered
 - 2026-12-14 | sprint12-batch2 PR finisher | feature-dispatch batch-combine | script: refuse to dispatch a Leorna PR finisher brief that says push/open the PR without a bring-main-in line | offered
+- 2026-12-13 | speak-coach-v1 merge 1 | git-commit-rules | git commit-msg hook (~/.claude/githooks): refuse a message containing a line starting with '# Conflicts:' | offered
