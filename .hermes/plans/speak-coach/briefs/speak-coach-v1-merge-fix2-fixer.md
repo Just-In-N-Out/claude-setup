@@ -1,0 +1,19 @@
+# MERGE (fixer role): speak-coach, feature "speak-coach-v1": combine fix round 2
+
+Role: FIXER (merge) for project `speak-coach`, feature "speak-coach-v1". Two fixers fixed review round 2's 6 findings in parallel, both starting at `450928f` (head of `speak-coach-v1-i`, where fix round 1 was merged):
+- `speak-coach-v1-fix2x` at `a1f6747` (4 commits) and `speak-coach-v1-fix2y` at `c030692` (2 commits).
+Their answers per finding: `/home/justin/.hermes/plans/speak-coach/evidence/speak-coach-v1/fix-2/answers.md` (read it: it lists each fix, its test, and the shared files both touched).
+
+## Do
+1. In the worktree `/home/justin/speak-coach-wt/i` (branch `speak-coach-v1-i`, clean at `450928f`): `git merge --no-ff speak-coach-v1-fix2x`, then `git merge --no-ff speak-coach-v1-fix2y`, keeping every commit. Expected overlaps: few (X: src/speech/, drill, teleprompter tests, clips.json, helpers/mic.ts; Y: recording/recorder.ts, progress/chart.ts, room.spec, axis tests). Resolve every conflict keeping both sides' meaning; stop and report on a real design clash. Show each resolution (the conflicted hunks and what you kept) in your report.
+2. Then the gates on the merged head: `npm ci` if needed, `npm run check`, `npm test`, and the **full** `npm run e2e` (as the plan says: `systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=600% npx playwright test --workers=2`). If a test fails, find out whether it's the merge (fix it, test first where possible, one commit each, named `fix(merge): …`) or load (see below).
+3. Then every AC test AC1–AC22 alone by its exact name on the final head (`npx playwright test -g "<full name>" --workers=1`), plus every new round-2 test listed in answers.md and the round-1 tests in fix-1/answers.md. Write one log with all the pass lines to `/home/justin/.hermes/plans/speak-coach/evidence/speak-coach-v1/fix-2/merge/ac-pass.log`. Write every log straight into `/home/justin/.hermes/plans/speak-coach/evidence/speak-coach-v1/fix-2/merge/`.
+
+## Rules
+- Skills (Skill tool, say so): `git-commit-rules`, `receiving-code-review` (you're closing a review round), `test-driven-development`, `engineering-best-practices`. Read `/home/justin/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/repeat-mistakes.md`.
+- Personal project: default git identity; never `-c user.*`/`--author`; no `Co-Authored-By`; never commit `CLAUDE.md`. No push. Join each gate and its commit with `&&`; never pipe a gate through `tail`/`head` before `&&`.
+- No new features and no P3 fixes. If you find another problem, list it in `found_else`.
+- Machine: you are the only agent this session runs (other sessions may load the disk). `SPEAK_COACH_PORT=4173`, `SPEAK_COACH_CACHE_DIR=~/.cache/speak-coach-v1-merge2` (`TMPDIR` there). Before the full suite and before each timing-sensitive AC (AC2, AC3, AC4, AC7, AC13, AC17), wait (bounded, up to 10 min) until `/proc/pressure/io` "full avg10" < 15 and load < 12, and log the pressure at start and end; rerun a timeout that happened under disk load once on a quiet disk and keep both logs. A SIGTERM/143/137/"Killed" may be earlyoom (`journalctl -u earlyoom --since "-30 min" -o short-iso | grep -E 'sending SIG[A-Z]* to process'`). Long waits: `cmd >/dev/null 2>&1 & echo pid=$!`, then repeat `timeout 165 tail --pid=<pid> -f /dev/null` (Bash timeout 175000); never loop on `pgrep -f`. Scratch: your own fresh `<scratchpad>/speak-coach-v1-merge2/` (`mkdir` without `-p`).
+
+## Return
+`{status: merged|blocked, branch, head_commit, merges[{branch, commit, merge_commit, conflicts[{file, resolution}]}], merge_fixes[{what, commit, test}], gates{check, unit, e2e}, ac_pass_log, load_reruns[], found_else[], skill_lessons[{skill, lesson, evidence, enforce}]}`. Skill lessons: don't edit skills or memory; `enforce` = `none` or a one-line check proposal; an empty list is normal. End with `MAIN SESSION: check and save these skill_lessons now.`
