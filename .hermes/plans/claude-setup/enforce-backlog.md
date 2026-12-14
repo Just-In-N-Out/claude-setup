@@ -487,3 +487,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-14 | card-arrows | implementation-planning | hook: read-only roles (planner/reviewer/verifier/auditor) — compare main folder git status --short at start vs SubagentStop; send back if files added | offered
 - 2026-12-14 | sprint12-batch4 umj planner | leorna live recipe | script: start-installer*.ps1 copies refuse to start without LEORNA_RESUME when the LEORNA_INSTALL_STATE file already exists | offered
 - 2026-12-14 | 1k5ntztyumj | mutation-testing-discipline | script: break harnesses grade a '--- FAIL' whose output holds 'could not dial', 'chrome failed to start' or 'websocket url timeout' as INCONCLUSIVE, never killed | offered
+- 2026-12-14 | 1k5ntztyumn | leorna | Claude Code PreToolUse hook on Write/Edit under ~/Leorna/: flag a new *_test.go or plan code block with chromedp.UserDataDir(t.TempDir()) or a NewExecAllocator without WSURLReadTimeout | offered
