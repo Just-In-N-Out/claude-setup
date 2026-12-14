@@ -480,3 +480,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-13 | speak-coach-v1 merge 1 | git-commit-rules | git commit-msg hook (~/.claude/githooks): refuse a message containing a line starting with '# Conflicts:' | offered
 - 2026-12-14 | 1k5ntztyukt builder | memory wsl-restart | script: resume-check run by every resumed agent: tracked-file blob hashes vs HEAD, plus zero-byte or all-NUL files written in the last hour in evidence and scratch | offered
 - 2026-12-14 | 1k5ntztyun5 builder | memory zsh-bash-tool-gotchas | Claude Code PostToolUse hook on Bash: when output contains 'ugrep: error', add context that the grep failed (not 'found nothing') and any '|| echo' fallback printed a false result | offered
+- 2026-12-14 | sprint12-batch3 combine | feature-dispatch batch-combine | script: builder-return check that builder/checks-<sha7>.txt holds a golangci-lint line with EXIT=0 before the combine | offered
