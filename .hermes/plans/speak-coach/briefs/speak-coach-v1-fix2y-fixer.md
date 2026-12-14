@@ -1,0 +1,24 @@
+# FIXER round 2 (y): speak-coach, feature "speak-coach-v1"
+
+Role: FIXER after review round 2, for project `speak-coach`, feature "speak-coach-v1". Round 2 (a full review of the whole story after fix round 1) found 6 P2 findings; two fixers work in parallel, each on its own share. **Your share: R2-201, R2-401** (recording recovery when the page dies while End is still saving (src/features/recording/recorder.ts; a browser test that crashes inside that window, as the reviewer's probe did), and the Blocks chart's mislabelled middle gridline when the top is 5 (src/features/progress/chart.ts, axis tests: check every top a whole-number chart can reach, not just 5)). Don't fix P3s or anything outside your share; list anything else you find in `found_else`.
+
+## Where
+- Worktree `/home/justin/speak-coach-wt/fix2y`, branch `speak-coach-v1-fix2y`, starting at the reviewed head `450928f` (the joined app with fix round 1 merged). Run `npm ci` first. Work only there. No push, no merge, no rebase.
+- The other fixer: fixer X works at the same time on R2-101, R2-301, R2-501, R2-502 (src/speech/: resample.ts, capture.ts, follower.ts, analyse.ts, vocabulary.ts; src/features/teleprompter/, read-along/, drill/). Keep out of its files; if a fix of yours must touch one, keep it small and say so in `deviations` (an agent merges both branches afterwards).
+- Personal project: default git identity, never `-c user.*`/`--author`; no `Co-Authored-By`; never commit `CLAUDE.md`. One commit per finding, named with its id (`fix(drill): … (R2-501)`). Join each gate and its commit with `&&`; never pipe a gate through `tail`/`head` before `&&`.
+
+## Read first
+- The findings: `/home/justin/.hermes/plans/speak-coach/evidence/speak-coach-v1/review-2/review.json` (your ids; each has file_line, claim, scenario, and a suggested smallest fix). Reviewers' probe files are named in the claims (`~/.cache/speak-coach-v1-review2-<area>/`, scratchpad paths); reuse them. Round 1's findings and the round-1 fixers' answers (`review-1/review.json`, `fix-1/answers.md`) explain the fixes these findings build on.
+- Approved plan (read-only): `/home/justin/.hermes/plans/speak-coach/evidence/speak-coach-v1/plan-approved.md` (ACs, the drill/block/review rules, `## Justin's answers`). Project notes `/home/justin/speak-coach/CLAUDE.md`; cross-slice notes `/home/justin/.hermes/plans/speak-coach/notes-for-slices.md`.
+- `/home/justin/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/repeat-mistakes.md`.
+
+## How
+- Skills (Skill tool, say so): `receiving-code-review` (verify each finding before fixing; push back with evidence on any that doesn't hold), `test-driven-development` (a failing test first for each fix, seen RED for the right reason), `engineering-best-practices`, `mutation-testing-discipline` (prove each new test can fail; copy the file and copy it back, never `git checkout <file>`), plus `frontend-accessibility-audit` for UI fixes.
+- Each AC test must keep passing; a fix that changes an AC's behaviour must not weaken that AC's test. The user is Justin, who stammers: fixes to block/filler/drill judgement must follow the plan's rules (a stammered word is not "smooth"; the block's word is the script word he was trying to say).
+- Run the area unit tests and the affected browser specs as you go, and at the end `npm run check`, `npm test` and the browser specs of every area you touched (not the whole suite: the merge agent runs it).
+
+## Machine limits (two fixers share the desktop; it hung once today under load, and other sessions load the disk)
+`SPEAK_COACH_PORT=4191`, `SPEAK_COACH_CACHE_DIR=~/.cache/speak-coach-v1-fix2y` (and `TMPDIR` there). Every test command under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 -p CPUQuota=300% <cmd>`, Playwright `--workers=1`. Before a timing-sensitive browser spec, wait (bounded, up to 10 min) until `/proc/pressure/io` "full avg10" < 15 and load < 12, and log the pressure at start and end; a timeout under disk load is not the app's fault. A SIGTERM/143/137/"Killed" may be earlyoom (`journalctl -u earlyoom --since "-30 min" -o short-iso | grep -E 'sending SIG[A-Z]* to process'`). Long waits: `cmd >/dev/null 2>&1 & echo pid=$!`, then repeat `timeout 165 tail --pid=<pid> -f /dev/null` (Bash timeout 175000); never loop on `pgrep -f`. Scratch: your own fresh `<scratchpad>/speak-coach-v1-fix2y/` (`mkdir` without `-p`), small files only; write logs straight into `/home/justin/.hermes/plans/speak-coach/evidence/speak-coach-v1/fix-2/y/`.
+
+## Return
+`{status: fixed, branch, head_commit, answers[{id, outcome: fixed|rejected, commit, test, evidence}], gates{check, unit, browser_specs_run}, deviations[], found_else[], skill_lessons[{skill, lesson, evidence, enforce}]}`. Skill lessons: don't edit skills or memory; `enforce` = `none` or a one-line check proposal; an empty list is normal. End with `MAIN SESSION: check and save these skill_lessons now.`
