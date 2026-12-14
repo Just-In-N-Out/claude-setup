@@ -81,3 +81,7 @@
 ## From fixer Y, round 2 (head c030692)
 - Follow-ups (P3): R1-201 test's `duration ≤ 16` bound is load-sensitive (bound it by the chunks present at reload); skipNervousQuestion's 5 s toBeHidden can fail under IO load; Progress `whole` format with a top below 1 labels the top "0" (unreachable by real data).
 - git fsck after the 2026-12-14 restart: "refs/heads/speak-coach-v1-b: invalid reflog entry 3f7790a" (reflog only, from the 2026-12-13 repair), no object damage.
+
+## From fixer X, round 2 (head a1f6747)
+- One shared rule for words the model can't hear: ScriptMatcher passes such a word on the [unk] Vosk gives for it; PipelineDeps.vocabulary feeds followers, liveBlocks, analyse (AnalyseOptions.hearable) and the drill.
+- Follow-ups (P3): AC4 test reads stripSamples().at(-1) right after 13 words show (flake under load; use expect.poll); a part-word stammer on an unhearable last word can be named '[unk]' in the drill outcome text.

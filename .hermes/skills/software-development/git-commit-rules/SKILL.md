@@ -83,6 +83,7 @@ Hermes has no Claude Code worktree isolation, so run main-folder commands direct
 ## Pitfalls
 
 - In any repo, conclude a conflicted merge with `git commit -m "…"`, never `--no-edit`: without an editor that keeps git's `# Conflicts:` comment lines in the message (Leorna PRs #85/#89; speak-coach merge 42ed549).
+- To commit one finding while the tree holds another's edits (no `git add -p` for an agent), stage that finding's version of each mixed file with `git update-index --add --cacheinfo 100644,$(git hash-object -w <file>),<path>`, then run the gates on `git archive HEAD` unpacked elsewhere (speak-coach fix2x).
 - Hermes doesn't add `Co-Authored-By` itself, but other tools (Claude Code, Codex) may. Check messages written by delegated agents too.
 - `git commit --amend` keeps the original author. If that author is wrong, tell Justin instead of rewriting history yourself.
 - Rewriting pushed history (`filter-branch`, `--force-with-lease`) needs Justin's explicit OK.
