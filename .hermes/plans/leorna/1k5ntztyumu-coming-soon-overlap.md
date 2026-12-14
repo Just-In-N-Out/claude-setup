@@ -219,4 +219,5 @@ All in `~/.hermes/plans/leorna/evidence/1k5ntztyumu/planner/`:
 
 ## Skill lessons
 
-None.
+- `memory` (`leorna-control-plane-workflow.md`): on the WSL desktop, Windows Chrome draws a page with Windows fonts without opening a window and without writing on the Windows drive: run `"/mnt/c/Program Files (x86)/Google/Chrome/Application/chrome.exe" --headless=new --user-data-dir='\\wsl.localhost\Ubuntu\home\justin\.cache\<own scratch>\wu' --window-size=W,H --screenshot='\\wsl.localhost\Ubuntu\…\out.png' 'file://wsl.localhost/Ubuntu/…/page.html'` from `/mnt/c`. It prints two crashpad "LockFileEx" lines and still writes the picture. Evidence: `planner/pictures/base-windows-1280.png` equals the card's own Windows picture. Enforce: none.
+- `frontend-testing-workflow`: a layout test that only checks "the label is inside its tile" passes when the label is far too wide, because a grid column sized `1fr` grows with its content instead of letting it overflow; also check the tile is inside its card. And for "nothing covers the text", ask the browser what is on top (`document.elementFromPoint` at points along each line of the text) instead of comparing boxes alone. Evidence: `planner/breaks/first-run/SUMMARY.txt` (the wide-label break survived) against `planner/breaks/SUMMARY.txt` (caught after the tile-inside-card check was added). Enforce: none.
