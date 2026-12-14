@@ -7,8 +7,17 @@ line, one line per new feature, a new standing rule, a user decision or a gotcha
 
 ## Status (2026-11-18)
 
-- **Current build `2026-12-07.1`** (read `src/shared/build.ts`; another session may have bumped it). The latest
+- **Current build `2026-12-14.1`** (read `src/shared/build.ts`; another session may have bumped it). The latest
   features, each with its HANDOFF section:
+  - **2026-12-14.1 Country Barns quick fixes (Figma plugin; planner + builder only, no reviews, Justin's route):**
+    hero-overlay-fills + bg-photo-fills-band (`style/wide.ts`: every layer widened to the screen gets `max-width: none`;
+    a widened box's Crop photo keeps its shape; a mirrored frame's photo/gradient pastes mirrored; R2, the hero's side
+    shade reaching the screen's side, a follow-up), card-arrows (a section's ‹ › pair beside a row of 3+ alike cards
+    moves it: Code element "Card arrows", hover; the designer's unwired arrow hover a job needing his go), faq-animations
+    (a wrapped question row and a two-bar plus still make Bricks' Accordion, Transition from Figma's click timing),
+    debug-save (the panel names the file and Figma's Save window, never Downloads). ⭐ answers not yet confirmed. Paste
+    checks: convert "Finalized Home page", paste, Regenerate code signatures once; at 1920/1440/768/390 the hero tint
+    and the closing band's photo reach both screen sides, the arrows move the cards, the FAQ slides; Save debug file's line.
   - **2026-12-07.1 hero-photo-first (website importer):** the page's lead picture (rule L, `src/core/site/lead-photo.ts`:
     the first-screen library picture showing the most area in the scan's window, one a page, only with a media map)
     gets `fetchpriority=high`; when it is a box's background behind words (rule B) it pastes as the box's first child,
