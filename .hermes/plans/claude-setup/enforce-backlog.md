@@ -475,3 +475,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-13 | speak-coach-v1 D | test-driven-development | script: in ac-check.sh or a builder evidence check, require the first stack frame under 'Error:' in each base_fail_log to be in the AC's own spec file, not tests/e2e/helpers/ | offered
 - 2026-12-13 | 1k5ntztyuna verifier | leorna evidence-capture | script: lint fails an evidence live/*.mjs with no sign-out call (/admin/logout or 'Sign out securely') | offered
 - 2026-12-13 | speak-coach-v1 review 1e | frontend-testing-workflow | lint: typescript-eslint no-floating-promises (or eslint-plugin-playwright missing-playwright-await) over tests/e2e, run by npm run check (speak-coach has no eslint yet) | offered
+- 2026-12-14 | 1k5ntztyuna auditor | leorna evidence-capture | script: shared capture-client-window.ps1 finds address boxes via UI Automation and writes nothing until they are filled; briefs point to it | offered
