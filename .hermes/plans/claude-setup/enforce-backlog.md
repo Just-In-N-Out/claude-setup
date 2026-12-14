@@ -473,3 +473,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-13 | speak-coach-v1 E | feature-dispatch | script: a slice-merge step that runs the full e2e suite under the caps and refuses to cut slice branches on a red result | offered
 - 2026-12-13 | 1k5ntztyukv review 1 | memory leorna-control-plane-workflow | script: a role's local-server start script refuses LEORNA_AUTO_SETUP=true with a bootstrap credential unless command -v tofu is empty | offered
 - 2026-12-13 | speak-coach-v1 D | test-driven-development | script: in ac-check.sh or a builder evidence check, require the first stack frame under 'Error:' in each base_fail_log to be in the AC's own spec file, not tests/e2e/helpers/ | offered
+- 2026-12-13 | 1k5ntztyuna verifier | leorna evidence-capture | script: lint fails an evidence live/*.mjs with no sign-out call (/admin/logout or 'Sign out securely') | offered
