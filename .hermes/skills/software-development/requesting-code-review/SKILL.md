@@ -189,7 +189,9 @@ tracker, automatic publication or a competing agent lifecycle.
   swaps a source file for a mutated scratch copy, or adds a scratch
   `zz_<role>_probe_test.go` (a Replace entry for a path not on disk) that drives
   edge cases through the package's own fixtures; `git status --porcelain` stays
-  empty (901y review 1).
+  empty (901y review 1). A throwaway vitest probe that prints with `console.log` needs
+  `--reporter=verbose`: the default reporter hid a passing test's output (speak-coach
+  review 2).
 - **Font-capture reviews:** separate requested names, registered face states and
   actual painted fonts. Use Chrome CDP `CSS.getPlatformFontsForNode` on direct-text
   nodes with visible range rectangles. A `local("Arial")`-backed face can supply
