@@ -14,3 +14,5 @@ On the Windows desktop, Docker Desktop can crash in the middle of a gate run whi
 - Earlier variant (2026-11-07, 86bccndx6 fixer 2/reviewer 3): Docker WSL integration vanished after an internet reconnect.
 
 Related: [[disk-full-recovery]].
+
+Docker Desktop here refuses `-p 127.0.0.1:<port>` for host ports 50000-54275 ("ports are not available … /forwards/expose returned unexpected status: 500"): pick a port outside that range. At load ~35 the `postgres:18.6` image's first start can exit 1 with "pg_ctl: server does not shut down": add `-e PGCTLTIMEOUT=600` (1k5ntztyukt builder, 2026-12-14).
