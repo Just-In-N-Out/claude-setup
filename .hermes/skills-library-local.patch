@@ -349,7 +349,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..a31aa24 100644
+index f2d882d..e5706ea 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -488,7 +488,7 @@ index f2d882d..a31aa24 100644
 +   job: two harnesses (or a probe) sharing `<file>.orig` backups leave the copy mutated
 +   for the next run. A mutant dropping one keep-reason of a fold often survives because
 +   a later reason keeps the same box: print each box's reason on a saved capture before
-+   recording it as a survivor (fewer-kept-boxes fixer 10). A byte-for-byte build pin
++   recording it as a survivor (fewer-kept-boxes fixer 10). A dropped "clean up after success" step survives when the app's own recovery on the next open does the same cleanup: check storage at the action's completion signal, before any reload (speak-coach R2-201). A byte-for-byte build pin
 +   that must accept a later job's change compares with the base built with exactly
 +   those files laid over it; skipping the changed output blinds it to every other
 +   file reaching that bundle (media-reuse S2). Map each

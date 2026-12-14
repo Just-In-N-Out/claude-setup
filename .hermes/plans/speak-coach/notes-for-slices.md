@@ -77,3 +77,7 @@
 ## From fixer X, round 1 (head 2a41f3a)
 - vosk-model-small-en-us-0.15 has no words.txt: its 152,217-word table is the OpenFst symbol table right after the 65-byte header of graph/Gr.fst; src/speech/vocabulary.ts reads it (0.64 s). Grammar words outside the table are dropped silently at logLevel -2.
 - Follow-ups: the drill waits 2 s of quiet after the last word (a >2 s block inside the last word after a running guess reached the end is still cut off); the vocabulary read refetches the 41 MB archive per page (/models is no-cache: a small cached word file from `npm run models` would be cheaper); a card of only unknown words is judged "No words heard"; no undo for a dismissed mark; the room's can't-hear notice sits over the camera tile.
+
+## From fixer Y, round 2 (head c030692)
+- Follow-ups (P3): R1-201 test's `duration ≤ 16` bound is load-sensitive (bound it by the chunks present at reload); skipNervousQuestion's 5 s toBeHidden can fail under IO load; Progress `whole` format with a top below 1 labels the top "0" (unreachable by real data).
+- git fsck after the 2026-12-14 restart: "refs/heads/speak-coach-v1-b: invalid reflog entry 3f7790a" (reflog only, from the 2026-12-13 repair), no object damage.
