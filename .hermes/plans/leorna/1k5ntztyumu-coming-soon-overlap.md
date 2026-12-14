@@ -37,18 +37,20 @@ No criterion is tagged live: an agent can see this page without the cloud and wi
 File `internal/launcher/ui_installer.go`, the provider page template (`installerProvidersTemplate`, lines 137–278).
 
 - Line 185: `.pill{position:absolute;top:12px;right:12px;…}`. The label is taken out of the layout and pinned to the tile's top-right corner (the tile is the anchor: line 174, `.tile{position:relative;…}`). Nothing reserves room for it.
-- Lines 181–183: the icon is 44 px wide (`flex:0 0 auto`), the text block follows after a 14 px gap, and the name is one unwrapped line (`.tile .name{font-size:15px;font-weight:650;margin:0}`).
-- Line 173 and line 153: two columns inside a card at most 640 px wide, so each tile is 270 px wide at any window from about 704 px up.
+- Lines 180–183: the icon is 44 px wide (`flex:0 0 auto`), the text block follows after a 14 px gap, and the name is a single line at this width (`.tile .name{font-size:15px;font-weight:650;margin:0}`).
+- Lines 173 and 162: two columns inside a card at most 640 px wide, so each tile is 270 px wide at any window from about 704 px up.
 - Measured in headless Chrome on the page `b348ebc` renders (1280 × 860): the name "Amazon Web Services" runs from x = 724.0 to 889.1 and from y = 358.8 to 377.8; its label's box runs from x = 802.9 to 904.4 and y = 348.8 to 369.8. They share 86 px across and 11 px down. Same for Google Cloud (name ends 538.4, label starts 518.5) and Microsoft Azure (name ends 841.6, label starts 802.9). "Scaleway" is short (ends 510.1, label starts 539.3), which is why only the three long names are hit.
 - The label is drawn on top because positioned elements paint above normal text: `document.elementFromPoint` on the right half of each of the three names returns the label, not the name.
-- It does not depend on the window size: every size from 560 to 1920 wide shows the same overlap (`planner/logs/width-scan-base-then-option-a.txt`), and it is the same in Windows Chrome with Windows fonts (`planner/pictures/base-windows-1280.png`, which matches the card's picture `walks/happy/shots/003-installer-start-providers.png` in the hunt repo).
-- Still present on `b348ebc`: batch 3 changed nothing under `internal/launcher` or `cmd/launcher` (`git diff --stat 4bf878b b348ebc -- internal/launcher cmd/launcher` is empty). The hunt saw it on `cde98ce`; the lines are unchanged since.
+- It does not depend on the window size: every width from 560 to 1280 px shows the same overlap (`planner/logs/width-scan-base-then-option-a.txt`), and so does 1920 × 1080 (`planner/logs/red-base-b348ebc.log`), and it is the same in Windows Chrome with Windows fonts (`planner/pictures/base-windows-1280.png`, which matches the card's picture `walks/happy/shots/003-installer-start-providers.png` in the hunt repo).
+- Still present on `b348ebc`: batch 3 changed nothing under `internal/launcher` or `cmd/launcher` (`git diff --stat 4bf878b b348ebc -- internal/launcher cmd/launcher` is empty). The hunt saw it on `cde98ce`; the provider page template is byte-for-byte the same there and on `b348ebc`.
 
-Other ideas ruled out: a font or zoom problem (the overlap follows from the fixed corner position at any text size once a name is longer than about 105 px), a narrow-window problem (present at 1920 wide), a z-index mistake (there is none; the overlap is positional).
+Other ideas ruled out: a font or zoom problem (the overlap follows from the fixed corner position at any text size once a name is longer than about 80 px), a narrow-window problem (present at 1920 wide), a z-index mistake (there is none; the overlap is positional).
 
 ## The change
 
 One file of product code, one template block, 7 lines added and 11 removed. The label becomes ordinary text flow at the end of each tile's text block, so no font, zoom or name length can put it over the name again.
+
+Excerpt (the exact patch is the file named below):
 
 ```diff
 --- a/internal/launcher/ui_installer.go
@@ -140,12 +142,13 @@ Nothing else: no handler, no script on the page, no other template, no migration
 ## Overlap with the six sibling stories and with `b348ebc`
 
 - `b348ebc` (batch 3): no overlap. It changed `internal/web` only.
-- `1k5ntztyumy` (pick the Scaleway project at a glance): works on the project picker, `installerSelectTemplate` (from line 280) and its handlers. Same file, different template block; the two blocks are 40 lines apart, so git merges them without a conflict. This story does not touch the picker; that story should not touch `installerProvidersTemplate`.
+- `1k5ntztyumy` (pick the Scaleway project at a glance; its plan is saved and was read): works on the project picker, `installerSelectTemplate` (from line 280), its handlers, `selector.go`, one line in `cmd/launcher/main.go` and one line in each of two older tests of `ui_installer_test.go` (not the helper `newTestInstallerServer`). Same file `ui_installer.go`, different template block, 40 lines apart, so git merges them without a conflict. Its plan says the same: "Another template … Nothing shared."
 - `1k5ntztyunx`, `1k5ntztyumn`, `1k5ntztyumj`, `1k5ntztyumg` (the install run, its progress page and its "installed" page): they work in `installerSelectTemplate`'s script, `installerProgressTemplate` (line 415), `installerDashboardTemplate` (line 640), `server.go`, `cmd/launcher/main.go`. Same file `ui_installer.go` at most, never this block. Two things to know: (1) the class name `.pill` is also used on the progress and installed pages, each with its own rule in its own style block (lines 466–469 and 679): a sibling editing those does not affect this page and this story does not edit those; (2) this story's second test presses the Scaleway tile and counts one `POST /install/start` answered without an error, on a fresh test server. If `1k5ntztyunx` changes what a first start answers on a fresh server, or a sibling changes the helper `newTestInstallerServer` in `ui_installer_test.go` so a fresh server already has a run, that test goes red at the combine: the fix belongs in the test's setup, not in the page.
-- `1k5ntztyumc` (README): no overlap; this story changes no README.
+- `1k5ntztyumc` (README; its plan is saved and was read): no text overlap, this story changes no README. Its tests read three words of this page, "Choose your cloud platform", "Scaleway" and "Coming soon": all three stay exactly as they are.
 - `internal/launcher/ui_installer_test.go`: not edited here (the new tests are in their own file), so siblings adding tests there cannot conflict with this story.
 - `delivery/stories.json`: one entry per story, added by the batch finisher.
-- **Suggested merge order:** this story first of the launcher stories (it is the smallest and touches one block), or anywhere: it depends on none of the others.
+- The plans of `1k5ntztyunx`, `1k5ntztyumn`, `1k5ntztyumj` and `1k5ntztyumg` were not saved yet when this one was finished (checked 2026-12-14 19:50 UTC); the lines above about them come from their cards.
+- **Suggested merge order:** this story first (it is the smallest, touches one block and depends on none of the others), which is also what `1k5ntztyumy`'s plan suggests; `1k5ntztyumc` last, as its own plan asks.
 
 ## Done bar
 
@@ -186,7 +189,7 @@ NOT VERIFIED
 ## Risks
 
 - A different font on someone's Windows (text 10 to 20 % wider): harmless by construction, because the label is in the text flow; a wider name wraps or widens the tile, it cannot be covered. W1 shows the real Windows font.
-- The card is 42 px taller. It fits a 720 × 600 window (tested). In a window under about 590 px high the card's bottom would be cut off (the page does not scroll); today that happens under about 545 px.
+- The card is 42 px taller. It fits a 720 × 600 window (tested). In a window under about 525 px high the card's bottom would be cut off (the page does not scroll); today that happens under about 480 px.
 - A sibling changing the first-start answer or the test helper can turn the second test red at the combine (see Overlap); it is a test-setup fix.
 - The two criteria tests are only as available as a Chrome binary on the machine that runs them; the WSL desktop has one (the path in Task 2).
 
@@ -210,7 +213,7 @@ All in `~/.hermes/plans/leorna/evidence/1k5ntztyumu/planner/`:
 ## Other things found (not folded in)
 
 - **Narrow windows cut the right-hand tiles off** (low; exists on `b348ebc`, with or without this fix). Under about 690 px wide the two columns stop shrinking (`grid-template-columns:1fr 1fr` cannot go below the unwrapped description's width), so the right tiles run past the card and the window; the page cannot scroll (`html,body{overflow:hidden}`). At 560 px wide the Amazon and Azure tiles end at x = 598. Evidence: `planner/pictures/found-else-base-560-wide.png`, `planner/logs/width-scan-base-then-option-a.txt`. Likely fix: `minmax(0,1fr)` columns or one column under a breakpoint.
-- **A short window cuts the card's bottom off with no way to scroll** (low; exists today under about 545 px high, same cause: `overflow:hidden` on the page). Same on the other installer pages, which share the rule.
+- **A short window cuts the card's bottom off with no way to scroll** (low; exists today under about 480 px high, same cause: `overflow:hidden` on the page). Same on the other installer pages, which share the rule.
 - **The description's "…" never shows** (cosmetic): `.tile .desc` is set to end in an ellipsis, but the column grows to the description's full width instead, so a longer description would widen the tile rather than be shortened.
 - Already logged, same subject: `evidence/1k5ntztwv8w/follow-ups.md` R2-8 (the hunt's finding text named two tiles; all three overlap). The card's own text already names all three, so nothing to do.
 
