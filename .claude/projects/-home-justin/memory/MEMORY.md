@@ -13,3 +13,4 @@
 - [Career profiles](career-profiles.md) — Leorna SWE intern + Gro web infra dev, Aug–Dec 2026; resume docs lead with built work + impact metrics
 - [Desktop test browser libs](desktop-test-browser-libs.md) — Chrome/Playwright miss libnss3 etc.; LD_LIBRARY_PATH=~/.cache/chrome-libs/... fixes it, no sudo; node --test dir/ gotcha
 - [gh hides personal private repos](gh-personal-repos-hidden.md) — Justin-Leorna is active; list with GH_TOKEN=$(gh auth token --user Just-In-N-Out), never auth switch
+- [speak-coach v1 status](speak-coach-v1-status.md) — merged 2026-12-14 at 33fa7cc; live AC23–AC26 owed to Justin; follow-ups file
