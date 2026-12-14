@@ -181,7 +181,7 @@ index 8d8968a..f0855d3 100644
    appear. Inspect incomplete axe results rather than treating them as passes.
    Add keyboard task completion, focus order/visibility/return, dialog escape,
 diff --git a/skills/frontend-testing-workflow/SKILL.md b/skills/frontend-testing-workflow/SKILL.md
-index 09f5d6e..b277200 100644
+index 09f5d6e..c01e72e 100644
 --- a/skills/frontend-testing-workflow/SKILL.md
 +++ b/skills/frontend-testing-workflow/SKILL.md
 @@ -38,7 +38,9 @@ contract cannot be declared proven solely by mocked component tests.
@@ -225,7 +225,7 @@ index 09f5d6e..b277200 100644
  3. Capture visual evidence for affected rendered states at relevant viewport
 -   boundaries, with pinned browser/fonts/data; do not capture every possible state
 +   boundaries, with pinned browser/fonts/data and `animations: 'disabled'` (a shot
-+   right after a click otherwise catches a transition half-way); do not capture every possible state
++   right after a click otherwise catches a transition half-way; with chromedp, first `Evaluate` with `WithAwaitPromise(true)` on `Promise.all(document.getAnimations().filter(a=>a instanceof CSSTransition).map(a=>a.finished))`); do not capture every possible state
     indiscriminately. Review intentional visual baseline changes; never auto-update
     snapshots merely to get green. A newly created baseline is not comparison PASS.
  4. For changed motion, inspect a short recording or selected frames around the
@@ -1048,7 +1048,7 @@ index 0f0bc69..1bb73c9 100644
  ---
  
 diff --git a/skills/webapp-testing/SKILL.md b/skills/webapp-testing/SKILL.md
-index 75d3985..fafb6b6 100644
+index 75d3985..8c3822b 100644
 --- a/skills/webapp-testing/SKILL.md
 +++ b/skills/webapp-testing/SKILL.md
 @@ -90,6 +90,9 @@ with sync_playwright() as p:
@@ -1057,7 +1057,7 @@ index 75d3985..fafb6b6 100644
  - Add appropriate waits: `page.wait_for_selector()` or `page.wait_for_timeout()`
 +- A "nothing a person sees shows X" check (raw ids, a banned word) reads text, tooltips, placeholders and visible field values, but leaves out the `value` of checkbox, radio, button and submit inputs: they are never shown and often hold ids (43 false ids on one list page, Leorna sprint12-batch2 click-through)
 +- When a walk masks values before a picture, read console errors and failed requests first, and leave date/month/number inputs unmasked (a block character there makes Chrome log a format warning that looks like a page error); cap full-page pictures near 4,000 px tall and take the top screen beyond that (list pages ran to 71,000 px)
-+- A "clickable, not covered" check with `elementFromPoint` at the centre of `getBoundingClientRect()` gives false "covered" for inline links that wrap onto two lines: test the centre of each non-empty rect in `getClientRects()` (Leorna 1k5ntztyn18 builder) For "nothing covers this text", ask `document.elementFromPoint` along each line, and for "label inside its tile" also check the tile stays inside its card: a `1fr` grid column grows with an oversized label instead of overflowing (Leorna 1k5ntztyumu planner). If a visible gap is part of the design, assert the minimum gap (a box-overlap check with slack passes a flush label) and prove it with a margin-0 break (1k5ntztyumu builder m16).
++- A "clickable, not covered" check with `elementFromPoint` at the centre of `getBoundingClientRect()` gives false "covered" for inline links that wrap onto two lines: test the centre of each non-empty rect in `getClientRects()` (Leorna 1k5ntztyn18 builder) For "nothing covers this text", ask `document.elementFromPoint` along each line, and for "label inside its tile" also check the tile stays inside its card: a `1fr` grid column grows with an oversized label instead of overflowing (Leorna 1k5ntztyumu planner). If a visible gap is part of the design, assert the minimum gap (a box-overlap check with slack passes a flush label) and prove it with a margin-0 break (1k5ntztyumu builder m16). An overflow check needs a window well below the element's height on every OS's fonts: a card 491 px on Windows and 503 px on Linux made a 560 px window fail only on Windows (1k5ntztyumy builder).
  
  ## Reference Files
  
