@@ -483,3 +483,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-14 | sprint12-batch3 combine | feature-dispatch batch-combine | script: builder-return check that builder/checks-<sha7>.txt holds a golangci-lint line with EXIT=0 before the combine | offered
 - 2026-12-14 | sprint12-batch3 n18 verifier | leorna evidence-capture | script: leak scan over evidence folders before hand-back: grep for the server host name and its resolved A and AAAA addresses (no printing); plus mask2.sh gains an IPv6 rule with a test | offered
 - 2026-12-14 | sprint12-batch3 un5 verifier | leorna evidence-capture | test beside mask2.sh: a line HEAD=<40 hex> passes unchanged | offered
+- 2026-12-14 | speak-coach-v1 verifier | feature-dispatch | script: add ✘ (U+2718, Playwright list reporter) to fail_re's cross-mark set in ac-check.sh, with a list-reporter fixture in ac-check.test.sh | offered
