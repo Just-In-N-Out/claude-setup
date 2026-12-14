@@ -1,7 +1,7 @@
 # Admins can clearly find Continue setup when setup is incomplete
 
 Card: [Admins can clearly find Continue setup when setup is incomplete](https://app.clickup.com/t/1k5ntztyn18) (user story by Yan, Improvement Ideas; seen again in the Sprint 11 hunt as F-004; page `/admin`).
-Repo: `leorna-control-plane` only. Planned 2026-12-13 on **`819993edb0fd99a955eea3676a1d5216d145d0ce`** (the batch-2 branch `feat/1k5ntztyuna-sprint12-batch2-admin-polish` = GitHub main `e47f61c` + the five batch-2 stories; not merged yet). That branch's PR #190 is open at `33f45a2` = `819993e` + one commit that only adds five entries to `delivery/stories.json`; none of this story's files changed in it.
+Repo: `leorna-control-plane` only. Planned 2026-12-13 on **`819993edb0fd99a955eea3676a1d5216d145d0ce`** (the batch-2 branch `feat/1k5ntztyuna-sprint12-batch2-admin-polish` = old main `e47f61c` + the five batch-2 stories). **That branch's PR #190 merged while this plan was being written:** GitHub `main` is now `ce71984` = `819993e` + one commit that only adds five entries to `delivery/stories.json` + the merge commit (`git diff --name-only 819993e ce71984` lists only `delivery/stories.json`). So the base is in main, and none of this story's files differ between the two. The builder still branches from `819993e`, the base the six stories share.
 One of six admin-console stories planned at the same time, built on six branches, then combined into one branch and one PR.
 Plan only: no branch, no worktree, no commit, no ClickUp write, no server contacted. The planner did try the change in a scratch copy of `819993e` (see "What the planner proved").
 
@@ -162,12 +162,13 @@ One commit for Tasks 1-4: `feat(1k5ntztyn18): the admin home names the next setu
 - Pictures into `builder/`, from the head's local servers: `ac1-home-next-step.png` (= U1's), `ac2-home-whole-unfinished.png` (= U2's), `ac3-continue-setup-button.png` and `ac3-lands-on-step.png` (= U3's). For the states a local server cannot be put in (database being created, failed, base pack next), a scratch-only test file (never committed; delete it and check `git status --porcelain` is empty) writes `homeWithSetup(t, state.facts)` to a file per state; open them in Chrome and save `extra-state-<name>.png`, cropped to the box.
 - Look at every picture before keeping it: the email and the "Connect Leorna clients" address masked, no address bar, no id, no token; no banner, caption or note added to any image.
 
-**Task 7. Checks, then stop.** By the batch rule, the builder runs its own checks only: the three AC tests and the two supporting tests by name with `-v -count=1` on the head (`builder/ac-<sha7>.log` with `EXIT=`), the two touched packages with the database (Postgres tests read as PASS, not SKIP, from `-v` or `-json`), `go vet ./...`, `gofmt -l .`, `go build ./...`. `git diff --name-only 819993e...HEAD` lists no `.github/` path, no migration and no `contracts/` file. A terminal picture `gates-<sha7>.png` of that run. No full `make check` (the combine agent runs it once), no live check, no `delivery/stories.json` edit, no push. **Stop at `ready-for-review`.**
+**Task 7. Checks, then stop.** By the batch rule, the builder runs its own checks only: the three AC tests and the two supporting tests by name with `-v -count=1` on the head (`builder/ac-<sha7>.log` with `EXIT=`), the two touched packages with the database (Postgres tests read as PASS, not SKIP, from `-v` or `-json`), `go vet ./...`, `gofmt -l .`, `go build ./...`. `git diff --name-only 819993e...HEAD` lists no `.github/` path, no migration and no `contracts/` file. A terminal picture `gates-<sha7>.png` of that run. No full `make check` (the combine agent runs it once), no live check, no `delivery/stories.json` edit, no push.
 
 **Task 8. Docs & records (last).** Commit `docs(1k5ntztyn18): the admin home's unfinished-setup box`.
 - `internal/web/README.md`, "## Setup wizard", the bullet at `:235-237` ("`/admin` shows a banner, …"): rewrite to say that an unfinished setup is the first box on `/admin`, headed "Finish setting up your workspace", with "Setup: N of 3 done.", the next step by the setup page's number and title (`onboarding.Progress.Next`), one sentence on what to do, and "Continue setup" as a button that opens `/admin/setup#step-<database|pack>`; a finished setup keeps the "Setup complete" line under "Connect Leorna clients"; the box only appears when setup is wired, and the home still renders without it when setup state can't be read. Name the tests. At `:243` ("the banner says "Setup: 2 of 3 done" …") add that it names the base pack as the next step.
 - `README.md:400` ("or follow the "Continue setup" banner on `/admin`") and `:413` ("Setup: 2 of 3 done") both stay true: leave `README.md` unedited (the database-paths sibling edits `:401-402`, so an edit at `:400` would be a certain conflict for no gain); re-read both lines on the head and say so.
-- `internal/onboarding/README.md`: one line for `Progress.Next` if the file lists the package's functions; otherwise say it needs none.
+- `internal/onboarding/README.md`: after the list that ends "Setup is ready when the database and the pack are both done." add one line: `Progress.Next()` names the step to do next (the database step until a database is ready, then the base pack step; none once setup is ready), which the admin home's setup box shows; and add `TestProgressNext` to the "Verification:" sentence.
+- After the docs commit, rerun Task 7's commands on the new head (the commit changes no Go file) and save them under the new sha7. **Then stop at `ready-for-review`.**
 - `delivery/stories.json`: the entry `"1k5ntztyn18": {"name": "Admins can clearly find Continue setup when setup is incomplete", "prs": {"LeornaAI/leorna-control-plane": [<PR number>]}}` is appended as text at the end by the finisher of the combined branch, once the PR exists (not by this builder).
 - Hand-over drafts by the finisher (never pushed or posted unasked): this story's part of the combined PR text, and the closing comment below.
 - Shared notes (`leorna-workflow.md`): the story's state, by the main session.
@@ -176,12 +177,12 @@ One commit for Tasks 1-4: `feat(1k5ntztyn18): the admin home names the next setu
 
 Source: `internal/onboarding/state.go` (new `NextStep`, `Progress.Next`), `internal/web/admin_home_setup.go` (new), `internal/web/handler.go` (`adminTemplate` only: one line after `:865`, one line after `:879`, and `:881-883`).
 Tests: `internal/web/admin_home_setup_next_test.go` (new), `internal/web/admin_home_setup_next_postgres_test.go` (new), `internal/onboarding/state_next_test.go` (new), `internal/web/setup_test.go` (one assertion, `:257`).
-Docs and records: `internal/web/README.md`; `delivery/stories.json` (finisher, combined branch).
+Docs and records: `internal/web/README.md`, `internal/onboarding/README.md`; `delivery/stories.json` (finisher, combined branch).
 Not touched: `README.md`, `internal/web/setup.go`, `internal/web/admin_ui.go`, `internal/web/quick_start.go`, `adminPageData`, `admin()`, migrations, `contracts/`, `.github/`, the client repo, `deploy/local/`.
 
 ## Pipeline and timing (Justin's rule)
 
-Full pipeline. The builder builds test-first now (tests are part of the build) and stops at `ready-for-review`. **No review, verifier, auditor or live check runs for this story until the previous batch's PR (#190) has merged and the six stories are combined into one branch.** Then, on the combined branch: the full gates once (combine agent), review → fix until `MOVE ON`, one redeploy to the Sprint 12 server, verifier, blind auditor, `ac-check.sh`, live click-through, one PR.
+Full pipeline. The builder builds test-first now (tests are part of the build) and stops at `ready-for-review`. **No review, verifier, auditor or live check runs for this story until the previous batch's PR (#190) has merged and the six stories are combined into one branch.** #190 merged on 2026-12-13 (main `ce71984`), so what is left to wait for is the six builds and the combine. Then, on the combined branch (made from the then-current main): the full gates once (combine agent), review → fix until `MOVE ON`, one redeploy to the Sprint 12 server, verifier, blind auditor, `ac-check.sh`, live click-through, one PR.
 
 Forecast for the builder: 50-80 minutes (edits and tests about 15, the two packages with a database about 10, the mutants about 10, local servers, the script and pictures about 35).
 
@@ -256,9 +257,9 @@ Files in `~/.hermes/plans/leorna/evidence/1k5ntztyn18/planner/`:
 - `red-base-819993e.log`: the AC test file alone on a clean export of `819993e`: the three AC tests each FAIL (`EXIT=1`), no build failure.
 - `green-prototype.log`: with the patch and a database: the three AC tests, `TestProgressNext`, `TestEvaluate`, the Postgres walk, `TestSetupWizardWithPostgres` and the auto-setup, quick-start and admin-home tests PASS (`EXIT=0`).
 - `mutants.py` and `mutants-prototype.log`: 21 deliberate breaks, 21 caught, files restored.
-- `web-db-prototype-summary.txt`: the whole `./internal/web` and `./internal/onboarding` packages with the planner's own throwaway Postgres (removed afterwards). An earlier run, before the old link's pin was updated, had exactly one failure: `TestSetupWizardWithPostgres` at `setup_test.go:257`, the pin named above.
+- `web-db-prototype-summary.txt`: the whole `./internal/web` and `./internal/onboarding` packages with the planner's own throwaway Postgres (removed afterwards): 447 tests passed, 0 failed, 17 skipped by their own guards (Chrome, another service or a live server), `EXIT=0`; the web package took 627 s on the loaded desktop. An earlier run, before the old link's pin was updated, had exactly one failure: `TestSetupWizardWithPostgres` at `setup_test.go:257`, the pin named above. So no other database-backed test pins the old box.
 - `go vet`, `gofmt -l` and `go build ./...` clean.
-- Pictures of the home rendered from the tests' own data, before and after: `base-*.png`, `head-*.png`.
+- Pictures of the home rendered from the tests' own data, before and after: `base-*.png`, `head-*.png`. The finished home's picture is byte for byte the same before and after (`base-finished-1280.png`, `head-finished-1280.png`).
 
 Not run by the planner: `make check` (lint, audit, the other packages), a server, the check script, any live check.
 
@@ -303,8 +304,8 @@ Files to attach: the four `ac*.png`, `f1-finished-home.png`, `f2-setup-page.png`
 4. **The quick start page's "Continue setup" link opens the top of the setup page** (`internal/web/quick_start.go:319`), not the open step. Idea, low.
 5. **The setup page does not mark which step is next** (Q3 C). Idea, low; it is the database-paths sibling's page in this batch.
 6. **Uneven gaps between boxes on the home**: "Connect Leorna clients" has a 1.5rem margin (`admin_ui.go:82`), the other boxes 2.5rem (`handler.go:865`). Cosmetic, low.
-7. **PR #190's head is `33f45a2`, one commit past the base named in the brief** (`819993e`); the commit only adds `delivery/stories.json` entries. No effect on this story; the combine step starts from main after #190 merges anyway.
+7. **PR #190 merged during planning** (main `ce71984`, about 22:20 on 2026-12-13): main is the brief's base `819993e` plus a `delivery/stories.json` record. No effect on this story; the local main checkout already points at `ce71984`.
 
 ## Skill lessons
 
-See the planner's report.
+- `feature-dispatch` (`references/batch-combine.md`, step 2): planners of one batch run at the same time, and each one's Overlap section is a guess until the siblings' plans exist. Before handing off, a batch planner reads the saved plans of the siblings that share its page (`~/.hermes/plans/<project>/<id>-*.md`) and fits its own Overlap, wording and merge order to them. Evidence: this plan first suggested the opposite merge order to `1k5ntztyunh`'s and planned an edit to `README.md:400` that `1k5ntztyn19`'s plan (lines 220-223) expected to conflict with its `:401-402`; after reading both, the order matches and that edit is dropped. Enforce: none.
