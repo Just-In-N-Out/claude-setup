@@ -73,3 +73,7 @@
 - Chart colours validated (dataviz) on Paper #F3F6F4: after/single #24876A, before #8C62C9 (dashed). P3: the token --calm #2F7D6B reads grey as a chart line.
 - P3: F2's follower can send a filler first seen in a final at a stale script position as a late live event; C's 2 s recency rule hides it from the cue.
 - Builder C's reusable trees: ~/.cache/speak-coach-v1-c-builder/base-ec1c749 and branchpoint-1b9e103.
+
+## From fixer X, round 1 (head 2a41f3a)
+- vosk-model-small-en-us-0.15 has no words.txt: its 152,217-word table is the OpenFst symbol table right after the 65-byte header of graph/Gr.fst; src/speech/vocabulary.ts reads it (0.64 s). Grammar words outside the table are dropped silently at logLevel -2.
+- Follow-ups: the drill waits 2 s of quiet after the last word (a >2 s block inside the last word after a running guess reached the end is still cut off); the vocabulary read refetches the 41 MB archive per page (/models is no-cache: a small cached word file from `npm run models` would be cheaper); a card of only unknown words is judged "No words heard"; no undo for a dismissed mark; the room's can't-hear notice sits over the camera tile.
