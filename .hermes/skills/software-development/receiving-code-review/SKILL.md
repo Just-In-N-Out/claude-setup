@@ -86,6 +86,7 @@ Turn a review report into verified fixes and reasoned pushback. Understand the c
 - **Disprove a finding with a discriminating test, not intuition.** Green ordinary tests can miss the invariant the reviewer challenged. When the reviewer's probe shows a consequence with two causes (one of them a separate finding), make a variant probe without the other cause and run it on a base archive and on the fix; on the original probe alone a fixed consequence still looks unfixed (web-capture fixer 2).
 - **Probe competing tool or platform explanations.** Plausible reasoning on either side is not evidence; use the real tool or primary documentation within the approved scope.
 - **Fixing a pre-existing pattern in a feature branch** grows the diff and decides team-wide behaviour alone. List it as a follow-up instead.
+- **An ambiguity finding (two signals that look alike) fixed by precedence** (first or last wins): run the whole area suite first, since an earlier round's test often pins the mirror case; pick a discriminator that separates both and pin both directions plus a tie (speak-coach R3-1: last-wins broke R2-301's test, longest-wins held).
 - **Batching fixes without tests** hides which change broke what.
 
 ## Verification
