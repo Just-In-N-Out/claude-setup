@@ -1048,15 +1048,16 @@ index 0f0bc69..1bb73c9 100644
  ---
  
 diff --git a/skills/webapp-testing/SKILL.md b/skills/webapp-testing/SKILL.md
-index 75d3985..4beacd4 100644
+index 75d3985..ca5bf49 100644
 --- a/skills/webapp-testing/SKILL.md
 +++ b/skills/webapp-testing/SKILL.md
-@@ -90,6 +90,8 @@ with sync_playwright() as p:
+@@ -90,6 +90,9 @@ with sync_playwright() as p:
  - Always close the browser when done
  - Use descriptive selectors: `text=`, `role=`, CSS selectors, or IDs
  - Add appropriate waits: `page.wait_for_selector()` or `page.wait_for_timeout()`
 +- A "nothing a person sees shows X" check (raw ids, a banned word) reads text, tooltips, placeholders and visible field values, but leaves out the `value` of checkbox, radio, button and submit inputs: they are never shown and often hold ids (43 false ids on one list page, Leorna sprint12-batch2 click-through)
 +- When a walk masks values before a picture, read console errors and failed requests first, and leave date/month/number inputs unmasked (a block character there makes Chrome log a format warning that looks like a page error); cap full-page pictures near 4,000 px tall and take the top screen beyond that (list pages ran to 71,000 px)
++- A "clickable, not covered" check with `elementFromPoint` at the centre of `getBoundingClientRect()` gives false "covered" for inline links that wrap onto two lines: test the centre of each non-empty rect in `getClientRects()` (Leorna 1k5ntztyn18 builder)
  
  ## Reference Files
  
