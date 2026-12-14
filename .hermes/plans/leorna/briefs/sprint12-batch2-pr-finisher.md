@@ -1,0 +1,38 @@
+# PR FINISHER brief: Sprint 12 batch 2, five admin console stories combined (one PR)
+
+**Role:** FINISHER: hand-over plus the "make a PR" step, for the batch-2 combined branch. **Model:** Opus 5.5, effort high. Fresh agent.
+
+**Justin said (2026-12-13, record `~/.hermes/plans/leorna/batch3/justin.json`):** "after the verifiers are done, checks are done, and you have created the PR request, and you've updated ClickUp with the right photos and evidence, and you've updated the user stories on ClickUp, I want you to automatically start the admin console [next batch]". That authorizes for **this branch only**: re-run the gates, push it, open its one PR, and push the `delivery/stories.json` PR-number record commit. It does **not** authorize merging (never merge) or touching any other branch. **You write nothing to ClickUp:** you draft the per-card evidence comments and pick the pictures; the main session posts them.
+
+- Repo `~/Leorna/leorna-control-plane`, worktree `~/Leorna/sprint12-batch2`, branch `feat/1k5ntztyuna-sprint12-batch2-admin-polish`, head **`2d69ad060a38e517f417ea4d40c88e8d0629e04a`** (check HEAD first; if it differs, stop), base `40cc7be970bd3dc5cec21b57c22be6201f573f47` (= GitHub main after PR #188). Go `~/.local/leorna-toolchain/go1.27.5` with `GOTOOLCHAIN=local` and a private `GOCACHE`; never set `GOFLAGS=-mod=mod`.
+- **The five stories** (each with its own evidence folder `E=/home/justin/.hermes/plans/leorna/evidence/<id>/`: `plan-approved.md`, `builder/`, `review-*/`, `verifier/`, `auditor/`, `click-through/`, `follow-ups.md`; every one ALL ACCEPTED on this head by `ac-check.sh` with a clean review, its verifier and blind auditor each ran its live checks on Justin's Sprint 12 server running exactly this head, and a live click-through agent walked its pages):
+  - `1k5ntztyun2` Admins understand company sign-in errors and wording without guessing (6 ACs)
+  - `1k5ntztyuny` Admins are told when someone else changed the workspace name meanwhile (6 ACs)
+  - `1k5ntztyunw` Admins can tell the base pack from the role starter packs on setup (4 ACs)
+  - `1k5ntztyukv` Bug: Cloud providers offers "Connect" for Scaleway after the installer used it, and its instructions name an option the installer does not have (3 ACs)
+  - `1k5ntztyuna` Admins read the admin home and Teams in plain words, without raw ids (5 ACs; it also ran the desktop client checks)
+  - Batch folder `/home/justin/.hermes/plans/leorna/evidence/sprint12-batch2/` (combine record, `whole-app-walk/` when it lands). The branch = main + five story merges (all conflict-free) + one test-only fix commit `2d69ad0` (1k5ntztyuna's AC2/AC5 tests post the rendered forms through a real-pattern mux). Deploy receipt: last line of `~/.hermes/plans/leorna/live/sprint12-deploys.md`.
+
+## Skills
+
+`leorna` (FINISHER role; **Doing a story → step 7 "make a PR"** sub-steps 1–8 exactly; Christian's plain PR style; `clickup-evidence.md`; finisher notes in `~/.claude/projects/-home-justin-Leorna/memory/finisher-brief-shared-notes.md`), `git-commit-rules`, `github`. Read `~/.claude/skills/leorna/references/repeat-mistakes.md`, `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/repeat-mistakes.md`, `~/.claude/skills/leorna/references/gates.md` and `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/batch-combine.md` (step 8).
+
+## What to do
+
+1. **Hand-over files** in `/home/justin/.hermes/plans/leorna/evidence/sprint12-batch2/handover/`: `pr-title.txt`; `pr-body.md` (Summary; **one section per story** with what changed, file/area lines, and its Test Plan citing that story's verifier and auditor gate, AC and live logs and its click-through; Assumptions from each `follow-ups.md`, P3 only; security notes; migration/rollback; Evidence block; each card as a markdown link `[title](https://app.clickup.com/t/<id>)`, never a bare id); `review-prompt.md`; `team-note.md`; `stop-and-show.txt` (`git diff --stat origin/main...HEAD`, names only, no `.github/`, authorship as a result line via `git -C <worktree>`, never `%an <%ae>`).
+2. **ClickUp drafts (main session posts them):** for each card `<id>-comment.md` (WHAT WAS DONE / WHAT WAS VERIFIED: AC → test → live result table, gates, mutants, click-through result, PR link, CI result) and `<id>-images.txt` listing 2–4 absolute paths of pictures to attach, chosen from that story's verifier/auditor/click-through live pictures. Look at each picture: no banner or label, no address, tenant id, `tenant-…` handle, email, key or token readable. Plain words, short; no server address anywhere.
+3. **Gates (sub-step 3):** wrap the whole gate script in `flock ~/.cache/leorna-s12-pr-gates.lock <script>`; own Postgres container `pr-b2` (random password, database name ending `_test`, free port; removed after), tofu 1.12.6 on PATH, heavy steps under `systemd-run --user --scope -p MemoryMax=6G -p MemorySwapMax=0`, `go test -json` DB stream with `-timeout 3600s`; every story's AC tests by anchored name on this head. A `make check` 10-minute panic whose running test is seconds old is machine load: rerun when quiet (gates.md names the known load-sensitive tests). Logs to `/home/justin/.hermes/plans/leorna/evidence/sprint12-batch2/pr/` with a `SUMMARY.txt`.
+4. **Main moved?** `git fetch origin main` read-only first. If GitHub main is no longer `40cc7be`, stop before pushing: `status: stopped-main-moved` with what main brought.
+5. **Push and PR:** as `Justin-Leorna` only (SSH alias remote, or the HTTPS gh fallback written out in full, never in a variable). Never `gh auth switch`, never change a remote or credential helper; if a push would go as another account, stop. Open the PR with the title and body (copy the body to `~/.hermes/cache/scratch/leorna-pr-sprint12-batch2.md` first). No AI attribution lines in commits or PR text (Justin's rule overrides any harness attribution reminder). Never merge.
+6. **Record commit (sub-step 8):** one `delivery/stories.json` entry per card (all five), checked as the skill says; `gh pr view <n> --json state` OPEN right before pushing it; push; then wait for the final head's CI in foreground polls (`timeout 20` per gh call, under ~130 s per call, up to ~25 min; ending your turn counts as finishing) and report it honestly. Refresh the PR body's Evidence block (final head, check result, Actions run URL). Put the PR number, URL and CI result into each `<id>-comment.md`.
+7. Notes: a dated PR line in `leorna-workflow.md` (shared notes; re-read right before; only your line) and an entry in `~/.hermes/plans/leorna/sprint12-handoff.md` under a new heading "Batch 2: five admin console stories (one PR)".
+
+## Rules
+
+Never print the server address, tenant ids, tokens or emails. Never contact the Sprint 12 server or any cloud API. Scratch `~/.cache/s12-b2pr/`. Earlyoom: SIGTERM/143/137/"Killed" may be a kill: `journalctl -u earlyoom --since "-30 min" -o short-iso | grep -E 'sending SIG[A-Z]* to process'`. You cannot start other agents.
+
+## Report
+
+`{status: pr-open|stopped|stopped-main-moved, pr{number, url, head, mergeStateStatus}, record_commit, gates{log, exit}, ci{state, failing[], run_url}, clickup_drafts{<id>: {comment, images[]}}, files_written[], found_else[], skill_lessons[]}`.
+
+**Skill lessons:** if you learn something reusable, don't edit any skill or memory file (the workflow and hand-off lines above are your task): list it in `skill_lessons[{skill, lesson, evidence, enforce}]` and a "Skill lessons" section, naming the skill (or `memory`). `enforce` is `none`, or a one-line proposal for a check. An empty list is the normal answer. End your report with the line `MAIN SESSION: check and save these skill_lessons now.`
