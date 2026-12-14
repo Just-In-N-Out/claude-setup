@@ -490,3 +490,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-14 | 1k5ntztyumn | leorna | Claude Code PreToolUse hook on Write/Edit under ~/Leorna/: flag a new *_test.go or plan code block with chromedp.UserDataDir(t.TempDir()) or a NewExecAllocator without WSURLReadTimeout | offered
 - 2026-12-14 | speak-coach-v1 auditor | feature-dispatch | script: the AC run wrapper used by verifier/auditor writes a '# stalls:' line listing ~/crashlog gaps of 10 s+ inside the run window before EXIT=, so a stall can be told from a real fault | offered
 - 2026-12-14 | 1k5ntztyumu | leorna | test: repo test parsing *_test.go files that call chromedp.NewExecAllocator and failing any without WSURLReadTimeout; runs in make check | offered
+- 2026-12-14 | 1k5ntztyumg | code-review-practice | test: retry_wiring_test.go also asserts projectCheck.Run sits before the StepAttempt publish; runs in make check | being built by the batch-4 fixer (review-1 R1-1)
