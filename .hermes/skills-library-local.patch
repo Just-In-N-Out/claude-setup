@@ -181,7 +181,7 @@ index 8d8968a..f0855d3 100644
    appear. Inspect incomplete axe results rather than treating them as passes.
    Add keyboard task completion, focus order/visibility/return, dialog escape,
 diff --git a/skills/frontend-testing-workflow/SKILL.md b/skills/frontend-testing-workflow/SKILL.md
-index 09f5d6e..b4bd681 100644
+index 09f5d6e..4a339a8 100644
 --- a/skills/frontend-testing-workflow/SKILL.md
 +++ b/skills/frontend-testing-workflow/SKILL.md
 @@ -38,7 +38,9 @@ contract cannot be declared proven solely by mocked component tests.
@@ -195,7 +195,7 @@ index 09f5d6e..b4bd681 100644
  
  ## Framework migration checks (only when applicable)
  
-@@ -52,8 +54,27 @@ implementation selectors.
+@@ -52,8 +54,29 @@ implementation selectors.
     GREEN; characterization/refactor checks may start green with honest chronology.
  2. Run focused component/browser checks, then affected integration and configured
     required gates. Preserve console/network errors and first failure traces.
@@ -203,7 +203,9 @@ index 09f5d6e..b4bd681 100644
 +   Playwright expects (`npx playwright install --dry-run chromium`); with
 +   `channel: 'chromium'`, `install --no-shell chromium` skips the headless shell.
 +   To tell camera from screen in a recorded frame, feed the camera a generated
-+   `.y4m` (`--use-file-for-fake-video-capture`); the fake screen share stays green.
++   `.y4m` (`--use-file-for-fake-video-capture`); the fake screen share stays green,
++   with a wedge turning every 0.6 s: assert a region's mean colour, or the max over
++   several frames, never one frame's detail (speak-coach AC2 flake).
 +   Probe a third-party wasm/worker library under the app's real CSP headers, not a
 +   bare page: emscripten/embind code calls `new Function`, so without 'unsafe-eval'
 +   it throws EvalError and the model silently never loads (speak-coach F2: vosk-browser).

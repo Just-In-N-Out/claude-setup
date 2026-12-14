@@ -108,6 +108,9 @@ tracker, automatic publication or a competing agent lifecycle.
    with matching inputs. Preserve both observations. Pre-existing attribution is
    not a waiver of a required failed gate or authority to repair unrelated code.
 6. Keep failed receipts and distinguish setup/parser errors from behavioral RED.
+   Before running anything, list the builder's evidence for logs named flake, fail
+   or under-load: a flake logged and left in place is a ready finding, its rate
+   already measured (speak-coach review 1 a: AC2's flake, 1 of 8 in the builder's log).
    Use `test-driven-development`, `systematic-debugging` and
    `mutation-testing-discipline` for their respective checks, without duplicating
    adequate existing proof or extending an exhausted allocation.
