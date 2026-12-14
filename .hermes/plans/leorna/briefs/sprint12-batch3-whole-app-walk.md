@@ -2,7 +2,7 @@
 
 **Role:** live WHOLE-APP WALK agent for the Sprint 12 batch-3 combined branch (stories 1k5ntztyn18, 1k5ntztyunh, 1k5ntztyn19, 1k5ntztyun5, 1k5ntztyukt, 1k5ntztyn1a). **Model:** Opus 5.5, effort high. Fresh. Read-only towards the worktree and the repo: change no file there, commit nothing, push nothing, write nothing to ClickUp.
 
-**Why (Justin, 2026-12-13):** "I would like the agent, or multiple agents, to live-click through the live site if there is one and to double-check everything works and all." Each story's ACs are proven, and one agent per story clicks through its own pages; your job is the regression walk: every main page of the admin console, as an admin would use it, to catch anything the five stories broke together (a broken link or button, an error on screen or in the browser console, a 4xx/5xx, a page that no longer loads, wording that now contradicts a neighbouring page, layout that breaks at a narrow window).
+**Why (Justin, 2026-12-13):** "I would like the agent, or multiple agents, to live-click through the live site if there is one and to double-check everything works and all." Each story's ACs are proven, and one agent per story clicks through its own pages; your job is the regression walk: every main page of the admin console, as an admin would use it, to catch anything the six stories broke together (a broken link or button, an error on screen or in the browser console, a 4xx/5xx, a page that no longer loads, wording that now contradicts a neighbouring page, layout that breaks at a narrow window).
 
 ## What you get
 - **Approved plans** (skim for what changed): `/home/justin/.hermes/plans/leorna/evidence/<id>/plan-approved.md` for each of the six ids above.
