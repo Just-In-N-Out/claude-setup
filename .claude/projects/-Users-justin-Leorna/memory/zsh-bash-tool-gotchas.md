@@ -35,3 +35,5 @@ Related: [[claude-code-hook-internals]]
 - In a subagent, a foreground Bash call is moved to the background after 180 s whatever `timeout` says, and an agent that then ends its turn counts as finished. Briefs that say "wait in the foreground" must also say to split long waits into polls under 170 s each (a bounded `node -e` loop re-reading the run state or the output file) (86bcm901a PR finisher, 2026-10-28).
 
 Claude Code's safety check refuses `rm -rf $VAR/sub` when it can't resolve the variable, even for an agent's own scratch; the command never runs and the prompt times out in a background agent. Use a fresh `mktemp -d` per run, or literal absolute paths (1k5ntztyn18 builder, 2026-12-14).
+
+ugrep also rejects lookaheads `(?!…)` in `grep -E` and large `.{0,N}` ("exceeds complexity limits"), exiting 2; with `|| echo none` that prints a false "none" into an evidence log. Do negative checks in python, or test `$? -eq 1` explicitly (1k5ntztyun5 builder).
