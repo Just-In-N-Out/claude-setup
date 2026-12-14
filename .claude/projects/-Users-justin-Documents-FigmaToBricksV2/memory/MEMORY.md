@@ -42,3 +42,4 @@
 - [Bricks Sign all bug](bricks-sign-all-bug.md) — pasted Code element shows another's content (reviews slider gone, stray ×): Bricks 2.4.2 Sign all; fix + sign from Settings only (2026-11-18)
 - [Model routing](all-opus-high.md) — from 2026-11-26 the original role table with Fable again (Justin: "use the original pipline with fable"); Mini/Full full steps; ended 2026-11-18 all-Opus-high
 - [Video without ffmpeg](video-without-ffmpeg.md) — MP4 on the desktop via Chrome WebCodecs + mp4-muxer; pitch video source in ~/Downloads/f2b-demo/source (2026-12-14)
+- [Figma saves to Desktop](figma-saves-to-desktop.md) — Windows Figma saves plugin downloads in the last-used folder (Desktop), never Downloads; look there before calling it a bug (2026-12-14)
