@@ -7,4 +7,6 @@ metadata:
 
 On 2026-12-15 Justin allowed agents to click in the installer window and sign in (never delete) for the batch-4 live checks. A subagent loaded `anthropic-skills:computer-use`, but ToolSearch found no screen-control tools in this Claude Code CLI session on WSL. So no agent here can drive a Windows window.
 
+Docs (checked 2026-12-15, code.claude.com computer-use, desktop, chrome pages): computer use in the CLI is macOS only. On Windows it exists only in the Claude Desktop app (Settings > Capabilities > Enable computer use), and there **browsers are view-only**, so it can't click the installer, which is a Chrome window. Claude in Chrome isn't supported in WSL, and would need the extension inside the installer's own Chrome profile, which agents never touch.
+
 **How to apply:** before offering to "drive the window", say that this CLI session can't. Live clicks need Justin, or a Claude desktop-app session with Computer use turned on. Agents may still start, stop and restart the installer through `powershell.exe`, and read the logs. Related: [[live-click-through-agents]]
