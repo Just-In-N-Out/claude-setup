@@ -349,7 +349,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..40ef4be 100644
+index f2d882d..7d5c028 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -733,19 +733,21 @@ index f2d882d..40ef4be 100644
  9. **The assertion was satisfied by the ambient config, not the logic.** A
     clamp/floor test asserting only `scope["floor"] >= 200000` against the live
     config passes even when the clamp is deleted, because the config already
-@@ -197,7 +431,10 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -197,7 +431,12 @@ transcripts in `references/blind-test-patterns.md`.
     hostile input — point the loader at a temp config that tries to *lower* the
     floor, then assert the clamped value exactly — plus a separate
     missing-config case asserting the defaults. Rule: a guard that normalizes a
 -   value must be tested with a value that actually needs normalizing.
 +   value must be tested with a value that actually needs normalizing, and whose
 +   un-normalized form gives a different result on the fixture (an untrimmed
-+   `?q=+POSTMORTEM+` still matched a description containing " postmortem ").
++   `?q=+POSTMORTEM+` still matched a description containing " postmortem ")). Mirror: a "kept exactly as typed" echo needs an input a normaliser would
++   change (capitals, surrounding spaces), or a `ToLower`/`TrimSpace` mutant on the echo survives
++   (1k5ntztyumn auditor M04a/M04b).
 +   Run a suggested killing case against the surviving mutant before adopting it.
  10. **The test never ran.** Dependency-gated tests that early-`return` when an
      env var (a DB URL, a service endpoint, an API key) is unset report as
      PASSES, so "N passed" can mean "N minus the important ones". The suite
-@@ -208,6 +445,10 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -208,6 +447,10 @@ transcripts in `references/blind-test-patterns.md`.
      distinction is selected and authorized within the remaining allowance.
      Missing or skipped required cases block acceptance; report permitted optional
      or platform skips with reasons instead of failing every skip message.
@@ -756,7 +758,7 @@ index f2d882d..40ef4be 100644
      Full transcript in `references/blind-test-patterns.md`.
  
  11. **Check-then-act races are invisible to sequential tests.** A publisher that
-@@ -215,17 +456,29 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -215,17 +458,29 @@ transcripts in `references/blind-test-patterns.md`.
      `os.replace` passes every "existing target refused" test, yet a mutation
      from `os.link` to `os.replace` survives, because the check fires first.
      Kill it by patching the pre-check to report "absent" over a real foreign
@@ -790,7 +792,7 @@ index f2d882d..40ef4be 100644
  2. **Mutate the source the tests import.** If tests read one copy and the
     deployed service loads another, sabotaging one proves only file parity.
     Confirm which path is under test first.
-@@ -240,7 +493,15 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -240,7 +495,15 @@ transcripts in `references/blind-test-patterns.md`.
     check" is the obvious mutation; "accept MORE than intended" is the one that
     finds authorization and identity bugs — e.g. matching a shared parent ID
     instead of the specific resource binds an arbitrary sibling, and accepting
@@ -807,7 +809,7 @@ index f2d882d..40ef4be 100644
  5. **A long-failing test may be stale, not a real defect.** Before "fixing"
     code to satisfy it, check whether the test seeds state the code stopped
     reading: `git log -S'<key>'` on the key the fixture writes. A test can
-@@ -261,7 +522,11 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -261,7 +524,11 @@ transcripts in `references/blind-test-patterns.md`.
     very edits being tested. Stale mutated bytecode can fake either red or green
     despite correct-looking source.
  8. **Distrust an ad-hoc probe before distrusting the code.** When a quick
@@ -820,7 +822,7 @@ index f2d882d..40ef4be 100644
     a probe that calls the function twice on one connection (easy to do via an
     `or`-fallback expression) double-applies a stateful operation and reports
     impossible results. Reproduce through the actual test before concluding the
-@@ -290,13 +555,124 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -290,13 +557,124 @@ transcripts in `references/blind-test-patterns.md`.
      another discovery test failing does not establish this method's sensitivity.
      Preserve the old and strengthened oracles, apply the identical production
      mutation to each, and report their distinct outcomes without retroactively
@@ -947,7 +949,7 @@ index f2d882d..40ef4be 100644
  `references/mutation-evidence-validation.md` for copy-path checks, delegated
  controller qualification, diagnostic parsing, unittest subTest/exception
  behavior and compiled-function rebinding. Qualify those instruments before
-@@ -325,3 +701,6 @@ spending another product run; an unreadable report is not a failed product.
+@@ -325,3 +703,6 @@ spending another product run; an unreadable report is not a failed product.
  - Include and catch a widening mutation when permission/identity/input restrictions
    are in scope. Preserve failures and stop/narrow within the primary allowance;
    do not extend execution to make the selected mutation list green.
