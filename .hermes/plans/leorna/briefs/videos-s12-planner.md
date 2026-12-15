@@ -1,0 +1,25 @@
+# PLANNER brief: Sprint 12 team update videos (3–4 walkthroughs)
+
+**Role:** planner. **Model:** Fable 5.2, effort high. Fresh. You plan; you film, install and change nothing (no repo edit, no server change, no ClickUp).
+**Justin (2026-12-15):** "create videos on all the things that we changed, like 3 to 4 videos on updates. Each video can talk about multiple updates or changes we did, just explaining what we did." Choices (record `~/.hermes/plans/leorna/videos-s12/justin.json`): **all of Sprint 12**; **team update walkthrough**: landscape 1920×1080, 2–4 min each, a calm voice explains each change while the real screens show it; **filmed on Justin's Sprint 12 server** (redeployed to the newest main first) for admin screens and **through the second browser** for installer screens, using the Default test install where useful (it stays until filming is done; Justin deletes it).
+
+## Sources
+- What changed: `~/.hermes/plans/leorna/sprint12-handoff.md` (every Sprint 12 card: the early fixes, batches 2, 3, 4) and each card's plan `~/.hermes/plans/leorna/<id>-*.md` and evidence `~/.hermes/plans/leorna/evidence/<id>/` (pictures that show each change; live folders for the installer). Plus the Scaleway CI fix `1k5ntztzwnx` (behind the scenes). Check main's git log in `~/Leorna/leorna-control-plane` (read-only) for any Sprint 12 PR the hand-off misses; leorna-client changes too if any were Sprint 12.
+- Justin's video method and taste (from his Mac; read all): `~/.claude/projects/-Users-justin/memory/demo-video-toolchain-mac.md`, `leorna-shorts-structure.md`, `~/.claude/projects/-Users-justin/memory/MEMORY.md`. The Mac's build scripts did not sync: plan to rebuild here. Keep: Kokoro voice (`af_heart`, speed ~1.05) unless you find a reason not to, captions rendered as PNGs and overlaid, the gradient pill captions (#3ad6f0 → #9b8cff), the original Leorna end card (gradient logo square + gradient "Leorna."), 1× clips with crossfades only, cuts trimmed to the voice line plus ~1 s, no white flashes (start pieces ≥1 s in), frame scan before delivery. Adapt the shorts rules to landscape walkthroughs (no music required; say if you recommend soft music).
+- This desktop (WSL, no screen control): `~/.claude/projects/-home-justin-Leorna/memory/no-screen-control-in-wsl-cli.md`, `~/.claude/skills/webapp-testing/SKILL.md` (recordVideo writes nothing here; CDP screencast + ffmpeg route), `~/.claude/skills/leorna/references/evidence-capture.md` (masking before render, MutationObserver, PrintWindow), the second-browser driver of the AC6 run `~/.cache/b4-live-ac6/` and `/home/justin/.hermes/plans/leorna/evidence/1k5ntztyumj/live/ac6.json`. Tools here: playwright chromium-1259, ffmpeg-1013 (limited: no pipe/concat/image2/drawtext); no system ffmpeg, no Kokoro venv: plan their install (user-level only, e.g. `~/.venvs/kokoro`, a static ffmpeg under `~/.local`), with sources.
+- Live server: redeploy recipe `~/.hermes/plans/leorna/live/sprint12-redeploy-recipe.md`; address only in `~/.hermes/plans/leorna/live/sprint12-server-address.txt` (never print it). `~/.claude/skills/leorna/references/live-acceptance-setup.md`.
+
+## What to write
+`~/.hermes/plans/leorna/videos-s12/plan.md`, questions at the top:
+1. Every Sprint 12 change (card id, one plain line), grouped into 3–4 videos with a title and a running order that tells a story (e.g. installer; admin home and navigation; sign-in, sign-out and clear errors; updates, teardown and behind-the-scenes).
+2. Per video: the full voice script (plain, calm, team-facing; what changed and why it matters; for a change only visible as "before", say how to show it: a before/after from evidence pictures, a caption, or old main locally), and a shot list per line (screen, action, data needed, masking).
+3. Data and setup needed on the Sprint 12 server (demo team, projects, users; nothing real exposed), and the redeploy step.
+4. Toolchain setup here and the build pipeline (record → mask → voice → captions → assemble → frame scan), with per-video durations.
+5. Numbered acceptance criteria for the finished videos (V1, V2…: each video exists at 1920×1080, length, every planned change shown, voice matches captions, frame scan clean, no address/id/email visible, end card), each with how it is checked; tag `(live)` what only Justin can judge (e.g. "the voice and pace feel right").
+6. Roles: one agent per video after a shared setup agent (toolchain + server redeploy + demo data), then a fresh checker per video; Justin watches drafts.
+
+Never print tokens, addresses or ids. Earlyoom: SIGTERM/143/137/"Killed" may be a kill: `journalctl -u earlyoom --since "-30 min" -o short-iso | grep -E 'sending SIG[A-Z]* to process'`. You cannot start other agents.
+Skills: `leorna` (planner role), `implementation-planning`, `webapp-testing`.
+
+## Report
+`{plan_path, videos[{title, changes[], minutes}], questions[], acs[], skill_lessons[]}`. Skill lessons: list only; `enforce` none or a check proposal. End with `MAIN SESSION: check and save these skill_lessons now.`
