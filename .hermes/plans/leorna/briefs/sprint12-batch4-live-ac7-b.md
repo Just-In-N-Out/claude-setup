@@ -1,0 +1,25 @@
+# LIVE brief A2: run umy AC7 (project-list look) through a second browser, as in the Sprint 11 hunt
+
+**Role:** live operator. **Model:** Opus 5.5, effort high. Fresh.
+**Justin's words (2026-12-15), the authority for this run:** "They can click inside the installer window. They can sign in but they can never delete", then "No I want you to do it like how we did it again, like last time, like how we run the videos": drive the installer's pages from a second browser, the way the Sprint 11 hunt did.
+
+## State now
+- The batch-4 installer is running on the Windows desktop (started 10:32Z by `start-installer-b4-look.ps1`, pid 27356, exe `%LOCALAPPDATA%\Leorna-S12-20261209\bin-b4\leorna-installer.exe`, SHA-256 `b0103d3e365c7517cf38b1de681a3d5bc5281e64bf61adf293e4d33d6a21d091`; its local URL is in `%LOCALAPPDATA%\Leorna-S12-20261209\started-b4-look.json`). Its own window sits on the welcome page. A waiter (`~/.cache/b4-live/watch-look.sh`, pid 506219) watches it; leave it alone. Check the pid is still alive first; if not, stop and report.
+- **The hunt's second-browser driver:** `/home/justin/Leorna/1k5ntztwv8w-hunt/driver/win/win-installer.mjs` (modes `dry`, `start`, `list`, `select`, `shot`; masking in `driver/mask.mjs`; it runs on Windows Node with playwright-core and Windows Chrome, a separate headless Chrome with its own empty profile). Read it, `driver/lib.mjs`, `driver/mask.mjs` and the hunt record `/home/justin/.hermes/plans/leorna/1k5ntztwv8w-install-sheet.md` (lines 38-48: how it was run). Copy what you need into your own scratch (`~/.cache/b4-live-ac7/` and a Windows-side copy if it must run there); never edit the hunt folder. Adapt the address file to `/home/justin/.hermes/plans/leorna/live/sprint12-server-address.txt` (read only to mask; never print it). Video: record the run with playwright's `recordVideo` where possible, masked the same way (mask before any id shows; stop or cut the video before step 4's Project ID line), saved to the evidence folder; pictures as the driver does them.
+- Read `/home/justin/.hermes/plans/leorna/evidence/1k5ntztyumy/plan-approved.md` AC7 and "The live check (AC7, Justin only)" (now agent-driven by Justin's word), and the `leorna` skill.
+
+## Steps (AC7)
+1. Second browser on the installer URL: welcome → **Access Leorna** → **Scaleway** (this starts the sign-in in the installer's own window; it may finish by itself with the remembered sign-in). Wait (polls under ~130 s, up to 10 min) for the picker page ("Where should Leorna live?"). If Scaleway shows a password page in the installer's window, you cannot complete it (no credentials, never look for any): stop and report `sign_in: needs Justin`.
+2. On the picker, before choosing: record the Project box text, whether Install Leorna is disabled, the line under the box, and whether any line starts "Could not check".
+3. Record every entry of the Project box by its text (project NAMES only; never write a project id) and which carry "· Leorna installed".
+4. Choose the marked project: record (DOM text, no picture, no video) whether a "Project ID: …" line appears (never write the id), whether "Leorna is already installed in this project. The installer will not install a second copy." appears, whether Install becomes enabled. Then choose another entry and record whether the "already installed" line goes away. Then set the box back to "Choose a project…" if it offers that, or leave it.
+5. **Never press Install.** Close your second browser. Leave the installer process and its window running (the next check uses another script; the main session stops it).
+6. Write `/home/justin/.hermes/plans/leorna/evidence/1k5ntztyumy/live/ac7.json`: `{time, installer_sha256, driven_by: "second browser (Justin's permission 2026-12-15)", steps: [{step, expected, seen, pass}], verdict}`; pictures and video in that `live/` folder, masked (look at each picture; no project id, email, address, tenant id or token).
+7. If "Could not check…" appears: AC7 fails. Read only the `ERROR  projects` line of the installer's `logs\deployment.log` (ids cut to 4 characters in anything you write) and report it.
+
+## Never
+Delete anything (cloud, "Delete instance", files outside your scratch). Press Install. Write or print a project id, tenant id, server address, token or email. Read the installer's Chrome profile or `.dpapi` files. Touch the Leorna desktop client. Contact any server or cloud API yourself. Push, PR, ClickUp.
+Earlyoom: SIGTERM/143/137/"Killed" may be a kill: `journalctl -u earlyoom --since "-30 min" -o short-iso | grep -E 'sending SIG[A-Z]* to process'`. Foreground polls under ~130 s. You cannot start other agents.
+
+## Report
+`{verdict, ac_status[{ac: "AC7", accepted, evidence, screenshot}], steps[], project_names_unmarked[] (names only, for Justin to pick the empty project for the next check), sign_in: "remembered|needs Justin", video, skill_lessons[]}`. Skill lessons: list only; `enforce` none or a check proposal. End with `MAIN SESSION: check and save these skill_lessons now.`
