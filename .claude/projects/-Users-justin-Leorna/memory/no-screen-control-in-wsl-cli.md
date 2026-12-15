@@ -1,0 +1,10 @@
+---
+name: no-screen-control-in-wsl-cli
+description: Claude Code CLI on the Windows desktop (WSL) has no computer-use tools; installer-window clicks need Justin or a desktop-app session
+metadata:
+  type: reference
+---
+
+On 2026-12-15 Justin allowed agents to click in the installer window and sign in (never delete) for the batch-4 live checks. A subagent loaded `anthropic-skills:computer-use`, but ToolSearch found no screen-control tools in this Claude Code CLI session on WSL. So no agent here can drive a Windows window.
+
+**How to apply:** before offering to "drive the window", say that this CLI session can't. Live clicks need Justin, or a Claude desktop-app session with Computer use turned on. Agents may still start, stop and restart the installer through `powershell.exe`, and read the logs. Related: [[live-click-through-agents]]

@@ -21,3 +21,4 @@
 - [Leorna PR flow per repo, status on merge](leorna-pr-flow-per-repo-and-merge-status.md) — bring main in per branch, one agent per repo; cards in progress at build start, complete on merge (Sprint 12 board)
 - [Batch build, then combine](leorna-batch-build-then-combine.md) — any project: one agent per story, combine once, verify per story, one PR; procedure in feature-dispatch/references/batch-combine.md
 - [Live click-through agents](live-click-through-agents.md) — after a deploy, agents click through the live site per story plus a whole-app walk, beyond scripted checks
+- [No screen control in the WSL CLI](no-screen-control-in-wsl-cli.md) — computer-use tools absent here; installer clicks need Justin or the desktop app
