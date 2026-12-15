@@ -492,3 +492,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-14 | 1k5ntztyumu | leorna | test: repo test parsing *_test.go files that call chromedp.NewExecAllocator and failing any without WSURLReadTimeout; runs in make check | offered
 - 2026-12-14 | 1k5ntztyumg | code-review-practice | test: retry_wiring_test.go also asserts projectCheck.Run sits before the StepAttempt publish; runs in make check | being built by the batch-4 fixer (review-1 R1-1)
 - 2026-12-14 | 1k5ntztyumn | mutation-testing-discipline | script: mutation harness asserts every overlay Replace key is absolute and exists, and kills one known-failing break before grading the rest | offered
+- 2026-12-14 | 1k5ntztyumj | feature-dispatch/ac-verification | script: ac-quote-check.sh warns when a double-quoted phrase in an AC line has no full-phrase match in the cited test outside t.Log/t.Logf | offered
