@@ -1055,7 +1055,7 @@ index 0f0bc69..1bb73c9 100644
  ---
  
 diff --git a/skills/webapp-testing/SKILL.md b/skills/webapp-testing/SKILL.md
-index 75d3985..a64716f 100644
+index 75d3985..bf59133 100644
 --- a/skills/webapp-testing/SKILL.md
 +++ b/skills/webapp-testing/SKILL.md
 @@ -90,6 +90,9 @@ with sync_playwright() as p:
@@ -1068,3 +1068,8 @@ index 75d3985..a64716f 100644
  
  ## Reference Files
  
+@@ -105,3 +108,4 @@ with sync_playwright() as p:
+ - Extract the offline bundle into a task-owned directory and exercise the actual file:// reader before delivery. Verify production-byte identity, fonts, keyboard focus, core interactions, detailed pages, no-JS reading and request/error boundaries; then verify final ZIP CRC, declared entry counts and member hashes.
+ - Check relative-link closure for the declared native reading pages and optional included readers. Do not treat immutable raw vendor HTML captures as part of the native application: their original asset references remain archival, while native evidence should link to saved plaintext. Disclose preserved workstation-specific archival links without rewriting originals.
+ - Retire exact task-owned browser profiles, npm/font environments and extracted probe copies after verified use. Preserve recipes, small decisive screenshots, command receipts, original evidence and frozen reviews; never terminate unrelated processes or delete shared binaries. An archive cannot contain its own digest, so keep a member manifest inside it and the whole-archive checksum adjacent to it.
++- **Video on the Windows desktop:** playwright-core 1.65's `recordVideo` writes no file there and fails silently (it wants ffmpeg-1013, only ffmpeg-1009 is installed). Record with CDP `Page.startScreencast` frames instead, joined on Ubuntu with `~/.cache/ms-playwright/ffmpeg-1013/ffmpeg-linux -f image2pipe -c:v mjpeg -i pipe:0 -c:v libvpx-vp9` (no concat demuxer, no `-` input). Ubuntu env vars don't reach `node.exe`: set them inside the script (sprint12 batch-4 AC7 live).
