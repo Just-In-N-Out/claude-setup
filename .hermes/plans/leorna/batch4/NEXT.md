@@ -16,3 +16,7 @@
 - On merge: seven cards → complete; post the seven ClickUp comments (`evidence/sprint12-batch4/handover/<id>-comment.md`, fill `@@MERGE7@@`, `@@MERGEDATE@@`, `@@MERGE_CI@@`; head now c12e200) with their pictures.
 - PR body nit (found by finisher): Summary says "two internal/web test files"; the branch changes four.
 - Justin still owes: delete the test install in Scaleway project Default.
+
+## Done 2026-12-15 22:14Z
+- Justin merged #196 (6c18d71); main CI green (run 49660840860). Seven cards complete, comments + 20 pictures posted (`handover/<id>-comment-posted.md`).
+- Open: Justin deletes the test install in Scaleway project Default. umy/umc (Improvement Ideas list) show complete without date_closed: check if the board treats that list's "complete" as closed.
