@@ -8,3 +8,11 @@
 - **Justin owes:** delete the test install in Scaleway project **Default** (start `start-installer-b4-umj.ps1` → Access Leorna → Scaleway → Default → Delete instance; close the open installer window first). Agents never delete.
 - **On merge of #196:** seven cards → complete; post the seven ClickUp comments with images (fill the placeholders).
 - **Still open from before:** public-releases card question (`decisions/update-feed-token.md`); batch follow-up candidates in `evidence/sprint12-batch4/follow-ups.md` (stuck "Starting installation…", blank picker after renewal, internal/web Chrome cleanup flake); Sprint 11 hunt items, closing-comment "post"s, Teardown AC10 live, client 1 h sign-out card.
+
+## Update 2026-12-15 evening
+- Fix PR #197 (1k5ntztzwnx) merged 20:59Z (merge 4c87d4e), main CI green; card complete, evidence comment + 4 pictures posted.
+- #196 now at c12e200 (main 4c87d4e merged in; stories.json resolved, proof `evidence/sprint12-batch4/pr-2/merge-proof.log`); CI green; mergeStateStatus CLEAN; 31 AC tests pass on c12e200.
+- Justin chose "Merge as is": no further per-story recheck. #196 is ready for his merge.
+- On merge: seven cards → complete; post the seven ClickUp comments (`evidence/sprint12-batch4/handover/<id>-comment.md`, fill `@@MERGE7@@`, `@@MERGEDATE@@`, `@@MERGE_CI@@`; head now c12e200) with their pictures.
+- PR body nit (found by finisher): Summary says "two internal/web test files"; the branch changes four.
+- Justin still owes: delete the test install in Scaleway project Default.
