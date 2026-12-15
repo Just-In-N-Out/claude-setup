@@ -349,7 +349,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..7d5c028 100644
+index f2d882d..356bd69 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -740,7 +740,7 @@ index f2d882d..7d5c028 100644
 -   value must be tested with a value that actually needs normalizing.
 +   value must be tested with a value that actually needs normalizing, and whose
 +   un-normalized form gives a different result on the fixture (an untrimmed
-+   `?q=+POSTMORTEM+` still matched a description containing " postmortem ")). Mirror: a "kept exactly as typed" echo needs an input a normaliser would
++   `?q=+POSTMORTEM+` still matched a description containing " postmortem "). Mirror: a "kept exactly as typed" echo needs an input a normaliser would
 +   change (capitals, surrounding spaces), or a `ToLower`/`TrimSpace` mutant on the echo survives
 +   (1k5ntztyumn auditor M04a/M04b).
 +   Run a suggested killing case against the surviving mutant before adopting it.
