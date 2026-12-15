@@ -4,7 +4,7 @@ description: speak-coach v1 (stammer/public-speaking practice app) merged into l
 metadata:
   type: project
 ---
-speak-coach v1 was merged into local `main` of `~/speak-coach` at `33fa7cc` on 2026-12-14 (ac-check: READY FOR THE USER, 22 of 26 ACs proven by verifier and blind auditor). Never pushed.
+speak-coach v1 was merged into local `main` of `~/speak-coach` at `33fa7cc` on 2026-12-14 (ac-check: READY FOR THE USER, 22 of 26 ACs proven by verifier and blind auditor). `main` pushed 2026-12-15 to private repo `Just-In-N-Out/speak-coach` (remote `origin`, SSH as personal account) so Justin can pull it on his MacBook; the story branches stayed local.
 
 **Why:** Justin's own practice app for his stammer and filler words; everything runs locally and free (no API key).
 
