@@ -1,0 +1,24 @@
+# LIVE-PREP brief: build the batch-4 installer and start it for Justin's look (umy AC7), and prepare umj AC6's rerun script
+
+**Role:** live-prep agent for the Sprint 12 batch-4 combined branch. **Model:** Opus 5.5, effort high. Fresh. You build and start; **Justin does every click** in the installer window.
+**Justin's word (2026-12-15):** live session "Now": "an agent builds the installer from the combined branch and gives you the steps".
+
+## Read first
+- `leorna` skill (server and auth rules in full), `~/.claude/skills/leorna/references/repeat-mistakes.md`, `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/repeat-mistakes.md`.
+- `/home/justin/.hermes/plans/leorna/live/sprint12-install.md`, `/home/justin/.hermes/plans/leorna/live/sprint12-redeploy-recipe.md` (start command via powershell.exe, one-installer-per-profile rule, waiter templates), last lines of `sprint12-deploys.md`.
+- The two live-check sections: `/home/justin/.hermes/plans/leorna/evidence/1k5ntztyumy/plan-approved.md` "The live check (AC7, Justin only)" and `/home/justin/.hermes/plans/leorna/evidence/1k5ntztyumj/plan-approved.md` "### The live check (AC6, Justin only; Q5 A)". Follow their steps 1 exactly.
+
+## Do
+1. **Build** the Windows installer from the combined head `1c08603d25ddfc57ae13f2771e7a6827f2de901f` (worktree `~/Leorna/sprint12-batch4`; check HEAD first; product code is identical to `8064abe`, the only later change is one test file) with `scripts/dist.sh` as on 2026-12-09, in a `git archive` copy in your scratch `~/.cache/b4-live/` (never build in the worktree), its own version label (e.g. `s12-b4-1c08603`). Go `~/.local/leorna-toolchain/go1.27.5`, `GOTOOLCHAIN=local`. Put it at `%LOCALAPPDATA%\Leorna-S12-20261209\bin-b4\leorna-installer.exe` (new folder beside the others; never overwrite another bin). Record its SHA-256.
+2. **Checks before any start:** no `leorna-installer.exe` running and no installer Chrome holding `installer\chrome-profile` (by process list and command line only; never open the profile folder or any `.dpapi` file). If one runs, stop and report: Justin closes it.
+3. **umy AC7 script** `start-installer-b4-look.ps1`: a copy of the usual start script pointed at the `bin-b4` exe (SHA check updated), no `LEORNA_RESUME`, same state/profile/log as usual (look only: Justin does not press Install). **umj AC6 script** `start-installer-b4-umj.ps1`: per the AC6 section step 1: own `LEORNA_INSTALL_STATE` (`installer\install-state-umj-check.dpapi`, which must not exist yet), own `LEORNA_DEPLOY_LOG` (`logs\deployment-umj-check.log`), no `LEORNA_RESUME`, `LEORNA_IMAGE_SOURCE=prebuilt` with `LEORNA_PREBUILT_IMAGE` = the ghcr image of GitHub `main`'s current head (read it with `git ls-remote` over the gh HTTPS route as the skill says; check the tag exists on ghcr first; never print a token), usual Chrome profile and key cache, the `bin-b4` exe. Show both scripts' env diff against the usual script in your report (paths only).
+4. Read the last Sprint 12 redeploy's deploy-log line for the directory key ("Directory key reused" or "minted"; no ids) and report it, as AC6 step 1 asks.
+5. **Start** `start-installer-b4-look.ps1` with the recipe's hidden powershell command, confirm the installer process is up and its window opened (process list only; never screenshot, click in or read the installer window), and start a liveness waiter copied from `~/.cache/s12-dep7/watch2.sh` (3 misses before "exited"; stop it later by pid). Do not start the umj script.
+6. Return at once with: exe path and SHA-256, both script names, the env diffs, the directory-key line, the start time, the installer pid, and the exact steps for Justin for AC7 (from the umy plan, steps 2-6, in plain words).
+
+## Never
+Read, print or log the server address (only `live/sprint12-server-address.txt`, mode 600, into a variable if ever needed), a tenant id, `tenant-…` handle, token, email or real project id. Read the Chrome profile or `.dpapi` files. Click in, screenshot or restore any installer or client window. Delete anything in the cloud; `POST /install/delete` or `/install/domain/*`. Touch the shared DEV server or anyone else's. Push, PR, merge, ClickUp. Change the worktree.
+Earlyoom: SIGTERM/143/137/"Killed" may be a kill: `journalctl -u earlyoom --since "-30 min" -o short-iso | grep -E 'sending SIG[A-Z]* to process'`. Foreground polls under ~130 s. You cannot start other agents. Write receipts to `/home/justin/.hermes/plans/leorna/evidence/sprint12-batch4/live/` (masked).
+
+## Report
+`{status, exe{path, sha256, version}, scripts[{name, env_diff}], directory_key_line, started{time, pid}, waiter_pid, justin_steps_ac7[], skill_lessons[]}`. Skill lessons: list only, never edit skills or memory; `enforce` none or a check proposal. End with `MAIN SESSION: check and save these skill_lessons now.`
