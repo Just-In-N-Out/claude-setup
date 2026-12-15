@@ -243,7 +243,7 @@ index fb57861..954db04 100644
  - async/network
  - accessibility/focus
 diff --git a/skills/implementation-planning/SKILL.md b/skills/implementation-planning/SKILL.md
-index c509c64..670a8ed 100644
+index c509c64..d51e447 100644
 --- a/skills/implementation-planning/SKILL.md
 +++ b/skills/implementation-planning/SKILL.md
 @@ -25,10 +25,12 @@ Produce a saved, finite software plan that a context-free implementer can follow
@@ -314,13 +314,14 @@ index c509c64..670a8ed 100644
  
  Check embedded code and command syntax without executing the planned work; use `references/plan-validation.md`. Fix failed snippets in the plan itself, and do not mistake the exit of a later status command for validator success.
  
-@@ -118,3 +122,7 @@ Report the verified saved path and covered work briefly. Name genuine gates and
+@@ -118,3 +122,8 @@ Report the verified saved path and covered work briefly. Name genuine gates and
  - Migration tests preserve independent behavior, not only counts or importability.
  - The plan is saved in the selected workspace; only allowed state changed.
  - The final response is concise and does not start implementation.
 +- **A test file the planner hands over** gets its own deliberate breaks run before handing it on: a weak check (an address matched by prefix only) is cheaper to fix in the plan than in review (1k5ntztyunh 1 of 17 and 1k5ntztyn1a 1 of 21 survived, fixed). When a change hides visible text (a closed `<details>`, a tab), list the tests that read visible text (`innerText`, `chromedp.Text`), above all browser journeys that skip without their variables, since a scratch run cannot show their break.
 +- **A brand-new feature's AC test file can still build on the base** and fail per test, with no shim: give the new wiring plain parameter types, reach it through an optional interface assertion, and import no new package in that file (1k5ntztyun5).
 +- **Text a caller prints in an AC** (a CLI's "Not offered for cleanup:" lines) needs its test at that caller, not only a unit test of the function underneath in another package: otherwise that clause has no failing test, and a rebase receipt never checks it (1k5ntztyx6q PR #188 auditor, mutant K40).
++- **An AC that names two independent dimensions** ("another or the same project, before or after the install took the first choice") needs a test case per combination, or the plan says which one is left out and why (1k5ntztyunx auditor: 3 of 4 cases; S10 on the missing one passed the AC test).
 +- **A timing value in an AC** ("200 ms after the box shows") must be one the old code fails at: probe it on the base before writing it, or the builder swaps in another value and the test no longer names the plan's number (offcanvas-wave: base passed at 200 ms; the test used 400 ms). Likewise a "nothing changes when the mode is off" promise passes on base, so it can't be its own AC (`ac-check.sh` refuses an AC the old code passes): put that clause inside each AC's test; and plan supporting tests that call symbols the fix adds in a separate test file, so the AC file compiles on base and shows real per-test `--- FAIL` lines, not a build failure (1k5ntztyukn planner, `red-base-4a3a8fd.log`).
 diff --git a/skills/implementation-planning/references/plan-validation.md b/skills/implementation-planning/references/plan-validation.md
 index 03d77c8..b2cd256 100644
@@ -349,7 +350,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..356bd69 100644
+index f2d882d..14dd703 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -822,7 +823,7 @@ index f2d882d..356bd69 100644
     a probe that calls the function twice on one connection (easy to do via an
     `or`-fallback expression) double-applies a stateful operation and reports
     impossible results. Reproduce through the actual test before concluding the
-@@ -290,13 +557,124 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -290,13 +557,125 @@ transcripts in `references/blind-test-patterns.md`.
      another discovery test failing does not establish this method's sensitivity.
      Preserve the old and strengthened oracles, apply the identical production
      mutation to each, and report their distinct outcomes without retroactively
@@ -936,6 +937,7 @@ index f2d882d..356bd69 100644
 +17. **A "stays still" check that reads the end state after a wait passes on a looping thing that never paused** when the wait is a whole number of its cycles (3 slides × 900 ms read after 2.7 s): count the events during the wait and add a control that it moves again afterwards (site-slider, 2026-11-09).
 +
 +18. **A value looked up per member of a set** (a stand-in box per width, a rule per tier) needs a fixture whose value differs across the set and a test line asserting it differs, or the mutant "the first member's value for every member" survives (site-reviews, 2026-11-09).
++19. **A "can be pressed again" clause is proven only by pressing it and counting the effect** (requests at the server): a script re-entry flag left set (`started = true`) keeps the button looking enabled while the click sends nothing, so disabled/label/spinner checks pass (1k5ntztyunx auditor P6).
  
  ## Specialized harnesses
  
@@ -949,7 +951,7 @@ index f2d882d..356bd69 100644
  `references/mutation-evidence-validation.md` for copy-path checks, delegated
  controller qualification, diagnostic parsing, unittest subTest/exception
  behavior and compiled-function rebinding. Qualify those instruments before
-@@ -325,3 +703,6 @@ spending another product run; an unreadable report is not a failed product.
+@@ -325,3 +704,6 @@ spending another product run; an unreadable report is not a failed product.
  - Include and catch a widening mutation when permission/identity/input restrictions
    are in scope. Preserve failures and stop/narrow within the primary allowance;
    do not extend execution to make the selected mutation list green.
