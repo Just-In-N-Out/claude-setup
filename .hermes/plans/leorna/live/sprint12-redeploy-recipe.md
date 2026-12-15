@@ -50,7 +50,7 @@ Use the candidate deployer's copies, not `~/.cache/s12-dep/`:
 3. Prove it: `/healthz` will say commit `unknown` (no build arg passed). Prove the candidate by behaviour: for each job, one request whose answer differs between main and the candidate (from each plan's live AC), run before (main → old answer) and after (candidate → new answer). `/readyz` 200, tenant id hash unchanged, address hash unchanged. Deploy log: `image source: building the control-plane image from local source with Docker`, image tile `-> <registry>/control-plane:demo`.
 
 ## (b) Back to main's prebuilt image
-`start-installer-resume.ps1` as is (or a copy with `LEORNA_PREBUILT_IMAGE=ghcr.io/leornaai/control-plane:<full main sha>`; check the tag exists on ghcr first). Proof: `/healthz` commit == that SHA, `/readyz` 200, tenant id hash and address hash unchanged.
+`start-installer-resume.ps1` as is (or a copy with `LEORNA_PREBUILT_IMAGE=ghcr.io/leornaai/control-plane:<full main sha>`; check the tag exists on ghcr first: an anonymous pull token from `https://ghcr.io/token?scope=repository:leornaai/control-plane:pull` into a variable, then `curl -I` `/v2/leornaai/control-plane/manifests/<sha>` with OCI and Docker index/manifest Accept headers, 200 = exists; read main's SHA with `gh api repos/LeornaAI/leorna-control-plane/commits/main --jq .sha`, since git-guard denies `ls-remote` with the inline gh helper; batch-4 live prep 2026-12-15). Proof: `/healthz` commit == that SHA, `/readyz` 200, tenant id hash and address hash unchanged.
 
 ## Proven / untried
 - Proven 2026-12-09: the resume start script runs, the old installer stops by pid, its Chrome stays and blocks the profile; `CloseMainWindow()` on that Chrome's top window closes all its processes within 10 s.
