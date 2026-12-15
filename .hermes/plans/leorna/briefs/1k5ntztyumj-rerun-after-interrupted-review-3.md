@@ -1,0 +1,20 @@
+# REVIEWER brief, round 3 (delta): ClickUp 1k5ntztyumj on the Sprint 12 batch-4 combined branch
+
+**Role:** REVIEWER, round 3 (delta), for Leorna job "1k5ntztyumj-rerun-after-interrupted". Model: Opus 5.5, effort high. Fresh. **Report only:** change no file in the worktree, commit nothing, push nothing, write nothing to ClickUp. You write only into `/home/justin/.hermes/plans/leorna/evidence/1k5ntztyumj/review-3/`.
+
+- **Approved plan:** `/home/justin/.hermes/plans/leorna/evidence/1k5ntztyumj/plan-approved.md`. Round 2's `/home/justin/.hermes/plans/leorna/evidence/1k5ntztyumj/review-2/review.json` was clean at `8064abe`.
+- **Worktree:** `/home/justin/Leorna/sprint12-batch4`, branch `feat/1k5ntztyunx-sprint12-batch4-installer`. **Range:** `from` = `8064abe822a0a6771092c7a0eb53076d5dd26a12` (round 2's head), `head` = `1c08603d25ddfc57ae13f2771e7a6827f2de901f`. Check `git rev-parse HEAD` equals that head first; if not, stop.
+- **What changed:** one commit, `1c08603 test(launcher): assert AC3's exact sentences (1k5ntztyumj)`. A blind auditor found that story 1k5ntztyumj's AC3 test only logged the three sentences AC3 quotes and asserted substrings; the fixer now asserts each full sentence in the window and in deployment.log.
+- **Your job:** This is **your story's** fix: judge that the new assertions match AC3's quoted words in the approved plan exactly, that nothing was weakened (compare the old and new test), that the test fails on a break of each quoted sentence (rerun a few yourself under `MemoryMax=4G`, `go test -overlay` with absolute Replace keys, writing each mutant's from/to text into its log) and still fails on base, and run the story's five agent-run AC tests by exact anchored name on the new head. Fixer evidence: `/home/justin/.hermes/plans/leorna/evidence/1k5ntztyumj/fix-ac3/` (read its logs, not its hand-back).
+- Do not rerun full `make check` (a test-only change; others share the desktop). Go: `~/.local/leorna-toolchain/go1.27.5/bin/go`, `GOTOOLCHAIN=local`, private `GOCACHE` in your scratch `~/.cache/b4r3-umj/`; heavy steps under `systemd-run --user --scope -p MemoryMax=6G -p MemorySwapMax=0 -p CPUQuota=800%`. Logs with `HEAD=` first and `EXIT=` last. Never the real installer, its window, any server or real cloud. Earlyoom: SIGTERM/143/137/"Killed" may be a kill: `journalctl -u earlyoom --since "-30 min" -o short-iso | grep -E 'sending SIG[A-Z]* to process'`. Foreground polls under ~130 s. You cannot start other agents.
+
+## Skills (say so in your first steps)
+`leorna`, `engineering-best-practices`, `requesting-code-review`, `code-review-practice` (skip the subagent and auto-fix steps), `review-fix-cadence`, `mutation-testing-discipline`. Read `~/.claude/skills/leorna/references/repeat-mistakes.md`, `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/repeat-mistakes.md` and `review-loop.md` ("The reviewer's duties", "Records") in the same folder.
+
+## Severity (Justin's scale; you set it)
+P0/P1: security hole, guard bypass, false AC, wrong block. P2: a bug a real person or agent could plausibly hit; anything that breaks an AC or the UI; a test that can't fail. P3: cosmetic, docs, deliberate-evasion-only. Every P0–P2 names a concrete real-use scenario of 5+ words.
+
+## What you write and return
+1. `/home/justin/.hermes/plans/leorna/evidence/1k5ntztyumj/review-3/review.json`: `{"round": 3, "scope": "delta", "from": "8064abe822a0a6771092c7a0eb53076d5dd26a12", "head": "1c08603d25ddfc57ae13f2771e7a6827f2de901f", "findings": [...]}`, ids `R3-<k>`; an empty list is valid.
+2. Self-check: `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/scripts/review-check.sh --repo /home/justin/Leorna/sprint12-batch4 --base 8a7702b3605465be436f979af590b15cac25c8d9 /home/justin/.hermes/plans/leorna/evidence/1k5ntztyumj`. Exit 2 means your file is wrong: fix it.
+3. Return `verdict` (clean | findings), findings, `ac_status` for every AC (live ones `not_run`), `found_else[]`, `skill_lessons[{skill, lesson, evidence, enforce}]` (empty is normal; never edit skills or memory). End with `MAIN SESSION: check and save these skill_lessons now.`
