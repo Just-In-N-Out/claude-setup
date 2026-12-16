@@ -84,9 +84,16 @@ async function openPicker(take) {
   page.setDefaultNavigationTimeout(15000);
   await page.goto(base + '/install/select');
   await page.locator('#project option[data-installed], #project option[value]:not([value=""])').first().waitFor({ state: 'attached', timeout: 15000 });
+  // The camera: the page centres its card in 100vh, which the 1.5 body zoom makes 1620 px, so at the top the card's
+  // lower half is below the frame. Scroll (before anything is used) so the card's top sits 50 px from the top: heading,
+  // box, lines, region and Install all stay above the caption pill (rows 912-1032).
+  const y = await page.evaluate(() => { const c = document.querySelector('.card'); const t = c.getBoundingClientRect().top + scrollY - 50; window.scrollTo(0, Math.max(0, t)); return scrollY; });
   page.setDefaultNavigationTimeout(2500); // the picker keeps an EventSource open: networkidle never comes, don't wait 30 s
-  await take.ready(1200);
+  await take.ready(600);
   page.setDefaultNavigationTimeout(15000);
+  await take.glide({ x: 1480, y: 330 }, { duration: 200 });
+  await take.hold(700);
+  log({ step: 'picker-camera', scrollY: Math.round(y) });
 }
 
 // Beat 1.1: "Choose a project…" and Install dimmed; the pointer goes to the box; the list opens (size = entries, as the

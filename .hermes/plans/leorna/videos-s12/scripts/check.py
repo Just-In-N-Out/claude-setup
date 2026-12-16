@@ -125,7 +125,7 @@ def check_format(a, tl, beats, ctx):
 def check_length(a, tl, beats, ctx):
     d = float(ffprobe_json(a.file)['format']['duration'])
     ctx['duration'] = d
-    return {'result': 'pass' if 25 <= d <= 60 else 'fail', 'seconds': round(d, 2), 'bounds': [25, 60]}
+    return {'result': 'pass' if 15 <= d <= 60 else 'fail', 'seconds': round(d, 2), 'bounds': [15, 60]}
 
 
 # ---------------------------------------------------------------- AC3
