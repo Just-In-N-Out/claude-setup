@@ -21,3 +21,4 @@
   - **Picture the installer's own window:** use `PrintWindow(handle, 2)` after `SetProcessDPIAware`. It works on a background window without restoring it, which is how to look for Chrome's "Restore pages?" bubble.
   - **Setup page:** the page after an install shows the server address in the "Connect Leorna clients" box as well as the address bar. Black out both.
 - **Leak grep over its own folder** (videos-s12, 2026-12-15): it matches its own sources: mask patterns (IPv6 `::`), planted test values and tool source URLs. Assemble planted values at run time, write colons in patterns as `[:]`, and record source URLs without the scheme.
+- **Privacy look on captioned videos** (videos-s12 v3 checker, 2026-12-15): a caption pill hides page text only once the caption comes on, so in each piece's opening crossfade the text under it can be read. Open a frame from that caption-off window for every piece, not only one frame per second.
