@@ -20,3 +20,4 @@
   - **Join video frames:** playwright's ffmpeg-1013 has no pipe or concat input. Write the screencast JPEGs to one file, then read it with `-f image2pipe -c:v mjpeg` at a fixed frame rate.
   - **Picture the installer's own window:** use `PrintWindow(handle, 2)` after `SetProcessDPIAware`. It works on a background window without restoring it, which is how to look for Chrome's "Restore pages?" bubble.
   - **Setup page:** the page after an install shows the server address in the "Connect Leorna clients" box as well as the address bar. Black out both.
+- **Leak grep over its own folder** (videos-s12, 2026-12-15): it matches its own sources: mask patterns (IPv6 `::`), planted test values and tool source URLs. Assemble planted values at run time, write colons in patterns as `[:]`, and record source URLs without the scheme.

@@ -23,3 +23,4 @@
 - [Live click-through agents](live-click-through-agents.md) — after a deploy, agents click through the live site per story plus a whole-app walk, beyond scripted checks
 - [No screen control in the WSL CLI](no-screen-control-in-wsl-cli.md) — computer-use tools absent here; installer clicks need Justin or the desktop app
 - [Update videos are short](update-videos-short.md) — 3–4 videos of 30–60 s, important parts only; no script review, build straight away
+- [Desktop video toolchain](desktop-video-toolchain.md) — Kokoro venv, static ffmpeg, videos-s12 scripts on the WSL desktop; uv/spaCy/BtbN gotchas
