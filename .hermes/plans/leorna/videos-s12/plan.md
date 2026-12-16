@@ -311,3 +311,6 @@ Justin watches the four drafts (AC10). The coordinator records his answer, sends
 ## Report back to the coordinator (each agent)
 
 Role, what was made, each AC's state for its part, fallbacks used, server changes and their undo, `skill_lessons[{skill, lesson, evidence, enforce}]`, ending with the line `MAIN SESSION: check and save these skill_lessons now.`
+
+## Status 2026-12-16 ~00:45Z (main session)
+All four built and passed by a fresh checker each (AC1–AC9, AC11); all-four AC9 clean (0 installers, 0 profile Chrome, no delete/retry/domain request, workspace name original, company sign-in not saved). Files: `~/.cache/vs12/out/` and `C:\Users\Admin\Videos\Leorna-Sprint12\` (1 installer 30.5 s, 2 sign-in 28.5 s, 3 admin home 21.4 s, 4 day to day 29.8 s). Sent to Justin. Owed: AC10 (Justin watches); Justin deletes the Default test install (it holds demo teams/project and extra change-history rows).
