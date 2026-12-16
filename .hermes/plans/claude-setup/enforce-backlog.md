@@ -494,3 +494,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-14 | 1k5ntztyumn | mutation-testing-discipline | script: mutation harness asserts every overlay Replace key is absolute and exists, and kills one known-failing break before grading the rest | offered
 - 2026-12-14 | 1k5ntztyumj | feature-dispatch/ac-verification | script: ac-quote-check.sh warns when a double-quoted phrase in an AC line has no full-phrase match in the cited test outside t.Log/t.Logf | offered
 - 2026-12-14 | 1k5ntztyumj | mutation-testing-discipline | script: verifier/auditor check that every mutant log in */mutants holds '# from' and '# to' lines | offered
+- 2026-12-15 | videos-s12 | implementation-planning | script: check.py --predict, run by the setup agent at S6, computes each video's length from voice/durations.json with build.py's timing and fails if any is outside AC2 before video agents start | offered
