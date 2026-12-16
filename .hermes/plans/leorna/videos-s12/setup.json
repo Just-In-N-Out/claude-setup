@@ -1,0 +1,194 @@
+{
+ "written": "2026-12-16T00:10Z",
+ "by": "setup agent (videos-s12, tasks S1, S2, S4, S5, S6; S3 skipped by the main session's override)",
+ "server_used": "B",
+ "server_why": "Main-session override (justin.json main_session_overrides Q1): no Sprint 12 redeploy, because it needs an agent to pick the Sprint 12 project, which is only inferred ('Justin'); a wrong pick rotates another project's deploy key. The Default test install already runs main 9ba99f3 (every Sprint 12 admin change). S3 was not started: nothing was redeployed, the Sprint 12 server was not touched.",
+ "admin_server": {
+  "which": "Default test install (installed 2026-12-15 12:06Z by 1k5ntztyumj AC6 run 2, project 'Default', fr-par)",
+  "address_file": "~/.hermes/plans/leorna/live/default-test-server-address.txt (mode 600; written from the installer's own log line 'Control plane is live -> ...' of logs\\deployment-umj-check.log, through a variable, never printed)",
+  "address_sha256_12": "399d4cc33689",
+  "differs_from_sprint12_server": true,
+  "deployed_commit": "9ba99f3015e13b800c300eef5b7541d947b6c8ca (/healthz, 2026-12-15 23:35Z); /readyz 200",
+  "sign_in": "the demo link 'Sign in as Dev Admin (demo)' is a GET of /dev/login?next=/admin; 'Sign out securely' is POST /admin/logout; /v1/session answers 401 after sign-out"
+ },
+ "demo_data": {
+  "made_through": "the admin pages, demo sign-in, scripts/demo-data.mjs under the live lock (flock -w), 2026-12-15 23:45Z",
+  "workspace_original_name": "Dev Admin",
+  "company_sign_in_saved_before": false,
+  "created": [
+   "team Platform Engineering",
+   "team Desktop Client",
+   "project Pilot Demos (team Platform Engineering)"
+  ],
+  "existed": [],
+  "workspace_renamed_to_demo_name_and_back": true,
+  "workspace_name_after": "Dev Admin",
+  "company_sign_in_saved_after": false,
+  "team_members_added": 0,
+  "change_history_rows": "Created a team (Platform Engineering), Created a team (Desktop Client), Created a project (Pilot Demos), Renamed the workspace (x2), Signed out rows; emails under names are masked by the recorders",
+  "requests": {
+   "allowed": [
+    "POST /admin/teams",
+    "POST /admin/teams",
+    "POST /admin/projects",
+    "POST /admin/workspace",
+    "POST /admin/workspace"
+   ],
+   "blocked": []
+  },
+  "signed_out": true,
+  "receipt": "~/.cache/vs12/setup/demo-run1.json (dry run: demo-dry.json)",
+  "starter_pack_line_on_admin_setup": "no assigned '(version 1)' starter-pack line: the Default install has none assigned. /admin/setup shows 'Leorna base pack (version 1.3.0)' and the quick start 'Quick start: give a team a role starter pack' with 'Backend starter pack · 16 items', 'Frontend starter pack · 5 items', 'Platform/DevOps starter pack · 6 items', 'Secure coding (regulated) starter pack · 8 items' (beat 3.3: film the quick-start heading and these lines; never press Assign or Skip)",
+  "other_page_facts": "/admin greets 'Welcome, Dev Admin' with 'Admin console' top right and 'Setup complete.'; /admin/updates says 'Updates could not be checked' (do not press Check now); /admin/cloud lists Scaleway, AWS, Google Cloud, Azure; /admin/sso has issuer(url), client_id, client_secret, allowed_domains and 'Save company sign-in'; /admin/audit filters are select[name=actor] and select[name=target]",
+  "recon": "~/.cache/vs12/recon/ and ~/.cache/vs12/recon2/ (masked full-page pictures + recon.json)"
+ },
+ "tools": {
+  "uv": {
+   "version": "0.13.15",
+   "source": "github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-gnu.tar.gz",
+   "sha256": "0bfe1e1319fcf977189b2cae1e39de6525f9412714a580b5c6d209d03e7dceab",
+   "verified": "sha256sum -c against the release's .sha256 file: OK (also equals the GitHub API asset digest)",
+   "installed": "~/.local/bin/uv, ~/.local/bin/uvx"
+  },
+  "python_for_kokoro": {
+   "version": "3.12.16",
+   "source": "uv-managed CPython (python-build-standalone, checked by uv)",
+   "path": "~/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu",
+   "venv": "~/.venvs/kokoro"
+  },
+  "kokoro": {
+   "packages": {
+    "kokoro": "0.9.4",
+    "misaki": "0.9.4",
+    "torch": "2.15.0+cpu",
+    "spacy": "3.8.21",
+    "soundfile": "0.14.0",
+    "espeakng-loader": "0.2.4",
+    "numpy": "2.5.5",
+    "huggingface-hub": "2.7.0",
+    "transformers": "5.27.1"
+   },
+   "source": "PyPI via uv pip install --torch-backend cpu (uv checks each wheel against the index's hashes); install log ~/.cache/vs12/dl/kokoro-install.log"
+  },
+  "spacy_model": {
+   "package": "en_core_web_sm 3.8.0",
+   "source": "github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+   "sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85",
+   "bytes": 12806118,
+   "note": "installed ahead with uv: misaki's own first-run download calls pip, which a uv venv does not have; the release has no digest to compare, size equals the API's"
+  },
+  "kokoro_model": {
+   "repo": "hexgrad/Kokoro-82M",
+   "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+   "source": "huggingface.co (first run)",
+   "files_sha256": {
+    "config.json": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f",
+    "kokoro-v1_0.pth": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+    "voices/af_heart.pt": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff"
+   },
+   "cache": "~/.cache/huggingface (HF_HOME)"
+  },
+  "ffmpeg": {
+   "version": "n8.1.4-24-ge1b5b997de-20261215 (static, GPL, linux64)",
+   "source": "github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz",
+   "sha256": "8e1ab006848d2505d5c183faa22c42201a2968f961da3fac4f2fd249f63993f5",
+   "verified": "sha256sum -c against that release's checksums.sha256 (sha256 b7cead6a19df..., equal to the GitHub API asset digest): OK",
+   "deviation": "the plan asked for 7.1; BtbN's releases no longer carry a 7.1 build (latest offers 8.1 and 9.1): took the 8.1 release branch",
+   "installed": "~/.local/opt/ffmpeg-static/ffmpeg-n8.1-latest-linux64-gpl-8.1/, linked as ~/.local/bin/ffmpeg and ffprobe",
+   "has": [
+    "xfade",
+    "overlay",
+    "adelay",
+    "amix",
+    "silencedetect",
+    "afade",
+    "fade",
+    "libx264",
+    "aac",
+    "libvpx-vp9 (encoder)",
+    "vp9 and mjpeg decoders"
+   ]
+  },
+  "playwright_core_ubuntu": {
+   "version": "1.66.0",
+   "source": "registry.npmjs.org/playwright-core/-/playwright-core-1.66.0.tgz",
+   "integrity": "sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==",
+   "installed": "~/.cache/vs12/tool/node_modules (PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1)",
+   "browser": "~/.cache/ms-playwright/chromium-1259 (channel 'chromium', headless), LD_LIBRARY_PATH ~/.cache/chrome-libs/root/usr/lib/x86_64-linux-gnu, DISPLAY and WAYLAND_DISPLAY unset, TMPDIR ~/.cache/vs12/t: all set inside rec-admin.mjs launch()"
+  },
+  "playwright_core_windows": {
+   "version": "1.65.2",
+   "source": "copied from C:\\Users\\Admin\\AppData\\Local\\Temp\\b4-live-ac6\\node_modules (the 2026-12-15 run's)",
+   "installed": "C:\\Users\\Admin\\AppData\\Local\\Temp\\vs12-v1\\node_modules",
+   "browser": "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe, headless, own empty profile",
+   "node": "C:\\Program Files\\nodejs\\node.exe"
+  },
+  "inter_font": {
+   "version": "4.1 (OFL)",
+   "source": "github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+   "sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e",
+   "bytes": 33707794,
+   "note": "the release has no digest; size equals the API's",
+   "installed": "~/.cache/vs12/tool/fonts/InterVariable.ttf (+ Inter-LICENSE.txt)"
+  }
+ },
+ "installer_build": {
+  "sha": "6c18d71f6a19757327a2744faa7225e4767a8244",
+  "sha_read": "gh api repos/LeornaAI/leorna-control-plane/commits/main --jq .sha (2026-12-15 23:33Z; merge of PR #196, committed 22:14:28Z)",
+  "how": "fetch over HTTPS through gh into origin/main (main checkout fast-forwarded 4c87d4e -> 6c18d71, it had no tracked changes); git archive 6c18d71 -> ~/.cache/vs12/inst/src; scripts/dist.sh with go1.27.5 GOTOOLCHAIN=local VERSION=s12-vid-6c18d71 under a 6G memory cap; EXIT=0 (~/.cache/vs12/inst/build.log)",
+  "exe": "%LOCALAPPDATA%\\Leorna-S12-20261209\\bin-vid-6c18d71\\leorna-installer.exe",
+  "exe_sha256": "16f1400a70a4de37bfa12525046a78f9f3913baebb9ace5156e8f1c906f13582",
+  "exe_bytes": 21514752,
+  "exe_sha256_read_on_windows": "16f1400a70a4de37bfa12525046a78f9f3913baebb9ace5156e8f1c906f13582 (Get-FileHash)",
+  "start_script": "%LOCALAPPDATA%\\Leorna-S12-20261209\\start-installer-vid-look.ps1 (copied from start-installer-b4-look.ps1; PowerShell parse check: 0 errors). Changes: exe path and its SHA-256; LEORNA_DEPLOY_LOG logs\\deployment-vid-look.log (+ its backup name); status started-vid-look.json; stdout/stderr installer-vid-look-<stamp>; LEORNA_INSTALL_STATE installer\\install-state-vid-look.dpapi (new, its own: b4-look pointed at installer\\install-state.dpapi, the Sprint 12 server's state, which the plan forbids; the launcher reads the state file only with LEORNA_RESUME=1 and writes it only after a full install); LEORNA_PREBUILT_IMAGE the Default install's own image 9ba99f3015e1 (b4-look had 4a3a8fd; only a deploy would use it, and then Default keeps its build). No LEORNA_RESUME. Same Chrome profile and key cache.",
+  "started": false,
+  "note": "Not started (the video 1 agent starts it). It refuses to start while ANY leorna-installer runs, and waits while Chrome runs on the installer profile."
+ },
+ "windows_state_now": {
+  "read_at": "2026-12-15 23:36Z (process list only)",
+  "leorna_installer_processes": "1: pid 30996, bin-b4 (the 1k5ntztyumj AC6 run-2 installer, left on the Default install's setup page)",
+  "chrome_on_installer_profile": 8,
+  "docker_desktop_processes": 4,
+  "consequence": "start-installer-vid-look.ps1 will refuse until that installer is closed. Closing it was S3 step 3 (close-installer-chrome.ps1), which this agent skipped with S3. Video 1 needs it closed first: by the video 1 agent (close-installer-chrome.ps1, then check 0 installers and 0 profile Chrome) or by the main session's call."
+ },
+ "scripts": {
+  "folder": "~/.hermes/plans/leorna/videos-s12/scripts/",
+  "files": {
+   "voice.py": "Kokoro af_heart 1.05, 24 kHz mono, one WAV per beat + durations.json; edges kept at 0.10 s, inner pauses capped at 0.35 s",
+   "vmask.mjs": "the one mask (patterns, liveMask init script, maskCheck pre-check, Node rawMask/leaks), the body zoom and the pointer ring; `node vmask.mjs` prints the patterns for check.py",
+   "mask.mjs": "copied unchanged from the hunt's driver (C:\\Users\\Admin\\AppData\\Local\\Temp\\b4-live-ac6\\mask.mjs, sha256 4c6a74c773da...); its maskPage(mask:false) runs as a second pre-check",
+   "rec-admin.mjs": "Ubuntu recorder library (launch, readAdmin, signIn, signOut, newCtx, openTake, readState) + CLI recon|state|smoke",
+   "rec-installer.mjs": "Windows Node recorder library (launchWin, openCastTake: CDP screencast frames, route guard, armSelect) + CLI selftest",
+   "frames2mp4.py": "screencast frames -> 25 fps piece at real time (holds the last frame to the take's end mark)",
+   "still.py": "1280x720 window of an evidence picture -> 1920x1080 lanczos, held; optional one 0.4 s crossfade to a second window",
+   "cards.mjs": "title, end, pill captions, text cards (Inter from the local file)",
+   "build.py": "pieces.json + voice + cards -> the video, timeline.json, build/filters.txt",
+   "check.py": "AC1-AC9, AC11 for one video; pictures to look at under <out>/keys, captions, cards, seconds, sheets",
+   "demo-data.mjs": "S4 (setup only): demo teams/project/rename-and-back through the admin pages"
+  },
+  "beats_json": "~/.hermes/plans/leorna/videos-s12/beats.json = the plan's script block unchanged (sha256 204f822d1ca2c94c07e3b2fec213338da50688ccb931ba7e73db5d5b9d83db9e; check.py compares it to plan.md by value)",
+  "windows_copy": "C:\\Users\\Admin\\AppData\\Local\\Temp\\vs12-v1\\ holds rec-installer.mjs, vmask.mjs, mask.mjs, node_modules, package.json: copy the three .mjs again if they change"
+ },
+ "how_to": {
+  "memory_cap": "run node, python and ffmpeg steps under systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=0",
+  "voice": "HF_HOME=~/.cache/huggingface TMPDIR=~/.cache/vs12/t ~/.venvs/kokoro/bin/python -I scripts/voice.py --video <n> --out ~/.cache/vs12/v<n>/voice  (deterministic: same text, same WAV)",
+  "cards": "node scripts/cards.mjs --video <n> --out ~/.cache/vs12/v<n>/cards",
+  "admin_takes": "in scripts/shots-v<n>.mjs: import { launch, readAdmin, signIn, signOut, openTake } from './rec-admin.mjs'; one openTake per beat with allow lists for the POSTs the beat needs (e.g. [['POST', /^\\/admin\\/teams$/]]; sign-in is a GET of /dev/login, sign-out POST /admin/logout); take.ready() before the used part; take.key(label) after the result is on screen; finish(); always signOut in finally. take.json gives marks_video_s (video time = mark - 65 ms, calibrated). Paths with delete/remove/revoke and off-origin requests are always aborted.",
+  "installer_takes": "on Windows from C:\\Users\\Admin\\AppData\\Local\\Temp\\vs12-v1\\ with node.exe: import { launchWin, openCastTake } from './rec-installer.mjs'; take.armSelect() only after the Default + '· Leorna installed' guard; frames to take-<name>/frames; then on Ubuntu: python3 -I scripts/frames2mp4.py --frames <...>/take-<name>/frames --out ~/.cache/vs12/v1/takes/<name>.mp4 and copy take.json beside that mp4 (build.py reads marks_rel_s from it). An aborted form navigation leaves Chrome's error page: never submit a form the guard will refuse.",
+  "pieces": "write ~/.cache/vs12/v<n>/pieces.json (format in build.py's docstring), then python3 -I scripts/build.py --video <n> --work ~/.cache/vs12/v<n>",
+  "check": "python3 -I scripts/check.py --video <n> --file ~/.cache/vs12/out/<file> --timeline ~/.cache/vs12/v<n>/timeline.json --out ~/.hermes/plans/leorna/videos-s12/check/v<n>/builder --copy 'C:\\...' as /mnt/c path [--servers for AC9]; then open the pictures it lists"
+ },
+ "calibration": {
+  "admin_video_minus_mark_ms": -65,
+  "measured": "two runs 2026-12-15: -51..-93 ms; frames are 40 ms apart",
+  "installer": "marks are epoch ms; frames carry Chrome's own timestamps; same clock"
+ },
+ "voice_lengths_all_15": "made once in ~/.cache/vs12/smoke/voice-all/ (durations.json): 1.1 5.84, 1.2 5.12, 1.3 4.91, 1.4 7.43, 2.1 5.53, 2.2 6.04, 2.3 4.73, 2.4 4.98, 3.1 4.52, 3.2 6.42, 3.3 3.86, 4.1 6.82, 4.2 6.84, 4.3 4.49, 4.4 4.48 s",
+ "smoke": {
+  "result": "pass",
+  "path": "~/.cache/vs12/smoke/",
+  "video": "~/.cache/vs12/smoke/out/smoke-pipeline-check.mp4 (11.29 s, 2 beats: one recorded take of a local page with planted private text, one still of 1k5ntztyumg/auditor/shots/ac1-stopped.png, captions, title and end card)",
+  "check": "~/.cache/vs12/smoke/check/check.json and check-run.txt: check_format pass (H.264 1920x1080 25 fps + AAC, clean full decode, Windows copy same size and SHA-256), check_frame_scan pass (max bright share 1.8%), check_speed_and_joins pass; also check_private 'look' (0 leak-grep hits over 20 text files, take pre-check 0, sheets looked at: planted email, id, address and IP all masked), check_cards 'look' (title 2.5 s, end held 2.5 s, both frames looked at). Expected smoke-only fails: AC2 (11 s < 25), AC4 (smoke beats are not the plan's), AC11 (no cards in the smoke).",
+  "windows_recorder_selftest": "C:\\Users\\Admin\\AppData\\Local\\Temp\\vs12-v1\\selftest\\selftest.json: 1920x1080 frames, pre-check 0, POST /install/delete and an unarmed POST /install/select aborted, one armed /install/select allowed, the page after the navigation captured (~/.cache/vs12/smoke/inst/selftest.mp4)"
+ }
+}

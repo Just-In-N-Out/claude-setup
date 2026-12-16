@@ -1,0 +1,43 @@
+{
+ "voice": {"engine": "kokoro", "voice": "af_heart", "speed": 1.05},
+ "videos": [
+  {"n": 1, "file": "sprint12-1-installer.mp4", "kicker": "Sprint 12 update · 1 of 4", "title": "The installer", "beats": [
+   {"id": "1.1", "changes": ["1k5ntztyumy"], "src": "live-installer", "cap": "Pick the right project at a glance",
+    "say": "The project picker now shows names, selects nothing for you, and marks projects that already have Leorna."},
+   {"id": "1.2", "changes": ["1k5ntztyumg"], "src": "still", "cap": "A failed install says so, with Try again",
+    "say": "If a step fails, the page says the install stopped, names the step, and offers Try again."},
+   {"id": "1.3", "changes": ["1k5ntztyumj"], "src": "still", "cap": "A cut-off install gets finished",
+    "say": "Run the installer again after an interrupted install, and it finishes the half-done one."},
+   {"id": "1.4", "changes": ["1k5ntztyumn", "1k5ntztyx6q"], "src": "live-installer", "cap": "Six resources, and Delete cleans up its keys",
+    "say": "The installed page lists all six resources in plain words, and Delete instance now removes the project's access keys too."}
+  ]},
+  {"n": 2, "file": "sprint12-2-sign-in-and-errors.mp4", "kicker": "Sprint 12 update · 2 of 4", "title": "Signing in and clear errors", "beats": [
+   {"id": "2.1", "changes": ["1k5ntztyukn"], "src": "live-admin", "cap": "A real sign-in page, a real sign-out",
+    "say": "An installed server now asks you to sign in, says it is a demo, and Sign out really signs you out."},
+   {"id": "2.2", "changes": ["1k5ntztyukc", "1k5ntztyn15"], "src": "live-admin", "cap": "Errors stay on the page",
+    "say": "A wrong entry on Teams, Projects or Workspace stays on the page, with a clear sentence and what you typed."},
+   {"id": "2.3", "changes": ["1k5ntztyuny"], "src": "live-admin", "cap": "No silent overwrite of a rename",
+    "say": "If someone renamed the workspace before you, your save waits and asks you to confirm."},
+   {"id": "2.4", "changes": ["1k5ntztyukj", "1k5ntztyun2"], "src": "live-admin", "cap": "Company sign-in: one sentence per field",
+    "say": "Company sign-in is linked from the home, and explains each wrong field in its own sentence."}
+  ]},
+  {"n": 3, "file": "sprint12-3-admin-home-and-setup.mp4", "kicker": "Sprint 12 update · 3 of 4", "title": "Admin home and setup", "beats": [
+   {"id": "3.1", "changes": ["1k5ntztyuna", "1k5ntztyunh"], "src": "live-admin", "cap": "Plain words, pages in five groups",
+    "say": "The admin home now speaks plain words and groups every page under five headings."},
+   {"id": "3.2", "changes": ["1k5ntztyn18", "1k5ntztyn19"], "src": "still", "cap": "Continue setup comes first",
+    "say": "On a new server, Continue setup comes first as a real button, and the two database paths sit side by side."},
+   {"id": "3.3", "changes": ["1k5ntztyunw"], "src": "live-admin", "cap": "Base pack and role starter packs",
+    "say": "Setup tells the Leorna base pack apart from the role starter packs."}
+  ]},
+  {"n": 4, "file": "sprint12-4-day-to-day.mp4", "kicker": "Sprint 12 update · 4 of 4", "title": "Running it day to day", "beats": [
+   {"id": "4.1", "changes": ["1k5ntztyn1a", "1k5ntztyukp"], "src": "live-admin", "cap": "Change history you can read",
+    "say": "Change history reads as plain sentences, filters by person or object, and now records workspace renames."},
+   {"id": "4.2", "changes": ["1k5ntztyukt", "1k5ntztyun5"], "src": "live-admin+still", "cap": "Which token is missing, and one-click approve",
+    "say": "Updates and Client versions say which token is missing and who sets it. With a token, you approve a release in one click."},
+   {"id": "4.3", "changes": ["1k5ntztyukv"], "src": "live-admin", "cap": "Scaleway shows as connected",
+    "say": "Cloud providers shows Scaleway as connected once the installer has set it up."},
+   {"id": "4.4", "changes": ["1k5ntztzwnx"], "src": "card", "cap": "CI is green again",
+    "say": "And behind the scenes, the Scaleway provider is pinned, so C I is green again."}
+  ]}
+ ]
+}

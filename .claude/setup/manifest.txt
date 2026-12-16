@@ -32,6 +32,9 @@
 .hermes/memories/USER.md
 :(glob).hermes/plans/**/*.md
 :(glob).hermes/plans/**/briefs/**
+:(glob).hermes/plans/**/justin.json
+:(glob).hermes/plans/**/videos-*/scripts/**
+:(glob).hermes/plans/**/videos-*/*.json
 .codex/hooks.json
 :(glob).codex/hooks/*.sh
 :(glob).codex/hooks/tests/**

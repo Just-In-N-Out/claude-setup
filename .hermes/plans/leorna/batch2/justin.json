@@ -1,0 +1,11 @@
+{"date":"2026-12-13",
+ "said":"Okay, this is what I want you to do. I want you to get five user stories that you can combine together. Once you put them together, you need to plan it out and build it. Don't start running tests and audits until what we're doing right now merges. After that, start running tests and audits. Go to ClickUp, pick five user stories that we can combine and put together. Put an agent on each user story, then we combine them all, then we run tests after we combine them all. This happens after we just merge the user stories that we're working on now. Oh, and move the user stories into in progress. Make sure after completing everything automatically, okay, click up",
+ "picked":[
+  {"id":"1k5ntztyuna","slug":"admin-plain-words","title":"Admins read the admin home and Teams in plain words, without raw ids","page":"/admin, /admin/teams","list":"Improvement Ideas"},
+  {"id":"1k5ntztyuny","slug":"workspace-rename-conflict","title":"Admins are told when someone else changed the workspace name meanwhile","page":"/admin/workspace","list":"Improvement Ideas"},
+  {"id":"1k5ntztyunw","slug":"setup-pack-names","title":"Admins can tell the base pack from the role starter packs on setup","page":"/admin/setup","list":"Improvement Ideas"},
+  {"id":"1k5ntztyun2","slug":"sso-errors-wording","title":"Admins understand company sign-in errors and wording without guessing","page":"/admin/sso","list":"Improvement Ideas"},
+  {"id":"1k5ntztyukv","slug":"cloud-scaleway-connected","title":"Bug: Cloud providers offers Connect for Scaleway after the installer used it, and its instructions name an option the installer does not have","page":"/admin/cloud","list":"Bugs"}],
+ "why_these":"all admin console (control plane only), one page each, so they build in parallel and combine with few conflicts; installer cards left out (Windows-only, need Justin's clicks to check)",
+ "clickup":"1k5ntztyukv moved to in progress; the 4 Improvement Ideas cards cannot be: that list has no 'in progress' (submitted, under review, refining, to do, declined) - asked Justin",
+ "order":"plan -> Justin's go -> 5 builders in parallel (each its own branch from the combined head 8d014ca) -> after PR of the current combined branch merges: combine the 5 onto new main -> review/verify/audit per story -> one PR -> on merge cards to complete"}

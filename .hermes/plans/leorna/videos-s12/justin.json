@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-15",
+  "asked": "3-4 videos explaining what we changed; use the Mac video method",
+  "said": {
+    "scope": "All of Sprint 12 (Recommended)",
+    "style": "Team update walkthrough (Recommended): landscape 1920x1080, 2-4 min each, calm voice explains each change on the real screens",
+    "filming": "Sprint 12 server + test install (Recommended): admin screens on Justin's Sprint 12 server redeployed to newest main first; installer screens through the second browser; keep the Default test install until filming is done, then Justin deletes it; addresses and ids blacked out"
+  },
+  "standing": [
+    "agents may click inside the installer window and sign in, never delete (2026-12-15)",
+    "no banners on evidence images",
+    "never show/print server address, domain, tenant id, project id, token, email"
+  ],
+  "update": {
+    "date": "2026-12-15",
+    "said": "nah i rather make them shorter i do not need a youtube video so yeah try to cut them as much as possible to show the important parts",
+    "meaning": "3-4 videos, each cut to the important parts only (~30-60 s), one short line per change, drop minor ones"
+  },
+  "go": {
+    "date": "2026-12-15",
+    "said": "Yeah no need to show the script. Just keep building",
+    "meaning": "standing go for the video plan: build without showing scripts; take the planner's defaults on its questions"
+  },
+  "main_session_overrides": [
+    {
+      "q": "Q1",
+      "choice": "B: film admin screens on the Default test install (main 9ba99f3, has every Sprint 12 admin change); no redeploy of the Sprint 12 server",
+      "why": "the redeploy needs an agent to pick the Sprint 12 project, which is only inferred ('Justin'); the recipe says a wrong pick rotates another project's deploy key and that Justin must pick it. Justin said keep building without questions, so take the path with no such risk."
+    }
+  ]
+}

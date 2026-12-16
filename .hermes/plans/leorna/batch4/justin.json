@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-14",
+  "said": "No, no, no. Here's the thing: work on batch 3 right now. Keep. I think right now we're combining them, right? After batch 3 is getting ready for PR, start batch 4, which is the last 7",
+  "trigger": "when the batch-3 PR finisher is dispatched (batch 3 ready for PR), start batch-4 planners; not before",
+  "stories": [
+    "1k5ntztyunx",
+    "1k5ntztyumu",
+    "1k5ntztyumn",
+    "1k5ntztyumj",
+    "1k5ntztyumg",
+    "1k5ntztyumy",
+    "1k5ntztyumc"
+  ],
+  "method": "same batch method as batches 2-3 (batch-combine.md): one planner and builder per story, combine once, per-story review/verifier/auditor, live, PR, ClickUp; cards to in progress when build starts, complete on merge",
+  "later": [
+    {
+      "date": "2026-12-14",
+      "said": "The thing is I don't want the builders to start and batch 3 still hasn't merged yet. Wait for batch 4. Batch 4 builders: wait for batch 3 to merge then start batch 4 builders",
+      "read_as": "batch-4 planners may finish; plans shown for go; NO batch-4 builder starts until batch-3 PR #192 is merged on GitHub; builders then branch from the merged main"
+    },
+    {
+      "date": "2026-12-14",
+      "said": "No, no, no, here's the thing: just merge the PR directly after the green CI goes and then start batch 4, okay?",
+      "authorizes": [
+        "merge batch-3 PR #192 once its final head's CI is green (main session merges; no other PR)",
+        "then start batch-4 builders from the merged main",
+        "read as go on the seven batch-4 plans with each planner's recommended answers (told Justin; he can object)"
+      ],
+      "then": "cards of batch 3 to complete after merge; ClickUp evidence comments per his 'once you make the PR, update ClickUp'"
+    },
+    {
+      "date": "2026-12-14",
+      "asked": "Keep umj AC6 (live): real install into an empty Scaleway project, killed during 'Control plane', rerun, then Justin deletes it himself (~15 min, real cloud cost, own LEORNA_INSTALL_STATE)?",
+      "said": "no it should keep ot",
+      "meaning": "keep umj AC6 live check"
+    },
+    {
+      "date": "2026-12-15",
+      "asked": "After the test-only umj AC3 fix (1c08603): full verifier+auditor for the six untouched stories, or a receipt rerunning their AC tests on the new head?",
+      "said": "Receipt for the six (Recommended)",
+      "meaning": "six untouched stories: delta review-3 + one receipt agent reruns every AC test by name on 1c08603 and proves the diff is umj's test file only; umj gets full verifier + blind auditor"
+    },
+    {
+      "date": "2026-12-15",
+      "asked": "Live session (umj AC6 real interrupted install, umy AC7 picker look) now or later?",
+      "said": "Now",
+      "meaning": "an agent builds the installer from the combined branch and gives Justin the steps"
+    },
+    {
+      "date": "2026-12-15",
+      "said": "Yo lmk when you need me to manually install it or just take control of my oc and install it as I am talking on the phone I am heading to sleep btw",
+      "decision": "live session (umj AC6, umy AC7) moves to when Justin is back; agents do not drive his PC, sign in, or delete for him (his standing rules); prep builds the installer and scripts but starts nothing"
+    },
+    {
+      "date": "2026-12-15",
+      "asked": "Should I take over the clicking for the two installer live checks (umy AC7 look, umj AC6 interrupted install)?",
+      "said": "They can click inside the installer window. They can sign in but they can never delete",
+      "meaning": "for these batch-4 live checks: agents may click in the installer window and sign in; never delete anything (Justin deletes the test install himself)"
+    },
+    {
+      "date": "2026-12-15",
+      "said": "You know what? Just make the PR because that's fine I think we should be good but I remember When I was able to make videos, you were able to put the installer: No or Decline",
+      "authorizes": [
+        "push the batch-4 branch and open the PR (no merge)"
+      ],
+      "meaning": "umj AC6 and umy AC7 live checks named as not run/owed in the PR; he recalls agents driving installer pages (the hunt's second-browser route)"
+    },
+    {
+      "date": "2026-12-15",
+      "asked": "Does the DEV project hold a Leorna server (two marks: DEV and Justin)? Use 'Default' for the interrupted install?",
+      "said": [
+        "Yes, DEV has Leorna",
+        "Yes, use Default"
+      ],
+      "meaning": "umy AC7 passes on Justin's word for the DEV mark; umj AC6 real install goes into project 'Default', agent-driven via second browser; Justin deletes it"
+    },
+    {
+      "date": "2026-12-15",
+      "asked": "Make a separate small PR fixing the Scaleway OpenTofu provider v2.95.0 break (pin 2.94.x and/or drop endpoint_ip/endpoint_port in the golden HCL)? Fresh session?",
+      "said": [
+        "Yes, make the fix PR (Recommended)",
+        "Yes, fresh session"
+      ],
+      "authorizes": [
+        "build and open a separate provider-fix PR from main (no merge)"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "said": [
+        "Mini (Recommended)",
+        "Create a new card"
+      ],
+      "card": "1k5ntztzwnx",
+      "job": "provider-pin fix PR from main"
+    },
+    {
+      "date": "2026-12-15",
+      "card": "1k5ntztzwnx",
+      "said": "Go, merge when green (Recommended)",
+      "authorizes": [
+        "build with the plan's defaults (exact pin = 2.94.1; new fields later on their own card)",
+        "push + open the fix PR as Justin-Leorna",
+        "merge the fix PR into main once all its GitHub checks are green",
+        "then bring main into #196"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "asked": "Recheck #196 after bringing main (#193-#197) in: full / one review + receipt / merge as is",
+      "said": "Merge as is",
+      "meaning": "no further per-story review/verifier/auditor on c12e200; CI green and 31 AC tests passed on c12e200 (pr-2/gates-c12e200/SUMMARY.txt). The option text said Justin merges #196."
+    }
+  ]
+}

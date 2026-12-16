@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-13",
+ "said": "Okay look, here's the thing: after the verifiers are done, checks are done, and you have created the PR request, and you've updated ClickUp with the right photos and evidence, and you've updated the user stories on ClickUp, I want you to automatically start the admin console, which can be batched like this one: the 6 user stories. You start building those, you start planning for each, you build it, you put it on separate branches, then you combine together and then you run the exact same steps. You do this after the merge is done. Merge is done as in after you created the PR for these patches right now and you updated ClickUp for these patches right now.",
+ "authorizes": {
+  "batch2": [
+   "push the combined branch and open one PR (no merge)",
+   "post evidence comments with photos on the five batch-2 ClickUp cards and update the cards"
+  ],
+  "batch3": [
+   "start automatically once batch-2 PR exists and its ClickUp update is done",
+   "planner per story with recommended answers taken as go? NO: plans still shown; see note",
+   "same steps as batch 2 including one PR and ClickUp evidence"
+  ]
+ },
+ "trigger": "batch-2 PR created AND batch-2 ClickUp evidence/photos posted and cards updated",
+ "batch3_cards": [
+  "1k5ntztyunh",
+  "1k5ntztyun5",
+  "1k5ntztyukt",
+  "1k5ntztyn1a",
+  "1k5ntztyn19",
+  "1k5ntztyn18"
+ ],
+ "note": "Plans and builds start at the trigger, from the batch-2 PR head; combining and the per-story review/verify/audit wait for the batch-2 PR to merge on GitHub (his earlier rule: tests wait for the open PR to merge). Told Justin this reading. Plan approval: auto-go with recommended answers (see later[0]); plans are still saved and listed for him.",
+ "later": [
+  {
+   "date": "2026-12-13",
+   "said": "Okay I'm okay. I'm gonna have to sleep. Keep going and keep moving. All right",
+   "read_as": "keep the pipeline moving while he sleeps; batch-3 plans proceed to builders with each plan's recommended answers (his earlier 'you start planning for each, you build it'); anything only he can decide (ClickUp list statuses A/B/C, installer clicks, deletes, merges) waits for him"
+  },
+  {
+   "date": "2026-12-14",
+   "said": "Do you mind if you can start the next batch right now of those 6 user stories? And once you make the PR, update ClickUp with everything, post the images on ClickUp, and yeah, okay.",
+   "read_as": "start batch-3 planners now (not waiting for the batch-2 PR); builders from the batch-2 head; after the batch-2 PR opens, post evidence comments with images on the five batch-2 cards"
+  }
+ ],
+ "base": "819993e (batch-2 combined head with main e47f61c merged in); combine waits for the batch-2 PR to merge"
+}
