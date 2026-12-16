@@ -164,3 +164,8 @@ For Step 4 (all in leorna-control-plane, OpenAPI first):
 - **Upload project tag (the Sync-project tag bug):** not a concern for now.
 - **Routing:** every switch goes through the control plane, even on one computer. No local-only switch.
 - **Sign-in:** must be persistent (no sign-in again every hour). Design to follow.
+- **Past chats:** never uploaded unless the user picks them ("Add older chats").
+- **User choice:** setup card after sign-in (Folders I choose / Ask for each new folder / All new chats), then a Chats section listing folders Leorna found with on/off switches, per-chat private/upload/delete, pause. Everything changeable later.
+- **Sign-in lifetime:** no limit until sign-out.
+- **Chat retention on the server:** 1 year.
+- **Admins see:** only what is uploaded (nothing that stays on the computer).
