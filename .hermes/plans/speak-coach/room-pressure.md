@@ -23,6 +23,8 @@ The plan below is written as if the recommended option (marked) were chosen for 
    - C. Mini, one job
    Why A: five behaviours driven by timers, the microphone and the voice at once, about 17 new files. The split point for B is marked in the tasks.
 
+**Justin's answers (2026-12-15):** 1 A (free talk only), 2 A (levels 1 to 5 plus Custom), 3 A (nudges from level 4), 4 A (Full pipeline, one job). The plan stands as written.
+
 ## What you asked for (playback)
 
 The room works, but you know it is empty, so the blocks never come. In a free-talk session the three other tiles (Maya, Sam, Priya) now behave like people on a call, out loud: they introduce themselves one by one and hand over to you; they ask you to repeat things; they call on you by name with a question you didn't prepare, at a moment you can't predict; they announce one minute left with a clock on screen; they talk over you. Questions use your own hard words. You pick a level from 1 (easy) to 5 (hard) before the session, or switch each part on or off yourself. The app's own text stays supportive; the people in the room are brisk, and never say anything about how you speak. The review and the progress tables show which pressure a session had.
