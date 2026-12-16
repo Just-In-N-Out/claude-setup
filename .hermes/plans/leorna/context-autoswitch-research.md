@@ -169,3 +169,7 @@ For Step 4 (all in leorna-control-plane, OpenAPI first):
 - **Sign-in lifetime:** no limit until sign-out.
 - **Chat retention on the server:** 1 year.
 - **Admins see:** only what is uploaded (nothing that stays on the computer).
+
+## Note (2026-12-16, after the research)
+
+Branch `feat/context-autoswitch` created from `main` in both repos (client `df3d620`, control plane `0494fca`); not checked out, no planner yet. Client `main` moved since this research (`e4c72b5..df3d620`): it now shares and imports teammate chats in the desktop client (`f5cee44`), documents private sessions (`cea3fc9`), and changed Sync/Restore native writes. The planner must re-check sections 2–5 against the new `main`.
