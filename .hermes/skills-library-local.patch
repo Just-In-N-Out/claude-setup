@@ -243,7 +243,7 @@ index fb57861..954db04 100644
  - async/network
  - accessibility/focus
 diff --git a/skills/implementation-planning/SKILL.md b/skills/implementation-planning/SKILL.md
-index c509c64..4f3f694 100644
+index c509c64..00e4889 100644
 --- a/skills/implementation-planning/SKILL.md
 +++ b/skills/implementation-planning/SKILL.md
 @@ -25,10 +25,12 @@ Produce a saved, finite software plan that a context-free implementer can follow
@@ -314,7 +314,7 @@ index c509c64..4f3f694 100644
  
  Check embedded code and command syntax without executing the planned work; use `references/plan-validation.md`. Fix failed snippets in the plan itself, and do not mistake the exit of a later status command for validator success.
  
-@@ -118,3 +122,9 @@ Report the verified saved path and covered work briefly. Name genuine gates and
+@@ -118,3 +122,10 @@ Report the verified saved path and covered work briefly. Name genuine gates and
  - Migration tests preserve independent behavior, not only counts or importability.
  - The plan is saved in the selected workspace; only allowed state changed.
  - The final response is concise and does not start implementation.
@@ -323,6 +323,7 @@ index c509c64..4f3f694 100644
 +- **Text a caller prints in an AC** (a CLI's "Not offered for cleanup:" lines) needs its test at that caller, not only a unit test of the function underneath in another package: otherwise that clause has no failing test, and a rebase receipt never checks it (1k5ntztyx6q PR #188 auditor, mutant K40).
 +- **An AC that names two independent dimensions** ("another or the same project, before or after the install took the first choice") needs a test case per combination, or the plan says which one is left out and why (1k5ntztyunx auditor: 3 of 4 cases; S10 on the missing one passed the AC test).
 +- **AC bounds built on an estimate** (speech rate, run time): prefer a bound relative to the measured input ("within 0.5 s of the length the voice files give") or make fixing the number a setup task that ends before builders start; when a measurement replaces an estimate, recompute every bound built on it, not just the one that failed (videos-s12: AC4 was fixed for the real voice rate, but AC2's 25 s minimum stayed on the old 2.7 words/s and a 21 s video failed).
++- **A scripted form error** (browser check or video): read the form's HTML constraints first (`required`, `type=url/email`, `maxlength`, `novalidate`). Values the browser refuses never reach the server, so plan inputs the browser accepts and the server refuses (spaces in a required text field, a scheme the server refuses) (videos-s12 beat 2.4).
 +- **A timing value in an AC** ("200 ms after the box shows") must be one the old code fails at: probe it on the base before writing it, or the builder swaps in another value and the test no longer names the plan's number (offcanvas-wave: base passed at 200 ms; the test used 400 ms). Likewise a "nothing changes when the mode is off" promise passes on base, so it can't be its own AC (`ac-check.sh` refuses an AC the old code passes): put that clause inside each AC's test; and plan supporting tests that call symbols the fix adds in a separate test file, so the AC file compiles on base and shows real per-test `--- FAIL` lines, not a build failure (1k5ntztyukn planner, `red-base-4a3a8fd.log`).
 diff --git a/skills/implementation-planning/references/plan-validation.md b/skills/implementation-planning/references/plan-validation.md
 index 03d77c8..b2cd256 100644

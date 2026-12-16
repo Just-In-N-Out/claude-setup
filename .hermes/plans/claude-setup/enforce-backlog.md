@@ -496,3 +496,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-14 | 1k5ntztyumj | mutation-testing-discipline | script: verifier/auditor check that every mutant log in */mutants holds '# from' and '# to' lines | offered
 - 2026-12-15 | videos-s12 | implementation-planning | script: check.py --predict, run by the setup agent at S6, computes each video's length from voice/durations.json with build.py's timing and fails if any is outside AC2 before video agents start | offered
 - 2026-12-15 | videos-s12 | leorna evidence-capture | script: check.py check_private also saves a full-size frame at each piece's start + crossfade/2 (before caption-on) and lists it for the look | offered
+- 2026-12-15 | videos-s12 | leorna evidence-capture | test: maskPage(mask:false) on a page whose only text is 'must start with https://.' returns no address hit (pre-check uses the mask's host rule) | offered

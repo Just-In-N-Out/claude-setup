@@ -112,8 +112,9 @@ async function beat11(take) {
   await page.evaluate(() => { const s = document.getElementById('project'); s.size = [...s.options].filter((o) => o.value).length; });
   await take.mark('list-open');
   await take.hold(1500);
-  const opt = page.locator('#project option').nth(f0.want_index);
-  await take.click(opt, { duration: 650 });
+  // click the entry to the right of its words (not on them), so the ring never covers "· Leorna installed"
+  const ob = await page.locator('#project option').nth(f0.want_index).boundingBox();
+  await take.click({ x: Math.round(ob.x + ob.width * 0.62), y: Math.round(ob.y + ob.height / 2) }, { duration: 650 });
   await take.hold(150);
   let f1 = await pickerFacts(page);
   if (!f1.selected_is_want) {
@@ -136,7 +137,7 @@ async function beat11(take) {
 // The installed page: pre-scroll so the custom-domain status line and the six tiles are in view, rest the pointer on
 // the status line (checked: neither before nor after the scroll is it over the Delete box), hold, one eased scroll down
 // to the Delete box, hold.
-async function installedPart(take, { navigate = true } = {}) {
+async function installedPart(take, { navigate = true, camera = 'status' } = {}) {
   const { page } = take;
   if (navigate) {
     await page.goto(base + '/installed', { waitUntil: 'load' });
@@ -158,6 +159,7 @@ async function installedPart(take, { navigate = true } = {}) {
   let firstY = anchor.top - 120;
   if (geo.grid.bottom - firstY > geo.ih - 40) firstY = geo.grid.bottom - geo.ih + 40;
   firstY = Math.round(Math.max(0, Math.min(max, firstY)));
+  if (camera === 'top') firstY = 0; // retake: open on "Leorna is installed", then one eased scroll to the tiles and the Delete box
   const finalY = max;
   await page.evaluate((y) => window.scrollTo(0, y), firstY);
   // pointer rest: on the status line (or the domain card heading), only if it is off the Delete box both before and after
@@ -169,6 +171,28 @@ async function installedPart(take, { navigate = true } = {}) {
   log({ step: 'installed-geometry', h1: geo.h1, status_text: geo.status_text, tiles: geo.tiles, danger_text_has_keys: /access keys of this project/.test(geo.danger_text), ih: geo.ih, sh: geo.sh, firstY, finalY, rest_safe: safe });
   await take.hold(900); // the screencast restarts on load; let the new page's frames arrive
   await take.mark('inst-in');
+  if (camera === 'top') {
+    // hold on the top, one eased scroll to the bottom (tiles, status line, Delete box sentence), then the ring rests
+    // just right of the words "Managed MongoDB" (beside them, never on them; far from the Delete box)
+    await take.hold(900);
+    await take.scroll(finalY, { duration: 1300 });
+    await take.mark('scrolled');
+    const tb = await page.evaluate(() => {
+      const t = [...document.querySelectorAll('.grid .tile .ttl')].find((e) => e.textContent.trim() === 'Managed MongoDB');
+      if (!t) return null; const r = document.createRange(); r.selectNodeContents(t); const b = r.getBoundingClientRect();
+      const d = document.querySelector('.danger-zone').getBoundingClientRect();
+      return { x: b.right + 48, y: (b.top + b.bottom) / 2, dangerTop: d.top };
+    });
+    const spot = tb && tb.y < tb.dangerTop - 60 ? { x: tb.x, y: tb.y } : margin;
+    await take.glide(spot, { duration: 700 });
+    await take.mark('rest');
+    await take.key('delete-box', { settle: 400 });
+    await take.hold(4300);
+    const end = await page.evaluate(() => { const p = document.getElementById('__vs_ptr'); const x = parseFloat(p.style.left); const y = parseFloat(p.style.top); const e = document.elementFromPoint(x, y); return { y: scrollY, ptrOnDanger: !!(e && e.closest('.danger-zone')) }; });
+    log({ step: 'installed-end', camera, scrollY: end.y, pointer_on_delete_box: end.ptrOnDanger, rest_beside_mongodb: !!tb });
+    if (end.ptrOnDanger) throw new Error('the pointer ended on the Delete box: take not used');
+    return geo;
+  }
   await take.hold(500);
   await take.glide(safe ? rest : margin, { duration: 800 });
   await take.mark('rest');
@@ -319,7 +343,7 @@ async function main() {
         await take.page.goto(base + '/');
         await take.hold(300);
         await take.glide({ x: 1830, y: 520 }, { duration: 300 });
-        await installedPart(take);
+        await installedPart(take, { camera: 'top' });
       } finally {
         info = await take.finish();
       }

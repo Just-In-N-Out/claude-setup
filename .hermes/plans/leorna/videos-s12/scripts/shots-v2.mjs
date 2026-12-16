@@ -170,7 +170,15 @@ async function beat23(browser, state) {
     await page.locator('#name-changed').waitFor({ timeout: 15000 });
     await take.mark('held');
     await take.hold(150);
-    await take.scroll('h2:has-text("Rename workspace")', { duration: 750, block: 'start', offset: -40 });
+    // where the name field will sit once the page is scrolled: the pointer rests just right of it, off every word
+    const rest = await page.evaluate(() => {
+      const el = document.querySelector('input#name'); const r = el.getBoundingClientRect();
+      const h = [...document.querySelectorAll('h2')].find((e) => /Rename workspace/.test(e.innerText));
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const to = Math.max(0, Math.min(max, h.getBoundingClientRect().top + window.scrollY - 40));
+      return { x: r.right + 150, y: r.top + window.scrollY - to + r.height / 2 };
+    });
+    await Promise.all([take.scroll('h2:has-text("Rename workspace")', { duration: 750, block: 'start', offset: -40 }), take.glide(rest, { duration: 700 })]);
     await take.mark('scrolled');
     await take.key('held');
     await take.hold(3200);
