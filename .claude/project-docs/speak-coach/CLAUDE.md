@@ -21,6 +21,11 @@ Plan (read it before building a slice): `~/.hermes/plans/speak-coach/evidence/sp
 `TMPDIR` there too: `/tmp` is a small RAM disk on the WSL desktop.
 Run browser suites under a memory cap: `systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0 npx playwright test`
 (4G for one spec). Exit 137/143 or "Killed": check earlyoom before reading it as a result.
+**On the Mac** (`/Users/justin`, zsh): no `systemd-run` or earlyoom, so run bare with `--workers=2` at most. Playwright 1.66
+needs Chromium 1259 (installed in the shared `~/Library/Caches/ms-playwright` on 2026-12-15); a suite where every
+test dies in milliseconds with "Executable doesn't exist" means a missing browser build, not results
+(`npx playwright install chromium --no-shell`). Under two parallel jobs AC18, "review: a double click on a mark's Not
+a button…" and "recording … (R1-202)" can fail once; rerun them alone before reading it as the app's.
 
 ## Rules of the house
 
