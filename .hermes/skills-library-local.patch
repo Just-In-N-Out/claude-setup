@@ -243,7 +243,7 @@ index fb57861..954db04 100644
  - async/network
  - accessibility/focus
 diff --git a/skills/implementation-planning/SKILL.md b/skills/implementation-planning/SKILL.md
-index c509c64..6632d52 100644
+index c509c64..4f707bb 100644
 --- a/skills/implementation-planning/SKILL.md
 +++ b/skills/implementation-planning/SKILL.md
 @@ -25,10 +25,12 @@ Produce a saved, finite software plan that a context-free implementer can follow
@@ -287,7 +287,12 @@ index c509c64..6632d52 100644
  
  Distinguish platform IDs, native manifest names, portable manifest names, install subdirectories and resolved aliases at their actual validation boundaries. Preserve each format's rules instead of repairing identifiers or substring-banning a provider. Inspect the pinned lazy-feature table before proposing a feature denial; shared SDK libraries can serve unrelated consumers and do not themselves identify the retired integration.
  
-@@ -63,7 +67,7 @@ For code-ownership migrations, plan these preservation checks before the first e
+@@ -59,11 +63,11 @@ Separate activation denial from physical code absence after updates. An in-place
+ For code-ownership migrations, plan these preservation checks before the first edit:
+ 
+ - Preserve method segments including decorators, then review globals, shared context variables, exception identity, initialization and MRO separately; identical bodies can resolve different behavior after relocation.
+-- Audit directory-relative loaders, bare imports and path insertion, method-slicing dependencies, semantic-string/exception-literal readers and earlier source-layout guards. Keep helper and retained transport subjects distinct; module caches can hide stale roots. When replacing a cloned fixture with a real owner import, require actual construction or inheritance rather than obsolete import-stripping behavior.
++- Audit directory-relative loaders, bare imports and path insertion, method-slicing dependencies, semantic-string/exception-literal readers and earlier source-layout guards. Keep helper and retained transport subjects distinct; module caches can hide stale roots. When replacing a cloned fixture with a real owner import, require actual construction or inheritance rather than obsolete import-stripping behavior. A new column in a shared table: search other tests for positional reads (`slice(-n)`, `nth-child`, the last cell) and say where the column goes (room-pressure: a column at the end broke another feature's review test).
  - Preserve every independent assertion, parser, parameter, marker and contract/gap obligation. Change only measured owner fingerprints, intentional additive references and required-origin bindings; source counts are not behavioral preservation evidence.
  - Trace inventory cardinality through the canonical caller and its independent success fixture. Add a complete stale-cardinality denial regression without relaxing closed-schema, exact-count or integer-type validation.
  - Trace changed checker bytes into fixed trusted-grader digest consumers. Plan an explicit independently reviewed literal pin update bound to the measured code delta, never automatic repair or runtime-derived admission.
@@ -1056,14 +1061,30 @@ index 0f0bc69..1bb73c9 100644
  
  ---
  
+diff --git a/skills/ux-frontend-workbench/references/frontend-engineering.md b/skills/ux-frontend-workbench/references/frontend-engineering.md
+index 9c5f05f..703a3a6 100644
+--- a/skills/ux-frontend-workbench/references/frontend-engineering.md
++++ b/skills/ux-frontend-workbench/references/frontend-engineering.md
+@@ -30,6 +30,9 @@ external write, read back the exact target before saying it completed.
+ ## If React applies
+ 
+ Prefer minimal state and derivation over mirrored props or duplicated selected objects.
++A clock or countdown derives its reading from `Date.now()` during render and uses its interval only to
++force redraws: a `now` kept in state draws a stale reading the moment its input changes (room-pressure:
++0:14 for one frame instead of 0:06).
+ [React state-structure guidance](https://react.dev/learn/choosing-the-state-structure)
+ warns against contradiction/redundancy; [state snapshots](https://react.dev/learn/state-as-a-snapshot)
+ explain that event handlers capture a render's state. Functional updates help some stale
 diff --git a/skills/webapp-testing/SKILL.md b/skills/webapp-testing/SKILL.md
-index 75d3985..540bca6 100644
+index 75d3985..06e3a66 100644
 --- a/skills/webapp-testing/SKILL.md
 +++ b/skills/webapp-testing/SKILL.md
-@@ -90,6 +90,9 @@ with sync_playwright() as p:
+@@ -89,7 +89,10 @@ with sync_playwright() as p:
+ - Use `sync_playwright()` for synchronous scripts
  - Always close the browser when done
  - Use descriptive selectors: `text=`, `role=`, CSS selectors, or IDs
- - Add appropriate waits: `page.wait_for_selector()` or `page.wait_for_timeout()`
+-- Add appropriate waits: `page.wait_for_selector()` or `page.wait_for_timeout()`
++- Add appropriate waits: `page.wait_for_selector()` or `page.wait_for_timeout()`. For a countdown or ticking UI, don't assert the gap between drawings (under load one comes late, the next on time): log every reading with a MutationObserver and `performance.now()`, check each against the real time left when drawn (allowing some lateness), plus order and an average step; the log also catches a one-frame wrong value a screenshot misses (room-pressure AC7)
 +- A "nothing a person sees shows X" check (raw ids, a banned word) reads text, tooltips, placeholders and visible field values, but leaves out the `value` of checkbox, radio, button and submit inputs: they are never shown and often hold ids (43 false ids on one list page, Leorna sprint12-batch2 click-through)
 +- When a walk masks values before a picture, read console errors and failed requests first, and leave date/month/number inputs unmasked (a block character there makes Chrome log a format warning that looks like a page error); cap full-page pictures near 4,000 px tall and take the top screen beyond that (list pages ran to 71,000 px)
 +- A "clickable, not covered" check with `elementFromPoint` at the centre of `getBoundingClientRect()` gives false "covered" for inline links that wrap onto two lines: test the centre of each non-empty rect in `getClientRects()` (Leorna 1k5ntztyn18 builder) For "nothing covers this text", ask `document.elementFromPoint` along each line, and for "label inside its tile" also check the tile stays inside its card: a `1fr` grid column grows with an oversized label instead of overflowing (Leorna 1k5ntztyumu planner). If a visible gap is part of the design, assert the minimum gap (a box-overlap check with slack passes a flush label) and prove it with a margin-0 break (1k5ntztyumu builder m16). An overflow check needs a window well below the element's height on every OS's fonts: a card 491 px on Windows and 503 px on Linux made a 560 px window fail only on Windows (1k5ntztyumy builder). When a field gets `autofocus` or a script `focus()` with its message under it, sweep window heights where the field sits near the bottom edge, head and base: Chrome scrolls a focused field only until it touches the edge, hiding the message below (1k5ntztyumn review-1: hidden at 590-650 px high).
