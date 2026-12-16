@@ -154,3 +154,13 @@ For Step 4 (all in leorna-control-plane, OpenAPI first):
 - Wails v2 having no built-in tray is an inference.
 - Cursor CLI: `cursor-agent --help` shows `--resume [chatId]` and `--continue`. Where it stores chats, and whether a chat can be written into it, is unknown. Cursor editor hooks were not checked.
 - The time and size estimates above are rough. They come from reading the code, not from past receipts.
+
+## Justin's decisions (2026-12-16)
+
+- **Cursor:** out of scope. Cursor is gone from the product.
+- **Hooks:** Leorna may install hooks into the user's Claude Code and Codex settings, but asks the user first.
+- **Upload by default:** yes. Secrets must be removed before any upload.
+- **Two computers on one chat:** splitting into two copies is accepted.
+- **Upload project tag (the Sync-project tag bug):** not a concern for now.
+- **Routing:** every switch goes through the control plane, even on one computer. No local-only switch.
+- **Sign-in:** must be persistent (no sign-in again every hour). Design to follow.
