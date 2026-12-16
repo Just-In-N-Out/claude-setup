@@ -231,8 +231,9 @@ Total about 2 min 5 s.
 
 - AC1 (proposed): Four files exist in `~/.cache/vs12/out/` and in `C:\Users\Admin\Videos\Leorna-Sprint12\` with the four file names above, each H.264 video at 1920×1080 and 25 fps with one AAC sound track, and each decodes to the end without an error. Check: `check_format`
   How: `ffprobe` on each file, a full decode to null, and the same byte size and SHA-256 on both copies.
-- AC2 (proposed): Each video is between 25 and 60 seconds long. Check: `check_length`
+- AC2 (proposed): Each video is between 15 and 60 seconds long. Check: `check_length`
   How: `ffprobe` duration.
+  Amended 2026-12-15 (minimum was 25 s): the 25 came from the plan's guess of 2.7 words a second, which the measured voice replaced (see the AC4 note). With the real voice files (`~/.cache/vs12/smoke/voice-all/durations.json`) and `build.py`'s timing (2.5 s title, each beat its voice line plus 1.0 s, 0.4 s crossfades, end card to 2.5 s after the last line), the four videos come to 30.5 s, 28.5 s, 21.4 s and 29.8 s, about 1 min 50 s in all; videos 3 and 4 were built at exactly 21.4 s and 29.83 s. Video 3 has three lines of 14.8 s together, so 25 s could only be reached by padding, and Justin asked for them as short as possible. The minimum is now only a guard against a broken build; a missing beat is caught by AC3. The 60 s maximum is unchanged.
 - AC3 (proposed): Every beat of `beats.json` is in its video, in order, and at each beat's key moment the frame shows that beat's "Must show" words from the shot list. Check: `check_beats`
   How: `timeline.json` has one piece per beat in order; the script saves the full-size frame at each key moment; the checker opens each one and reads the words.
 - AC4 (proposed): Each beat has exactly one voice line, made from the `say` text of the plan's script block unchanged, and its caption is on screen from within 0.35 s of the line's start until its end. Check: `check_voice_and_captions`
