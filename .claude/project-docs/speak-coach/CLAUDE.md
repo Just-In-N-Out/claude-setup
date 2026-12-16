@@ -3,7 +3,9 @@
 Never commit this file (it is in `.git/info/exclude`). Personal repo: git's default identity
 (`Justin <issajustin04@gmail.com>`), no `-c user.*`, no `--author`, no Co-Authored-By lines. No remote, no push.
 
-Plan (read it before building a slice): `~/.hermes/plans/speak-coach/evidence/speak-coach-v1/plan-approved.md`.
+Plan (read it before building a slice): v1's `evidence/speak-coach-v1/plan-approved.md` lives only on the desktop;
+on this Mac the v1 plan is `~/.hermes/plans/speak-coach/speak-coach-v1.md`. Post-v1 plans:
+`~/.hermes/plans/speak-coach/alex-roles.md`, `room-pressure.md`.
 
 ## Commands
 
@@ -16,7 +18,8 @@ Plan (read it before building a slice): `~/.hermes/plans/speak-coach/evidence/sp
 
 ## Ports and caches (one per slice, so parallel test servers never collide)
 
-`SPEAK_COACH_PORT`: F1 4173, F2 4174, A 4175, B 4176, C 4177, D 4178, E 4179, I 4173.
+`SPEAK_COACH_PORT`: F1 4173, F2 4174, A 4175, B 4176, C 4177, D 4178, E 4179, I 4173. Post-v1 jobs: room-pressure
+4180, alex-roles 4181 (their reviewers and auditors used 4182–4184).
 `SPEAK_COACH_CACHE_DIR=~/.cache/speak-coach-v1-<role>` (Chrome profiles go in its `profiles/`), and
 `TMPDIR` there too: `/tmp` is a small RAM disk on the WSL desktop.
 Run browser suites under a memory cap: `systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0 npx playwright test`
@@ -25,7 +28,9 @@ Run browser suites under a memory cap: `systemd-run --user --scope -p MemoryMax=
 needs Chromium 1259 (installed in the shared `~/Library/Caches/ms-playwright` on 2026-12-15); a suite where every
 test dies in milliseconds with "Executable doesn't exist" means a missing browser build, not results
 (`npx playwright install chromium --no-shell`). Under two parallel jobs AC18, "review: a double click on a mark's Not
-a button…" and "recording … (R1-202)" can fail once; rerun them alone before reading it as the app's.
+a button…", "recording … (R1-202)" and "alex-roles AC6 the interviewer prompt is what the page sends to the local
+model" (times out on 'my-caption' beside CPU-heavy work and can hang about 4 min in teardown; alone it passes in
+15–22 s) can fail once; rerun them alone before reading it as the app's.
 
 ## Rules of the house
 
@@ -47,7 +52,10 @@ a button…" and "recording … (R1-202)" can fail once; rerun them alone before
 - **Settings**: shared ones have defaults in `src/shared/settings.ts`; a slice's own use
   `getSetting("<slice>.<name>", fallback)` / `settingSignal(...)`. Shared: `headphones.confirmed` (one answer
   for read-along, the partner and Hear myself late), `user.name`, `partner.use`/`partner.model`, the `rules.*`
-  thresholds.
+  thresholds. The partner's own `partner.role` is colleague | interviewer | client | manager, read with `roleFrom`
+  (`src/features/partner/roles.ts`); anything else counts as the colleague. A partner session's row can hold
+  `partnerRole`, set from PartnerSetup's `onReady` and read with `roleOf(session)`; a row without it is the
+  colleague's.
 - **The joined app (v1).** Pipelines: speech-core 10, partner 30 (delegates every non-partner kind to the next
   one); `tests/unit/app/pipelines.test.ts` pins the list, so a new pipeline means looking at both. After-session
   steps run in feature-folder order: delay, nervousness, read-along, recording; a step that writes `aids` spreads
