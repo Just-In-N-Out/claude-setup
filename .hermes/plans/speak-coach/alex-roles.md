@@ -2,6 +2,8 @@
 
 Planner, 2026-12-15. Base: `/Users/justin/speak-coach`, `main` at `33fa7cc`. Skills loaded: `engineering-best-practices`, `implementation-planning`, `ux-frontend-workbench`. Nothing was built, branched or committed.
 
+**Justin's answers (2026-12-15):** Q1 A (remember the last role), Q2 A (swap delivery remarks too), Q3 A (name the role in the review), Q4 A (firm and doubtful, Appendix B as written). Pipeline: Mini, with the ~14-file size approved (the builder doesn't stop to escalate for size alone). Approved with "go" on 2026-12-15.
+
 ## Questions (the plan below assumes the recommended answers)
 
 **Q1. Should the app remember the role you picked last?**

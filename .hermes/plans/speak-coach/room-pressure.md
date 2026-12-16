@@ -23,7 +23,7 @@ The plan below is written as if the recommended option (marked) were chosen for 
    - C. Mini, one job
    Why A: five behaviours driven by timers, the microphone and the voice at once, about 17 new files. The split point for B is marked in the tasks.
 
-**Justin's answers (2026-12-15):** 1 A (free talk only), 2 A (levels 1 to 5 plus Custom), 3 A (nudges from level 4), 4 A (Full pipeline, one job). The plan stands as written.
+**Justin's answers (2026-12-15):** 1 A (free talk only), 2 A (levels 1 to 5 plus Custom), 3 A (nudges from level 4), 4 A (Full pipeline, one job). The plan stands as written. Approved with "go" on 2026-12-15.
 
 ## What you asked for (playback)
 
