@@ -698,3 +698,4 @@ Each builder returns: branch, head SHA, base SHA, the diff stat (control plane: 
 - Q5: the client makes the renew pass; the server keeps only its SHA-256.
 - Q6: two builders in a row, control plane first, then client.
 Note: the planner hit the Fable limit after writing this plan and never returned its report; the plan itself is complete through "Completion contract".
+- 2026-12-17 (after the build): "Switch everything to Opus 5.5 from now on." Every later role (reviewers from round 1, fixers, verifier, auditor, finisher, and planners of the next cards) runs on Opus 5.5; efforts unchanged (reviewers/fixers/verifier/finisher high, builder/auditor xhigh, planner high).
