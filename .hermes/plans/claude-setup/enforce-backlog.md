@@ -499,3 +499,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-15 | videos-s12 | leorna evidence-capture | test: maskPage(mask:false) on a page whose only text is 'must start with https://.' returns no address hit (pre-check uses the mask's host rule) | offered
 - 2026-12-15 | room-pressure | test-driven-development | Claude Code PreToolUse hook on Bash: refuse a command holding `git commit` together with a gate (npm run check, npm test, tsc, vitest) that is piped (|) or followed by ; before the commit | offered
 - 2026-12-15 | alex-roles | feature-dispatch ac-verification | script: ac-check.sh warns for each ac.json row whose `command` names an absolute or ~/ path that doesn't exist | offered
+- 2026-12-17 | 1k5ntzu0b0k | leorna (gates) | lint in control-plane make check: fail on any internal/store/postgres/*_test.go query of information_schema without a table_schema condition | offered
