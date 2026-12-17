@@ -174,3 +174,11 @@ For Step 4 (all in leorna-control-plane, OpenAPI first):
 
 Branch `feat/context-autoswitch` created from `main` in both repos (client `df3d620`, control plane `0494fca`); not checked out, no planner yet. Client `main` moved since this research (`e4c72b5..df3d620`): it now shares and imports teammate chats in the desktop client (`f5cee44`), documents private sessions (`cea3fc9`), and changed Sync/Restore native writes. The planner must re-check sections 2–5 against the new `main`.
 - **2026-12-17:** Justin chose to build on Yan's UI redesign (PR #55, draft, branch `feat/client-user-friendly-ui-20261216`, commit `b9e5933`, contains client `main` `df3d620`). Client `feat/context-autoswitch` now points at `b9e5933` with no upstream (so a push can never land on Yan's branch). New chat-upload UI goes in PR 55's Chats view (upload settings, folders, chat list) and the setup card in Account & tools. If PR 55 changes before merge, rebase onto it. Control plane `feat/context-autoswitch` stays on `main` `0494fca`.
+
+## Cards (Sprint 13, created 2026-12-17, assigned to Justin; one Full pipeline each, story by story)
+
+1. 1k5ntzu0b0k: Engineers stay signed in to the client until they sign out (client + control plane). First.
+2. 1k5ntzu0b0p: Coding chats upload to Leorna in the background, with secrets removed (client + control plane). After 1.
+3. 1k5ntzu0b0q: Engineers switch a chat to another coding tool with one terminal command (client). After 1.
+4. 1k5ntzu0b0t: Leorna switch picks the exact chat of the terminal it runs in (client). After 3.
+5. 1k5ntzu0b0u: Engineers choose which chats upload to Leorna (client UI on PR 55). After 2.
