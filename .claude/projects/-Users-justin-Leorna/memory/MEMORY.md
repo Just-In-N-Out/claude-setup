@@ -17,7 +17,7 @@
 - [Desktop stuck mouse under load](desktop-stuck-mouse-under-load.md) — mouse dead outside the terminal at ~95% CPU; Ctrl+Alt+Del then Esc fixed it
 - [Recount before correcting a number](recount-before-correcting-a-number.md) — recount from the source rows before retracting a count given to Justin; one agent's prose total is not enough
 - [PI-3 cards: planner writes ACs](leorna-pi3-cards-planner-writes-acs.md) — Polish cards and Bugs/Ideas items have no ACs; planner writes proposed ACs plus a verification line each
-- [Live server for agent checks](leorna-live-server-for-agent-checks.md) — Sprint 12+: Justin's own live server so agents check changes live; Sprint 11 hunt rules apply
+- [Live server for agent checks](leorna-live-server-for-agent-checks.md) — every story: agents install the build on Justin's own live server and click each AC live (2026-12-18); Sprint 11 hunt rules apply
 - [Leorna PR flow per repo, status on merge](leorna-pr-flow-per-repo-and-merge-status.md) — bring main in per branch, one agent per repo; cards in progress at build start, complete on merge (Sprint 12 board)
 - [Batch build, then combine](leorna-batch-build-then-combine.md) — any project: one agent per story, combine once, verify per story, one PR; procedure in feature-dispatch/references/batch-combine.md
 - [Live click-through agents](live-click-through-agents.md) — after a deploy, agents click through the live site per story plus a whole-app walk, beyond scripted checks
