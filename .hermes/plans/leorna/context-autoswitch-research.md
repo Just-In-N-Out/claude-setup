@@ -193,3 +193,4 @@ Branch `feat/context-autoswitch` created from `main` in both repos (client `df3d
 > • `leorna switch codex` to continue in another tool
 > • It picks the chat from the terminal you're in, even with several open
 > • Works across computers
+- **Stacking rule (Justin, 2026-12-18):** the five stories never merge or bring in `main`; each builds on the previous story's branches (story 2 on story 1's, story 3 on story 2's, …).
