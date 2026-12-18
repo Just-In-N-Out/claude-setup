@@ -649,3 +649,8 @@ Each builder returns: branch, head SHA, base SHA (the story-1 head it started fr
 
 ## Justin's answers (2026-12-18)
 "yes go": every ⭐ answer. Q1 A (Windows helper reads WSL folders), Q2 nothing uploads until a mode is chosen, Q3 the switch stops every chat upload, Q4 one year from the last upload (whole chat), Q5 one remover (gitleaks 8.30.1 rules + 7 own, `BurntSushi/toml`), Q6 build/test all three systems, ship Windows only, Q7 two builders in a row (control plane, then client), Q8 AC15 with story 1's AC11 and the other live checks. Stacking rule: never merge or bring in `main`; bases are story 1's branches.
+
+## Pipeline state (main session, 2026-12-18, for resuming)
+- Approved; `evidence/1k5ntzu0b0p/plan-approved.md` installed. Worktrees made on story 1's heads: control plane `.claude/worktrees/1k5ntzu0b0p-background-chat-upload` at `b3c8dfd`, client same path at `8170bb8`.
+- Builder 1 (control plane) dispatched: `briefs/1k5ntzu0b0p-background-chat-upload-builder-cp.md`. Next: builder 2 (client) from builder 1's head → review loop per repo → verifier → auditor → `ac-check.sh --base 8170bb8…` → live checks on the 2026-12-18 server → finisher.
+- Live server setup agent dispatched in parallel (`briefs/1k5ntzu0b0k-live-server-setup.md`), installs story 1's cp `b3c8dfd` on Justin's own Scaleway project; address only in `evidence/1k5ntzu0b0k/live/server.env`.
