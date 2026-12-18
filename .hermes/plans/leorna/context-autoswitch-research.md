@@ -194,3 +194,4 @@ Branch `feat/context-autoswitch` created from `main` in both repos (client `df3d
 > • It picks the chat from the terminal you're in, even with several open
 > • Works across computers
 - **Stacking rule (Justin, 2026-12-18):** the five stories never merge or bring in `main`; each builds on the previous story's branches (story 2 on story 1's, story 3 on story 2's, …).
+- **Large chats (1k5ntzu0b0p planner, 2026-12-18):** chats over 32 MiB are normal on the desktop (2 of 17 Claude Code chats, largest 176 MiB; largest Codex chat 81.5 MiB), and today's hand-off readers refuse them (`toolconnector/claudecode/chats.go:164`, `toolconnector/codex/chats.go:133` on client `8170bb8`). Stories 3–5 (switch command, "Add older chats") must read from a position, not the whole file.
