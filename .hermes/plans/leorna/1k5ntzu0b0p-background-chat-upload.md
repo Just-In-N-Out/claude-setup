@@ -34,7 +34,7 @@ Plan only. Nothing is built yet. Planner: Fable 5.2, 2026-12-18. Part 2 of 5 of 
 
 ## Status and bases
 
-**Status:** waiting for "go". Card: [Coding chats upload to Leorna in the background, with secrets removed](https://app.clickup.com/t/1k5ntzu0b0p), Sprint 13, status "to do", no comments, no dependencies, **no ACs on the card**. All ACs below are proposed.
+**Status:** APPROVED by Justin 2026-12-18 ("yes go": the plan, the proposed ACs AC1–AC15 and every ⭐ answer Q1–Q8). Card: [Coding chats upload to Leorna in the background, with secrets removed](https://app.clickup.com/t/1k5ntzu0b0p), Sprint 13, status "to do", no comments, no dependencies, **no ACs on the card**. All ACs below are proposed.
 
 **Bases (read again 2026-12-18 18:45 EST):**
 - **leorna-client:** story branch `feat/1k5ntzu0b0p-background-chat-upload` from story 1's branch `feat/1k5ntzu0b0k-persistent-sign-in` = `8170bb8c48b53d260c67c0ae2808b6dcf3ce8802`.
@@ -646,3 +646,6 @@ It needs your Windows PC, this story's Windows app and a server running this sto
 ## Completion contract
 
 Each builder returns: branch, head SHA, base SHA (the story-1 head it started from), the diff stat against story 1's branch (`git diff --stat feat/1k5ntzu0b0k-persistent-sign-in...HEAD`), the gate results with real exit codes, one line per AC or supporting test it added (name → result), anything in this plan it had to change and why, and `skill_lessons`. It stops at `ready-for-review`: no push, no PR, no ClickUp write, no merge of `main`. The story is ready for hand-over only when both repos have a clean review on their current heads, the verifier and the blind auditor accept the 14 agent-run ACs on the client head with the control-plane head named, and `ac-check.sh --reviews` prints `READY FOR THE USER` (AC15 owed to Justin). The live checks of Part 3 follow when the live server is up; their results go to `<evidence>/live/`.
+
+## Justin's answers (2026-12-18)
+"yes go": every ⭐ answer. Q1 A (Windows helper reads WSL folders), Q2 nothing uploads until a mode is chosen, Q3 the switch stops every chat upload, Q4 one year from the last upload (whole chat), Q5 one remover (gitleaks 8.30.1 rules + 7 own, `BurntSushi/toml`), Q6 build/test all three systems, ship Windows only, Q7 two builders in a row (control plane, then client), Q8 AC15 with story 1's AC11 and the other live checks. Stacking rule: never merge or bring in `main`; bases are story 1's branches.
