@@ -699,3 +699,13 @@ Each builder returns: branch, head SHA, base SHA, the diff stat (control plane: 
 - Q6: two builders in a row, control plane first, then client.
 Note: the planner hit the Fable limit after writing this plan and never returned its report; the plan itself is complete through "Completion contract".
 - 2026-12-17 (after the build): "Switch everything to Opus 5.5 from now on", then "till fabel comes back": temporary, only while Fable is at its limit (resets 2026-12-18 6pm America/New_York); after that the normal role models return (Fable for planners and round-1 reviewers). Until then every role (reviewers from round 1, fixers, verifier, auditor, finisher, and planners of the next cards) runs on Opus 5.5; efforts unchanged (reviewers/fixers/verifier/finisher high, builder/auditor xhigh, planner high).
+
+## Pipeline state (main session, 2026-12-17, for resuming)
+
+- Control plane: head `b3c8dfd`, review-1 clean (MOVE ON).
+- Client: head `a1491e5`, review-1 (one P2, fixed in a1491e5 by fixer 1), review-2 clean (MOVE ON).
+- Verifier: clean, AC1–AC10 accepted. Blind auditor: AC5 NOT accepted (TestAC5 doesn't assert the Change history actor); everything else accepted.
+- `ac-check.sh --reviews` on a1491e5: `NOT ACCEPTED: 1 of 11 ACs` (AC5), saved in `evidence/1k5ntzu0b0k/ac-check-1-a1491e5.txt`.
+- **Next:** dispatch fixer 2 with `briefs/1k5ntzu0b0k-persistent-sign-in-fixer-2-client.md` (Opus high) → a fresh delta review of the fix (review-3, client, `a1491e5..<new head>`) → verifier round 2 (new folder `verifier-2/`) → blind auditor round 2 (`auditor-2/`) → `ac-check.sh` (use the new folders) → finisher (hand-over only; never push or post). Then AC11 live + before/after video with Justin (he hasn't picked local test server vs his live server). Deferred P3s: `evidence/1k5ntzu0b0k/follow-ups.md`.
+- Models: Opus 5.5 for every role until Fable's limit resets (2026-12-18 6pm New York), then normal role models.
+- Open with Justin: post the short context-switching message to the ClickUp Leorna channel (draft in the session; not posted); enforce-backlog offers (information_schema lint, distinct scratch folders).
