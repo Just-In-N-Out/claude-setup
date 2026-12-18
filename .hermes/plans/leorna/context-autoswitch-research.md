@@ -182,3 +182,14 @@ Branch `feat/context-autoswitch` created from `main` in both repos (client `df3d
 3. 1k5ntzu0b0q: Engineers switch a chat to another coding tool with one terminal command (client). After 1.
 4. 1k5ntzu0b0t: Leorna switch picks the exact chat of the terminal it runs in (client). After 3.
 5. 1k5ntzu0b0u: Engineers choose which chats upload to Leorna (client UI on PR 55). After 2.
+
+## Draft team message (ClickUp channel "Leorna", not posted; Justin hasn't said "post")
+
+> **Context switching: making it automatic**
+>
+> • Sign in once, stay signed in
+> • Chats upload in the background, secrets removed
+> • You choose which folders and chats go up
+> • `leorna switch codex` to continue in another tool
+> • It picks the chat from the terminal you're in, even with several open
+> • Works across computers
