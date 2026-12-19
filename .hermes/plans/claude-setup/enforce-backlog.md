@@ -508,3 +508,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-19 | 1k5ntzu0b0p fixer-3-client | security-best-practices | git hook: pre-commit in ~/.claude/githooks for repos under ~/Leorna/ runs gitleaks on the staged changes and refuses the commit on a finding | offered
 - 2026-12-19 | 1k5ntzu0b0p auditor-2 | mutation-testing-discipline | script: the mutant grader marks a kill INVALID when the run output holds a Go compile error (imported and not used, declared and not used, undefined:) for the mutated file | offered
 - 2026-12-19 | 1k5ntzu0b0q | leorna gates.md | script: gate step that vets each package with an -overlay replacing every linux-only *_test.go by an empty package file, beside make check | offered
+- 2026-12-19 | 1k5ntzu0b0q | leorna gates.md | script: the Windows state recorder also prints each credential entry's type, first 6 characters and length beside the cmdkey count, at every Windows state record | offered
