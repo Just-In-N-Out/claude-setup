@@ -6,7 +6,7 @@ Justin, 2026-10-28. The rule (severities, brakes, order) lives in `review-fix-ca
 
 ## Rounds and scope
 
-- Round 1 is a full review of the whole story (`--base..HEAD`). Full: round 2 is full too. Mini: round 2 onward are delta rounds.
+- Round 1 is a full review of the whole story (`--base..HEAD`). Full: round 2 is full too. Mini: round 2 onward are delta rounds. `review.json`'s `scope` is exactly `full` or `delta` (`review-check.sh` refuses anything else, e.g. `fix`): write that word in the brief's template (1k5ntzu0b0q review 3).
 - From round 3 (Mini: round 2), a round reviews only the fix commits since the last review (`<previous round's head>..HEAD`) and what they touch. Anything else the reviewer notices is P3.
 - Round 1 is reviewed by a fresh Fable 5.2 high agent; every later round (Full's whole-story round 2, the delta rounds, a full round the referee asks for) by a fresh Opus 5.5 high agent (2026-11-10, `SKILL.md` role table).
 - Each reviewer is a fresh agent that never saw the build or an earlier review's work. Rounds after the first get every earlier `review-<k>/review.json` and the fixer's answer to each finding (fixed with test and commit, or rejected with evidence). A delta reviewer also judges each P0–P2 the fixer rejected: when the rejection doesn't hold, it raises the finding again at its severity with `repeats` (brake d then asks Justin, unless it adds a `new_fact`).
