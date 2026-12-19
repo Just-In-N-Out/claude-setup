@@ -28,3 +28,4 @@
 - [Context-switching stories stack, no main](leorna-context-switching-stacked-no-main.md) — the 5 cards build on each other; never merge or bring in main (2026-12-18)
 - [ClickUp evidence and status as you go](leorna-clickup-evidence-and-status-as-you-go.md) — status in progress → in verification → complete; upload verified evidence when verified, not after merge (2026-12-18)
 - [Medium findings get fixed](medium-findings-get-fixed.md) — round-3+ "only P2 left: fix or follow-up?" → fix without asking (2026-12-19)
+- [Tool hooks and terminals](tool-hooks-and-terminals.md) — Claude Code/Codex SessionStart hooks run with no terminal; Codex daemon and trust step; fake-terminal test tricks
