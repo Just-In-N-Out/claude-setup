@@ -518,3 +518,4 @@ The builder returns: branch, head SHA, base SHA (story 3's client head it starte
 - 2026-12-19: builder dispatched (Opus xhigh), worktree ~/Leorna/leorna-client/.claude/worktrees/1k5ntzu0b0t-switch-exact-chat from 6f124cc; ClickUp card set to "in progress" and read back.
 - 2026-12-19: builder ready-for-review at 8700f76 (29 commits on 6f124cc; 45/46 mutants killed, M3c equivalent; safety incident: real Codex 'Update now' started npm install -g, interrupted, nothing installed); round-1 review dispatched (Fable high).
 - 2026-12-19: review 1 REVIEW AGAIN at 8700f76 (P1 R1-1 AC9 false on Windows; P2 R1-2 AC9 test blind, R1-3 hand-added hook never read, R1-4 console opened from a shell); P3 R1-5..7 to follow-ups; fixer 1 dispatched (Opus high).
+- 2026-12-19: fixer 1 → facce2b (R1-1..R1-4 fixed test-first; R1-3 ruling: notes read when Leorna's item is in the file, through a link, unless answer no); review 2 (full, Opus high) dispatched.
