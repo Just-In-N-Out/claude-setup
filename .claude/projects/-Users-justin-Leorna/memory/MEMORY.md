@@ -26,3 +26,4 @@
 - [Desktop video toolchain](desktop-video-toolchain.md) — Kokoro venv, static ffmpeg, videos-s12 scripts on the WSL desktop; uv/spaCy/BtbN gotchas
 - [Context-switching design sources](leorna-context-switching-design-sources.md) — real handoff design docs; *-handoff.md plans are session notes; autoswitch research path
 - [Context-switching stories stack, no main](leorna-context-switching-stacked-no-main.md) — the 5 cards build on each other; never merge or bring in main (2026-12-18)
+- [ClickUp evidence and status as you go](leorna-clickup-evidence-and-status-as-you-go.md) — status in progress → in verification → complete; upload verified evidence when verified, not after merge (2026-12-18)
