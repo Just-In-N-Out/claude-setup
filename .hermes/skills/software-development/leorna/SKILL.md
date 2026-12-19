@@ -76,7 +76,7 @@ After a lookup, record the verified query scope, count, assigned cards and readi
 - **Boundary:** OpenAPI is the only link between the repos; no cross-repo Go imports.
 - **Control plane:** leave the untracked `deploy/local/` alone. In either repo, never run a repo-wide `git worktree prune` (it drops other stories' entries); deregister only your own detached copies with `git worktree remove --force <own path>` before deleting their folder (901y builder).
 - **Reviews:** an AI review through Justin's account is never a human approval.
-- **Servers:** the test servers run in dev mode, where `/dev/login` makes anyone admin. Never send a server domain, URL or tenant ID in chat (WhatsApp leaves this Mac), a PR, ClickUp or team messages; refer to servers by date. Never print tokens. Never touch Christian's or Yan's servers. Justin clicks every delete. Ask before writing into his real `~/.codex` or `~/.claude`.
+- **Servers:** the test servers run in dev mode, where `/dev/login` makes anyone admin. Never send a server domain, URL or tenant ID in chat (WhatsApp leaves this Mac), a PR, ClickUp or team messages; refer to servers by date. Never print tokens. Never touch Christian's or Yan's servers. Justin clicks every delete. Ask before writing into his real `~/.codex` or `~/.claude`. To check those files read-only, count the exact text (`grep -c -F '<item>'`) and never print their lines: `~/.claude/settings.json` permission rules hold server host names (1k5ntzu0b0t review 1).
 
 ## Doing a story (implementing a ClickUp card)
 
