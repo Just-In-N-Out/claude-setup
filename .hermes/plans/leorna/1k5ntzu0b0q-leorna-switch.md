@@ -518,3 +518,4 @@ The builder returns: branch, head SHA, base SHA (story 2's client head it starte
 - 2026-12-19 (story 4 review 2): story 3's newer head 8a0c247 conflicts with story 4 in `chatupload/command/wsl.go` (story 4's `key=` line vs story 3's `open=` line) and `chatupload/switch_command_test.go`; mechanical, but merge the WSL script lines with care when story 3 is merged into 4.
 - 2026-12-19: fixer 4 → 8a0c247 (tests only: AC1/AC2 real starter on a pty + fakes of both tools, AC9 REG_SZ, AC10 same terminal + 644→600); review 5 (delta) dispatched.
 - 2026-12-19: review 5 MOVE ON at 8a0c247 (P3 R5-1..4 to follow-ups); verifier 4 dispatched.
+- 2026-12-19: verifier 4 NOT clean at 8a0c247: AC9 start-step wiring unproven (V4-1; G1/G1b/G2 survive); AC1-8, AC10 accepted. Fixer 5 dispatched.
