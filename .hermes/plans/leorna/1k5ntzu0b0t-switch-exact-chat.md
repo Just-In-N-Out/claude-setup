@@ -521,3 +521,4 @@ The builder returns: branch, head SHA, base SHA (story 3's client head it starte
 - 2026-12-19: fixer 1 → facce2b (R1-1..R1-4 fixed test-first; R1-3 ruling: notes read when Leorna's item is in the file, through a link, unless answer no); review 2 (full, Opus high) dispatched.
 - 2026-12-19: review 2 REVIEW AGAIN at facce2b (P2 R2-1 stale note after the item is removed by hand; P2 R2-2 hooks off on a link prints the add line and leaves it on, absorbs R1-5); P3 R2-3/R2-4 to follow-ups; fixer 2 dispatched.
 - 2026-12-19: fixer 2 → 6f6156f (R2-1 Noting needs the item in the file and hooks on; R2-2 off's own lines; 22/22 mutants killed); review 3 (delta) dispatched.
+- 2026-12-19: review 3 MOVE ON at 6f6156f (P3 R3-1..3 to follow-ups); verifier dispatched.
