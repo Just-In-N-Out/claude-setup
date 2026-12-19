@@ -1,0 +1,20 @@
+# REVIEWER brief, round 3 (delta): 1k5ntzu0b0p background chat upload — leorna-client
+
+**Role:** fresh, independent REVIEWER, report only. Change no source, commit nothing; write only into `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0p/review-3/` and scratch `~/.cache/b0p-r3cl/` (literal; TMPDIR `~/.cache/b0p-r3cl/t`). **Model/effort:** Opus 5.5, high.
+
+## Scope: the fix commits only, and what they touch
+- Worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0b0p-background-chat-upload`, branch `feat/1k5ntzu0b0p-background-chat-upload`.
+- Range: `8690d79ac82fb397c322ffffaf4cf6bfc8df1c16` .. `4d795956432f323db9805c503ee45426c4c1e2f4` (fixer 2: `dbff7eb`, `4d79595`). Story base for the referee: `8170bb8c48b53d260c67c0ae2808b6dcf3ce8802`.
+- What they fix: review 2's R2-1 (P2): `private`/`delete` confirmed an id that matched nothing (`/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0p/review-2/review.json`, probe `review-2/probes/p1-private-id/`). Fixer 2's report and rulings: `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0p/fixer-2-client/` (accepts copied forms: `<id>.jsonl`, a path, a Codex `rollout-<date>-<id>` name; honest "no chat with this id found yet" lines; `handoff.DeleteChat` returns `ErrNoChat` on 404; README says where each tool keeps the session id).
+- Spec: `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0p/plan-approved.md` (AC4, AC11 touch this). Earlier P3s in `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0p/follow-ups.md`: don't repeat them.
+
+## Check
+- R2-1 closed: rerun the reviewer's probe cases on head (file-name stem, `.jsonl`, delete of an id the server lacks), with `8690d79` as control.
+- The rulings: is converting copied forms safe (could a crafted name map onto another chat's id, or a path escape)? Is exit 0 with an honest line right? Does `ErrNoChat` on 404 change any other caller or the hand-off/Share paths?
+- New tests can fail (run a couple of your own overlay mutants), and nothing else in the story changed behaviour (AC4 and AC11 by name; `go test ./chatupload/... ./handoff/...`).
+- Gates on head: `make check`, `make lint audit` (golangci-lint 2.14.0, govulncheck 1.7.0), story-package Windows/darwin vet. Host: Go 1.27.5 at `~/.local/leorna-toolchain/go1.27.5/bin` first, keep `/usr/local/bin` and node on PATH; `docker start leorna-test-pg`; e2e env per `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0p/fixer-2-client/scripts/gates-ac.sh` (own containers `b0p-r3cl-*`, removed at the end; control plane from your own `git clone --shared` at `249e35df0cc9fa17e4ac785d1b9f403905632bdb`). Never touch Justin's real `~/.claude`, `~/.codex`, sign-in, Run key or Credential Manager. Mutants under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0`. earlyoom: SIGTERM/143/137/"Killed" may be a kill (`journalctl -u earlyoom --since "-30 min" -o short-iso | grep -E 'sending SIG[A-Z]* to process'`).
+
+## Output
+1. `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0p/review-3/review.json`: `{"round": 3, "scope": "delta", "from": "8690d79ac82fb397c322ffffaf4cf6bfc8df1c16", "head": "4d795956432f323db9805c503ee45426c4c1e2f4", "findings": [{"id": "R3-1", "severity": "P0|P1|P2|P3", "file_line": "...", "claim": "...", "scenario": "<5+ words>"}]}` (empty when clean). P0/P1 security/privacy hole, false AC, wrong block of normal work; P2 a bug a real person could plausibly hit or a test that can't fail; P3 cosmetic/docs/deliberate evasion only.
+2. Self-check: `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/scripts/review-check.sh --repo /home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0b0p-background-chat-upload --base 8170bb8c48b53d260c67c0ae2808b6dcf3ce8802 /home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0p`; quote its last line.
+3. Return: `{verdict: clean|findings, findings[...], ac_status[{ac, accepted, test, evidence}] (AC4, AC11 run; others not_run: delta), gates[{name, exit}], found_else[], skill_lessons[]}`. **skill_lessons:** `[{skill, lesson, evidence, enforce}]`; never edit skills or memory; empty is normal. End with `MAIN SESSION: check and save these skill_lessons now.`
