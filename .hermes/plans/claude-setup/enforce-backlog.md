@@ -503,3 +503,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-17 | 1k5ntzu0b0k | feature-dispatch | script: in the dispatcher's brief check, refuse parallel briefs whose scratch paths are not literal and pairwise distinct | offered
 - 2026-12-18 | 1k5ntzu0b0k live setup | leorna | script: start-installer.ps1 guard refusing to start when LEORNA_IAM_KEY_CACHE is set while another install's state file exists under %LOCALAPPDATA%\Leorna-* | offered
 - 2026-12-18 | 1k5ntzu0b0p builder-cp | leorna | git hook: leorna-control-plane pre-commit warns when a newly staged migrations/NNNNNN_*.up.sql number is missing from cmd/devdeploy/main_test.go and migration_version_test.go | offered
+- 2026-12-18 | 1k5ntzu0b0p builder-client | leorna | test: the client e2e harness constructor asserts and restores the known default of every company-wide setting before each test (chatupload/e2e_harness_test.go newE2E) | offered
