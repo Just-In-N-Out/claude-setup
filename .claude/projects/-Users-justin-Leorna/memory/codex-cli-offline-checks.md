@@ -28,3 +28,5 @@ Gotchas:
 - **MCP tool call with no model login (0.165, 86bcm9284 AC2 live):** `codex exec` sends its first model request before MCP servers start, so the turn has no MCP tools; `-c mcp_servers.<name>.required=true` makes it wait. Catalog models defer MCP tools behind `tool_search`. A loopback Responses-API stand-in (custom `model_provider`, no `env_key`) can drive one real MCP call: reply with a `tool_search_call` (execution client), then a `function_call` with `namespace` (e.g. `mcp__github`) and `name`. Label such runs "stand-in model". Codex hands the tool's output to the model as a text-wrapped string, not raw JSON: judge the call from Codex's own `item.completed` `mcp_tool_call` `result.content[].text` (86bcm9284 finisher: check 6 printed not ok on a completed call).
 
 Related: [[claude-code-hook-internals]], [[zsh-bash-tool-gotchas]]
+
+- **Scratch Codex screens:** set `check_for_update_on_startup = false` in every scratch `config.toml`; an "Update now" pick runs `npm install -g` on the real global prefix. See [[tool-hooks-and-terminals]].
