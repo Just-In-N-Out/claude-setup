@@ -674,3 +674,4 @@ Each builder returns: branch, head SHA, base SHA (the story-1 head it started fr
 - **Client MOVE ON (2026-12-19):** review-6 clean at `39a1b30` (P3s to follow-ups). Verifier 3 dispatched.
 - **Verifier 3 (2026-12-19): clean** at 39a1b30 (AC1–AC14; auditor mutants all caught by cited tests). Blind auditor 2 dispatched.
 - **Story 3 approved (2026-12-19):** starts when story 2 is ac-check-final (see 1k5ntzu0b0q plan).
+- **Auditor 2 (2026-12-19): not clean**; ac-check `NOT ACCEPTED: 2 of 15` at 39a1b30 (AC8 default look interval unpinned; AC12 clean-up checked only by 404). Fixer 6 (tests only) → review-7 → verifier-4 → auditor-3.
