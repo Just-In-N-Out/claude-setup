@@ -25,7 +25,7 @@ Plan only. Nothing is built yet. Planner: Fable 5.2, 2026-12-19. Part 5 of 5 of 
 
 ## Status and bases
 
-**Status:** waiting for Justin's "go". Card: [Engineers choose which chats upload to Leorna](https://app.clickup.com/t/1k5ntzu0b0u), Sprint 13, status "to do", no comments, no dependencies, **no ACs on the card**. All ACs below are proposed.
+**Status:** APPROVED by Justin 2026-12-19 ("You can start story 4 and story 5 on go"): the plan, every proposed AC and every ⭐ answer (Q1–Q5 = A). Card: [Engineers choose which chats upload to Leorna](https://app.clickup.com/t/1k5ntzu0b0u), Sprint 13, status "to do", no comments, no dependencies, **no ACs on the card**. All ACs below are proposed.
 
 **One repo: leorna-client. No control-plane change, no contract change, no migration** (see "Contract and migration changes").
 
@@ -524,3 +524,12 @@ It needs your Windows PC, this story's Windows app and a server running part 2. 
 The builder returns: branch, head SHA, the base SHA it started from (and whether it was part 4's or part 3's head), `git diff --stat <base branch>...HEAD`, the gate results with real exit codes, one line per AC and supporting test (name → result), the mutants and which test killed each, the screenshots it saved, anything in this plan it had to change and why, and `skill_lessons`. It stops at `ready-for-review`: no push, no PR, no ClickUp write, no merge of `main`. The story is ready for hand-over only when a fresh review is clean on the current head, the verifier and the blind auditor accept AC1–AC15 on that head with the control-plane head `249e35d` named, and `ac-check.sh --reviews` prints `READY FOR THE USER` (AC16 owed to Justin). The live checks follow when the live server is up; their results go to `<evidence>/live/`.
 
 Forecast and receipt (planner): planned for 60–90 minutes, took about 100. Comparable receipts used: part 2's and part 3's plans (same harness, same pipeline). The extra time went into proving the window harness, which removes the main unknown for the builder.
+
+
+## Justin's answers (2026-12-19)
+
+"Hey I just got on my laptop and I just started the installation of the server. You can start story 4 and story 5 on go but again I don't want it to affect other stories and cause conflicts. Just make sure you're managing the agents right with that" → "go": the plan, all proposed ACs (the `(live)` one is Justin's, at the end with the other stories' live checks) and every ⭐ (Q1–Q5 = A).
+
+## Pipeline state
+
+- 2026-12-19: approved. Stories 4 (1k5ntzu0b0t) and 5 (1k5ntzu0b0u) build in parallel, each in its own worktree from story 3's head `6f124cc` (story 3 in review). Story 5 merges story 4's branch in (a merge, never a rebase) once story 4 is accepted; story 3's later fix commits are merged into both the same way. Never `main`.

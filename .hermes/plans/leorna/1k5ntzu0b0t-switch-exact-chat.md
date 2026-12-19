@@ -40,7 +40,7 @@ Part 4 of 5 of "autonomous context switching". Plan only: nothing is built yet.
 
 ## Status and bases
 
-**Status:** waiting for Justin's "go". Card: [Leorna switch picks the exact chat of the terminal it runs in](https://app.clickup.com/t/1k5ntzu0b0t), Sprint 13, status "to do", **no ACs on the card**. All ACs below are proposed.
+**Status:** APPROVED by Justin 2026-12-19 ("You can start story 4 and story 5 on go"): the plan, every proposed AC and every ⭐ answer (Q1–Q6 = A). Card: [Leorna switch picks the exact chat of the terminal it runs in](https://app.clickup.com/t/1k5ntzu0b0t), Sprint 13, status "to do", **no ACs on the card**. All ACs below are proposed.
 
 **Bases (read again 2026-12-19 11:55 EST):**
 - **leorna-client:** new branch `feat/1k5ntzu0b0t-switch-exact-chat` from story 3's branch `feat/1k5ntzu0b0q-leorna-switch` = `6f124cc406ef87e4687f2f709ee1e94fd57cba8f`. That head moved once while I planned (`77fe353` → `6f124cc`, a test-only commit). Story 3 is still in its pipeline, so it will move again. **The builder reads the head again before branching.** File and line numbers below are from `6f124cc`.
@@ -506,3 +506,12 @@ It needs your Windows PC, this story's Windows app, your real sign-in and a serv
 ## Completion contract
 
 The builder returns: branch, head SHA, base SHA (story 3's client head it started from), `git diff --stat feat/1k5ntzu0b0q-leorna-switch...HEAD`, the gate results with real exit codes, one line per criterion and supporting test (name → result, and for the Windows ones that they ran as Windows programs), what W0 found and whether the stop rule was used, the mutant table, anything in this plan it had to change and why, and `skill_lessons`. It stops at `ready-for-review`: no push, no PR, no ClickUp write, no write into the real `~/.claude` or `~/.codex`. The story is ready for hand-over only when a fresh review is clean on the current head, the verifier and the blind auditor accept the twelve agent-run criteria on that head with the control-plane head named, `ac-check.sh --reviews` prints `READY FOR THE USER` (the last criterion owed to Justin), and the live checks L1–L3 ran or are named as not run.
+
+
+## Justin's answers (2026-12-19)
+
+"Hey I just got on my laptop and I just started the installation of the server. You can start story 4 and story 5 on go but again I don't want it to affect other stories and cause conflicts. Just make sure you're managing the agents right with that" → "go": the plan, all proposed ACs (the `(live)` one is Justin's, at the end with the other stories' live checks) and every ⭐ (Q1–Q6 = A).
+
+## Pipeline state
+
+- 2026-12-19: approved. Stories 4 (1k5ntzu0b0t) and 5 (1k5ntzu0b0u) build in parallel, each in its own worktree from story 3's head `6f124cc` (story 3 in review). Story 5 merges story 4's branch in (a merge, never a rebase) once story 4 is accepted; story 3's later fix commits are merged into both the same way. Never `main`.
