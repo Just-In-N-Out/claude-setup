@@ -506,3 +506,4 @@ The builder returns: branch, head SHA, base SHA (story 2's client head it starte
 - 2026-12-19: builder ready-for-review at 6f124cc (26 commits on 55184f9); round-1 review dispatched (Fable high).
 - 2026-12-19: review 1 → REVIEW AGAIN (R1-1, R1-2 P2; 7 P3 to follow-ups); fixer 1 dispatched. Rulings R3/R12/R13 accepted by the reviewer; still offered to Justin.
 - 2026-12-19: fixer 1 → eba67a5 (R1-1, R1-2 fixed); review 2 (full, Opus high) dispatched. Stories 4/5 merge story 3 in only once it's accepted.
+- 2026-12-19: review 2 MOVE ON at eba67a5 (3 P3 to follow-ups); verifier dispatched.
