@@ -661,3 +661,4 @@ Each builder returns: branch, head SHA, base SHA (the story-1 head it started fr
 - **Client fixer 1 done (2026-12-18 night):** head `8690d79`, R1-1…R1-6 (+R1-12) fixed, all gates and AC1–AC14 pass. Client review-2 (full from 8170bb8, Opus) next.
 - **Client review-2 (2026-12-19 night):** REVIEW AGAIN at 8690d79: R2-1 P2 (`private`/`delete` confirm an id that matches nothing; from fix 3e904af). R1-1…R1-6 closed. Fixer 2 client dispatched; then review-3 (delta 8690d79..new head).
 - **Client fixer 2 done:** head `4d79595` (R2-1 fixed; gates and AC1–AC14 pass; 17/17 mutants). Review-3 (delta 8690d79..4d79595) next.
+- **Client MOVE ON (2026-12-19):** review-3 clean at `4d79595`. Verifier dispatched (`briefs/1k5ntzu0b0p-background-chat-upload-verifier.md`).
