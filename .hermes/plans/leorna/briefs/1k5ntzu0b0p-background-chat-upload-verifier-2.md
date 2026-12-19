@@ -25,7 +25,7 @@
 
 ## Since verifier 1 (NOT ACCEPTED at 4d79595)
 - Verifier 1 rejected AC5: its cited test fed no private key, so a mutant skipping the gitleaks private-key rule passed. Fixer 3 (`eae6a64`) added the row. Review 4 then found R4-1 (the hand-over watch armed after the lock and store open; AC8 flaked under load); fixer 4 (`a1fd021`, `06103af`) fixed it.
-- **Re-judge AC5 and AC8 the ac-verification way:** run each cited test by name on head and on a mutant undoing its fix (AC5: the private-key-skip mutant, `$E/verifier/probes/ac5-private-key/`; AC8/R4-1: `watchProgram` moved back after `OpenStore` with a store-open delay, `$E/review-4/probes/handover-window/`). If the cited test still passes on the mutant, the AC stays not accepted, and you say which test does catch it.
+- **Re-judge AC5 and AC8 the ac-verification way:** run each cited test by name on head and on a mutant undoing its fix (AC5: the private-key-skip mutant, `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0p/verifier/probes/ac5-private-key/`; AC8/R4-1: `watchProgram` moved back after `OpenStore` with a store-open delay, `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0p/review-4/probes/handover-window/`). If the cited test still passes on the mutant, the AC stays not accepted, and you say which test does catch it.
 - Run `git log -p 8170bb8..HEAD -- <each AC's test files>` and check no fix round narrowed an AC's assertion.
 - Note the hand-over flake history: run AC8 `-race -count=20` beside a `go test -race ./...` loop.
 - Don't reuse verifier 1's folder or logs as your evidence; read its `ac.json` only to know which commands exist.
