@@ -663,3 +663,4 @@ Each builder returns: branch, head SHA, base SHA (the story-1 head it started fr
 - **Client fixer 2 done:** head `4d79595` (R2-1 fixed; gates and AC1–AC14 pass; 17/17 mutants). Review-3 (delta 8690d79..4d79595) next.
 - **Client MOVE ON (2026-12-19):** review-3 clean at `4d79595`. Verifier dispatched (`briefs/1k5ntzu0b0p-background-chat-upload-verifier.md`).
 - **Verifier (2026-12-19): not clean** at 4d79595: AC5 cited test lacks a private-key fixture (P2; code correct). 13/14 accepted, all gates 0, 16/16 finding mutants killed, migration proof OK. Fixer 3 client (test only) → review-4 delta → verifier-2 → auditor.
+- **Fixer 3 done:** head `eae6a64` (AC5 test gets a private key; gates 0). Review-4 (delta + hand-over flake severity) next.
