@@ -359,7 +359,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..66ea66d 100644
+index f2d882d..238e8eb 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -966,7 +966,7 @@ index f2d882d..66ea66d 100644
    do not extend execution to make the selected mutation list green.
 +- **Two-tree comparisons (site-check on head vs base):** a load timeout on one side shows as a difference and looks like a kill; assert each side drew its full width count before grading the mutant (about-form M4).
 +- **`go test -overlay` does not reach a nested `go build`** a test runs (e.g. a testdata program built with `-tags production`): overlay mutants of files only that build compiles survive by construction; run them on a disk copy and record the overlay form as "not reached" (1k5ntzu0b0p fixer 5, AC9). On such a disk copy the nested build's compile error (`imported and not used`, `declared and not used`) prints as the test's own `--- FAIL`: read the build output and write switch-off mutants that still compile (`_, _ = startup.Ensure, exe`) (1k5ntzu0b0p auditor 2, A09-M6 regraded INVALID).
-+- **A test that overrides a production timing knob** (a 1 s look interval via env) can't catch a mutant of the default: an AC stating a production timing ("within 15 seconds") needs one run with the default, or a pin of it (1k5ntzu0b0p auditor 2, AC8: `defaultLookEvery = 5 * time.Minute` survived).
++- **A test that overrides a production timing knob** (a 1 s look interval via env) can't catch a mutant of the default: an AC stating a production timing ("within 15 seconds") needs both a run with the default and a pin of it: a pin of the constant misses a fallback changed at the call site, and a bound loose enough not to flake misses a small change; for a ticker, make the event right after the log line printed when the loop starts, so the next look is a full interval away (1k5ntzu0b0p auditor 2 and fixer 6, AC8).
 +- **Two admin checks reading the same role with the same 403** (a route check, then a store `SELECT … FOR SHARE`) can each be killed end to end with Postgres row locks: store-only — hold an uncommitted demotion, wait in `pg_stat_activity` for the store's FOR SHARE lock wait, then COMMIT; route-only — commit the demotion but hold the row `FOR NO KEY UPDATE`, so only a prompt 403 proves the route refused (1k5ntzu0b0p fixer 5, AC13).
 +- **A runner that switches HOME to scratch** before calling helper scripts breaks helpers that find their env file, toolchain or password through `$HOME`: mutants come back ERROR (go not found, password mismatch) and look like setup failures. Save `REALHOME=$HOME` first and source helpers' env with HOME set back to it (1k5ntzu0b0p verifier 3).
 +- **Source-order checks** ("branch A comes before B in main", by syntax-tree position) prove only the order, not that A ends the program: also mutate the branch's exit (`os.Exit(f())` → `f()`) (1k5ntzu0b0p auditor, AC8).
