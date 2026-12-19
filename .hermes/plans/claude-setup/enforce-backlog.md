@@ -510,3 +510,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-19 | 1k5ntzu0b0q | leorna gates.md | script: gate step that vets each package with an -overlay replacing every linux-only *_test.go by an empty package file, beside make check | offered
 - 2026-12-19 | 1k5ntzu0b0q | leorna gates.md | script: the Windows state recorder also prints each credential entry's type, first 6 characters and length beside the cmdkey count, at every Windows state record | offered
 - 2026-12-19 | 1k5ntzu0b0p | leorna | script: pre-gh-pr-create check over ~/.hermes/cache/scratch/leorna-pr-<id>-*.md failing on any card-ID-shaped token other than the file's own id, branch names included; run by the PR finisher | offered
+- 2026-12-19 | 1k5ntzu0b0u | leorna gates.md | script: builder commit step runs make lint and go vet on the staged Go files' packages and refuses the commit on a finding | offered
