@@ -500,3 +500,6 @@ The builder returns: branch, head SHA, base SHA (story 2's client head it starte
 ## Justin's answers (2026-12-19)
 - "After user story two finishes start 3 ok", given in reply to "Approve story 3's plan with the recommended answers, so its builder starts?" So the plan and AC1–AC10 (proposed), plus AC11 (live), are approved with every ⭐: Q1 A, Q2 A, Q3 A, Q4 A, Q5 A, Q6 A, Q7 A.
 - **When to start:** the build begins once story 2's code is final, meaning ac-check says READY FOR THE USER or ALL ACCEPTED on story 2's client head. Its live checks and ClickUp upload can run alongside. The client worktree branches from story 2's final client head (stacked, never main).
+
+## Pipeline state
+- **2026-12-19:** Justin agreed to start before story 2 is final ("Ok"). Worktree `leorna-client/.claude/worktrees/1k5ntzu0b0q-leorna-switch`, branch `feat/1k5ntzu0b0q-leorna-switch` from story 2's client head `55184f9` (base for ac-check/review-check while story 2 doesn't move). Card set to "in progress". Builder dispatched (`briefs/1k5ntzu0b0q-leorna-switch-builder-client.md`). If story 2's client head moves (its auditor 3 may still change tests), merge story 2's branch in and move the base.
