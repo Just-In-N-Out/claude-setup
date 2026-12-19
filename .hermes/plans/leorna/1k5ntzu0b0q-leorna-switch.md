@@ -36,7 +36,7 @@ Part 3 of 5 of "autonomous context switching". Plan only: nothing is built yet.
 
 ## Status and bases
 
-**Status:** waiting for Justin's "go". Card: [Engineers switch a chat to another coding tool with one terminal command](https://app.clickup.com/t/1k5ntzu0b0q), Sprint 13, status "to do", no comments, no dependencies, **no ACs on the card**. All ACs below are proposed.
+**Status:** APPROVED by Justin 2026-12-19 ("After user story two finishes start 3 ok"), with every ⭐ answer (Q1–Q7 = A); build starts once story 2's code is final. Card: [Engineers switch a chat to another coding tool with one terminal command](https://app.clickup.com/t/1k5ntzu0b0q), Sprint 13, status "to do", no comments, no dependencies, **no ACs on the card**. All ACs below are proposed.
 
 **Bases (read again 2026-12-18 22:55 EST):**
 - **leorna-client:** new branch `feat/1k5ntzu0b0q-leorna-switch` from story 2's branch `feat/1k5ntzu0b0p-background-chat-upload` = `8690d79ac82fb397c322ffffaf4cf6bfc8df1c16`. That head moved twice while I planned (`3e904af` → `4e280fe` → `8690d79`, story 2's fixer 1). The two new commits add `chatupload/console_windows.go` and touch `chatupload/main.go`; this plan uses them. **The builder reads the head again before branching.**
@@ -496,3 +496,7 @@ It needs your Windows PC, this story's Windows app, your real sign-in and a serv
 ## Completion contract
 
 The builder returns: branch, head SHA, base SHA (story 2's client head it started from), `git diff --stat feat/1k5ntzu0b0p-background-chat-upload...HEAD`, the gate results with real exit codes, one line per AC and supporting test (name → result, and for AC9 and W1–W3 that they ran as Windows programs), the mutant table, anything in this plan it had to change and why, and `skill_lessons`. It stops at `ready-for-review`: no push, no PR, no ClickUp write. The story is ready for hand-over only when a fresh review is clean on the current head, the verifier and the blind auditor accept AC1–AC10 on that head with the control-plane head named, `ac-check.sh --reviews` prints `READY FOR THE USER` (AC11 owed to Justin), and the live checks L1–L3 ran or are named as not run.
+
+## Justin's answers (2026-12-19)
+- "After user story two finishes start 3 ok", given in reply to "Approve story 3's plan with the recommended answers, so its builder starts?" So the plan and AC1–AC10 (proposed), plus AC11 (live), are approved with every ⭐: Q1 A, Q2 A, Q3 A, Q4 A, Q5 A, Q6 A, Q7 A.
+- **When to start:** the build begins once story 2's code is final, meaning ac-check says READY FOR THE USER or ALL ACCEPTED on story 2's client head. Its live checks and ClickUp upload can run alongside. The client worktree branches from story 2's final client head (stacked, never main).

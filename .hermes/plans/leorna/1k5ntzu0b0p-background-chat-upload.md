@@ -673,3 +673,4 @@ Each builder returns: branch, head SHA, base SHA (the story-1 head it started fr
 - **Fixer 5 done:** head `39a1b30` (5 cited tests strengthened, tests only; 34 mutants killed; gates 0; AC1–AC14 pass). Review-6 delta next.
 - **Client MOVE ON (2026-12-19):** review-6 clean at `39a1b30` (P3s to follow-ups). Verifier 3 dispatched.
 - **Verifier 3 (2026-12-19): clean** at 39a1b30 (AC1–AC14; auditor mutants all caught by cited tests). Blind auditor 2 dispatched.
+- **Story 3 approved (2026-12-19):** starts when story 2 is ac-check-final (see 1k5ntzu0b0q plan).
