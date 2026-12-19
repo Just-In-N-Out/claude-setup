@@ -518,3 +518,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-19 | 1k5ntzu0b0t | code-review-practice | test: a cgo-free Windows test in chatupload that a script-shaped note with a matching --terminal key is taken by Find under Windows Now(), run through interop with AC10/AC11 | offered (the story 4 fixer adds this test)
 - 2026-12-19 | 1k5ntzu0b0t | leorna | Claude Code hook: PreToolUse on Bash refuses commands printing lines of ~/.claude/settings.json or ~/.codex/* (cat, grep without -c/-q/-l) and suggests grep -c -F | offered
 - 2026-12-19 | 1k5ntzu0b0u | leorna gates.md | Claude Code PreToolUse hook on Bash: ask before 'go clean -cache' or '-modcache' unless the same command sets GOCACHE/GOMODCACHE under ~/.cache/<job> | offered
+- 2026-12-19 | 1k5ntzu0b0q | feature-dispatch ac-check.sh | script change: ac-check skips '#'-prefixed note lines when matching never_re, with a case in ac-check.test.sh | offered

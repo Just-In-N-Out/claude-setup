@@ -514,3 +514,4 @@ The builder returns: branch, head SHA, base SHA (story 2's client head it starte
 - 2026-12-19: fixer 3 → fa704d8 (tests: AC7 window, number sweep AC4/AC7/AC8, AC10 malformed line); review 4 (delta) dispatched.
 - 2026-12-19: review 4 MOVE ON at fa704d8 (clean); verifier 3 dispatched.
 - 2026-12-19: verifier 3 clean at fa704d8 (READY FOR THE USER 10/11 self-check); N5 P3 to follow-ups; blind auditor dispatched (Opus xhigh).
+- 2026-12-19: blind auditor NOT ACCEPTED at fa704d8 (AC1/AC2 source tool never started + same terminal unproven; AC9 REG_SZ PATH; AC10 same terminal); ac-check NOT ACCEPTED 4 of 11. Fixer 4 dispatched (tests).
