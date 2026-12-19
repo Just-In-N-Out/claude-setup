@@ -9,3 +9,4 @@ Asked by Justin 2026-12-19: "we will have to do a live video of this how it was 
 - Shape (memory `update-videos-short.md`): short, important parts only, 30–60 s per part; no script review, build straight away; show finished drafts.
 - Rules: no server address, tenant, token or email on screen; nothing posted or sent to the team until Justin says so.
 - When: after stories 3–5 pass their live checks, so the "after" shows all five on the live server.
+- 2026-12-19 (Justin): "most probably we will record the videos on Mac anyway; we will think about this at the end when we are done with everything." → Decide the recording machine at the end; nothing to prepare on the desktop now.
