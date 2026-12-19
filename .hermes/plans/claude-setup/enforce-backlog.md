@@ -520,3 +520,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-19 | 1k5ntzu0b0u | leorna gates.md | Claude Code PreToolUse hook on Bash: ask before 'go clean -cache' or '-modcache' unless the same command sets GOCACHE/GOMODCACHE under ~/.cache/<job> | offered
 - 2026-12-19 | 1k5ntzu0b0q | feature-dispatch ac-check.sh | script change: ac-check skips '#'-prefixed note lines when matching never_re, with a case in ac-check.test.sh | offered
 - 2026-12-19 | 1k5ntzu0b0q | leorna gates.md | script: win-state.sh retries cmdkey when its output is empty (fixer 4 did this in its own copy; make it the shared recipe) | offered
+- 2026-12-19 | 1k5ntzu0b0q | leorna gates.md | script: win-state.sh prints READ-FAILED and exits non-zero when cmdkey, reg or dir output is empty, so before/after can't mistake a failed read for a change | offered

@@ -521,3 +521,4 @@ The builder returns: branch, head SHA, base SHA (story 2's client head it starte
 - 2026-12-19: verifier 4 NOT clean at 8a0c247: AC9 start-step wiring unproven (V4-1; G1/G1b/G2 survive); AC1-8, AC10 accepted. Fixer 5 dispatched.
 - 2026-12-19: fixer 5 → b55be40 (AC9 start-step wiring: chatupload.InstallCommand + 2-line desktop change; read-only default-place pin; G1-G6, D1-D3 killed); review 6 (delta) dispatched. Story 4 merge: helper_entry_production.go conflicts with 4's Hooks block, keep both.
 - 2026-12-19: review 6 MOVE ON at b55be40 (P3 R6-1, R6-2 to follow-ups); verifier 5 dispatched.
+- 2026-12-19: verifier 5 clean at b55be40 (READY FOR THE USER 10/11 self-check; V5-1 P3); blind auditor 2 dispatched (Opus xhigh).
