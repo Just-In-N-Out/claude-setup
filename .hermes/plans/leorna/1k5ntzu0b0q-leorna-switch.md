@@ -503,3 +503,4 @@ The builder returns: branch, head SHA, base SHA (story 2's client head it starte
 
 ## Pipeline state
 - **2026-12-19:** Justin agreed to start before story 2 is final ("Ok"). Worktree `leorna-client/.claude/worktrees/1k5ntzu0b0q-leorna-switch`, branch `feat/1k5ntzu0b0q-leorna-switch` from story 2's client head `55184f9` (base for ac-check/review-check while story 2 doesn't move). Card set to "in progress". Builder dispatched (`briefs/1k5ntzu0b0q-leorna-switch-builder-client.md`). If story 2's client head moves (its auditor 3 may still change tests), merge story 2's branch in and move the base.
+- 2026-12-19: builder ready-for-review at 6f124cc (26 commits on 55184f9); round-1 review dispatched (Fable high).
