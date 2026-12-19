@@ -519,3 +519,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-19 | 1k5ntzu0b0t | leorna | Claude Code hook: PreToolUse on Bash refuses commands printing lines of ~/.claude/settings.json or ~/.codex/* (cat, grep without -c/-q/-l) and suggests grep -c -F | offered
 - 2026-12-19 | 1k5ntzu0b0u | leorna gates.md | Claude Code PreToolUse hook on Bash: ask before 'go clean -cache' or '-modcache' unless the same command sets GOCACHE/GOMODCACHE under ~/.cache/<job> | offered
 - 2026-12-19 | 1k5ntzu0b0q | feature-dispatch ac-check.sh | script change: ac-check skips '#'-prefixed note lines when matching never_re, with a case in ac-check.test.sh | offered
+- 2026-12-19 | 1k5ntzu0b0q | leorna gates.md | script: win-state.sh retries cmdkey when its output is empty (fixer 4 did this in its own copy; make it the shared recipe) | offered

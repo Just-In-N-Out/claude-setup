@@ -516,3 +516,4 @@ The builder returns: branch, head SHA, base SHA (story 2's client head it starte
 - 2026-12-19: verifier 3 clean at fa704d8 (READY FOR THE USER 10/11 self-check); N5 P3 to follow-ups; blind auditor dispatched (Opus xhigh).
 - 2026-12-19: blind auditor NOT ACCEPTED at fa704d8 (AC1/AC2 source tool never started + same terminal unproven; AC9 REG_SZ PATH; AC10 same terminal); ac-check NOT ACCEPTED 4 of 11. Fixer 4 dispatched (tests).
 - 2026-12-19 (story 4 review 2): story 3's newer head 8a0c247 conflicts with story 4 in `chatupload/command/wsl.go` (story 4's `key=` line vs story 3's `open=` line) and `chatupload/switch_command_test.go`; mechanical, but merge the WSL script lines with care when story 3 is merged into 4.
+- 2026-12-19: fixer 4 → 8a0c247 (tests only: AC1/AC2 real starter on a pty + fakes of both tools, AC9 REG_SZ, AC10 same terminal + 644→600); review 5 (delta) dispatched.
