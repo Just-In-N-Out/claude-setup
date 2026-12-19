@@ -679,3 +679,4 @@ Each builder returns: branch, head SHA, base SHA (the story-1 head it started fr
 - **Client MOVE ON (2026-12-19):** review-7 clean at `55184f9`. Verifier 4 dispatched.
 - **Verifier 4 (2026-12-19): clean** at 55184f9 (P3 F1 to follow-ups). Blind auditor 3 dispatched.
 - **ac-check (2026-12-19): READY FOR THE USER 14 of 15 on 55184f9** (`ac-check-3-55184f9.txt`; verifier 4 + auditor 3 clean; AC15 owed). Live upgrade of the 2026-12-18 server to cp 249e35d dispatched (`briefs/1k5ntzu0b0p-background-chat-upload-live-upgrade.md`); then live checks L2/L3 → ClickUp upload + "in verification" → finisher drafts.
+- 2026-12-19: Justin said "Forget AC15." AC15 (live, restart Windows without opening Leorna) dropped; not owed (evidence/1k5ntzu0b0p/justin-ac15.json).
