@@ -671,3 +671,4 @@ Each builder returns: branch, head SHA, base SHA (the story-1 head it started fr
 - **Verifier 2 (2026-12-19): clean** at 06103af / 249e35d (AC1–AC14 accepted; READY FOR THE USER self-check; P3s F1–F3 to follow-ups). Blind auditor dispatched (`briefs/1k5ntzu0b0p-background-chat-upload-auditor.md`).
 - **Auditor 1 (2026-12-19): not clean**; ac-check `NOT ACCEPTED: 5 of 15` at 06103af (AC5, AC8, AC9, AC11, AC13: cited tests leave out a clause; code correct). Fixer 5 client (tests only) → review-6 → verifier-3 → auditor-2 → ac-check.
 - **Fixer 5 done:** head `39a1b30` (5 cited tests strengthened, tests only; 34 mutants killed; gates 0; AC1–AC14 pass). Review-6 delta next.
+- **Client MOVE ON (2026-12-19):** review-6 clean at `39a1b30` (P3s to follow-ups). Verifier 3 dispatched.
