@@ -34,7 +34,7 @@ MEM=~/.claude/projects/-Users-justin-Leorna-leorna-client/memory
 Quick ClickUp lookups (counts, "what's assigned to me", one card's text) need only the ClickUp section below. Still record what you learn in the notes. **The orchestrator (Claude Code's main session, or the Hermes main chat) skips this step for a story: the planner does it.** Everything else starts here. Use `read_file`, in this order:
 
 1. `$MEM/MEMORY.md`: the index, one line per note.
-2. `$MEM/leorna-workflow.md`: shared team rules, people, gates, delivered stories, story state, and the "Start here (next agent)" section.
+2. `$MEM/leorna-workflow.md` (about 209 KB: read it with narrow grep/awk for the 'Start here' section, the card ID and the newest status lines, never whole): shared team rules, people, gates, delivered stories, story state, and the "Start here (next agent)" section.
 3. The repo's `AGENTS.md`: `~/Leorna/leorna-client/AGENTS.md` and/or `~/Leorna/leorna-control-plane/AGENTS.md`.
 4. Topic notes for the task:
    - Control-plane code/tests: `leorna-control-plane-workflow.md`
