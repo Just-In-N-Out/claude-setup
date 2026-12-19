@@ -516,3 +516,4 @@ The builder returns: branch, head SHA, base SHA (story 3's client head it starte
 
 - 2026-12-19: approved. Stories 4 (1k5ntzu0b0t) and 5 (1k5ntzu0b0u) build in parallel, each in its own worktree from story 3's head `6f124cc` (story 3 in review). Story 5 merges story 4's branch in (a merge, never a rebase) once story 4 is accepted; story 3's later fix commits are merged into both the same way. Never `main`.
 - 2026-12-19: builder dispatched (Opus xhigh), worktree ~/Leorna/leorna-client/.claude/worktrees/1k5ntzu0b0t-switch-exact-chat from 6f124cc; ClickUp card set to "in progress" and read back.
+- 2026-12-19: builder ready-for-review at 8700f76 (29 commits on 6f124cc; 45/46 mutants killed, M3c equivalent; safety incident: real Codex 'Update now' started npm install -g, interrupted, nothing installed); round-1 review dispatched (Fable high).
