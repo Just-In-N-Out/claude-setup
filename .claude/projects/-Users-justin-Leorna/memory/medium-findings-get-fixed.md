@@ -1,0 +1,16 @@
+---
+name: medium-findings-get-fixed
+description: Justin's standing answer to review-check's round-3+ "only P2 left: fix or follow-up?" is fix (2026-12-19)
+metadata:
+  type: feedback
+---
+
+When `review-check.sh` prints ASK JUSTIN because only P2 (medium) findings are left from round 3 on, the answer is **fix**: write `<evidence>/review-<n>/justin.json` as `{"words": "Medium gets fixed (standing, 2026-12-19)", "continue": true}`, dispatch the fixer, and tell Justin in one line. Don't stop to ask him.
+
+**Why:** On 2026-12-19, story 1k5ntzu0b0p R4-1 (a hand-over race) was asked as fix or follow-up. Justin answered "Go", then added "Medium gets fixed".
+
+**How to apply:**
+- This covers only the P2-only brake.
+- Still ask on the other ASK JUSTIN brakes: no fewer findings than the round before, or the same finding again with no new fact.
+- Still ask for a P3 he might want, and for any decision that is his.
+- Related: [[leorna-context-switching-stacked-no-main]].
