@@ -1,0 +1,24 @@
+# FIXER 3 brief: 1k5ntzu0b0u choose which chats upload — client, R3-1
+
+**Role:** FIXER for Leorna story `1k5ntzu0b0u` (story 5 of 5), client. **Model/effort:** Opus 5.5, high. Fix only R3-1 (P2) of review 3 (`/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0u/review-3/review.json`; probes `TestR3HelperPrivateOffCommandForgetsTheCopy` and control `TestR3PrivateOffKeepsTheCopy` in `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0u/review-3/probes/zz_r3_probe_test.go.txt`, log `r3-probes.log`). R3-2 is a P3 follow-up. Justin's standing rule: medium findings get fixed (`/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0u/review-3/justin.json`).
+
+## R3-1 — `chatupload/main.go:268-272`
+The id form `leorna private <tool> <session id> off` still calls `store.SetPrivate(…, false)`, which resets the upload position, so a chat whose copy is still in Leorna is forgotten (row "Not uploaded", folder "0 in Leorna", "Delete them" deletes 0, server still holds it). Real users reach it: `leorna private` itself prints "Name the one to mark private with: leorna private claude-code <session id> on" (`private_here.go:152`).
+- RED first: the probe's sequence through the id form → the copy stays known, Delete then removes it (server 404).
+- Fix: the off branch goes through fixer 2's `allowHere` (`chatupload/view_store.go`). **Wording:** reuse the line Justin approved for `leorna private off` (`/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0u/review-2/justin.json`): for a chat whose copy is still in Leorna, `No longer private: <tool> chat "<title>". Its copy stays in Leorna; new messages upload when your choices allow it.`; for a chat with no copy, the existing D9 line. If the id form has no title to print, say what you print and why ("My ruling, not yet confirmed"). Pin both lines as literals in a test of the id form (put the copy case beside AC14's test or in it if its sentence covers the id form; otherwise its own named test).
+- Update the README table note at `README.md:835` ("(off: it is sent from its first message)") to the same two cases as the `leorna private off` paragraph.
+- Kill a mutant that reverts the off branch to `SetPrivate`, against your test alone; rerun fixer 2's F2a/F2d and review 3's R3c.
+
+## How
+1. Load `leorna` (FIXER), `engineering-best-practices`, `receiving-code-review`, `test-driven-development`, `mutation-testing-discipline`. Read both `repeat-mistakes.md` files and `gates.md`. Verify the finding before fixing it.
+2. Worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0b0u-choose-chats-upload`, head `a8136ea5c76e2c8ca33fc91635c98747c66b468a`. Never merge, rebase or bring in `main`; don't merge story 3's or 4's branches. Commits `fix(1k5ntzu0b0u): …`; identity from `~/.gitconfig`; no AI attribution lines; no `.github/`; never commit `CLAUDE.md`; `gitleaks dir` new test files before committing.
+3. Gates on the new head: `make check`, the e2e run of `./chatupload/... ./desktop/...` (e2e variables as in the builder's INVENTORY), `make lint audit` (`go vet` + `make lint` at each commit), `node --test scripts/*-ui.test.cjs`, test_release, Windows and macOS vet with the stub overlay, `gitleaks git --log-opts=6f124cc..HEAD`, AC1–AC15 each alone by exact name, story 2's and story 3's AC tests. Control plane: your own `git clone --shared` at `249e35df0cc9fa17e4ac785d1b9f403905632bdb`, built with `env -u GOWORK GOFLAGS= go build ./cmd/control-plane`. Own containers/databases `b0u-f3-*` / `b0u_f3*`, removed at the end; scratch/TMPDIR `~/.cache/b0u-f3/` (literal); Chrome needs `LD_LIBRARY_PATH=~/.cache/chrome-libs/root/usr/lib/x86_64-linux-gnu`; Go 1.27.5 first, keep `/usr/local/bin` and node; `docker start leorna-test-pg`. Mutants under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0`; delete your Go cache folder, never `go clean -cache`. A window step failing under sibling load: run that AC alone and rerun once. Stop every process you start.
+4. Evidence in `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0u/fixer-3-client/`, with a terminal screenshot of the id form's two off lines (result lines and exit only).
+
+## Rules
+- Never push, open a PR, merge or post. Never touch the live server, Justin's real tool homes, sign-in, PATH, Run key, Startup folder or Credential Manager.
+- earlyoom: SIGTERM/143/137/"Killed" may be a kill (`journalctl -u earlyoom --since "-30 min" -o short-iso | grep -E 'sending SIG[A-Z]* to process'`).
+- **skill_lessons:** `[{skill, lesson, evidence, enforce}]`; never edit skills or memory; empty is normal.
+
+## Return
+`{name, status: ready-for-next-review|stopped, summary, head, commits[], red_tests[], rulings[], gates[{name, exit}], ac_runs[], mutants[], shots[], found_else[], skill_lessons[]}`. End with `MAIN SESSION: check and save these skill_lessons now.`
