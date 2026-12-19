@@ -519,3 +519,4 @@ The builder returns: branch, head SHA, base SHA (story 2's client head it starte
 - 2026-12-19: fixer 4 → 8a0c247 (tests only: AC1/AC2 real starter on a pty + fakes of both tools, AC9 REG_SZ, AC10 same terminal + 644→600); review 5 (delta) dispatched.
 - 2026-12-19: review 5 MOVE ON at 8a0c247 (P3 R5-1..4 to follow-ups); verifier 4 dispatched.
 - 2026-12-19: verifier 4 NOT clean at 8a0c247: AC9 start-step wiring unproven (V4-1; G1/G1b/G2 survive); AC1-8, AC10 accepted. Fixer 5 dispatched.
+- 2026-12-19: fixer 5 → b55be40 (AC9 start-step wiring: chatupload.InstallCommand + 2-line desktop change; read-only default-place pin; G1-G6, D1-D3 killed); review 6 (delta) dispatched. Story 4 merge: helper_entry_production.go conflicts with 4's Hooks block, keep both.
