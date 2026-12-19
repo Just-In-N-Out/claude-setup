@@ -501,3 +501,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-15 | alex-roles | feature-dispatch ac-verification | script: ac-check.sh warns for each ac.json row whose `command` names an absolute or ~/ path that doesn't exist | offered
 - 2026-12-17 | 1k5ntzu0b0k | leorna (gates) | lint in control-plane make check: fail on any internal/store/postgres/*_test.go query of information_schema without a table_schema condition | offered
 - 2026-12-17 | 1k5ntzu0b0k | feature-dispatch | script: in the dispatcher's brief check, refuse parallel briefs whose scratch paths are not literal and pairwise distinct | offered
+- 2026-12-18 | 1k5ntzu0b0k live setup | leorna | script: start-installer.ps1 guard refusing to start when LEORNA_IAM_KEY_CACHE is set while another install's state file exists under %LOCALAPPDATA%\Leorna-* | offered
