@@ -1,0 +1,19 @@
+# REVIEWER brief, round 4 (fix commits): 1k5ntzu0b0q leorna switch — leorna-client
+
+**Role:** fresh, independent REVIEWER, report only. Change no source, commit nothing; write only into `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0q/review-4/` and scratch `~/.cache/b0q-r4/` (literal; TMPDIR `~/.cache/b0q-r4/t`). **Model/effort:** Opus 5.5, high.
+
+## Scope
+Only the fix commits since the last clean review and what they touch: `b4e8dd9..fa704d8` (`c3d8bc3 test(1k5ntzu0b0q): AC4, AC7 and AC8 tests pin the numbers their ACs state`, `fa704d8 test(1k5ntzu0b0q): AC10's test shows a malformed result line starts nothing`; test files only). Worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0b0q-leorna-switch`. Story base `55184f97162874815246de62b600b2915e5268c1`. Why: verifier 2 (`/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0q/verifier-2/ac.json`, V2-F1) found AC7's 10-minute window unpinned; fixer 3 also swept every number AC1–AC10 state and made AC10's test cover a malformed result line (report and TABLE.md: `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0q/fixer-3-client/`). Approved plan: `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0q/plan-approved.md`.
+
+## Look at
+- AC4, AC7, AC8 and AC10's cited tests now pin each number the AC states on both sides, with literal expectations; nothing was weakened or removed (`git diff b4e8dd9 fa704d8`). The sibling `TestWSLScriptStartsNoToolOnAMalformedResult` now runs in a terminal: check it isn't blind again.
+- The tests can fail: rerun a sample of fixer 3's mutants (at least N1, N2, L6, D2b, S8n2, B8n2, B-M18) under the cap, and try one of your own. Judge fixer 3's three remaining survivors (D2a/D2f "unreached", proven by a panic probe; H8w "not an AC8 clause").
+- Flakiness: the new AC7 times (9:59 vs 10:01) and the AC8 run under load; the AC10 terminal run.
+
+## How
+Skills: `leorna` (reviewer), `engineering-best-practices`, `requesting-code-review`, `code-review-practice` (report only), `mutation-testing-discipline`; read both `repeat-mistakes.md` files and `~/.claude/skills/leorna/references/gates.md`. Run AC4, AC7, AC8, AC10 each alone by exact name on head (e2e variables as in `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0q/fixer-3-client/bin/`; control plane from your own `git clone --shared` at `249e35df0cc9fa17e4ac785d1b9f403905632bdb`; own containers/databases `b0q-r4-*` / `b0q_r4*` removed at the end), plus `make lint` and `go vet ./chatupload/`. Go 1.27.5 at `~/.local/leorna-toolchain/go1.27.5/bin` first; keep `/usr/local/bin`. Mutants under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0`. Stop every process you start. earlyoom: SIGTERM/143/137/"Killed" may be a kill (`journalctl -u earlyoom --since "-30 min" -o short-iso | grep -E 'sending SIG[A-Z]* to process'`).
+
+## Output
+1. `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0q/review-4/review.json`: `{"round": 4, "scope": "delta", "from": "b4e8dd9308c286f37e5f4e5804b6f34593635491", "head": "fa704d80aaff6f4a4d605ac4bf5ecd6cae808755", "findings": [{"id": "R4-1", "severity": "P0|P1|P2|P3", "file_line": "...", "claim": "...", "scenario": "..."}]}` (empty when clean; every P0–P2 needs a concrete scenario; a test that can't fail is P2).
+2. Self-check: `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/scripts/review-check.sh --repo /home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0b0q-leorna-switch --base 55184f97162874815246de62b600b2915e5268c1 /home/justin/.hermes/plans/leorna/evidence/1k5ntzu0b0q`; quote its last line.
+3. Return `{verdict: clean|findings, findings[], ac_status[{ac, accepted, test, evidence}], gates[{name, exit}], found_else[], skill_lessons[]}`. **skill_lessons:** `[{skill, lesson, evidence, enforce}]`; never edit skills or memory; empty is normal. End with `MAIN SESSION: check and save these skill_lessons now.`

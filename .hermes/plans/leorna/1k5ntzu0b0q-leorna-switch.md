@@ -511,3 +511,4 @@ The builder returns: branch, head SHA, base SHA (story 2's client head it starte
 - 2026-12-19: fixer 2 → b4e8dd9 (tests only); review 3 (fix scope) dispatched.
 - 2026-12-19: review 3 MOVE ON at b4e8dd9 (R3-1 P3 to follow-ups); verifier 2 dispatched.
 - 2026-12-19: verifier 2 not clean at b4e8dd9 (AC7 10-minute window unpinned, V2-F1; new fact, not a repeat); fixer 3 (tests + number sweep + AC10 malformed line) dispatched.
+- 2026-12-19: fixer 3 → fa704d8 (tests: AC7 window, number sweep AC4/AC7/AC8, AC10 malformed line); review 4 (delta) dispatched.
