@@ -682,3 +682,4 @@ Each builder returns: branch, head SHA, base SHA (the story-1 head it started fr
 - 2026-12-19: Justin said "Forget AC15." AC15 (live, restart Windows without opening Leorna) dropped; not owed (evidence/1k5ntzu0b0p/justin-ac15.json).
 - 2026-12-19: server upgraded to 249e35d; live check clean (13/14 live, AC14 not run live: no project for demo sign-in; AC5 helper path only); walk 111 pages; test team 'Live check 1k5ntzu0b0p' left for Justin to delete; 14 test chats on server. Card set to in verification; ClickUp poster dispatched.
 - 2026-12-19: ClickUp evidence posted (30 images, comment 'Verified, not merged yet'), read back OK. Gap: no native Windows helper hand-over proven anywhere (AC8 ran on Linux; AC15 dropped) — offered to Justin.
+- 2026-12-19: finisher ready (drafts in evidence/1k5ntzu0b0p/finisher/, PR bodies in ~/.hermes/cache/scratch/leorna-pr-1k5ntzu0b0p-*.md). Stage: code-reviewed, AC1–AC14 accepted, live-checked; not pushed.
