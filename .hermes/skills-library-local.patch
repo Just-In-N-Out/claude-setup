@@ -46,10 +46,10 @@ index af95ff7..2dc3911 100644
  - Webhook deliveries can be duplicated, fail, or arrive without normalized Custom Field types; verify signatures and deduplicate.
  - Deleting a task in multiple Lists removes it from all Lists; task time entries can be permanently lost.
 diff --git a/skills/code-review-practice/SKILL.md b/skills/code-review-practice/SKILL.md
-index d6a2493..8e09f3d 100644
+index d6a2493..a74442a 100644
 --- a/skills/code-review-practice/SKILL.md
 +++ b/skills/code-review-practice/SKILL.md
-@@ -60,30 +60,44 @@ Read `references/code-review-practice.md` for detailed checklists, comment templ
+@@ -60,30 +60,45 @@ Read `references/code-review-practice.md` for detailed checklists, comment templ
  Use this as a scan order, not a rigid form:
  
  - Scope: change matches request, no unrelated churn, no generated junk.
@@ -89,6 +89,7 @@ index d6a2493..8e09f3d 100644
 -- Tests: meaningful assertions, regression cases, integration boundaries, fixtures, flaky timing.
 +- Performance: algorithmic cost, N+1 queries, hot paths, memory, network calls. For a synchronous hook that parses the prompt locally (UserPromptSubmit), time the real hook on a 50/150/300 KB pasted log pointed at a closed loopback port, so only local work counts: jq de-duplication with `reduce … index([$w])` over every token is quadratic and ran 33 s at 300 KB before any network limit applied (cortexos-memory-hook review 1).
 +- Concurrency: races, locks, async ordering, duplicate jobs, stale reads. A time-limited test that flakes only under load: check whether failures are slow or all-or-nothing (every failure runs the full limit, passes finish far under it). All-or-nothing is a missed event: look for a readiness signal the test waits on (a lock held) that comes before what it needs (a watch armed), and reproduce it every time with a `go test -overlay` sleep in the gap instead of proposing a longer limit (1k5ntzu0b0p client review 4). A test that changes shared stored state (a role, a switch) and restores it only in `t.Cleanup`: simulate a kill with an `-overlay` copy calling `os.Exit` right after the change (Cleanup doesn't run on `os.Exit`, a `-timeout` panic or SIGKILL; a plain failure does run it and hides the problem), then run the next tests on the same database (1k5ntzu0b0p review 6). When a change adds a delete or purge of data another handler writes in several unlocked steps (resolve the owner row, then write the stores), probe a delete that completes between the two (a fake store whose write blocks on a channel, real owner store and routes): both answer success and the text lands after the purge with no owner row; likewise any "list, then act on each" job whose action doesn't re-check the listing condition (1k5ntzu0b0p cp review 1). Go on Windows: `os.Stat` doesn't read the file identity until the first `os.SameFile` call, so a "was this file replaced" watcher that keeps the start-time FileInfo misses a replacement before its first comparison, which a Linux-only test can't see: probe a `GOOS=windows` build through WSL interop with a control that calls `os.SameFile(info, info)` at start (1k5ntzu0b0p client review 1). A keep-newest cap written as `DELETE … WHERE id NOT IN (SELECT … ORDER BY seen DESC LIMIT n)` under Postgres READ COMMITTED can delete a row another transaction is refreshing (the re-check after a lock wait doesn't re-run the subquery) and raises no error: probe it with simultaneous writers at the limit and count answered-but-deleted rows (86bcxnymy review 1: 31 of 120).
++- Stacked stories: when a story adds the first production caller of a stored flag an earlier part's rule table already orders (a pick that beats "folder off"), read that part's approved choices and probe each promise the new page makes against them with a real run: both texts can be approved and still contradict (1k5ntzu0b0u review 1, R1-1).
 +- Tests: meaningful assertions, regression cases, integration boundaries, fixtures, flaky timing. When an AC crosses an OS boundary and its test stands in one side with a same-OS binary (a Linux test binary as "the Windows program"), build that side's inner step for the real OS (`GOOS=windows CGO_ENABLED=0 go test -c -overlay` with a probe file, run through interop), feed it the other side's real record shape, and run a mutant that ignores the value handed across: a stand-in in the same pseudo-terminal computes the same value itself (1k5ntzu0b0t review 1: AC9 green on Linux, false on Windows). When a fix for an earlier reviewer's probe draws its line with a threshold (a size, a count), probe both shapes across it: the real thing on the far side (a 48px logo) and the false thing on the near side (an 80px badge); the earlier probes passing proves only the examples (header-bar review 2). After a fix adds a requirement (a button, 4 items), probe the earlier finding's false shape again with the newly required part added, not only the original witness (header-bar review 5). When a fix tightens a checker that missed wrong text, run the old and the new checker over the same body of correct text (plans, memory notes, contrast asides, dated quotes in table cells) and diff what they refuse: lines only the new one refuses are its false refusals (fable-planner-only review 2: 25 such places). The reverse when a fix loosens it: rerun the wrong shapes earlier rounds refused, plus a second role inside a side remark ("X, like Y, runs on M"), through both and list what newly passes (review 3: 13 of 21). When code decides with a shared recognizer and then reshapes the input (merging, splitting) before the owner calls that recognizer again, probe at the recognizer's thresholds and look-backs, where the two calls can disagree; the safe pattern re-runs the owner's call on the final shape and falls back when it differs, and also compares it with the recognizer's answer on the unsplit input: a sub-path (a look-back that accepts columns but not a menu or a titled part) can be narrower than the whole-input test, so both calls on the parts agree with each other and still disagree with base; probe each alternative the whole-input test accepts. When a helper gains an optional second parameter, look for places passing it by reference to `map`/`forEach`/`filter`, which feed it the array index (`bands.map(entry)` gave `held` = 1, 2, 3 with every gate green). When an id is composed from a validated part (`starter-<role>-<n>`), check the composed id against the stored column or validator limit, not only the part's own bound: probe with the part at its maximum length and a two-digit counter (86bcm901r review 2: a 42-character role passed parse and resolve, then stopped startup). When a fix narrows a predicate that a recursive wrapper check falls back to (`button(k)` → a lone child's `button(kids[0])`), probe a wrapper that carries the newly required property itself (paint on an outer frame around an unpainted child): the property is now read only on the child, so those wrappers lose the classification (djtrees-top-align review R1-1). For a tool that replays a change on a moving base (anchors or selectors, then gates), grep every anchor for text that changes on its own (build numbers, dates, counters), rerun the tool on a base with the next expected edit applied, and check each gate on every later run it fires on against the data's measured growth (dream-trim review 1: one of 94 anchors held the build number; the pass-1 size gate also ran on the pass-2 landing with 705 characters of room; every test and 28 mutants were green). For a guard that accounts a model's diff against the model's own manifest, probe each manifest category that needs no evidence ("duplicate", "move"), an entry with no diff behind it, a "this text stays elsewhere" field holding any short string, and manifest paths that point at the guard's own inputs; and when a script rewrites the artifact between the model's edit and the guards (a normalizer of counts or order), probe a run where only the script's rewrite changes a file, since a guard wanting a model-written reason then refuses the script's own change (dream-pass review 1: R1-2, R1-3, R1-4; every test and 36 mutants were green). After a fix closes some manifest categories, re-probe every category the guard still accepts in a file it has no business in, and take the category out as a mutant (all tests green means the branch is unpinned and probably unneeded); probe the script's rewrite against every size guard too, with the largest rewrite ordinary data produces, since one that only grows blocks for good once it passes a cap (dream-pass review 2: basis `order` still replaced a dated rule; four rank changes were 4,512 bytes against a 4,000-byte cap). Where a script gives a model orders and holds the result to a per-run cap, probe one run's orders against every cap with a fake that does exactly what they say, and the state the first (backfill) run leaves for the second; and when a fix gives one kind of record a new field that a shared loop reads in place of a computed fallback, send every other kind through that reader (dream-pass review 3: 11 retire orders were 4,366 bytes against the 4,000 cap; a move order without the new key crashed every run, and the old fallback restored as a mutant passed all 73 tests). When a rule counts "N later items" from a list a script builds in the order it first reads records, probe the bulk first run with the user's real names and dates: every record is new at once, so the order is the directory walk's (by name), not time (dream-pass review 5: 8 of the 10 newest stories counted as already due to retire). After such a fix orders items by date, also probe which items a run reads first under a per-run limit (a `[:limit]` cut in walk order): a decision that is for good (retire, delete), taken while newer items wait unread, is wrong, and the real arrival rate shows how short a pause fills the limit (dream-pass review 6: 5 days of real lines exceed the 150-line limit). When a fix makes an action wait while a condition holds, probe every producer of the condition for one that keeps it true run after run, how often it is true at the real pace, and what tells the user the action is waiting (dream-pass review 7: no file shape held for good, but a failing helper held every order and the log said only "0 review line(s)"). When free text (model- or user-written) is saved into state a later run replays and a stop-the-run guard scans it only after the save, probe a text the guard flags against a plain control over several runs: the replay stops every later run until the state file is hand-edited (dream-coding-only R1-1). When a fix turns off a CLI behaviour by an environment variable and a setting, read the binary's gate functions (`strings -n 20 <bin>`, each `function <gate>(){…}` and its call sites) to see which switch every path checks and how the variable is parsed; a fake CLI that treats the two switches as equal can't tell you (dream-pass review 12: the variable gates every refusal-fallback path, the setting only one). A test that picks which elements a clause covers by reading a style the code under test writes (a computed `contain: none` marking own-size pictures) skips the clause when that style goes: mutate it, and pick the subset from the reference drawing with a count asserted (photo-image-all R2-1). When a job renames or normalises a property before a rule that keeps some output "as it is today", diff a real input's output switch off against on per element and list what stays in Custom CSS under another name: fixtures written in the normalised form (physical sides) pass while the real input's form (Elementor's logical sides) is rewritten (tier-spacing R1-1). When a rule refuses kinds by the element's own tag (a picture, a button), probe the wrapper shape the page builder writes: Elementor types Advanced → Width on the widget's wrapper div, never on the img; capture a small local Elementor-style page rather than hand-make bare tags (mobile-fit R1-1: a wrapped picture 150 → 350 px at 390). When an AC says a page's button acts on exactly that row, check the test reads the form's `action` from the rendered page: asserting the hidden field and then posting a hand-built path proves the handler, not the button (mutate the rendered action, e.g. the inner range's `.ID` for the row's id; 1k5ntztyuna review 1). The fix: send the row's own `action` and hidden fields through a mux registered with the real route pattern; `req.SetPathValue` on a hand-built request bypasses the address (1k5ntztyuna fixer 1). When a page promises "no ID readable" and prints part of a stored value (a version, a key), trace each printed part to the real store writer and probe with records it writes: a UUID-shaped regex and a fixture value like `3` missed a 71-char `sha256:` digest and a 32-hex id (Leorna 1k5ntztyn1a R1-1). A "most recent N" SQL cap applied before the page drops kinds it never lists lets those kinds eat every slot: probe with N+ recent unlisted items (1k5ntztyn1a R1-2). When an AC test asserts a request property (auth header, organization, region) against a fake API, check which client it is asserted on: if the test builds that client itself, mutate the product code that builds the real one (another token or id, two adjacent string arguments swapped); a fake that records only the method lets all pass (1k5ntztyumy review-1 r09-r11). When a change makes a page print a longer real value (a short file name becomes a full path), redraw it with a real-shaped long value with no hyphen or space: tests and pictures keeping the short stand-in miss overflow (1k5ntztyumj review-1 R1-3). A source-reading wiring test pinning "A before B" does not pin "A after C" when C arrives from a sibling at combine time: move the statement across each cross-story boundary on a disk copy and rerun it (`go test -overlay` does not reach tests that read source with os.ReadFile or go/parser) (1k5ntztyumg review-1 R1-1).
  - Test entrypoint compatibility: when adding ignore/opt-in markers or renaming fixture variables, audit existing CI, task-runner and shell callers. Execute their real selectors with an intentionally invalid prerequisite and require the intended test failure, not exit zero with all cases ignored. Keep new DB regressions explicitly selected in the provisioned DB job; successful manual commands using both old and new variables can mask a broken existing invocation.
 -- Trace renamed fixture environment variables into the unchanged CI invocation and rerun with only its documented inputs. A convenience wrapper that sets both old and new names can hide a broken compatibility seam; ensure newly ignored DB regression targets are explicitly selected in the real DB job, not merely compiled by general tests.
@@ -104,7 +105,7 @@ index d6a2493..8e09f3d 100644
  - Readiness budgets: reject nonfinite and negative numeric timeouts before resource or persistent-state claims, including direct API callers. Preserve zero only when it is the documented immediate-timeout control; use bounded fake-clock regressions rather than launching an infinite wait.
  - Maintainability: simple design, local conventions, names, duplication, abstraction fit.
  - Docs and rollout: README, changelog, feature flags, migration notes, operator impact.
-@@ -95,7 +109,20 @@ Use this as a scan order, not a rigid form:
+@@ -95,7 +110,20 @@ Use this as a scan order, not a rigid form:
  - Safety metadata: compare explicit canonical status/date/approval fields across human-readable docs and machine manifests. Keyword presence is not agreement; retain full-entrypoint negative fixtures where one field contradicts the manifest while unrelated caveats remain, and reject missing/duplicate/conflicting fields without treating the checker as release authorization.
  - Execution provenance: require contemporaneous complete consumed-source hashes or a dirty patch before and after dirty-tree runs. HEAD plus a dirty flag or one wrapper hash does not bind every helper, test or workflow; inherit only demonstrated unchanged bytes/consumed fields rather than fabricating retrospective attestation.
  - Scanner coverage: inspect the exact resolved packaged implementation and its actual revision-range, pagination and merge filtering. Full checkout depth only supplies history; it does not prove all relevant commits were scanned, and a mutable-tag source snapshot does not authenticate the future packaged runtime.
@@ -125,7 +126,7 @@ index d6a2493..8e09f3d 100644
  
  ## Output Format
  
-@@ -124,3 +151,9 @@ No blocking issues found.
+@@ -124,3 +152,9 @@ No blocking issues found.
  - Tests inspected/run:
  - Residual risk:
  ```
@@ -365,7 +366,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..0b9d85a 100644
+index f2d882d..41119f4 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -489,7 +490,7 @@ index f2d882d..0b9d85a 100644
  
  ## Procedure
  
-@@ -71,42 +156,153 @@ itself prove that the entire test is worthless.
+@@ -71,42 +156,156 @@ itself prove that the entire test is worthless.
     prove its sensitivity without pretending it supplied the original RED.
  2. **Enumerate mutations.** One per claim selected for sensitivity proof. Write them as
     *reverting* edits: disable the guard, restore the old operator, delete the
@@ -601,7 +602,10 @@ index f2d882d..0b9d85a 100644
 +   input line of the cap, a greedy fill within one item of the budget). A window measured on a
 +   coarse real clock (Linux moves a tty's access time in 8 s steps) can't be
 +   edged by real typing: copy a real recorded note into the AC test and set
-+   exact times on each side. A limit-checking fake reader must fill every read
++   exact times on each side. A hostile-title escaping test whose payload calls `alert()` turns an
++   innerHTML mutant into a headless-Chrome hang graded "killed" with no
++   assertion: use a payload that only sets a marker (or neutralise the alert in
++   the mutant) and require the test's own assertion line (1k5ntzu0b0u review 1). A limit-checking fake reader must fill every read
 +   and fail on the byte count; one that answers (0, nil) after the limit makes a
 +   "reads past the limit" mutant hang instead of fail (1k5ntzu0b0t builder). When a change adds a caller to a
 +   shared helper, a helper mutant is often killed first by the older caller's
@@ -655,7 +659,7 @@ index f2d882d..0b9d85a 100644
     Validate evidence against the exact intentional variant and actual process
     return, not pristine-only assumptions or attempted-publication flags.
     Repair diagnostic readers offline against retained output; preserve their
-@@ -142,12 +338,22 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -142,12 +341,22 @@ transcripts in `references/blind-test-patterns.md`.
  1. **The assertion matched a comment.** A test regexed a window of source and
     found its keyword inside an explanatory comment, not the code. Parse the
     *construct* (e.g. just the set literal) and strip comments before matching.
@@ -679,7 +683,7 @@ index f2d882d..0b9d85a 100644
  4. **A different guard masked the one under test.** A per-person cap test
     passed because a dedup guard fired first; deleting the cap entirely stayed
     green. Build fixtures that isolate the guard under test, and add a
-@@ -155,12 +361,33 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -155,12 +364,33 @@ transcripts in `references/blind-test-patterns.md`.
   `assert result == []` passes trivially. The same masking happens inside a
   single bad-input case: a non-loopback host given an out-of-range port is
   rejected by the port check, so widening the host check survives. Make each
@@ -714,7 +718,7 @@ index f2d882d..0b9d85a 100644
     Execute the real producer-to-consumer path with inert external transport,
     keep the decision backend real, and assert its state change. For added
     identity fields, observe the actual published object and fail on an
-@@ -170,16 +397,32 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -170,16 +400,32 @@ transcripts in `references/blind-test-patterns.md`.
     `references/blind-test-patterns.md` for concurrent callback paths.
  6. **A redundant fallback masked the primary path.** Two mechanisms resolved
     the same input, so either could be deleted invisibly. Test each path with a
@@ -749,7 +753,7 @@ index f2d882d..0b9d85a 100644
     Preserve literal routing values in SDK fakes and assert the intended branch
     was reached: a MagicMock callback string can make `.startswith()` truthy
     and divert the test into an unrelated handler. Fake transport, not the
-@@ -189,7 +432,11 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -189,7 +435,11 @@ transcripts in `references/blind-test-patterns.md`.
     legitimately empty ones. A test filtered to a cfg-gated family lists zero
     tests when the cfg is off; a fake that returns a non-empty listing hides a
     parser that rejects that correct output. The cost lands where a run cannot
@@ -762,7 +766,7 @@ index f2d882d..0b9d85a 100644
  9. **The assertion was satisfied by the ambient config, not the logic.** A
     clamp/floor test asserting only `scope["floor"] >= 200000` against the live
     config passes even when the clamp is deleted, because the config already
-@@ -197,7 +444,12 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -197,7 +447,12 @@ transcripts in `references/blind-test-patterns.md`.
     hostile input — point the loader at a temp config that tries to *lower* the
     floor, then assert the clamped value exactly — plus a separate
     missing-config case asserting the defaults. Rule: a guard that normalizes a
@@ -776,7 +780,7 @@ index f2d882d..0b9d85a 100644
  10. **The test never ran.** Dependency-gated tests that early-`return` when an
      env var (a DB URL, a service endpoint, an API key) is unset report as
      PASSES, so "N passed" can mean "N minus the important ones". The suite
-@@ -208,6 +460,10 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -208,6 +463,10 @@ transcripts in `references/blind-test-patterns.md`.
      distinction is selected and authorized within the remaining allowance.
      Missing or skipped required cases block acceptance; report permitted optional
      or platform skips with reasons instead of failing every skip message.
@@ -787,7 +791,7 @@ index f2d882d..0b9d85a 100644
      Full transcript in `references/blind-test-patterns.md`.
  
  11. **Check-then-act races are invisible to sequential tests.** A publisher that
-@@ -215,17 +471,29 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -215,17 +474,29 @@ transcripts in `references/blind-test-patterns.md`.
      `os.replace` passes every "existing target refused" test, yet a mutation
      from `os.link` to `os.replace` survives, because the check fires first.
      Kill it by patching the pre-check to report "absent" over a real foreign
@@ -821,7 +825,7 @@ index f2d882d..0b9d85a 100644
  2. **Mutate the source the tests import.** If tests read one copy and the
     deployed service loads another, sabotaging one proves only file parity.
     Confirm which path is under test first.
-@@ -240,7 +508,15 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -240,7 +511,15 @@ transcripts in `references/blind-test-patterns.md`.
     check" is the obvious mutation; "accept MORE than intended" is the one that
     finds authorization and identity bugs — e.g. matching a shared parent ID
     instead of the specific resource binds an arbitrary sibling, and accepting
@@ -838,7 +842,7 @@ index f2d882d..0b9d85a 100644
  5. **A long-failing test may be stale, not a real defect.** Before "fixing"
     code to satisfy it, check whether the test seeds state the code stopped
     reading: `git log -S'<key>'` on the key the fixture writes. A test can
-@@ -261,7 +537,11 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -261,7 +540,11 @@ transcripts in `references/blind-test-patterns.md`.
     very edits being tested. Stale mutated bytecode can fake either red or green
     despite correct-looking source.
  8. **Distrust an ad-hoc probe before distrusting the code.** When a quick
@@ -851,7 +855,7 @@ index f2d882d..0b9d85a 100644
     a probe that calls the function twice on one connection (easy to do via an
     `or`-fallback expression) double-applies a stateful operation and reports
     impossible results. Reproduce through the actual test before concluding the
-@@ -290,13 +570,125 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -290,13 +573,125 @@ transcripts in `references/blind-test-patterns.md`.
      another discovery test failing does not establish this method's sensitivity.
      Preserve the old and strengthened oracles, apply the identical production
      mutation to each, and report their distinct outcomes without retroactively
@@ -979,7 +983,7 @@ index f2d882d..0b9d85a 100644
  `references/mutation-evidence-validation.md` for copy-path checks, delegated
  controller qualification, diagnostic parsing, unittest subTest/exception
  behavior and compiled-function rebinding. Qualify those instruments before
-@@ -325,3 +717,11 @@ spending another product run; an unreadable report is not a failed product.
+@@ -325,3 +720,11 @@ spending another product run; an unreadable report is not a failed product.
  - Include and catch a widening mutation when permission/identity/input restrictions
    are in scope. Preserve failures and stop/narrow within the primary allowance;
    do not extend execution to make the selected mutation list green.
