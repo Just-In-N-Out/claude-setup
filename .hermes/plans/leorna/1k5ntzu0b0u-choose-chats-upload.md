@@ -558,3 +558,4 @@ Forecast and receipt (planner): planned for 60–90 minutes, took about 100. Com
 - 2026-12-20: bring-in-5 (story 4 f393bba) + R8-1 pins + R8-2 README dispatched.
 - 2026-12-20: bring-in-5 → merge 02363c6 (f393bba) + S1/S4/S3/S8 pins + README; head 7b7652f; review 9 dispatched.
 - 2026-12-20: review 9 clean (MOVE ON 7b7652f); verifier 3 dispatched (base f393bba).
+- 2026-12-20: verifier 3 clean on 7b7652f (15/15 agent ACs; P3 V3-1 M9 mapping, V3-2 AC8 flake under load). Blind auditor dispatched (Opus xhigh, base f393bba).
