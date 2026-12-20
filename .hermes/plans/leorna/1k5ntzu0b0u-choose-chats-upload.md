@@ -564,3 +564,4 @@ Forecast and receipt (planner): planned for 60–90 minutes, took about 100. Com
 - 2026-12-20: fixer 7 → cf06076 (test-only AC4/6/9/13). Review 10 (delta) dispatched.
 - 2026-12-20: review 10 P2 R10-1 (AC13 too-old row unpaired) → "fix" (standing); fixer 8 dispatched.
 - 2026-12-20: fixer 8 → 3f83b0c (AC13 pair too-old/no-choice; 36 row moves graded). Review 11 (delta) dispatched.
+- 2026-12-20: review 11 clean (MOVE ON at 3f83b0c). Verifier 4 dispatched.
