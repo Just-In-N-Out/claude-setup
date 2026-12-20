@@ -531,3 +531,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-20 | 1k5ntzu0b0u review 7 | leorna (gates) | script: win-state.sh prints masked HKCU Run value names (first 3 chars + length) and winrun.sh diffs them before/after each native Windows run | offered
 - 2026-12-20 | 1k5ntzu0b0t verifier 3 | leorna (gates) | script: the mutant runner refuses to start when any env/add value in the catalogue names a ~/.cache path outside its own scratch root | offered
 - 2026-12-20 | 1k5ntzu0b0t verifier 3 | feature-dispatch (ac-check.sh) | script: ac-check.sh checks each cited screenshot ends with the PNG IEND chunk and each cited log has no NUL bytes | offered
+- 2026-12-20 | 1k5ntzu0b0t auditor 2 | mutation-testing-discipline | script: the mutation driver's grader treats any `\.go:\d+:\d+: ` compile-error line (GOOS=windows go test -c prints no [build failed]) as INVALID | offered
