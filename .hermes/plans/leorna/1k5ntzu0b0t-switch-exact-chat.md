@@ -533,3 +533,4 @@ The builder returns: branch, head SHA, base SHA (story 3's client head it starte
 - 2026-12-20: review 7 clean (MOVE ON 5329358); verifier 2 dispatched (base now 14c64ae).
 - 2026-12-20: verifier 2 clean at 5329358 (READY FOR THE USER 12/13); blind auditor 1 dispatched (base 14c64ae).
 - 2026-12-20: auditor 1 NOT ACCEPTED AC4 (N4a, refused-with-item case only in a sibling); fixer 6 dispatched (test-only + sibling sweep).
+- 2026-12-20: fixer 6 → e19f082 (AC4 refused/linked-with-item states; N4a killed by AC4 alone); review 8 dispatched (also rates AC3 whole-machine screen count).
