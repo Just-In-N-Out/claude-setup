@@ -369,7 +369,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..97d6289 100644
+index f2d882d..3ea29ba 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -863,7 +863,7 @@ index f2d882d..97d6289 100644
      Full transcript in `references/blind-test-patterns.md`.
  
  11. **Check-then-act races are invisible to sequential tests.** A publisher that
-@@ -215,17 +543,29 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -215,17 +543,30 @@ transcripts in `references/blind-test-patterns.md`.
      `os.replace` passes every "existing target refused" test, yet a mutation
      from `os.link` to `os.replace` survives, because the check fires first.
      Kill it by patching the pre-check to report "absent" over a real foreign
@@ -881,6 +881,7 @@ index f2d882d..97d6289 100644
 +    by blocking the test process's own event loop right after the trigger
 +    (`Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 600)`). A load-hook mutant that replaces text must check the text occurs exactly once (`src.split(from).length === 2`): `String.replace` changes only the first match and silently mutates another function (capture-refused-styles review 3, `keepTab`).
  
++    A race fix's red probe waits for the racing event's observable state (poll until the worker's status leaves its first value, then a short sleep), not a fixed sleep: 20 ms and 300 ms sleeps reproduced a Wails `EventsEmit` death only 2/6 and 7/10 times, and 300 stress runs of the unfixed binary showed 0, so neither is a valid red alone (1k5ntzu0b0u fixer 6, R7-3).
  12. **Replayed context masqueraded as UI ownership.** A callback that records the current ContextVars can appear to belong to B even when it is A's panel; an async fixture closing over a mutable loop key has the same blind spot. Bind immutable UI owners at construction, assert the bridge's actual session identifier, and pair distinct owner decisions with equal-outcome stale-owner mutations. Equal cancellations prevent action assertions from hiding a missing identity check. Keep the negative-control body unchanged while strengthening the oracle, and require the precise owner/session failure rather than any asynchronous exception.
  
 +13. **An oracle that exempts a namespace by prefix.** A check that waves through every `site-*` name can't catch a mutant whose wrong output carries that prefix itself (a host read as the path gave `site-test__section`). Exempt the namespace's exact members as a closed list, and include a parser mutant whose output lands in the exempt prefix (FigmaToBricksV2 web-code-page fixer 3, M15).
@@ -897,7 +898,7 @@ index f2d882d..97d6289 100644
  2. **Mutate the source the tests import.** If tests read one copy and the
     deployed service loads another, sabotaging one proves only file parity.
     Confirm which path is under test first.
-@@ -240,7 +580,15 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -240,7 +581,15 @@ transcripts in `references/blind-test-patterns.md`.
     check" is the obvious mutation; "accept MORE than intended" is the one that
     finds authorization and identity bugs — e.g. matching a shared parent ID
     instead of the specific resource binds an arbitrary sibling, and accepting
@@ -914,7 +915,7 @@ index f2d882d..97d6289 100644
  5. **A long-failing test may be stale, not a real defect.** Before "fixing"
     code to satisfy it, check whether the test seeds state the code stopped
     reading: `git log -S'<key>'` on the key the fixture writes. A test can
-@@ -261,7 +609,11 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -261,7 +610,11 @@ transcripts in `references/blind-test-patterns.md`.
     very edits being tested. Stale mutated bytecode can fake either red or green
     despite correct-looking source.
  8. **Distrust an ad-hoc probe before distrusting the code.** When a quick
@@ -927,7 +928,7 @@ index f2d882d..97d6289 100644
     a probe that calls the function twice on one connection (easy to do via an
     `or`-fallback expression) double-applies a stateful operation and reports
     impossible results. Reproduce through the actual test before concluding the
-@@ -290,13 +642,125 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -290,13 +643,125 @@ transcripts in `references/blind-test-patterns.md`.
      another discovery test failing does not establish this method's sensitivity.
      Preserve the old and strengthened oracles, apply the identical production
      mutation to each, and report their distinct outcomes without retroactively
@@ -1055,7 +1056,7 @@ index f2d882d..97d6289 100644
  `references/mutation-evidence-validation.md` for copy-path checks, delegated
  controller qualification, diagnostic parsing, unittest subTest/exception
  behavior and compiled-function rebinding. Qualify those instruments before
-@@ -325,3 +789,11 @@ spending another product run; an unreadable report is not a failed product.
+@@ -325,3 +790,11 @@ spending another product run; an unreadable report is not a failed product.
  - Include and catch a widening mutation when permission/identity/input restrictions
    are in scope. Preserve failures and stop/narrow within the primary allowance;
    do not extend execution to make the selected mutation list green.
