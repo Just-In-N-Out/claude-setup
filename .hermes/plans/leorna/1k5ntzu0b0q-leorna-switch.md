@@ -531,3 +531,7 @@ The builder returns: branch, head SHA, base SHA (story 2's client head it starte
 - 2026-12-20: review 8 clean (MOVE ON 14c64ae); verifier 7 dispatched.
 - 2026-12-20: verifier 7 clean at 14c64ae (self-check READY FOR THE USER 10/11); blind auditor 4 dispatched.
 - 2026-12-20: auditor 4 clean at 14c64ae; ac-check --reviews: READY FOR THE USER: 10 of 11 ACs proven on 14c64ae; live ACs owed to the user: AC11
+
+## Plan after story 3 accepted (2026-12-20)
+- Story 3 accepted at 14c64ae (READY FOR THE USER; AC11 owed to Justin). Live check dispatched.
+- Merge story 3 final (14c64ae) into story 4 after its review 6 gives MOVE ON, and into story 5 after its verifier 2 (story 5 also takes story 4 once accepted); each merge → fresh review → verifier → auditor on the merged head (saves a round on the pre-merge head).
