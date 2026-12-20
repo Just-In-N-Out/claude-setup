@@ -22,3 +22,4 @@ Proven by the 1k5ntzu0b0t planner, 2026-12-19 (probes: `~/.hermes/plans/leorna/e
 - From Windows, `wsl.exe -d <name> -- bash -lic '<cmd>'` (interactive login) is the form that finds the user's own `claude`/`codex`: `sh -lc` and `bash -lc` miss nvm and `~/.local/bin` (set in `.bashrc`) and find the Windows npm `codex` instead (1k5ntzu0jhv planner).
 
 - `leorna hooks off` (toolhooks `Manager.Off`) deletes the notes files, so a test of "notes are ignored while the hook is off" can't use it: switch Claude Code's hooks off with top-level `disableAllHooks`, which keeps the notes and makes Noting false (1k5ntzu0b0u bring-in-4).
+- A stand-in program inside a private `tmux -L` server: `pgrep -f <script path>` also matches the tmux server (its command line holds the path); pick the pid whose `/proc/<pid>/comm` is the script's name before reading its terminal or folder (1k5ntzu0b0u bring-in-5).

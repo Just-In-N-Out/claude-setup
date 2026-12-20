@@ -556,3 +556,4 @@ Forecast and receipt (planner): planned for 60–90 minutes, took about 100. Com
 - 2026-12-20: fixer 6 → 102191c (R7-1 ownChat, R7-2 WSL private, R7-3 syncMu, R7-4); review 8 dispatched.
 - 2026-12-20: review 8 clean (MOVE ON 102191c). Holding for story 4's final head (fixer 7 on AC3 running), then bring-in + R8-1 P3 pins.
 - 2026-12-20: bring-in-5 (story 4 f393bba) + R8-1 pins + R8-2 README dispatched.
+- 2026-12-20: bring-in-5 → merge 02363c6 (f393bba) + S1/S4/S3/S8 pins + README; head 7b7652f; review 9 dispatched.
