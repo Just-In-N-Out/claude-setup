@@ -16,7 +16,7 @@ SRC=$(cd "$HERE/../../../../.." && pwd)     # the checkout root ($HOME-relative 
 W="$HERE/win-state.py"
 L=.hermes/skills/software-development/leorna
 
-OFFLINE="ac1_snap_masks_run_values ac2_snap_records_other_state_masked ac3_diff_names_vanished_and_appeared_run_entries ac4_diff_catches_every_section_and_hidden_changes ac5_empty_reads_retry_then_fail_closed ac6_only_reads_windows_and_bad_input_is_exit_2 ac8_docs_point_to_the_script empty_key_is_recorded_only_when_every_try_agrees"
+OFFLINE="ac1_snap_masks_run_values ac2_snap_records_other_state_masked ac3_diff_names_vanished_and_appeared_run_entries ac4_diff_catches_every_section_and_hidden_changes ac5_empty_reads_retry_then_fail_closed ac6_only_reads_windows_and_bad_input_is_exit_2 ac8_docs_point_to_the_script empty_key_is_recorded_only_when_every_try_agrees other_reg_errors_are_failed_reads"
 
 T=$(mktemp -d "${TMPDIR:-/tmp}/win-state-test.XXXXXX") || { echo "Bail out! mktemp"; exit 2; }
 trap 'rm -rf "$T"' EXIT
@@ -51,11 +51,13 @@ fakes() { # fakes <dir>: the fake Windows commands; exports FAKE, WIN_STATE_SYS3
 # answer <name>: the fixture's reply ($FAKE_FIX/<name>.*), counting calls in <name>.n.
 #   <name>.first: the reply to the first call only, exit 0 (a half listing, a bare line)
 #   <name>.empty = N: calls up to the Nth (after a .first) exit 1 with no output (a failed interop read)
+#   <name>.err: another error, on stderr, exit 1 (every call)
 #   <name>.txt: the reply, exit 0; none: reg's not-found error, exit 1
 k=$1; d=$FAKE_FIX
 n=$(( $(cat "$d/$k.n" 2>/dev/null || echo 0) + 1 )); echo "$n" > "$d/$k.n"
 if [ -f "$d/$k.first" ] && [ "$n" -eq 1 ]; then sed 's/$/\r/' "$d/$k.first"; exit 0; fi
 if [ -f "$d/$k.empty" ] && [ "$n" -le "$(cat "$d/$k.empty")" ]; then exit 1; fi
+if [ -f "$d/$k.err" ]; then sed 's/$/\r/' "$d/$k.err" >&2; exit 1; fi
 if [ -f "$d/$k.txt" ]; then sed 's/$/\r/' "$d/$k.txt"; exit 0; fi
 printf 'ERROR: The system was unable to find the specified registry key or value.\r\n' >&2
 exit 1
@@ -494,6 +496,20 @@ empty_key_is_recorded_only_when_every_try_agrees() {
   has "$S/d" 'test key missing -> empty' || return 1
   [ "$(last "$S/d")" = 'CHANGED: test' ] || { fail "last line [$(last "$S/d")]"; return 1; }
   echo "# an empty key on every try: key=empty; a bare reply then a listing: the listing; missing -> empty: CHANGED"
+}
+
+# --- a reg.exe error other than "not found" is a failed read, never "missing" ----------------------------
+other_reg_errors_are_failed_reads() {
+  local S=$T/errors rc k
+  fakes "$S"; export WIN_STATE_TRIES=2
+  fixture "$S/f"
+  for k in run path test; do printf 'ERROR: Access is denied.\n' > "$S/f/$k.err"; done
+  snap "$S/f" "$S/f.txt"; rc=$?
+  [ "$rc" -eq 3 ] || { fail "access denied: snap exited $rc, want 3"; cat "$S/f.txt.out"; return 1; }
+  for k in run path test; do has "$S/f.txt" "$k read=FAILED tries=2" || return 1; done
+  has "$S/f.txt.out" 'READ FAILED: run path test' || return 1
+  if grep -q 'missing' "$S/f.txt"; then fail "an access-denied key reads as missing"; return 1; fi
+  echo "# ERROR: Access is denied. on run, path and test: read=FAILED tries=2 each, exit 3"
 }
 
 n=0; failed=0
