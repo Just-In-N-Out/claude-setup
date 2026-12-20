@@ -1,0 +1,95 @@
+{
+ "voice": {
+  "engine": "kokoro-0.9.4",
+  "voice": "af_heart",
+  "speed": 1.05
+ },
+ "videos": [
+  {
+   "n": 1,
+   "file": "leorna-context-switching-architecture.mp4",
+   "beats": [
+    {
+     "id": "1.1",
+     "say": "Two places: the engineer's computer, and the company's Leorna server."
+    },
+    {
+     "id": "1.2",
+     "say": "Between them, everything travels over HTTPS, with a Bearer access pass."
+    },
+    {
+     "id": "2.1",
+     "say": "Story one: sign in once."
+    },
+    {
+     "id": "2.2",
+     "say": "You approve a sign-in code in the browser, and the app gets an access pass."
+    },
+    {
+     "id": "2.3",
+     "say": "It's kept in Windows' secure storage, never in a plain file."
+    },
+    {
+     "id": "2.4",
+     "say": "One program renews the hourly pass before it runs out, and the app, helper and switch command share it."
+    },
+    {
+     "id": "3.1",
+     "say": "Story four: when a chat starts, Claude Code and Codex run a small Leorna hook."
+    },
+    {
+     "id": "3.2",
+     "say": "It writes one line on this computer: this terminal is this chat."
+    },
+    {
+     "id": "3.3",
+     "say": "It sends nothing over the network."
+    },
+    {
+     "id": "4.1",
+     "say": "Stories two and five: the helper runs in the background."
+    },
+    {
+     "id": "4.2",
+     "say": "It reads your choices from the app in a local database."
+    },
+    {
+     "id": "4.3",
+     "say": "It asks the server whether the company allows chat upload."
+    },
+    {
+     "id": "4.4",
+     "say": "Then it reads the new lines of allowed chats, removes secrets, and posts only the new messages."
+    },
+    {
+     "id": "5.1",
+     "say": "Story three: Claude hit its limit, so you type leorna switch codex."
+    },
+    {
+     "id": "5.2",
+     "say": "It finds this terminal's chat in the hook's notes."
+    },
+    {
+     "id": "5.3",
+     "say": "It sends the messages the server doesn't have yet, then downloads the whole chat back."
+    },
+    {
+     "id": "5.4",
+     "say": "It writes the chat as a Codex session file, and runs codex resume in the same terminal."
+    },
+    {
+     "id": "6.1",
+     "say": "On the server, each chat is private to its owner, kept for one year, and you can delete it."
+    },
+    {
+     "id": "6.2",
+     "say": "A company admin can switch chat upload off, and then the server refuses every upload."
+    },
+    {
+     "id": "7.1",
+     "say": "It works both ways, Claude Code to Codex and back, and secrets are removed before anything leaves."
+    }
+   ]
+  }
+ ]
+}
