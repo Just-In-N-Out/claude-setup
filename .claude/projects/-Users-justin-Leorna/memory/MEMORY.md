@@ -22,7 +22,7 @@
 - [Batch build, then combine](leorna-batch-build-then-combine.md) — any project: one agent per story, combine once, verify per story, one PR; procedure in feature-dispatch/references/batch-combine.md
 - [Live click-through agents](live-click-through-agents.md) — after a deploy, agents click through the live site per story plus a whole-app walk, beyond scripted checks
 - [No screen control in the WSL CLI](no-screen-control-in-wsl-cli.md) — computer-use tools absent here; installer clicks need Justin or the desktop app
-- [Update videos are short](update-videos-short.md) — 3–4 videos of 30–60 s, important parts only; no script review, build straight away
+- [Update videos are short](update-videos-short.md) — 3–4 videos of 30–60 s, no script review; architecture explainers: connected story, middle level, ~2 min
 - [Desktop video toolchain](desktop-video-toolchain.md) — Kokoro venv, static ffmpeg, videos-s12 scripts on the WSL desktop; uv/spaCy/BtbN gotchas
 - [Context-switching design sources](leorna-context-switching-design-sources.md) — real handoff design docs; *-handoff.md plans are session notes; autoswitch research path
 - [Context-switching stories stack, no main](leorna-context-switching-stacked-no-main.md) — the 5 cards build on each other; never merge or bring in main (2026-12-18)

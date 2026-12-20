@@ -1,6 +1,6 @@
 ---
 name: update-videos-short
-description: Justin's team update videos on changes are short (30-60 s each, important parts only), built without a script review
+description: Justin's team update videos are short (30-60 s, important parts only, no script review); architecture explainers are one connected story at a middle technical level, 2-2.5 min
 metadata:
   type: feedback
 ---
@@ -9,3 +9,5 @@ When Justin asks for videos explaining what we changed (2026-12-15, Sprint 12), 
 
 **Why:** he corrected my 2–4 min plan right away; the audience is the team, not YouTube.
 **How to apply:** default to short cuts and drop invisible changes; show him finished drafts, not scripts. Method and taste from his Mac: [[demo-video-toolchain-mac]], [[leorna-shorts-structure]] (in the -Users-justin memory folder).
+
+**Architecture explainers are different (Justin, 2026-12-19):** v1 of the context-switching architecture video (92 s, one card per story) was "clunky and chunky". He wants one connected story: an overview first, each part following from the one before and saying *why* it's built that way, smooth pans with no hard cuts, and a recap. 2–2.5 min is fine. The audience is Christian (CTO) plus the team, so pitch it at a middle level: plain words aloud, technical detail (method + path, PKCE, storage roles) on the on-screen cards.
