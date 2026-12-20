@@ -30,3 +30,5 @@ Gotchas:
 Related: [[claude-code-hook-internals]], [[zsh-bash-tool-gotchas]]
 
 - **Scratch Codex screens:** set `check_for_update_on_startup = false` in every scratch `config.toml`; an "Update now" pick runs `npm install -g` on the real global prefix. See [[tool-hooks-and-terminals]].
+
+- **Usage-limit record in a scratch home** (Codex 0.165.0): a custom model provider at a loopback stand-in answering 429 with body type `usage_limit_reached` and header `x-codex-rate-limit-reached-type` → rollout `task_complete` with `error.codex_error_info: "usage_limit_exceeded"`. The screen then shows a model-switch menu: Esc, never Enter. A `codex app-server` and its updater outlive the screen: find them by the scratch home in `/proc/<pid>/environ` and kill only those (1k5ntzu0jhv planner; recipe in `~/.cache/jhv-planner/x1/`).

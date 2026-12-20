@@ -37,3 +37,5 @@ Related: [[claude-code-hook-internals]]
 Claude Code's safety check refuses `rm -rf $VAR/sub` when it can't resolve the variable, even for an agent's own scratch; the command never runs and the prompt times out in a background agent. Use a fresh `mktemp -d` per run, or literal absolute paths (1k5ntztyn18 builder, 2026-12-14).
 
 ugrep also rejects lookaheads `(?!…)` in `grep -E` and large `.{0,N}` ("exceeds complexity limits"), exiting 2; with `|| echo none` that prints a false "none" into an evidence log. Do negative checks in python, or test `$? -eq 1` explicitly (1k5ntztyun5 builder).
+
+- Counting matches in big chat `.jsonl` files: use `/usr/bin/grep -a`; without `-a` files grep takes for binary are skipped silently and the count is low (1k5ntzu0jhv planner: 13 vs 17).

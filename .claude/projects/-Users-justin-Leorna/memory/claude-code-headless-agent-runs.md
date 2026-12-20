@@ -37,3 +37,5 @@ Never use `--dangerously-skip-permissions`. `claude agents` lists background ses
 - **Reusing an existing MCP OAuth (86bcm9284):** `claude -p --strict-mcp-config --mcp-config <file>` reuses Claude Code's stored OAuth when the server's name and URL match an already-authenticated user-scope server (ClickUp connected with no prompt). `--no-session-persistence` still creates an empty `~/.claude/projects/<cwd slug>/memory`; `claude purge -y <path>` removes it (`--dry-run` first).
 
 Related: [[codex-cli-offline-checks]]
+
+- **Usage-limit record with no sign-in** (Claude Code 2.1.353): scratch `HOME` + `CLAUDE_CONFIG_DIR`, `ANTHROPIC_BASE_URL` at a loopback stand-in, a made-up `CLAUDE_CODE_OAUTH_TOKEN`, and a 429 carrying `anthropic-ratelimit-unified-status: rejected` plus `-reset` and `-representative-claim` headers → an `assistant` line with `isApiErrorMessage: true`, `apiError: "usage_limit_reached"`. With an API key or without the `unified` headers there's no `apiError`; `error: "rate_limit"` appears in every case, so it doesn't mark a usage limit (1k5ntzu0jhv planner).
