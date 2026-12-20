@@ -533,3 +533,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-20 | 1k5ntzu0b0t verifier 3 | feature-dispatch (ac-check.sh) | script: ac-check.sh checks each cited screenshot ends with the PNG IEND chunk and each cited log has no NUL bytes | offered
 - 2026-12-20 | 1k5ntzu0b0t auditor 2 | mutation-testing-discipline | script: the mutation driver's grader treats any `\.go:\d+:\d+: ` compile-error line (GOOS=windows go test -c prints no [build failed]) as INVALID | offered
 - 2026-12-20 | 1k5ntzu0b0u review 9 | leorna (gates) | script: the e2e-gate summary fails when any top-level skip reason isn't the live-server or LEORNA_REAL_TOOLS one; run in each role's gates script | offered
+- 2026-12-20 | 1k5ntzu0b0t live check | leorna (evidence-capture) | script: give ~/.cache/b0k-live/mask.sh (the shared live mask) the references/mask-ipv6.py step, with a self-test line that fails if an IPv6 literal passes through | offered
