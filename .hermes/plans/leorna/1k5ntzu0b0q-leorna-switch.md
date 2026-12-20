@@ -526,3 +526,4 @@ The builder returns: branch, head SHA, base SHA (story 2's client head it starte
 - 2026-12-19: fixer 6 → 4dd5bd4 (test-only: AC7 twin folder, AC9 helper remove, AC10 link folder; CLAUSES.md sweep AC1–AC10, 26 single-clause mutants killed); review 7 (delta) dispatched.
 - 2026-12-19: review 7 clean at 4dd5bd4 (MOVE ON; R7-1/R7-2 P3); verifier 6 dispatched.
 - 2026-12-19: verifier 6 clean at 4dd5bd4 (READY FOR THE USER 10/11); blind auditor 3 dispatched (Opus xhigh).
+- 2026-12-19: auditor 3 NOT ACCEPTED at 4dd5bd4 (AC4 only: M10 download-step case missing; 9/10 accepted); fixer 7 dispatched (AC4 case + plan-mutant cross-check).
