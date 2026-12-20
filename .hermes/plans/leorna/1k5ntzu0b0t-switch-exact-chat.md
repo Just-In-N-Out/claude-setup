@@ -522,3 +522,4 @@ The builder returns: branch, head SHA, base SHA (story 3's client head it starte
 - 2026-12-19: review 2 REVIEW AGAIN at facce2b (P2 R2-1 stale note after the item is removed by hand; P2 R2-2 hooks off on a link prints the add line and leaves it on, absorbs R1-5); P3 R2-3/R2-4 to follow-ups; fixer 2 dispatched.
 - 2026-12-19: fixer 2 → 6f6156f (R2-1 Noting needs the item in the file and hooks on; R2-2 off's own lines; 22/22 mutants killed); review 3 (delta) dispatched.
 - 2026-12-19: review 3 MOVE ON at 6f6156f (P3 R3-1..3 to follow-ups); verifier dispatched.
+- 2026-12-19: verifier NOT clean at 6f6156f (V-1 AC4 short-list clause only in siblings; V-2 AC6/AC12 production hook wiring untested, V08 survives); fixer 3 dispatched.
