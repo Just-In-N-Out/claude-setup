@@ -193,3 +193,5 @@ Line numbers are as of `e03bab90`. Find each line by its quoted words, since `ma
 - **On copies of those files:** dropping the `Ste***(5)` item gave `run vanished Ste***(5) REG_SZ data=…` and `CHANGED: run` with exit 1. A `read=FAILED` run section gave `run not comparable: the after read failed` and `NOT COMPARABLE: run` with exit 3. No arguments gave the usage line and exit 2.
 - **The first prototype crashed** in `diff` with a Python traceback and **exit 1**, which reads as "CHANGED". Hence the crash → exit 2 rule and M10.
 - **Fakes with `WIN_STATE_TRIES=3`:** an empty Run read twice gave `run read=ok tries=3`. Three times gave `run read=FAILED tries=3` and `READ FAILED: run`. The masks came out as `***(1)`, `My ***(6)`, `Ste***(5)`, `git***(22)` and `des***(11)`. `calls.log` held exactly the five read calls.
+
+## Approved (Justin, 2026-12-20: "go") — ⭐ answers: Q1 Python, Q2 shorter masks for short names, Q3 12-hex data hash per Run value. Pipeline Mini; every role Opus 5.5.
