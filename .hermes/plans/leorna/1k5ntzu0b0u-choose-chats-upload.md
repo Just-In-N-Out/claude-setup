@@ -544,3 +544,4 @@ Forecast and receipt (planner): planned for 60–90 minutes, took about 100. Com
 - 2026-12-19: review 3 at a8136ea: R2-1..R2-3 fixed; R3-1 P2 (id form of private off forgets a copy) → standing 'medium gets fixed'; fixer 3 dispatched, reusing Justin's approved private-off line. R3-2 P3 to follow-ups.
 - 2026-12-19: fixer 3 → 339aa23 (R3-1: id form off through allowHere; copy line 'chat no longer private: its copy stays in Leorna; new messages upload when your choices allow it'); review 4 (delta) dispatched.
 - 2026-12-19: review 4 clean at 339aa23 (MOVE ON); verifier dispatched.
+- 2026-12-19: verifier NOT clean at 339aa23 (AC4/AC7/AC14/AC15 production wiring unpinned: W1–W4b survive; story 2 AC8 helper-exit timing only on head 3/17); fixer 4 dispatched.

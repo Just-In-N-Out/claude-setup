@@ -522,3 +522,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-19 | 1k5ntzu0b0q | leorna gates.md | script: win-state.sh retries cmdkey when its output is empty (fixer 4 did this in its own copy; make it the shared recipe) | offered
 - 2026-12-19 | 1k5ntzu0b0q | leorna gates.md | script: win-state.sh prints READ-FAILED and exits non-zero when cmdkey, reg or dir output is empty, so before/after can't mistake a failed read for a change | offered
 - 2026-12-19 | 1k5ntzu0b0t | implementation-planning | test: in the planner's template, every AC naming a real tool folder or command also names a pin of the production constructor's places inside that AC's test | offered
+- 2026-12-19 | 1k5ntzu0b0u | leorna gates.md | Claude Code hook (PreToolUse Bash): warn on 'docker rm -f' of a ClickHouse/Mongo test container without -v | offered
