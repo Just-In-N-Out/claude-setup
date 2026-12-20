@@ -525,3 +525,4 @@ The builder returns: branch, head SHA, base SHA (story 3's client head it starte
 - 2026-12-19: verifier NOT clean at 6f6156f (V-1 AC4 short-list clause only in siblings; V-2 AC6/AC12 production hook wiring untested, V08 survives); fixer 3 dispatched.
 - 2026-12-19: fixer 3 → cd6bda0 (test-only: AC4 list/--chat after D6; production hook wiring pins in AC6/7/8/12 and AC11 Windows); review 4 (delta) dispatched.
 - 2026-12-19: review 4 at cd6bda0: pins accepted; R4-1 P2 (AC4 interactive list unasserted) → standing fix; fixer 4 dispatched with a full clause sweep. R4-2/R4-3 P3.
+- 2026-12-19: fixer 4 → 6097841 (test-only: R4-1 terminal list; AC5 seccomp/inotify; AC3 case 4; AC12 stream-json; CLAUSES.md 75 clauses, 110 killed/12 expected survivors); review 5 (delta) dispatched.
