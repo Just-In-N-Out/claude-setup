@@ -529,3 +529,4 @@ The builder returns: branch, head SHA, base SHA (story 2's client head it starte
 - 2026-12-19: auditor 3 NOT ACCEPTED at 4dd5bd4 (AC4 only: M10 download-step case missing; 9/10 accepted); fixer 7 dispatched (AC4 case + plan-mutant cross-check).
 - 2026-12-20: fixer 7 → 14c64ae (AC4 download-step case; plan-mutant sweep 24/25 killed, 1 documented equivalent); review 8 (delta) dispatched.
 - 2026-12-20: review 8 clean (MOVE ON 14c64ae); verifier 7 dispatched.
+- 2026-12-20: verifier 7 clean at 14c64ae (self-check READY FOR THE USER 10/11); blind auditor 4 dispatched.
