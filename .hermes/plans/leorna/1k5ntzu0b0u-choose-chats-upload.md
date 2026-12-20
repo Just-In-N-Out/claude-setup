@@ -546,3 +546,4 @@ Forecast and receipt (planner): planned for 60–90 minutes, took about 100. Com
 - 2026-12-19: review 4 clean at 339aa23 (MOVE ON); verifier dispatched.
 - 2026-12-19: verifier NOT clean at 339aa23 (AC4/AC7/AC14/AC15 production wiring unpinned: W1–W4b survive; story 2 AC8 helper-exit timing only on head 3/17); fixer 4 dispatched.
 - 2026-12-20: fixer 4 → ad28b36 (AC4/7/14/15 wiring pins; story 2 AC8 timing = pre-existing flake); review 5 (delta 339aa23..ad28b36) dispatched.
+- 2026-12-20: review 5 clean (MOVE ON ad28b36; P3 R5-1..4 to follow-ups); verifier 2 dispatched.
