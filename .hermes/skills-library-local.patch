@@ -372,7 +372,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..b187c98 100644
+index f2d882d..e73010c 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -734,6 +734,15 @@ index f2d882d..b187c98 100644
     Validate evidence against the exact intentional variant and actual process
     return, not pristine-only assumptions or attempted-publication flags.
     Repair diagnostic readers offline against retained output; preserve their
+@@ -130,7 +398,7 @@ itself prove that the entire test is worthless.
+    When that restored matrix already passed and the allocation is closed,
+    verify its source/input bindings rather than rerunning it for a grader
+    repair or repeated freshness notice. Report original RED/GREEN, later
+-   mutation kills, restored passes and read-only reconciliation separately.
++   mutation kills, restored passes and read-only reconciliation separately. Concurrent mutation lanes name every per-run file (marker, save folder, output) by the lane's copy, not a shared tag: two lanes on one `<tag>.MUTATED` crashed each other (1k5ntzu0b0u fixer 7).
+ 
+ `scripts/mutation_probe.py` enforces steps 3-6.
+ 
 @@ -142,12 +410,22 @@ transcripts in `references/blind-test-patterns.md`.
  1. **The assertion matched a comment.** A test regexed a window of source and
     found its keyword inside an explanatory comment, not the code. Parse the
