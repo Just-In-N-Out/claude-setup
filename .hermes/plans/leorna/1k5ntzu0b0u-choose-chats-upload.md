@@ -549,3 +549,4 @@ Forecast and receipt (planner): planned for 60–90 minutes, took about 100. Com
 - 2026-12-20: review 5 clean (MOVE ON ad28b36; P3 R5-1..4 to follow-ups); verifier 2 dispatched.
 - 2026-12-20: verifier 2 NOT clean at ad28b36 (AC4, AC7, AC14: wiring hops chatView/newChatView path/CLI/Main unpinned in own tests); fixer 5 dispatched (pins + ENTRY-CHAIN sweep). Merge plan changed: story 5 merges story 4's final head (which will hold story 3) once, not story 3 separately.
 - 2026-12-20: fixer 5 → 050d5af (entry-chain pins: nested desktop tests, built programs; 55/55 hop mutants killed); review 6 (delta) dispatched.
+- 2026-12-20: review 6 clean (MOVE ON 050d5af; P3 R6-1..3). Waiting for story 4 review 7: if MOVE ON, bring story 4's head (with story 3) into story 5, plus R6-1 test fix, then review → verifier → auditor.
