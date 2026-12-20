@@ -528,3 +528,4 @@ The builder returns: branch, head SHA, base SHA (story 3's client head it starte
 - 2026-12-19: fixer 4 → 6097841 (test-only: R4-1 terminal list; AC5 seccomp/inotify; AC3 case 4; AC12 stream-json; CLAUSES.md 75 clauses, 110 killed/12 expected survivors); review 5 (delta) dispatched.
 - 2026-12-20: review 5 at 6097841: R5-1 (AC4 clock flake) + R5-2 (lost off during Install) P2; ASK JUSTIN (no-progress brake) → 'Fix both in story 4'; fixer 5 dispatched.
 - 2026-12-20: fixer 5 → 07caf2d (R5-1 clock fix; R5-2 cross-process file lock on On/Off/Install/Refuse, ErrBusy after 30 s); review 6 (delta) dispatched.
+- 2026-12-20: review 6 clean (MOVE ON 07caf2d; P3 R6-1..3). Bring-in of story 3 (14c64ae) dispatched (conflicts wsl.go, switch_command_test.go) + R6-2/R6-3 test-only fixes.
