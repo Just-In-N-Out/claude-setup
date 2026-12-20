@@ -531,3 +531,4 @@ The builder returns: branch, head SHA, base SHA (story 3's client head it starte
 - 2026-12-20: review 6 clean (MOVE ON 07caf2d; P3 R6-1..3). Bring-in of story 3 (14c64ae) dispatched (conflicts wsl.go, switch_command_test.go) + R6-2/R6-3 test-only fixes.
 - 2026-12-20: bring-in-3 → merge b2055c3 + a0a2788 (R6-3), f4c88aa (R6-2), 5329358 (AC9 fixture for story 3's tty rule); head 5329358; review 7 dispatched.
 - 2026-12-20: review 7 clean (MOVE ON 5329358); verifier 2 dispatched (base now 14c64ae).
+- 2026-12-20: verifier 2 clean at 5329358 (READY FOR THE USER 12/13); blind auditor 1 dispatched (base 14c64ae).
