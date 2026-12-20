@@ -1,0 +1,127 @@
+{
+ "voice": {
+  "engine": "kokoro-0.9.4",
+  "voice": "af_heart",
+  "speed": 1.05
+ },
+ "videos": [
+  {
+   "n": 1,
+   "file": "leorna-context-switching-architecture.mp4",
+   "beats": [
+    {
+     "id": "0.1",
+     "say": "Here's the big picture."
+    },
+    {
+     "id": "0.2",
+     "say": "The chat lives on the engineer's computer, and the company's Leorna server is the meeting point between the two tools."
+    },
+    {
+     "id": "0.3",
+     "say": "Five pieces sit on that path, one per story, and the key line is what stays on the computer and what crosses the network."
+    },
+    {
+     "id": "1.1",
+     "say": "First, signing in: nothing leaves without a pass from the server."
+    },
+    {
+     "id": "1.2",
+     "say": "You sign in once with a device code, a bit like on a TV, and the app gets an access pass."
+    },
+    {
+     "id": "1.3",
+     "say": "Requests travel encrypted over HTTPS, and the pass only goes to your company's server."
+    },
+    {
+     "id": "1.4",
+     "say": "The pass renews itself before it expires, and each renewal secret works only once, so a copied one signs that computer out."
+    },
+    {
+     "id": "1.5",
+     "say": "It's kept in Windows' secure storage and shared by the app, the helper and the switch command."
+    },
+    {
+     "id": "2.1",
+     "say": "Next, you choose which chats may leave: certain folders, ask each time, or all, and private chats never go."
+    },
+    {
+     "id": "2.2",
+     "say": "The app saves those choices in a small local database that the helper reads."
+    },
+    {
+     "id": "3.1",
+     "say": "Then a background helper, with no window, checks every three minutes."
+    },
+    {
+     "id": "3.2",
+     "say": "If the company allows upload, it reads only the new lines of each allowed chat."
+    },
+    {
+     "id": "3.3",
+     "say": "Secrets are removed right here on the computer, before anything leaves."
+    },
+    {
+     "id": "3.4",
+     "say": "Messages go up numbered, so sending one twice is harmless."
+    },
+    {
+     "id": "3.5",
+     "say": "Offline, or the server busy? It only moves on after the server says OK, and tries again later."
+    },
+    {
+     "id": "4.1",
+     "say": "But which chat belongs to this terminal, when a folder can have several?"
+    },
+    {
+     "id": "4.2",
+     "say": "A tiny hook in Claude Code and Codex notes it when a chat starts: this terminal, this chat."
+    },
+    {
+     "id": "4.3",
+     "say": "It stays on the computer, and it's only added after you say yes."
+    },
+    {
+     "id": "5.1",
+     "say": "Now the switch has everything it needs, even when Claude has hit its limit."
+    },
+    {
+     "id": "5.2",
+     "say": "Leorna switch codex finds this terminal's chat, and sends whatever the server is missing."
+    },
+    {
+     "id": "5.3",
+     "say": "Then it downloads the whole chat. The server keeps one neutral format, tied to neither tool, so it's the natural meeting point."
+    },
+    {
+     "id": "5.4",
+     "say": "Leorna writes it out as a Codex session, and resumes it in the same terminal."
+    },
+    {
+     "id": "6.1",
+     "say": "On the server, each chat belongs to one person in one company, decided by the pass."
+    },
+    {
+     "id": "6.2",
+     "say": "Messages, summaries and ownership each have their own store."
+    },
+    {
+     "id": "6.3",
+     "say": "Chats are private, kept for one year, and can be deleted."
+    },
+    {
+     "id": "6.4",
+     "say": "And if an admin switches upload off, the server refuses uploads before reading a single message."
+    },
+    {
+     "id": "7.1",
+     "say": "So: sign in once, choose what goes up, strip secrets first, retry safely, and switch with one command."
+    },
+    {
+     "id": "7.2",
+     "say": "Both ways, Claude Code to Codex and back."
+    }
+   ]
+  }
+ ]
+}

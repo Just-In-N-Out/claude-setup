@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Leorna context switching: architecture (v2)</title>
+<style>
+@font-face{font-family:'ComicW';src:url('fonts/comic.ttf') format('truetype');font-weight:400}
+@font-face{font-family:'ComicW';src:url('fonts/comicbd.ttf') format('truetype');font-weight:700}
+@font-face{font-family:'ConsW';src:url('fonts/consola.ttf') format('truetype');font-weight:400}
+@font-face{font-family:'ConsW';src:url('fonts/consolab.ttf') format('truetype');font-weight:700}
+@font-face{font-family:'SegSym';src:url('fonts/seguisym.ttf') format('truetype')}
+html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:#fffdf7}
+svg{display:block}
+text{font-family:'ComicW','SegSym',cursive}
+.mono{font-family:'ConsW','SegSym',monospace}
+</style></head>
+<body>
+<svg id="root" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+  <filter id="shadow" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.16"/></filter>
+  <linearGradient id="hdrfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.82" stop-color="#fffdf7" stop-opacity="1"/><stop offset="1" stop-color="#fffdf7" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1920" height="1080" fill="#fffdf7"/>
+<g id="world"><g id="base"></g><g id="hops"></g><g id="carrier"></g></g>
+<rect x="0" y="0" width="1920" height="112" fill="url(#hdrfade)"/>
+<g id="screen"></g>
+<g id="overlay"></g>
+<g id="caption"></g>
+<rect id="fader" width="1920" height="1080" fill="#fffdf7" opacity="0"/>
+</svg>
+<script>
+'use strict';
+const NS = 'http://www.w3.org/2000/svg';
+const BLUE = '#1f5fbf', ORANGE = '#c46a12', INK = '#222', GREY = '#666', RED = '#c0392b', VIOLET = '#5b45a8';
+const DIM = 0.2;
+let TL = null;
+const $ = (id) => document.getElementById(id);
+function mk(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function tx(parent, x, y, s, attrs) { const t = mk('text', Object.assign({ x, y, fill: INK }, attrs || {}), parent); t.textContent = s; return t; }
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = (p) => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+const lerp = (a, b, p) => a + (b - a) * p;
+function L(id, f = 0) { const [s, e] = TL.lines[id]; return s + f * (e - s); }
+function scene(n) { return TL.scenes.find((s) => s.n === n); }
+function sceneAt(t) { let cur = TL.scenes[0]; for (const s of TL.scenes) if (t >= s.start) cur = s; return cur; }
+function win(t, a, b, fi = 0.35, fo = 0.35) {
+  if (t < a) return 0;
+  let o = clamp((t - a) / fi);
+  if (b !== undefined && b !== null) o = Math.min(o, clamp((b - t) / fo));
+  return o;
+}
+
+// ---------- drawing helpers ----------
+function lock(parent, x, y, s, color) {
+  const g = mk('g', { transform: `translate(${x},${y}) scale(${s / 20})` }, parent);
+  mk('path', { d: 'M5,9 V6 a5,5 0 0 1 10,0 V9', fill: 'none', stroke: color, 'stroke-width': 2.4 }, g);
+  mk('rect', { x: 2, y: 9, width: 16, height: 11, rx: 2, fill: color }, g);
+  return g;
+}
+function stick(parent, cx, headY, r, scale, smile) {
+  const g = mk('g', { stroke: INK, 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, parent);
+  const k = scale;
+  mk('circle', { cx, cy: headY, r }, g);
+  const neck = headY + r, hip = neck + 80 * k, sh = neck + 24 * k;
+  mk('line', { x1: cx, y1: neck, x2: cx, y2: hip }, g);
+  mk('line', { x1: cx, y1: hip, x2: cx - 25 * k, y2: hip + 62 * k }, g);
+  mk('line', { x1: cx, y1: hip, x2: cx + 25 * k, y2: hip + 62 * k }, g);
+  if (smile) mk('path', { d: `M${cx - 8},${headY + 6} q8,6 16,0` }, g);
+  mk('circle', { cx: cx - 7, cy: headY - 4, r: 2, fill: INK, stroke: 'none' }, parent);
+  mk('circle', { cx: cx + 7, cy: headY - 4, r: 2, fill: INK, stroke: 'none' }, parent);
+  return { g, sh, hip };
+}
+function tag(parent, cx, cy, label, fill, stroke, color) {
+  mk('circle', { cx, cy, r: 17, fill, stroke, 'stroke-width': 2 }, parent);
+  tx(parent, cx, cy + 5, label, { 'font-size': 13, 'font-weight': 700, 'text-anchor': 'middle', fill: color });
+}
+function box(parent, x, y, w, h, stroke, titleBar) {
+  mk('rect', { x, y, width: w, height: h, rx: 12, fill: '#fff', stroke, 'stroke-width': 2.6 }, parent);
+  if (titleBar) {
+    mk('rect', { x, y, width: w, height: 32, rx: 12, fill: '#ececec', stroke, 'stroke-width': 2.6 }, parent);
+    mk('rect', { x: x + 1.5, y: y + 20, width: w - 3, height: 11, fill: '#ececec' }, parent);
+    tx(parent, x + 16, y + 23, titleBar, { 'font-size': 18, 'font-weight': 700 });
+  }
+}
+function doc(parent, x, y, w, h, stroke) {
+  mk('path', { d: `M${x},${y} H${x + w - 18} L${x + w},${y + 18} V${y + h} H${x} Z`, fill: '#fff', stroke, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, parent);
+  mk('path', { d: `M${x + w - 18},${y} V${y + 18} H${x + w}`, fill: 'none', stroke, 'stroke-width': 2 }, parent);
+}
+function cyl(parent, x, y, w, h, stroke, fill) {
+  const ry = 9;
+  mk('path', { d: `M${x},${y + ry} V${y + h - ry} A${w / 2},${ry} 0 0 0 ${x + w},${y + h - ry} V${y + ry}`, fill: fill || '#fff', stroke, 'stroke-width': 2.4 }, parent);
+  mk('ellipse', { cx: x + w / 2, cy: y + ry, rx: w / 2, ry, fill: fill || '#fff', stroke, 'stroke-width': 2.4 }, parent);
+}
+function envelope(parent, color, w = 26, h = 18) {
+  const g = mk('g', {}, parent);
+  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 2, fill: '#fff', stroke: color, 'stroke-width': 2.4 }, g);
+  mk('polyline', { points: `${-w / 2},${-h / 2} 0,${h / 8} ${w / 2},${-h / 2}`, fill: 'none', stroke: color, 'stroke-width': 2.2 }, g);
+  return g;
+}
+
+// ---------- base diagram (world coordinates) ----------
+const G = {};
+function group(id) { G[id] = mk('g', { id: 'g-' + id }, $('base')); return G[id]; }
+const lineEls = {};
+
+function buildBase() {
+  const comp = group('computer');
+  mk('rect', { x: 30, y: 100, width: 1060, height: 830, rx: 22, fill: 'none', stroke: INK, 'stroke-width': 2.6, 'stroke-dasharray': '13 8' }, comp);
+  tx(comp, 54, 140, "Engineer's computer (Windows · WSL)", { 'font-size': 22, 'font-weight': 700 });
+
+  const eng = group('engineer');
+  const st = stick(eng, 112, 330, 22, 1, true);
+  mk('line', { x1: 112, y1: st.sh, x2: 76, y2: st.sh + 38, stroke: INK, 'stroke-width': 3, 'stroke-linecap': 'round' }, eng);
+  mk('line', { x1: 112, y1: st.sh, x2: 198, y2: st.sh + 2, stroke: INK, 'stroke-width': 3, 'stroke-linecap': 'round' }, eng);
+  tx(eng, 112, 548, 'Engineer', { 'font-size': 19, 'font-weight': 700, 'text-anchor': 'middle' });
+
+  const bub = group('bubble');
+  mk('rect', { x: 38, y: 180, width: 178, height: 74, rx: 15, fill: '#fff', stroke: INK, 'stroke-width': 2.2 }, bub);
+  mk('path', { d: 'M100,254 L110,292 L124,254', fill: '#fff', stroke: INK, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, bub);
+  mk('line', { x1: 101, y1: 254, x2: 123, y2: 254, stroke: '#fff', 'stroke-width': 3.5 }, bub);
+  tx(bub, 127, 210, 'Claude hit its limit!', { 'font-size': 16, 'text-anchor': 'middle' });
+  tx(bub, 127, 236, 'Switch me to Codex', { 'font-size': 16, 'text-anchor': 'middle' });
+
+  const term = group('terminal');
+  box(term, 210, 160, 360, 250, INK, 'Terminal');
+  const tl = (id, y, s, color, bold) => { lineEls[id] = tx(term, 228, y, s, { class: 'mono', 'font-size': 19, fill: color || INK, 'font-weight': bold ? 700 : 400 }); lineEls[id].dataset.full = s; };
+  tl('t1', 232, '> claude');
+  tl('t2', 264, '  chatting with Claude…');
+  tl('t3', 314, '> leorna switch codex', BLUE, true);
+  tl('t4', 356, '> codex resume <chat>', BLUE, false);
+  tx(term, 535, 265, '①', { 'font-size': 22, 'font-weight': 700 });
+  lineEls.n4 = tx(term, 535, 315, '④', { 'font-size': 22, 'font-weight': 700, fill: BLUE });
+  lineEls.n7 = tx(term, 535, 357, '⑦', { 'font-size': 22, 'font-weight': 700, fill: BLUE });
+  tag(term, 548, 222, 'S3', '#dbe7fb', BLUE, BLUE);
+
+  const hook = group('hook');
+  mk('line', { x1: 390, y1: 410, x2: 390, y2: 455, stroke: INK, 'stroke-width': 2 }, hook);
+  box(hook, 210, 455, 360, 132, INK);
+  tx(hook, 226, 487, 'Hook in Claude Code & Codex', { 'font-size': 19, 'font-weight': 700 });
+  lineEls.h1 = tx(hook, 226, 517, '② notes: this terminal = this chat', { 'font-size': 16 });
+  lineEls.h2 = tx(hook, 226, 543, 'added only after you say yes', { 'font-size': 16 });
+  lineEls.h3 = tx(hook, 226, 570, 'sends nothing · leorna hooks off', { 'font-size': 14, fill: '#555' });
+  tag(hook, 548, 477, 'S4', '#dbe7fb', BLUE, BLUE);
+
+  const si = group('signin');
+  box(si, 210, 630, 360, 275, INK);
+  const kg = mk('g', { stroke: INK, 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, si);
+  mk('circle', { cx: 244, cy: 676, r: 14 }, kg);
+  mk('line', { x1: 258, y1: 676, x2: 292, y2: 676 }, kg);
+  mk('line', { x1: 282, y1: 676, x2: 282, y2: 688 }, kg);
+  mk('line', { x1: 291, y1: 676, x2: 291, y2: 685 }, kg);
+  tx(si, 306, 684, 'One saved sign-in', { 'font-size': 20, 'font-weight': 700 });
+  lineEls.s1 = tx(si, 226, 724, 'Windows Credential Manager', { 'font-size': 17 });
+  lineEls.s2 = tx(si, 226, 750, '(OS secure storage, not a file)', { 'font-size': 15, fill: '#555' });
+  lineEls.s3 = tx(si, 226, 782, 'lasts until you sign out', { 'font-size': 17 });
+  lineEls.s4 = tx(si, 226, 814, 'shared by the app, the helper', { 'font-size': 17 });
+  lineEls.s5 = tx(si, 226, 840, 'and leorna switch', { 'font-size': 17 });
+  lineEls.s6 = tx(si, 226, 878, 'one renewer at a time (file lock)', { 'font-size': 16, fill: '#555' });
+  tag(si, 548, 652, 'S1', '#f0f0f0', INK, INK);
+
+  const cf = group('chatfiles');
+  doc(cf, 606, 318, 148, 84, INK);
+  tx(cf, 618, 344, 'chat files', { 'font-size': 17, 'font-weight': 700 });
+  tx(cf, 618, 368, 'JSONL', { class: 'mono', 'font-size': 14, fill: '#555' });
+  tx(cf, 618, 390, 'Claude Code · Codex', { 'font-size': 13, fill: '#555' });
+  const nt = group('notes');
+  doc(nt, 606, 468, 148, 80, INK);
+  tx(nt, 616, 498, 'terminals.jsonl', { class: 'mono', 'font-size': 14, 'font-weight': 700 });
+  tx(nt, 616, 524, 'hook notes', { 'font-size': 14, fill: '#555' });
+  const db = group('db');
+  cyl(db, 610, 798, 140, 86, INK);
+  tx(db, 680, 840, 'chats.db', { class: 'mono', 'font-size': 16, 'font-weight': 700, 'text-anchor': 'middle' });
+  tx(db, 680, 864, 'SQLite · choices', { 'font-size': 14, fill: '#555', 'text-anchor': 'middle' });
+
+  const br = group('browser');
+  mk('rect', { x: 604, y: 588, width: 156, height: 84, rx: 8, fill: '#fff', stroke: INK, 'stroke-width': 2.4 }, br);
+  mk('line', { x1: 604, y1: 608, x2: 760, y2: 608, stroke: INK, 'stroke-width': 2 }, br);
+  for (const dx of [616, 628, 640]) mk('circle', { cx: dx, cy: 598, r: 3.5, fill: '#bbb' }, br);
+  tx(br, 682, 634, 'Browser', { 'font-size': 16, 'font-weight': 700, 'text-anchor': 'middle' });
+  tx(br, 682, 658, 'approve code', { 'font-size': 14, 'text-anchor': 'middle', fill: '#555' });
+
+  const hp = group('helper');
+  box(hp, 790, 320, 282, 282, ORANGE);
+  tx(hp, 806, 354, 'Leorna helper', { 'font-size': 20, 'font-weight': 700 });
+  mk('rect', { x: 950, y: 337, width: 26, height: 18, fill: '#fff', stroke: ORANGE, 'stroke-width': 2 }, hp);
+  mk('polyline', { points: '950,337 963,348 976,337', fill: 'none', stroke: ORANGE, 'stroke-width': 2 }, hp);
+  lineEls.p1 = tx(hp, 806, 388, 'no window · starts with', { 'font-size': 16 });
+  lineEls.p2 = tx(hp, 806, 412, 'the computer', { 'font-size': 16 });
+  lineEls.p3 = tx(hp, 806, 444, '③ reads Claude Code &', { 'font-size': 16 });
+  lineEls.p4 = tx(hp, 806, 468, 'Codex chats', { 'font-size': 16 });
+  lineEls.p5 = tx(hp, 806, 500, '✂ removes secrets', { 'font-size': 16 });
+  lineEls.p6 = tx(hp, 806, 526, 'only the chats you allowed', { 'font-size': 16 });
+  lineEls.p7 = tx(hp, 806, 558, 'every 3 min · offline?', { 'font-size': 15, fill: '#555' });
+  lineEls.p8 = tx(hp, 806, 582, 'retries in 3 … 30 min', { 'font-size': 15, fill: '#555' });
+  tag(hp, 1050, 342, 'S2', '#fbe9d6', ORANGE, ORANGE);
+
+  const ap = group('app');
+  box(ap, 790, 672, 282, 233, INK, 'Leorna app · Chats');
+  const radio = (x, y, on) => { mk('circle', { cx: x, cy: y, r: 6.5, fill: '#fff', stroke: INK, 'stroke-width': 2 }, ap); if (on) mk('circle', { cx: x, cy: y, r: 3.2, fill: INK }, ap); };
+  radio(812, 731, true); lineEls.r1 = tx(ap, 826, 737, 'only folders I choose', { 'font-size': 16 });
+  radio(812, 761, false); lineEls.r2 = tx(ap, 826, 767, 'ask me', { 'font-size': 16 });
+  radio(900, 761, false); lineEls.r3 = tx(ap, 914, 767, 'all', { 'font-size': 16 });
+  const tog = (x, y, on) => { mk('rect', { x, y: y - 9, width: 36, height: 18, rx: 9, fill: on ? '#9fd29f' : '#fff', stroke: INK, 'stroke-width': 2 }, ap); mk('circle', { cx: on ? x + 26 : x + 10, cy: y, r: 5, fill: INK }, ap); };
+  lineEls.r4 = tx(ap, 806, 801, 'Pause', { 'font-size': 16 }); tog(862, 796, false);
+  lineEls.r5 = tx(ap, 806, 833, 'api folder', { 'font-size': 16 }); tog(892, 828, true);
+  tx(ap, 944, 833, 'web', { 'font-size': 16 }); tog(984, 828, false);
+  lineEls.a1 = tx(ap, 806, 866, 'Keep private · Delete', { 'font-size': 16 });
+  lineEls.a2 = tx(ap, 806, 891, 'from Leorna · Upload now', { 'font-size': 16 });
+  tag(ap, 1050, 689, 'S5', '#f0f0f0', INK, INK);
+
+  const wire = group('wire');
+  lock(wire, 1222, 108, 20, '#3d5a80');
+  tx(wire, 1250, 125, 'the network · HTTPS', { 'font-size': 19, 'font-weight': 700, fill: '#3d5a80' });
+
+  // trust boundary tags (scene 0)
+  const tb = group('boundary');
+  mk('rect', { x: 560, y: 112, width: 512, height: 36, rx: 18, fill: '#fff', stroke: GREY, 'stroke-width': 2, 'stroke-dasharray': '7 6' }, tb);
+  tx(tb, 816, 137, 'stays on this computer: files, choices, sign-in', { 'font-size': 17, 'font-weight': 700, fill: GREY, 'text-anchor': 'middle' });
+  mk('rect', { x: 1120, y: 140, width: 410, height: 36, rx: 18, fill: '#3d5a80' }, tb);
+  lock(tb, 1136, 148, 18, '#fff');
+  tx(tb, 1338, 165, 'crosses the network: HTTPS + token', { 'font-size': 17, 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle' });
+
+  const sv = group('server');
+  mk('rect', { x: 1560, y: 150, width: 330, height: 612, rx: 26, fill: '#fff', stroke: INK, 'stroke-width': 2.6 }, sv);
+  for (const yy of [170, 192, 214]) {
+    mk('rect', { x: 1685, y: yy, width: 80, height: 18, rx: 3, fill: '#f0f0f0', stroke: INK, 'stroke-width': 2.4 }, sv);
+    mk('circle', { cx: 1697, cy: yy + 9, r: 2.6, fill: INK }, sv);
+  }
+  tx(sv, 1725, 268, "Company's Leorna server", { 'font-size': 21, 'font-weight': 700, 'text-anchor': 'middle' });
+  lineEls.v1 = tx(sv, 1725, 302, 'each chat private to its owner', { 'font-size': 16, 'text-anchor': 'middle' });
+  lineEls.v2 = tx(sv, 1725, 328, 'kept 1 year · you can delete it', { 'font-size': 16, 'text-anchor': 'middle' });
+  lineEls.v3 = tx(sv, 1725, 354, 'never sees removed secrets', { 'font-size': 16, 'text-anchor': 'middle' });
+  lineEls.v4 = tx(sv, 1725, 380, 'hand-over point between tools', { 'font-size': 16, 'text-anchor': 'middle' });
+
+  const stores = group('stores');
+  const store = (id, y, a, b) => { const g = mk('g', {}, stores); cyl(g, 1585, y, 280, 84, INK, '#f7f7f2'); tx(g, 1725, y + 44, a, { 'font-size': 17, 'font-weight': 700, 'text-anchor': 'middle' }); tx(g, 1725, y + 68, b, { 'font-size': 14, 'text-anchor': 'middle', fill: '#555' }); lineEls[id] = g; };
+  store('st1', 420, 'ClickHouse · messages', 'full history, one row per seq');
+  store('st2', 526, 'MongoDB · context pack', 'tool-neutral, used for hand-off');
+  store('st3', 632, 'Postgres · ownership', 'who owns each chat · upload switch');
+
+  const ad = group('admin');
+  const as = stick(ad, 1725, 806, 15, 0.6, true);
+  mk('line', { x1: 1725, y1: as.sh, x2: 1700, y2: as.sh + 22, stroke: INK, 'stroke-width': 3, 'stroke-linecap': 'round' }, ad);
+  mk('line', { x1: 1725, y1: as.sh, x2: 1750, y2: as.sh + 22, stroke: INK, 'stroke-width': 3, 'stroke-linecap': 'round' }, ad);
+  tx(ad, 1795, 840, 'Company', { 'font-size': 17, 'font-weight': 700 });
+  tx(ad, 1795, 862, 'admin', { 'font-size': 17, 'font-weight': 700 });
+}
+
+// ---------- screen layer: titles, progress strip, legend ----------
+const TITLES = {
+  0: { text: 'The big picture: one chat, Claude Code → Codex' },
+  1: { pill: 'S1', text: 'Sign in once', fill: '#ece8f7', stroke: VIOLET, color: VIOLET },
+  2: { pill: 'S5', text: 'You choose what may leave', fill: '#f0f0f0', stroke: INK, color: INK },
+  3: { pill: 'S2', text: 'Quiet background upload', fill: '#fbe9d6', stroke: ORANGE, color: ORANGE },
+  4: { pill: 'S4', text: "Which chat is this terminal's?", fill: '#dbe7fb', stroke: BLUE, color: BLUE },
+  5: { pill: 'S3', text: 'leorna switch codex', fill: '#dbe7fb', stroke: BLUE, color: BLUE },
+  6: { pill: 'Server', text: 'Owner, 1 year, delete, admin switch', fill: '#f0f0f0', stroke: INK, color: INK },
+  7: { text: 'Recap: one chat, both directions' },
+};
+const STRIP = [ // flow order; scene that makes each active
+  { id: 'S1', label: 'sign in', scene: 1, fill: '#ece8f7', stroke: VIOLET },
+  { id: 'S5', label: 'choices', scene: 2, fill: '#f0f0f0', stroke: INK },
+  { id: 'S2', label: 'upload', scene: 3, fill: '#fbe9d6', stroke: ORANGE },
+  { id: 'S4', label: 'hook', scene: 4, fill: '#dbe7fb', stroke: BLUE },
+  { id: 'S3', label: 'switch', scene: 5, fill: '#dbe7fb', stroke: BLUE },
+];
+const titleEls = {}, stripEls = [];
+let stripG, legendG;
+function buildScreen() {
+  const scr = $('screen');
+  for (const n in TITLES) {
+    const d = TITLES[n];
+    const g = mk('g', {}, scr);
+    let x = 40;
+    if (d.pill) {
+      const t = tx(g, 0, 0, d.pill, { 'font-size': 23, 'font-weight': 700, fill: d.color });
+      const w = t.getComputedTextLength() + 30;
+      mk('rect', { x, y: 30, width: w, height: 42, rx: 21, fill: d.fill, stroke: d.stroke, 'stroke-width': 2.4 }, g);
+      g.appendChild(t); t.setAttribute('x', x + 15); t.setAttribute('y', 59);
+      x += w + 14;
+    }
+    tx(g, x, 62, d.text, { 'font-size': 30, 'font-weight': 700 });
+    titleEls[n] = g;
+  }
+  stripG = mk('g', {}, scr);
+  let x = 1042;
+  STRIP.forEach((p, i) => {
+    const g = mk('g', {}, stripG);
+    const r = mk('rect', { x, y: 26, width: 150, height: 36, rx: 18, fill: '#fff', stroke: p.stroke, 'stroke-width': 2 }, g);
+    const a = tx(g, x + 14, 50, p.id, { 'font-size': 16, 'font-weight': 700, fill: p.stroke });
+    const b = tx(g, x + 50, 50, p.label, { 'font-size': 16 });
+    const chk = tx(g, x + 132, 50, '✓', { 'font-size': 15, 'font-weight': 700, fill: '#3a8a3a', 'text-anchor': 'middle' });
+    stripEls.push({ g, r, a, b, chk, p });
+    x += 150;
+    if (i < STRIP.length - 1) { tx(stripG, x + 9, 51, '›', { 'font-size': 22, 'font-weight': 700, fill: '#999', 'text-anchor': 'middle' }); x += 18; }
+  });
+  legendG = mk('g', {}, scr);
+  mk('line', { x1: 1190, y1: 84, x2: 1232, y2: 84, stroke: INK, 'stroke-width': 3 }, legendG);
+  lock(legendG, 1238, 75, 16, INK);
+  tx(legendG, 1260, 90, 'over the network (HTTPS)', { 'font-size': 16 });
+  mk('line', { x1: 1500, y1: 84, x2: 1542, y2: 84, stroke: GREY, 'stroke-width': 3, 'stroke-dasharray': '6 5' }, legendG);
+  tx(legendG, 1552, 90, 'stays on this computer', { 'font-size': 16, fill: GREY });
+}
+
+// ---------- hops ----------
+const HOPS = [];
+function hop(o) { HOPS.push(o); }
+const C = 1325;
+function defineHops() {
+  // Scene 0: the main path, drawn as the chat travels it
+  hop({ id: 'z1', scene: 0, kind: 'local', color: GREY, pts: [[572, 345], [604, 345]], t0: L('0.2', 0.0), noPacket: true });
+  hop({ id: 'z2', scene: 0, kind: 'local', color: GREY, pts: [[756, 362], [788, 420]], t0: L('0.2', 0.18), noPacket: true });
+  hop({ id: 'z3', scene: 0, kind: 'net', color: ORANGE, pts: [[1074, 460], [1558, 460]], t0: L('0.2', 0.35), noPacket: true, label: { x: 1250, y: 448, t: 'uploaded' } });
+  hop({ id: 'z4', scene: 0, kind: 'net', color: BLUE, pts: [[1558, 292], [572, 292]], t0: L('0.2', 0.75), noPacket: true, label: { x: 1250, y: 282, t: 'downloaded on switch' } });
+
+  // Scene 1: S1 sign-in
+  hop({ id: 'a1', scene: 1, kind: 'net', color: VIOLET, pts: [[1074, 700], [1558, 700]], t0: L('1.2', 0.0), out: L('1.3', 0.0),
+    card: { cx: C, y: 712, lines: [
+      { t: 'POST /v1/client/authorizations', k: 'path' },
+      { t: '{ tenantId, codeChallenge }  (PKCE, SHA-256)', k: 'mono' },
+      { t: '← { deviceCode, userCode, verificationUri }', k: 'reply' }] } });
+  hop({ id: 'a2', scene: 1, kind: 'net', color: VIOLET, pts: [[762, 632], [1558, 632]], t0: L('1.2', 0.42), out: L('1.3', 0.3),
+    card: { cx: C, y: 552, lines: [
+      { t: 'GET /client/authorize?user_code=…', k: 'path' },
+      { t: 'the engineer approves the code in the browser', k: 'sub' }] } });
+  hop({ id: 'a3', scene: 1, kind: 'net', color: VIOLET, pts: [[1074, 700], [1558, 700]], t0: L('1.3', 0.0), out: L('1.4', 0.55),
+    card: { cx: C, y: 712, lines: [
+      { t: 'POST /v1/client/device-sessions', k: 'path' },
+      { t: '{ deviceCode, codeVerifier, deviceSecret, … }', k: 'mono' },
+      { t: '← { accessToken (Bearer), scope, expiresAt }', k: 'reply' }] } });
+  hop({ id: 'a4', scene: 1, kind: 'net', color: INK, pts: [], t0: L('1.3', 0.4),
+    card: { cx: C, y: 420, lines: [
+      { t: 'every request', k: 'pathl' },
+      { t: 'TLS only (https:// backend, checked)', k: 'mono' },
+      { t: 'Authorization: Bearer <access token>', k: 'mono' },
+      { t: 'never accepted by admin or browser APIs', k: 'sub' },
+      { t: 'sign-in calls follow no redirects', k: 'sub' }] } });
+  hop({ id: 'a5', scene: 1, kind: 'local', color: GREY, pts: [[788, 742], [572, 742]], t0: L('1.4', 0.0), label: { x: 596, y: 732, t: 'save' }, out: L('1.5', 0.0) });
+  hop({ id: 'a6', scene: 1, kind: 'net', color: VIOLET, pts: [[1074, 700], [1558, 700]], t0: L('1.4', 0.55),
+    card: { cx: C, y: 712, lines: [
+      { t: 'POST /v1/client/device-sessions/refresh', k: 'path' },
+      { t: '{ deviceSecret, refreshVerifier, nextRefreshChallenge }', k: 'mono' },
+      { t: 'rotating secret: each verifier accepted once', k: 'sub' },
+      { t: 'reuse ⇒ device session ended, logged', k: 'sub' },
+      { t: '← new 1-hour token, asked 5 min early', k: 'reply' }] } });
+  // the token is shared: little dashed taps from the sign-in to the three users (scene 1, last line)
+  hop({ id: 'a7', scene: 1, kind: 'local', color: GREY, pts: [[572, 650], [592, 572], [788, 572]], t0: L('1.5', 0.25), noPacket: true });
+  hop({ id: 'a8', scene: 1, kind: 'local', color: GREY, pts: [[390, 630], [390, 412]], t0: L('1.5', 0.4), noPacket: true });
+
+  // Scene 2: S5 choices
+  hop({ id: 'b1', scene: 2, kind: 'local', color: GREY, pts: [[788, 842], [752, 842]], t0: L('2.2', 0.0) });
+  hop({ id: 'b2', scene: 2, kind: 'local', color: GREY, pts: [[680, 796], [680, 590], [788, 590]], t0: L('2.2', 0.3),
+    card: { x: 214, y: 640, lines: [
+      { t: 'chats.db · SQLite, mode 600', k: 'pathl' },
+      { t: 'mode: folders | ask | all', k: 'mono' },
+      { t: 'pause · folder on/off · private chats', k: 'sub' },
+      { t: 'the app writes it · the helper reads it', k: 'sub' }] } });
+
+  // Scene 3: S2 upload
+  hop({ id: 'c1', scene: 3, kind: 'net', color: ORANGE, pts: [[1074, 400], [1558, 400]], t0: L('3.2', 0.0),
+    card: { cx: C, y: 296, lines: [
+      { t: 'GET /v1/client/context/policy', k: 'path' },
+      { t: 'Authorization: Bearer <token>', k: 'mono' },
+      { t: '← { uploadEnabled: true, retentionDays: 365 }', k: 'reply' }] } });
+  hop({ id: 'c2', scene: 3, kind: 'local', color: GREY, pts: [[756, 380], [788, 430]], t0: L('3.2', 0.5),
+    card: { x: 214, y: 184, lines: [
+      { t: 'tails JSONL from a saved offset', k: 'pathl' },
+      { t: '~/.claude/projects/…/*.jsonl', k: 'mono' },
+      { t: '~/.codex/sessions/…/rollout-*.jsonl', k: 'mono' },
+      { t: 'only complete new lines', k: 'sub' }] } });
+  hop({ id: 'c3', scene: 3, kind: 'local', color: GREY, pts: [], t0: L('3.3', 0.0),
+    card: { x: 214, y: 418, lines: [
+      { t: '✂ redaction, before it leaves', k: 'pathl' },
+      { t: 'gitleaks 8.30.1 rules + 7 Leorna rules', k: 'sub' },
+      { t: '"sk-…" → [removed secret: <rule>]', k: 'mono' },
+      { t: 'one code path for every upload', k: 'sub' }] } });
+  hop({ id: 'c4', scene: 3, kind: 'net', color: ORANGE, pts: [[1074, 520], [1558, 520]], t0: L('3.4', 0.0), noPacket: true,
+    card: { cx: C, y: 534, lines: [
+      { t: 'POST /v1/client/context/events', k: 'path' },
+      { t: '{ tool, sessionId,', k: 'mono' },
+      { t: '  events: [{ seq, role, content, at }] }', k: 'mono' },
+      { t: '≤ 1,000 messages · ≤ 1.5 MiB per request', k: 'sub' },
+      { t: 'idempotent: one row per (chat, seq)', k: 'sub' },
+      { t: '← 200 { messageCount }', k: 'reply' }] } });
+  hop({ id: 'c5', scene: 3, kind: 'local', color: GREY, pts: [], t0: L('3.5', 0.0),
+    card: { x: 214, y: 660, lines: [
+      { t: 'offline · 429 · 5xx', k: 'pathl' },
+      { t: 'offset moves only after 200 OK', k: 'sub' },
+      { t: 'retry 3 → 6 → 12 → 24 → 30 min (±20 %)', k: 'sub' },
+      { t: 'honors Retry-After, up to 1 h', k: 'sub' }] } });
+
+  // Scene 4: S4 hook
+  hop({ id: 'd0', scene: 4, kind: 'local', color: GREY, pts: [], t0: L('4.1', 0.15),
+    card: { x: 776, y: 168, lines: [
+      { t: 'one folder, several terminals', k: 'pathl' },
+      { t: "which chat is this terminal's?", k: 'sub' }] } });
+  hop({ id: 'd1', scene: 4, kind: 'local', color: GREY, pts: [[390, 412], [390, 453]], t0: L('4.2', 0.0),
+    card: { x: 776, y: 300, lines: [
+      { t: 'SessionStart hook', k: 'pathl' },
+      { t: 'Claude Code: ~/.claude/settings.json', k: 'mono' },
+      { t: 'Codex: ~/.codex/hooks.json', k: 'mono' },
+      { t: 'runs: leorna hook claude-code', k: 'mono' },
+      { t: 'reads { session_id } on stdin', k: 'sub' }] } });
+  hop({ id: 'd2', scene: 4, kind: 'local', color: GREY, pts: [[572, 512], [604, 508]], t0: L('4.2', 0.55),
+    card: { x: 776, y: 488, lines: [
+      { t: 'append 1 line → terminals.jsonl', k: 'pathl' },
+      { t: '{ tool, session, term } · mode 600', k: 'mono' },
+      { t: 'no folder name, no chat text', k: 'sub' }] } });
+  hop({ id: 'd3', scene: 4, kind: 'local', color: GREY, pts: [], t0: L('4.3', 0.45),
+    card: { x: 214, y: 615, lines: [
+      { t: 'asked once, in the terminal', k: 'pathl' },
+      { t: 'Add it? [y/N]', k: 'mono' },
+      { t: 'off any time: leorna hooks off', k: 'mono' }] } });
+
+  // Scene 5: S3 switch
+  hop({ id: 'e1', scene: 5, kind: 'local', color: GREY, pts: [[606, 498], [584, 470], [572, 400]], t0: L('5.2', 0.0),
+    card: { x: 790, y: 430, lines: [
+      { t: 'reads terminals.jsonl', k: 'pathl' },
+      { t: "this terminal → its chat id", k: 'sub' }] } });
+  hop({ id: 'e2', scene: 5, kind: 'net', color: BLUE, pts: [[572, 215], [1558, 215]], t0: L('5.2', 0.45),
+    card: { cx: C, y: 130, lines: [
+      { t: 'POST /v1/client/context/events', k: 'path' },
+      { t: 'same token and upload code as the helper', k: 'sub' },
+      { t: 'only messages the server lacks', k: 'sub' }] } });
+  hop({ id: 'e3', scene: 5, kind: 'net', color: BLUE, pts: [[1558, 292], [572, 292]], t0: L('5.3', 0.0), noPacket: true,
+    card: { cx: C, y: 304, lines: [
+      { t: 'GET /v1/client/context/sessions/{sessionId}', k: 'path' },
+      { t: '← { sessionId, pack, messages: [ … ] }', k: 'reply' },
+      { t: 'one tool-neutral pack, for either tool', k: 'sub' }] } });
+  hop({ id: 'e4', scene: 5, kind: 'local', color: GREY, pts: [[572, 384], [604, 370]], t0: L('5.4', 0.0),
+    card: { x: 790, y: 560, lines: [
+      { t: 'renders the pack as Codex JSONL', k: 'pathl' },
+      { t: '~/.codex/sessions/YYYY/MM/DD/', k: 'mono' },
+      { t: '  rollout-….jsonl', k: 'mono' },
+      { t: 'then runs: codex resume <chat>', k: 'mono' }] } });
+
+  // Scene 6: server
+  hop({ id: 'f1', scene: 6, kind: 'net', color: INK, pts: [], t0: L('6.1', 0.1),
+    card: { cx: C, y: 296, badge: 'on the server', lines: [
+      { t: 'tenant + owner from the token', k: 'pathl' },
+      { t: 'never from the request body', k: 'sub' },
+      { t: "another person's chat → 404, like unknown", k: 'sub' }] } });
+  hop({ id: 'f2', scene: 6, kind: 'net', color: INK, pts: [[1074, 700], [1558, 700]], t0: L('6.3', 0.35),
+    card: { cx: C, y: 598, lines: [
+      { t: 'DELETE /v1/client/context/sessions/{sessionId}', k: 'path' },
+      { t: '← 204 · the chat and all made from it', k: 'reply' },
+      { t: 'else deleted 365 days after its last upload', k: 'sub' }] } });
+  hop({ id: 'f3', scene: 6, kind: 'net', color: INK, pts: [[1725, 788], [1725, 766]], t0: L('6.4', 0.05),
+    card: { cx: C, y: 772, lines: [
+      { t: 'POST /admin/chat-upload/switch', k: 'path' },
+      { t: 'chatUpload=off · admin browser session', k: 'sub' }] } });
+  hop({ id: 'f4', scene: 6, kind: 'net', color: ORANGE, pts: [[1074, 520], [1556, 520]], t0: L('6.4', 0.45), refused: true,
+    card: { cx: C, y: 410, lines: [
+      { t: 'POST /v1/client/context/events', k: 'path' },
+      { t: '← 403 CHAT_UPLOAD_DISABLED', k: 'refuse' },
+      { t: 'checked before the body is read', k: 'sub' }] } });
+}
+
+const STYLE = {
+  path: { cls: 'mono', size: 17, weight: 700, h: 26 },
+  pathl: { cls: '', size: 17, weight: 700, h: 26 },
+  mono: { cls: 'mono', size: 14, weight: 400, h: 21, fill: '#333' },
+  sub: { cls: '', size: 15, weight: 400, h: 22, fill: '#555' },
+  reply: { cls: 'mono', size: 15, weight: 700, h: 23 },
+  refuse: { cls: 'mono', size: 16, weight: 700, h: 24, fill: RED },
+};
+function polyD(pts) { return pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ',' + p[1]).join(' '); }
+
+function buildCard(parent, card, kind, color) {
+  const g = mk('g', { filter: 'url(#shadow)' }, parent);
+  const bg = mk('rect', { rx: 10, fill: '#fff', stroke: kind === 'net' ? color : GREY, 'stroke-width': 2.2, 'stroke-dasharray': kind === 'net' ? '' : '6 5' }, g);
+  const els = [];
+  let y = card.y + 12, maxw = 0;
+  for (const ln of card.lines) {
+    const s = STYLE[ln.k];
+    y += s.h;
+    const fill = s.fill || (ln.k === 'path' || ln.k === 'pathl' || ln.k === 'reply' ? (kind === 'net' ? color : INK) : INK);
+    const t = tx(g, 0, y - 6, ln.t, { 'font-size': s.size, 'font-weight': s.weight, fill });
+    if (s.cls) t.setAttribute('class', s.cls);
+    t.dataset.k = ln.k;
+    maxw = Math.max(maxw, t.getComputedTextLength());
+    els.push(t);
+  }
+  const w = Math.ceil(maxw + 28), h = y - card.y + 10;
+  const x = card.cx !== undefined ? Math.round(card.cx - w / 2) : card.x;
+  bg.setAttribute('x', x); bg.setAttribute('y', card.y); bg.setAttribute('width', w); bg.setAttribute('height', h);
+  for (const t of els) t.setAttribute('x', x + 14);
+  const bx = x + w - 2, by = card.y - 12;
+  const bgp = mk('g', {}, g);
+  const label = card.badge || (kind === 'net' ? 'HTTPS' : 'on this computer');
+  const withLock = kind === 'net' && !card.badge;
+  const bt = tx(bgp, 0, by + 17, label, { 'font-size': 13, 'font-weight': 700, fill: '#fff' });
+  const bw = bt.getComputedTextLength() + (withLock ? 38 : 20);
+  const r = mk('rect', { x: bx - bw, y: by, width: bw, height: 24, rx: 12, fill: kind === 'net' ? color : GREY }, bgp);
+  bgp.insertBefore(r, bt);
+  if (withLock) { lock(bgp, bx - bw + 8, by + 4, 15, '#fff'); bt.setAttribute('x', bx - bw + 28); } else bt.setAttribute('x', bx - bw + 10);
+  return { g, els, rect: { x, y: card.y, w, h } };
+}
+
+let maskN = 0;
+function buildArrow(parent, pts, kind, color) {
+  const d = polyD(pts);
+  const id = 'm' + (maskN++);
+  const mask = mk('mask', { id, maskUnits: 'userSpaceOnUse', x: -400, y: -400, width: 2800, height: 1900 }, $('root').querySelector('defs'));
+  const mp = mk('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 40, 'stroke-linecap': 'butt' }, mask);
+  const g = mk('g', { mask: `url(#${id})` }, parent);
+  const path = mk('path', { d, fill: 'none', stroke: color, 'stroke-width': kind === 'net' ? 4 : 3, 'stroke-dasharray': kind === 'net' ? '' : '8 7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+  const n = pts.length, [x2, y2] = pts[n - 1], [x1, y1] = pts[n - 2];
+  const ang = Math.atan2(y2 - y1, x2 - x1), s = kind === 'net' ? 16 : 13;
+  const p = (a, r) => [x2 - r * Math.cos(a), y2 - r * Math.sin(a)];
+  const [ax, ay] = p(ang - 0.42, s), [bx, by] = p(ang + 0.42, s);
+  mk('path', { d: `M${x2},${y2} L${ax},${ay} L${bx},${by} Z`, fill: color }, g);
+  const len = path.getTotalLength();
+  mp.setAttribute('stroke-dasharray', `${len + 40} ${len + 40}`);
+  return { g, path, mp, len };
+}
+function buildPacket(parent, kind, color) {
+  if (kind === 'net') return envelope(parent, color);
+  const g = mk('g', {}, parent);
+  mk('circle', { r: 7, fill: '#fff', stroke: color, 'stroke-width': 2.6 }, g);
+  return g;
+}
+
+const H = [];
+function buildHops() {
+  for (const o of HOPS) {
+    const g = mk('g', { id: 'hop-' + o.id }, $('hops'));
+    const r = { o, g };
+    if (o.pts.length) { r.arrow = buildArrow(g, o.pts, o.kind, o.color); if (!o.noPacket) r.packet = buildPacket(g, o.kind, o.color); }
+    if (o.label) r.label = tx(g, o.label.x, o.label.y, o.label.t, { 'font-size': 16, fill: o.kind === 'net' ? o.color : GREY, 'font-weight': 700, 'text-anchor': o.kind === 'net' ? 'middle' : 'start' });
+    if (o.refused) {
+      const [x, y] = o.pts[o.pts.length - 1];
+      r.cross = mk('g', { stroke: RED, 'stroke-width': 6, 'stroke-linecap': 'round' }, g);
+      mk('line', { x1: x - 70, y1: y - 18, x2: x - 34, y2: y + 18 }, r.cross);
+      mk('line', { x1: x - 70, y1: y + 18, x2: x - 34, y2: y - 18 }, r.cross);
+    }
+    if (o.card) r.card = buildCard(g, o.card, o.kind, o.color);
+    H.push(r);
+  }
+}
+
+// ---------- "no network" stamp (scene 4) ----------
+let noNet;
+function buildNoNet() {
+  noNet = mk('g', {}, $('hops'));
+  mk('line', { x1: 1100, y1: 520, x2: 1550, y2: 520, stroke: '#999', 'stroke-width': 3, 'stroke-dasharray': '10 8' }, noNet);
+  const c = mk('g', { stroke: RED, 'stroke-width': 7, 'stroke-linecap': 'round' }, noNet);
+  mk('line', { x1: 1300, y1: 495, x2: 1350, y2: 545 }, c);
+  mk('line', { x1: 1300, y1: 545, x2: 1350, y2: 495 }, c);
+  tx(noNet, 1325, 590, 'the hook makes no network call', { 'font-size': 20, 'font-weight': 700, fill: RED, 'text-anchor': 'middle' });
+}
+
+// ---------- the chat itself: one envelope that travels across scenes ----------
+let carrier, carrierLabel, CARRY;
+function buildCarrier() {
+  carrier = mk('g', {}, $('carrier'));
+  const e = envelope(carrier, BLUE, 34, 24);
+  e.setAttribute('filter', 'url(#shadow)');
+  carrierLabel = tx(carrier, 0, -22, 'the chat', { 'font-size': 15, 'font-weight': 700, fill: BLUE, 'text-anchor': 'middle' });
+}
+function defineCarry() {
+  const TERM = [390, 300], FILES = [680, 440], HELP = [1030, 440], HOUT = [1074, 520], SERVER = [1725, 470], SIN = [1558, 520];
+  // moves: [t0, t1, points]; between moves the chat stays where it last arrived
+  CARRY = {
+    moves: [
+      [L('0.2', 0.0), L('0.2', 0.18), [TERM, FILES]],
+      [L('0.2', 0.18), L('0.2', 0.35), [FILES, HELP]],
+      [L('0.2', 0.35), L('0.2', 0.75), [HELP, [1074, 460], [1558, 460], SERVER]],
+      [L('0.2', 0.75), L('0.3', 0.05), [SERVER, [1558, 292], [572, 292]]],
+      [L('0.3', 0.05), L('0.3', 0.3), [[572, 292], FILES]],
+      // scene 2: an allowed chat goes to the helper
+      [L('2.2', 0.55), L('2.2', 0.95), [FILES, HELP]],
+      // scene 3: posted to the server
+      [L('3.4', 0.1), L('3.4', 0.75), [HELP, HOUT, SIN, SERVER]],
+      // scene 5: downloaded back and written for Codex
+      [L('5.3', 0.1), L('5.3', 0.6), [SERVER, [1558, 292], [572, 292], [480, 385]]],
+      [L('5.4', 0.0), L('5.4', 0.3), [[480, 385], FILES]],
+    ],
+    start: TERM,
+    // visible windows
+    show: [[L('0.2', 0.0) - 0.3, scene(0).end - 0.2], [L('2.1', 0.3), scene(5).end - 0.2]],
+    labels: [[0, 'the chat'], [L('5.4', 0.3), 'Codex session']],
+  };
+  // precompute path lengths
+  CARRY.moves = CARRY.moves.map(([a, b, pts]) => {
+    const seg = []; let total = 0;
+    for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); total += d; }
+    return { a, b, pts, seg, total };
+  });
+}
+function carryPos(t) {
+  let pos = CARRY.start;
+  for (const m of CARRY.moves) {
+    if (t < m.a) break;
+    const p = ease(clamp((t - m.a) / (m.b - m.a)));
+    let d = p * m.total, i = 0;
+    while (i < m.seg.length - 1 && d > m.seg[i]) { d -= m.seg[i]; i++; }
+    const f = m.seg[i] ? clamp(d / m.seg[i]) : 1;
+    pos = [lerp(m.pts[i][0], m.pts[i + 1][0], f), lerp(m.pts[i][1], m.pts[i + 1][1], f)];
+    if (t < m.b) return { pos, moving: true };
+  }
+  return { pos, moving: false };
+}
+
+// ---------- recap overlay (scene 7) ----------
+let over, overRows = [];
+function buildOverlay() {
+  over = mk('g', {}, $('overlay'));
+  mk('rect', { x: 250, y: 150, width: 1420, height: 650, rx: 26, fill: '#fffdf7', stroke: INK, 'stroke-width': 3, filter: 'url(#shadow)' }, over);
+  tx(over, 960, 214, 'One chat, both directions: Claude Code ⇄ Codex', { 'font-size': 34, 'font-weight': 700, 'text-anchor': 'middle' });
+  const rows = [
+    ['net', 'S1', VIOLET, 'sign in once: device code + PKCE, 1-hour Bearer token, rotating refresh'],
+    ['local', 'S5', INK, 'you choose: folders | ask | all, private chats, stored in local SQLite'],
+    ['net', 'S2', ORANGE, 'background upload: new lines only, secrets removed first, idempotent, retries'],
+    ['local', 'S4', BLUE, 'hook: this terminal = this chat, notes stay on the computer'],
+    ['net', 'S3', BLUE, 'switch: send what is missing, download the pack, write Codex JSONL, resume here'],
+    ['net', 'Srv', INK, 'server: per owner, 1 year, delete, admin switch · ClickHouse · MongoDB · Postgres'],
+  ];
+  rows.forEach(([k, id, color, s], i) => {
+    const y = 290 + i * 82;
+    const g = mk('g', {}, over);
+    if (k === 'net') { mk('line', { x1: 300, y1: y - 8, x2: 346, y2: y - 8, stroke: INK, 'stroke-width': 4 }, g); lock(g, 352, y - 19, 20, INK); }
+    else mk('line', { x1: 300, y1: y - 8, x2: 374, y2: y - 8, stroke: GREY, 'stroke-width': 3.5, 'stroke-dasharray': '8 7' }, g);
+    mk('rect', { x: 392, y: y - 30, width: 64, height: 38, rx: 19, fill: '#fff', stroke: color, 'stroke-width': 2.2 }, g);
+    tx(g, 424, y - 4, id, { 'font-size': 17, 'font-weight': 700, fill: color, 'text-anchor': 'middle' });
+    tx(g, 474, y, s, { 'font-size': 23 });
+    overRows.push(g);
+  });
+}
+
+// ---------- captions (wrap to two lines when long) ----------
+const CAP = {};
+function buildCaptions() {
+  for (const id in TL.lines) {
+    const say = TL.lines[id][2];
+    const g = mk('g', {}, $('caption'));
+    const probe = tx(g, 0, 0, say, { 'font-size': 28 });
+    const full = probe.getComputedTextLength();
+    g.removeChild(probe);
+    let lines = [say];
+    if (full > 1640) {
+      const words = say.split(' ');
+      let best = null;
+      for (let i = 1; i < words.length; i++) {
+        const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+        const d = Math.abs(a.length - b.length);
+        if (!best || d < best.d) best = { d, a, b };
+      }
+      lines = [best.a, best.b];
+    }
+    const els = lines.map((s, i) => tx(g, 960, lines.length === 1 ? 1019 : 1000 + i * 38, s, { 'font-size': 28, 'text-anchor': 'middle', fill: '#111' }));
+    const w = Math.max(...els.map((e) => e.getComputedTextLength())) + 56;
+    const h = lines.length === 1 ? 60 : 96;
+    const y = lines.length === 1 ? 976 : 966;
+    const r = mk('rect', { x: 960 - w / 2, y, width: w, height: h, rx: 28, fill: '#fff', stroke: '#222', 'stroke-width': 2.2, opacity: 0.97 }, g);
+    g.insertBefore(r, els[0]);
+    CAP[id] = { g, lines: lines.length };
+  }
+}
+
+// ---------- camera ----------
+const VIEW = { x: 20, y: 100, w: 1880, h: 860 };
+const CAMBOX = {
+  0: [20, 95, 1900, 960],
+  1: [190, 230, 1900, 925],
+  2: [200, 300, 1090, 930],
+  3: [200, 165, 1900, 930],
+  4: [30, 150, 1560, 705],
+  5: [30, 100, 1900, 725],
+  6: [780, 150, 1900, 900],
+  7: [20, 95, 1900, 960],
+};
+function camOf(n) {
+  const [x0, y0, x1, y1] = CAMBOX[n];
+  const s = Math.min(VIEW.w / (x1 - x0), VIEW.h / (y1 - y0));
+  return { s, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+}
+function camera(t) {
+  const sc = sceneAt(t);
+  const i = TL.scenes.indexOf(sc);
+  const cur = camOf(sc.n);
+  if (i === 0) return cur;
+  const prev = camOf(TL.scenes[i - 1].n);
+  const p = ease(clamp((t - sc.start + 0.25) / 1.7));
+  return { s: lerp(prev.s, cur.s, p), cx: lerp(prev.cx, cur.cx, p), cy: lerp(prev.cy, cur.cy, p) };
+}
+
+// ---------- focus ----------
+const FOCUS = {
+  0: null,
+  1: ['engineer', 'browser', 'signin', 'app', 'server', 'wire'],
+  2: ['app', 'db', 'helper', 'chatfiles'],
+  3: ['helper', 'chatfiles', 'server', 'wire'],
+  4: ['engineer', 'terminal', 'hook', 'notes', 'wire'],
+  5: ['engineer', 'bubble', 'terminal', 'notes', 'chatfiles', 'server', 'wire'],
+  6: ['server', 'stores', 'app', 'admin', 'helper', 'wire'],
+  7: null,
+};
+const ALWAYS = ['computer'];
+const HIDE = { 2: ['signin'], 3: ['terminal', 'hook', 'signin', 'engineer'], 4: ['helper', 'signin'], 5: ['helper', 'app', 'wire'] };
+function focusOf(n, g) {
+  if (ALWAYS.includes(g)) return 1;
+  if ((HIDE[n] || []).includes(g)) return 0.06;
+  const f = FOCUS[n]; return f === null || f.includes(g) ? 1 : DIM;
+}
+let PRES, HILITE;
+function presence() {
+  PRES = {
+    computer: [0.1], engineer: [0.3], terminal: [0.45], hook: [0.6], signin: [0.75], chatfiles: [0.9], notes: [1.0], db: [1.1],
+    helper: [1.2], app: [1.3], wire: [1.5], server: [1.6],
+    boundary: [L('0.3', 0.35), scene(0).end],
+    browser: [L('1.2', 0.4), scene(1).end], bubble: [L('5.1', 0.0), scene(5).end],
+    stores: [L('6.2', 0.0)], admin: [L('6.4', 0.0)],
+  };
+  const e = (n) => scene(n).end;
+  HILITE = [
+    ['s1', L('1.4', 0), e(1), VIOLET], ['s2', L('1.4', 0), e(1), VIOLET], ['s4', L('1.4', 0.4), e(1), VIOLET], ['s5', L('1.4', 0.4), e(1), VIOLET], ['s6', L('1.5', 0.5), e(1), VIOLET],
+    ['r1', L('2.1', 0.35), e(2), INK], ['r2', L('2.1', 0.45), e(2), INK], ['r3', L('2.1', 0.55), e(2), INK], ['a1', L('2.1', 0.7), e(2), INK], ['r4', L('2.1', 0.7), e(2), INK], ['r5', L('2.1', 0.5), e(2), INK],
+    ['p1', L('3.1', 0.2), e(3), ORANGE], ['p2', L('3.1', 0.2), e(3), ORANGE], ['p7', L('3.1', 0.5), e(3), ORANGE],
+    ['p3', L('3.2', 0.5), e(3), ORANGE], ['p4', L('3.2', 0.5), e(3), ORANGE], ['p6', L('3.2', 0.6), e(3), ORANGE], ['p5', L('3.3', 0), e(3), ORANGE], ['p8', L('3.5', 0.3), e(3), ORANGE],
+    ['h1', L('4.2', 0.55), e(4), BLUE], ['h2', L('4.3', 0.4), e(4), BLUE], ['h3', L('4.3', 0), e(4), BLUE],
+    ['v4', L('5.3', 0.55), e(5), BLUE],
+    ['v1', L('6.1', 0.1), e(6), INK], ['v2', L('6.3', 0.0), e(6), INK],
+  ];
+}
+
+// ---------- state at time t ----------
+function setT(t) {
+  const sc = sceneAt(t);
+  const idx = TL.scenes.indexOf(sc);
+  const prev = TL.scenes[idx - 1];
+  const w = prev ? ease(clamp((t - sc.start + 0.25) / 1.4)) : 1;
+  // camera
+  const cam = camera(t);
+  const tx0 = VIEW.x + VIEW.w / 2 - cam.s * cam.cx, ty0 = VIEW.y + VIEW.h / 2 - cam.s * cam.cy;
+  $('world').setAttribute('transform', `translate(${tx0.toFixed(2)},${ty0.toFixed(2)}) scale(${cam.s.toFixed(4)})`);
+  // base groups
+  const overDim = 1 - 0.82 * win(t, L('7.1', 0.0) - 0.6, null, 0.8);
+  for (const g in G) {
+    const p = PRES[g] || [0];
+    const o = win(t, p[0], p[1], 0.5, 0.5);
+    let f = prev ? focusOf(prev.n, g) * (1 - w) + focusOf(sc.n, g) * w : focusOf(sc.n, g);
+    if (sc.n === 7) f = Math.min(f, overDim);
+    G[g].setAttribute('opacity', (o * f).toFixed(3));
+  }
+  // titles cross-fade
+  for (const n in titleEls) {
+    const s = scene(+n);
+    titleEls[n].setAttribute('opacity', win(t, s.start + (+n === 0 ? 0 : 0.15), s.end + 0.15, 0.5, 0.45).toFixed(3));
+  }
+  // progress strip
+  stripG.setAttribute('opacity', win(t, L('0.3', 0.2), null, 0.6).toFixed(3));
+  stripEls.forEach((e, i) => {
+    const appear = win(t, L('0.3', 0.2) + i * 0.18, null, 0.3);
+    const active = sc.n === e.p.scene;
+    const done = sc.n > e.p.scene || sc.n === 7;
+    e.g.setAttribute('opacity', (appear * (active ? 1 : done ? 0.85 : 0.45)).toFixed(3));
+    e.r.setAttribute('fill', active ? e.p.fill : '#fff');
+    e.r.setAttribute('stroke-width', active ? 3.2 : 2);
+    e.b.setAttribute('font-weight', active ? 700 : 400);
+    e.chk.setAttribute('opacity', done && !active ? 1 : 0);
+  });
+  legendG.setAttribute('opacity', win(t, L('0.3', 0.35), null, 0.6).toFixed(3));
+  // terminal typing
+  const type = (id, a, dur) => { const e = lineEls[id], full = e.dataset.full; const p = clamp((t - a) / dur); e.textContent = full.slice(0, Math.round(full.length * p)); };
+  type('t3', L('5.1', 0.55), 0.9);
+  type('t4', L('5.4', 0.55), 0.9);
+  lineEls.n4.setAttribute('opacity', t >= L('5.1', 0.55) + 0.9 ? 1 : 0);
+  lineEls.n7.setAttribute('opacity', t >= L('5.4', 0.55) + 0.9 ? 1 : 0);
+  for (const [id, a, b, color] of HILITE) {
+    const e = lineEls[id];
+    const on = t >= a && t < b;
+    if (e.tagName === 'g') { e.setAttribute('opacity', 1); continue; }
+    if (!e.dataset.f0) { e.dataset.f0 = e.getAttribute('fill') || INK; e.dataset.w0 = e.getAttribute('font-weight') || 400; }
+    e.setAttribute('fill', on ? color : e.dataset.f0);
+    e.setAttribute('font-weight', on ? 700 : e.dataset.w0);
+  }
+  // stores appear one by one
+  ['st1', 'st2', 'st3'].forEach((id, i) => lineEls[id].setAttribute('opacity', win(t, L('6.2', 0.0) + i * 0.9, null, 0.5).toFixed(3)));
+  // hops
+  for (const r of H) {
+    const o = r.o, s = scene(o.scene);
+    const end = o.out !== undefined ? o.out : s.end + 0.1;
+    const vis = win(t, o.t0, end, 0.35, 0.5);
+    r.g.setAttribute('opacity', vis.toFixed(3));
+    if (vis <= 0) continue;
+    const dt = t - o.t0;
+    if (r.arrow) {
+      const p = ease(clamp(dt / 0.8));
+      r.arrow.mp.setAttribute('stroke-dashoffset', ((1 - p) * (r.arrow.len + 40)).toFixed(1));
+      if (r.packet) {
+        const q = clamp((dt - 0.45) / 1.2);
+        const pt = r.arrow.path.getPointAtLength(ease(q) * r.arrow.len);
+        r.packet.setAttribute('transform', `translate(${pt.x},${pt.y})`);
+        r.packet.setAttribute('opacity', q > 0 && q < 1 ? 1 : 0);
+      }
+    }
+    if (r.label) r.label.setAttribute('opacity', clamp((dt - 0.5) / 0.4).toFixed(3));
+    if (r.cross) r.cross.setAttribute('opacity', clamp((dt - 1.5) / 0.3).toFixed(3));
+    if (r.card) {
+      r.card.g.setAttribute('opacity', clamp((dt - 0.2) / 0.35).toFixed(3));
+      const replyAt = r.arrow ? 1.6 : 0.9;
+      let i = 0;
+      for (const e of r.card.els) {
+        const k = e.dataset.k;
+        const at = (k === 'reply' || k === 'refuse') ? replyAt : 0.25 + 0.32 * i;
+        e.setAttribute('opacity', clamp((dt - at) / 0.35).toFixed(3));
+        i++;
+      }
+    }
+  }
+  noNet.setAttribute('opacity', win(t, L('4.3', 0.0), scene(4).end, 0.4, 0.4).toFixed(3));
+  // carrier
+  const cp = carryPos(t);
+  let cv = 0;
+  for (const [a, b] of CARRY.show) cv = Math.max(cv, win(t, a, b, 0.4, 0.4));
+  if (sc.n === 1 || sc.n === 4) cv = Math.min(cv, 0.35);
+  carrier.setAttribute('transform', `translate(${cp.pos[0].toFixed(1)},${cp.pos[1].toFixed(1)})`);
+  carrier.setAttribute('opacity', cv.toFixed(3));
+  let lbl = 'the chat';
+  for (const [a, s] of CARRY.labels) if (t >= a) lbl = s;
+  carrierLabel.textContent = lbl;
+  // overlay
+  over.setAttribute('opacity', win(t, L('7.1', 0.0) - 0.4, null, 0.7).toFixed(3));
+  overRows.forEach((g, i) => g.setAttribute('opacity', win(t, L('7.1', 0.0) + i * ((L('7.1', 1) - L('7.1', 0)) / 6), null, 0.4).toFixed(3)));
+  // captions
+  for (const id in CAP) {
+    const [a, b] = TL.lines[id];
+    CAP[id].g.setAttribute('opacity', win(t, a - 0.05, b + 0.3, 0.15, 0.15).toFixed(3));
+  }
+  const fo = Math.max(1 - clamp(t / 0.5), clamp((t - (TL.total - 0.8)) / 0.8));
+  $('fader').setAttribute('opacity', fo.toFixed(3));
+}
+
+async function init(tl) {
+  TL = tl;
+  for (const f of ['700 20px ComicW', '400 20px ComicW', '400 20px ConsW', '700 20px ConsW']) await document.fonts.load(f);
+  await document.fonts.load('400 20px SegSym', '⇄①✂✓›');
+  await document.fonts.ready;
+  buildBase();
+  buildScreen();
+  defineHops();
+  buildHops();
+  buildNoNet();
+  defineCarry();
+  buildCarrier();
+  buildOverlay();
+  buildCaptions();
+  presence();
+  setT(0);
+  const ok = ['700 20px ComicW', '400 20px ComicW', '400 20px ConsW', '700 20px ConsW'].every((f) => document.fonts.check(f));
+  return { ok, hops: H.length, overflow: cardOverflow() };
+}
+function cardOverflow() {
+  const bad = [];
+  for (const r of H) {
+    const c = r.card; if (!c) continue;
+    const { x, y, w, h } = c.rect;
+    if (x < 34 || x + w > 1886 || y < 96 || y + h > 966) bad.push(`${r.o.id} out of frame`);
+    if (r.o.card.cx !== undefined && (x < 1094 || x + w > 1556)) bad.push(`${r.o.id} wider than the wire zone (${Math.round(w)} px)`);
+    // visible inside its scene's camera box?
+    const [x0, y0, x1, y1] = CAMBOX[r.o.scene];
+    if (x < x0 - 2 || x + w > x1 + 2 || y - 12 < y0 - 2 || y + h > y1 + 2) bad.push(`${r.o.id} leaves scene ${r.o.scene}'s camera box`);
+  }
+  return bad;
+}
+window.init = init;
+window.setT = setT;
+</script>
+</body></html>
