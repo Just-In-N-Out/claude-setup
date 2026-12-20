@@ -535,3 +535,4 @@ The builder returns: branch, head SHA, base SHA (story 3's client head it starte
 - 2026-12-20: auditor 1 NOT ACCEPTED AC4 (N4a, refused-with-item case only in a sibling); fixer 6 dispatched (test-only + sibling sweep).
 - 2026-12-20: fixer 6 → e19f082 (AC4 refused/linked-with-item states; N4a killed by AC4 alone); review 8 dispatched (also rates AC3 whole-machine screen count).
 - 2026-12-20: review 8 ASK JUSTIN (P2 R8-1, AC3 counts whole-machine screens) → fix (medium standing); fixer 7 dispatched.
+- 2026-12-20: fixer 7 → f393bba (AC3 counts only its folder's screens; 17/17 AC3 mutants killed at clause lines); review 9 dispatched. Removed fixer 6's leftover ~/.cache/b0t-f6 (held a password file).
