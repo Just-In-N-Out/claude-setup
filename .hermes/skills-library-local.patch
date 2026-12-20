@@ -250,7 +250,7 @@ index fb57861..954db04 100644
  - async/network
  - accessibility/focus
 diff --git a/skills/implementation-planning/SKILL.md b/skills/implementation-planning/SKILL.md
-index c509c64..107386e 100644
+index c509c64..d2508c8 100644
 --- a/skills/implementation-planning/SKILL.md
 +++ b/skills/implementation-planning/SKILL.md
 @@ -25,10 +25,12 @@ Produce a saved, finite software plan that a context-free implementer can follow
@@ -336,7 +336,7 @@ index c509c64..107386e 100644
 +- **An AC that names two independent dimensions** ("another or the same project, before or after the install took the first choice") needs a test case per combination, or the plan says which one is left out and why (1k5ntztyunx auditor: 3 of 4 cases; S10 on the missing one passed the AC test).
 +- **AC bounds built on an estimate** (speech rate, run time): prefer a bound relative to the measured input ("within 0.5 s of the length the voice files give") or make fixing the number a setup task that ends before builders start; when a measurement replaces an estimate, recompute every bound built on it, not just the one that failed (videos-s12: AC4 was fixed for the real voice rate, but AC2's 25 s minimum stayed on the old 2.7 words/s and a 21 s video failed).
 +- **A scripted form error** (browser check or video): read the form's HTML constraints first (`required`, `type=url/email`, `maxlength`, `novalidate`). Values the browser refuses never reach the server, so plan inputs the browser accepts and the server refuses (spaces in a required text field, a scheme the server refuses) (videos-s12 beat 2.4).
-+- **An AC that lists kinds of input** ("a provider key, a token, a private key, a password") gets a test-spec line naming every listed kind in the fixture, not a pointer to a design table that may lack one (1k5ntzu0b0p AC5: no private key in the fixture; a mutant skipping the private-key rule passed the cited test). Likewise for every number an AC states (a count like "N chats in M folders", a time window, a length limit): the test spec puts a fixture just inside and one just outside the bound in the AC's own test, with counts that differ (2 chats in 2 folders can't tell chats from folders), and the mutant list has a narrower and a wider mutant of that constant (1k5ntzu0b0u builder; 1k5ntzu0b0q verifier 2).
++- **An AC that lists kinds of input** ("a provider key, a token, a private key, a password") gets a test-spec line naming every listed kind in the fixture, not a pointer to a design table that may lack one (1k5ntzu0b0p AC5: no private key in the fixture; a mutant skipping the private-key rule passed the cited test). Likewise for every number an AC states (a count like "N chats in M folders", a time window, a length limit): the test spec puts a fixture just inside and one just outside the bound in the AC's own test, with counts that differ (2 chats in 2 folders can't tell chats from folders), and the mutant list has a narrower and a wider mutant of that constant (1k5ntzu0b0u builder; 1k5ntzu0b0q verifier 2). A "only this folder's chats" AC for Claude Code needs a fixture whose folder shares the encoded projects-folder name (`my-app`, `my.app`, `my_app` all map to one), or dropping the recorded-folder check survives the AC test (1k5ntzu0b0q auditor 2).
 +- **A regular expression written into a plan** is compiled in a prototype before the plan is saved: Go's `regexp` refuses repeat counts above 1,000 (`{0,4095}` → "invalid repeat count"; 1k5ntzu0b0p planner).
 +- **A timing value in an AC** ("200 ms after the box shows") must be one the old code fails at: probe it on the base before writing it, or the builder swaps in another value and the test no longer names the plan's number (offcanvas-wave: base passed at 200 ms; the test used 400 ms). Likewise a "nothing changes when the mode is off" promise passes on base, so it can't be its own AC (`ac-check.sh` refuses an AC the old code passes): put that clause inside each AC's test; and plan supporting tests that call symbols the fix adds in a separate test file, so the AC file compiles on base and shows real per-test `--- FAIL` lines, not a build failure (1k5ntztyukn planner, `red-base-4a3a8fd.log`). In Vitest a named export the base lacks is only `undefined`, so the AC file may import new exports from existing modules and still fails test by test; only an import of a brand-new module fails the whole file (alex-roles planner, `probe-red-base-33fa7cc.log`).
 diff --git a/skills/implementation-planning/references/plan-validation.md b/skills/implementation-planning/references/plan-validation.md
@@ -366,7 +366,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..28bf100 100644
+index f2d882d..cd565d0 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -490,7 +490,7 @@ index f2d882d..28bf100 100644
  
  ## Procedure
  
-@@ -71,42 +156,183 @@ itself prove that the entire test is worthless.
+@@ -71,42 +156,186 @@ itself prove that the entire test is worthless.
     prove its sensitivity without pretending it supplied the original RED.
  2. **Enumerate mutations.** One per claim selected for sensitivity proof. Write them as
     *reverting* edits: disable the guard, restore the old operator, delete the
@@ -616,7 +616,10 @@ index f2d882d..28bf100 100644
 +   production entry uses it (1k5ntzu0b0q verifier 4: G1/G1b/G2 survived; when
 +   the harness builds its own places from test-only env, grep for a test calling
 +   the production constructor: if none, a "swap the two folders" mutant survives
-+   every AC, real-tool ACs included, 1k5ntzu0b0t verifier V08) — when that
++   every AC, real-tool ACs included, 1k5ntzu0b0t verifier V08); when an AC names
++   several production entries (a start step and a helper's install/remove), the
++   wiring check runs each one, and a sibling that covers one may be skipped on
++   the AC's platform (1k5ntzu0b0q auditor 2: J17) — when that
 +   wiring lives in a package importing the one under test (import cycle), an
 +   internal `_test` file declares an exported hook var, an external `x_test`
 +   file sets it in init(), and the AC test fails if it is nil; don't mark the
@@ -686,7 +689,7 @@ index f2d882d..28bf100 100644
     Validate evidence against the exact intentional variant and actual process
     return, not pristine-only assumptions or attempted-publication flags.
     Repair diagnostic readers offline against retained output; preserve their
-@@ -142,12 +368,22 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -142,12 +371,22 @@ transcripts in `references/blind-test-patterns.md`.
  1. **The assertion matched a comment.** A test regexed a window of source and
     found its keyword inside an explanatory comment, not the code. Parse the
     *construct* (e.g. just the set literal) and strip comments before matching.
@@ -710,7 +713,7 @@ index f2d882d..28bf100 100644
  4. **A different guard masked the one under test.** A per-person cap test
     passed because a dedup guard fired first; deleting the cap entirely stayed
     green. Build fixtures that isolate the guard under test, and add a
-@@ -155,12 +391,33 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -155,12 +394,33 @@ transcripts in `references/blind-test-patterns.md`.
   `assert result == []` passes trivially. The same masking happens inside a
   single bad-input case: a non-loopback host given an out-of-range port is
   rejected by the port check, so widening the host check survives. Make each
@@ -745,7 +748,7 @@ index f2d882d..28bf100 100644
     Execute the real producer-to-consumer path with inert external transport,
     keep the decision backend real, and assert its state change. For added
     identity fields, observe the actual published object and fail on an
-@@ -170,16 +427,32 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -170,16 +430,32 @@ transcripts in `references/blind-test-patterns.md`.
     `references/blind-test-patterns.md` for concurrent callback paths.
  6. **A redundant fallback masked the primary path.** Two mechanisms resolved
     the same input, so either could be deleted invisibly. Test each path with a
@@ -780,7 +783,7 @@ index f2d882d..28bf100 100644
     Preserve literal routing values in SDK fakes and assert the intended branch
     was reached: a MagicMock callback string can make `.startswith()` truthy
     and divert the test into an unrelated handler. Fake transport, not the
-@@ -189,7 +462,11 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -189,7 +465,11 @@ transcripts in `references/blind-test-patterns.md`.
     legitimately empty ones. A test filtered to a cfg-gated family lists zero
     tests when the cfg is off; a fake that returns a non-empty listing hides a
     parser that rejects that correct output. The cost lands where a run cannot
@@ -793,7 +796,7 @@ index f2d882d..28bf100 100644
  9. **The assertion was satisfied by the ambient config, not the logic.** A
     clamp/floor test asserting only `scope["floor"] >= 200000` against the live
     config passes even when the clamp is deleted, because the config already
-@@ -197,7 +474,12 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -197,7 +477,12 @@ transcripts in `references/blind-test-patterns.md`.
     hostile input — point the loader at a temp config that tries to *lower* the
     floor, then assert the clamped value exactly — plus a separate
     missing-config case asserting the defaults. Rule: a guard that normalizes a
@@ -807,7 +810,7 @@ index f2d882d..28bf100 100644
  10. **The test never ran.** Dependency-gated tests that early-`return` when an
      env var (a DB URL, a service endpoint, an API key) is unset report as
      PASSES, so "N passed" can mean "N minus the important ones". The suite
-@@ -208,6 +490,10 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -208,6 +493,10 @@ transcripts in `references/blind-test-patterns.md`.
      distinction is selected and authorized within the remaining allowance.
      Missing or skipped required cases block acceptance; report permitted optional
      or platform skips with reasons instead of failing every skip message.
@@ -818,7 +821,7 @@ index f2d882d..28bf100 100644
      Full transcript in `references/blind-test-patterns.md`.
  
  11. **Check-then-act races are invisible to sequential tests.** A publisher that
-@@ -215,17 +501,29 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -215,17 +504,29 @@ transcripts in `references/blind-test-patterns.md`.
      `os.replace` passes every "existing target refused" test, yet a mutation
      from `os.link` to `os.replace` survives, because the check fires first.
      Kill it by patching the pre-check to report "absent" over a real foreign
@@ -852,7 +855,7 @@ index f2d882d..28bf100 100644
  2. **Mutate the source the tests import.** If tests read one copy and the
     deployed service loads another, sabotaging one proves only file parity.
     Confirm which path is under test first.
-@@ -240,7 +538,15 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -240,7 +541,15 @@ transcripts in `references/blind-test-patterns.md`.
     check" is the obvious mutation; "accept MORE than intended" is the one that
     finds authorization and identity bugs — e.g. matching a shared parent ID
     instead of the specific resource binds an arbitrary sibling, and accepting
@@ -869,7 +872,7 @@ index f2d882d..28bf100 100644
  5. **A long-failing test may be stale, not a real defect.** Before "fixing"
     code to satisfy it, check whether the test seeds state the code stopped
     reading: `git log -S'<key>'` on the key the fixture writes. A test can
-@@ -261,7 +567,11 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -261,7 +570,11 @@ transcripts in `references/blind-test-patterns.md`.
     very edits being tested. Stale mutated bytecode can fake either red or green
     despite correct-looking source.
  8. **Distrust an ad-hoc probe before distrusting the code.** When a quick
@@ -882,7 +885,7 @@ index f2d882d..28bf100 100644
     a probe that calls the function twice on one connection (easy to do via an
     `or`-fallback expression) double-applies a stateful operation and reports
     impossible results. Reproduce through the actual test before concluding the
-@@ -290,13 +600,125 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -290,13 +603,125 @@ transcripts in `references/blind-test-patterns.md`.
      another discovery test failing does not establish this method's sensitivity.
      Preserve the old and strengthened oracles, apply the identical production
      mutation to each, and report their distinct outcomes without retroactively
@@ -1010,7 +1013,7 @@ index f2d882d..28bf100 100644
  `references/mutation-evidence-validation.md` for copy-path checks, delegated
  controller qualification, diagnostic parsing, unittest subTest/exception
  behavior and compiled-function rebinding. Qualify those instruments before
-@@ -325,3 +747,11 @@ spending another product run; an unreadable report is not a failed product.
+@@ -325,3 +750,11 @@ spending another product run; an unreadable report is not a failed product.
  - Include and catch a widening mutation when permission/identity/input restrictions
    are in scope. Preserve failures and stop/narrow within the primary allowance;
    do not extend execution to make the selected mutation list green.

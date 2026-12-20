@@ -522,3 +522,4 @@ The builder returns: branch, head SHA, base SHA (story 2's client head it starte
 - 2026-12-19: fixer 5 → b55be40 (AC9 start-step wiring: chatupload.InstallCommand + 2-line desktop change; read-only default-place pin; G1-G6, D1-D3 killed); review 6 (delta) dispatched. Story 4 merge: helper_entry_production.go conflicts with 4's Hooks block, keep both.
 - 2026-12-19: review 6 MOVE ON at b55be40 (P3 R6-1, R6-2 to follow-ups); verifier 5 dispatched.
 - 2026-12-19: verifier 5 clean at b55be40 (READY FOR THE USER 10/11 self-check; V5-1 P3); blind auditor 2 dispatched (Opus xhigh).
+- 2026-12-19: auditor 2 NOT ACCEPTED at b55be40 (AC7 recorded-folder check only in a sibling: F01b; AC9 helper remove only in a Windows-skipped sibling: J17); fixer 6 dispatched with a full clause sweep (CLAUSES.md).
