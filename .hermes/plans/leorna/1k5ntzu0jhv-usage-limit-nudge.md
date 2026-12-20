@@ -482,3 +482,7 @@ It needs your Windows PC, this story's Windows app (signed in, helper running), 
 ## Completion contract
 
 The builder stops at `ready-for-review` with: the combined base's SHA; the branch and head SHA; one commit per task; the W0 receipts; every AC test passing by name with its log; the supporting tests and receipts; the mutants killed (or named survivors with the reason); one picture per criterion in the evidence folder; `make check` green; the diff stat against the base; no `.github/` change; no push, no PR, no ClickUp write. It reports anything in this plan that did not match the combined base, and every ruling it made. It lists `skill_lessons[{skill, lesson, evidence, enforce}]` and edits no skill or memory file.
+
+
+## Approval
+- 2026-12-20: Justin said **"go"**: this plan, its proposed ACs and every ⭐ answer to its questions are approved as written. Build waits until stories 3–5 are accepted and combined (his "plan now, build later", 2026-12-19); the builder starts from that combined head and re-checks the cited lines.
