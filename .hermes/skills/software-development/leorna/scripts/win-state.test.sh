@@ -291,35 +291,39 @@ ac4_one() { # ac4_one <variant> <section> <named line>: diff base -> variant exi
   echo "# $v: $line"
 }
 ac4_diff_catches_every_section_and_hidden_changes() {
-  local S=$T/ac4 B
+  local S=$T/ac4 B bad=0
   fakes "$S"; B=$S/base; fixture "$B"
   printf '\n%s\n    Path    REG_SZ    %s\n\n' 'HKEY_CURRENT_USER\Environment' 'C:\a;C:\b;C:\c' > "$B/path.txt"
   snap "$B" "$S/base.txt" || { fail "snap base exited $?"; return 1; }
+  # every change is checked, a failing one doesn't stop the rest (each names its own FAIL line)
   # a credential added
   copy_fixture "$B" "$S/cred"
   { cred_3 | sed '$d'; printf '    Target: LegacyGeneric:target=https://index.docker.io/v1/\n    Type: Generic \n    User: fakeuser-docker\n    \n\n'; } > "$S/cred/cred.txt"
-  ac4_one cred cred 'cred appeared htt***(27) type=Generic' || return 1
+  ac4_one cred cred 'cred appeared htt***(27) type=Generic' || bad=$((bad + 1))
   # a Startup file removed
   copy_fixture "$B" "$S/startup"; rm "$S/startup/appdata/Microsoft/Windows/Start Menu/Programs/Startup/Slack.lnk"
-  ac4_one startup startup 'startup vanished Sla***(9)' || return 1
+  ac4_one startup startup 'startup vanished Sla***(9)' || bad=$((bad + 1))
   # PATH data changed, the same number of entries
   copy_fixture "$B" "$S/pathdata"
   printf '\n%s\n    Path    REG_SZ    %s\n\n' 'HKEY_CURRENT_USER\Environment' 'C:\a;C:\b;C:\d' > "$S/pathdata/path.txt"
-  ac4_one pathdata path 'path changed inside a masked name or a hashed value (same masked list, different hash)' || return 1
-  has "$S/d-pathdata" 'path changed: entries 3 -> 3' || return 1
+  if ac4_one pathdata path 'path changed inside a masked name or a hashed value (same masked list, different hash)'; then
+    has "$S/d-pathdata" 'path changed: entries 3 -> 3' || bad=$((bad + 1))
+  else bad=$((bad + 1)); fi
   # PATH type changed, the same data
   copy_fixture "$B" "$S/pathtype"
   printf '\n%s\n    Path    REG_EXPAND_SZ    %s\n\n' 'HKEY_CURRENT_USER\Environment' 'C:\a;C:\b;C:\c' > "$S/pathtype/path.txt"
-  ac4_one pathtype path 'path type REG_SZ -> REG_EXPAND_SZ' || return 1
+  ac4_one pathtype path 'path type REG_SZ -> REG_EXPAND_SZ' || bad=$((bad + 1))
   # a Leorna test key added
   copy_fixture "$B" "$S/testkey"
   printf '\n%s\n\n%s\n\n' 'HKEY_CURRENT_USER\Software\Leorna\Test' 'HKEY_CURRENT_USER\Software\Leorna\Test\TestAlpha' \
     > "$S/testkey/test.txt"
-  ac4_one testkey test 'test appeared Tes***(9)' || return 1
+  ac4_one testkey test 'test appeared Tes***(9)' || bad=$((bad + 1))
   # Steam renamed to Stexm, the same data: the masked list is the same, the hash is not
   copy_fixture "$B" "$S/rename"; sed 's/^    Steam    /    Stexm    /' "$B/run.txt" > "$S/rename/run.txt"
-  ac4_one rename run 'run changed inside a masked name or a hashed value (same masked list, different hash)' || return 1
-  if grep -qE '^run (vanished|appeared) ' "$S/d-rename"; then fail "the rename shows as an item change"; return 1; fi
+  if ac4_one rename run 'run changed inside a masked name or a hashed value (same masked list, different hash)'; then
+    if grep -qE '^run (vanished|appeared) ' "$S/d-rename"; then fail "rename: shows as an item change"; bad=$((bad + 1)); fi
+  else bad=$((bad + 1)); fi
+  [ "$bad" -eq 0 ] || { fail "$bad of 6 changes not named as they should be"; return 1; }
 }
 
 # --- AC5 -------------------------------------------------------------------------------------------------
