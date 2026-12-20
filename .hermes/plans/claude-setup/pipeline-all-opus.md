@@ -557,3 +557,5 @@ main()
  run() {
    local t=$1 out rc
 ```
+
+**Not built (Justin, 2026-12-20): Opus only for that one conversation, efforts unchanged; the rule files keep the 2026-11-10 routing.**

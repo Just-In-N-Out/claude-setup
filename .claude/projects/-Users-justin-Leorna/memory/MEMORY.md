@@ -29,6 +29,5 @@
 - [ClickUp evidence and status as you go](leorna-clickup-evidence-and-status-as-you-go.md) — status in progress → in verification → complete; upload verified evidence when verified, not after merge (2026-12-18)
 - [Medium findings get fixed](medium-findings-get-fixed.md) — round-3+ "only P2 left: fix or follow-up?" → fix without asking (2026-12-19)
 - [Tool hooks and terminals](tool-hooks-and-terminals.md) — Claude Code/Codex SessionStart hooks run with no terminal; Codex daemon and trust step; fake-terminal test tricks
-- [All roles on Opus 5.5](all-roles-opus.md) — from 2026-12-20 no Fable: planner and round-1 reviewer on Opus 5.5 high too
 - [Desktop freeze: Windows commit](desktop-freeze-windows-commit.md) — 2026-12-20 freeze was Windows commit 51.5/52.1 GB with WSL at 18 GB; earlyoom blind to it
 - [Setup repo pathspecs](setup-repo-pathspecs.md) — run archive/ls-tree on ~/.claude-setup.git from $HOME, or paths look missing
