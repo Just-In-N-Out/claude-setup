@@ -541,3 +541,4 @@ The builder returns: branch, head SHA, base SHA (story 3's client head it starte
 - 2026-12-20: auditor 2 clean; ac-check --reviews: READY FOR THE USER: 12 of 13 ACs proven on f393bba (AC13 Justin). Live check dispatched.
 - 2026-12-20: live check clean (AC1–AC12 live/desktop, ac-live.json); status → in verification; ClickUp poster dispatched.
 - 2026-12-20: ClickUp posted (24 images, comment 1800650000108993), status in verification; finisher dispatched.
+- 2026-12-20: finisher ready (PR text ~/.hermes/cache/scratch/leorna-pr-1k5ntzu0b0t-client.md; finisher/steps-for-justin.md). Done on our side; AC13 owed. Note: while AC13 has the hook in WSL ~/.claude/settings.json, sync.sh would carry it to the Mac.
