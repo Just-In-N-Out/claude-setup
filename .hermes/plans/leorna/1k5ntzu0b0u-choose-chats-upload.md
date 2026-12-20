@@ -562,3 +562,4 @@ Forecast and receipt (planner): planned for 60–90 minutes, took about 100. Com
 - 2026-12-20: Justin OK'd the live check using the app's real page in hidden Chrome against the live server ("that is fine then as long as it runs the live server and everything"); no WebView2 debugging-port route. AC16 (real window) stays his.
 - 2026-12-20: blind auditor NOT ACCEPTED AC4, AC6, AC9, AC13 (test gaps; product correct); fixer 7 dispatched.
 - 2026-12-20: fixer 7 → cf06076 (test-only AC4/6/9/13). Review 10 (delta) dispatched.
+- 2026-12-20: review 10 P2 R10-1 (AC13 too-old row unpaired) → "fix" (standing); fixer 8 dispatched.
