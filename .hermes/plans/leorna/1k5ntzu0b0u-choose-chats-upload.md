@@ -554,3 +554,4 @@ Forecast and receipt (planner): planned for 60–90 minutes, took about 100. Com
 - 2026-12-20: bring-in-4 → merge c235348 + f4c5432 (ownChat: leorna private takes this terminal's own chat) + docs + tests; head 71cfe0d. Open: WSL leorna private gap (asked Justin); make check e2e >600 s. Review 7 dispatched.
 - 2026-12-20: review 7 ASK JUSTIN (P2 only R7-1..3) → fix (medium standing; R7-2 Justin chose fix in story 5); fixer 6 dispatched.
 - 2026-12-20: fixer 6 → 102191c (R7-1 ownChat, R7-2 WSL private, R7-3 syncMu, R7-4); review 8 dispatched.
+- 2026-12-20: review 8 clean (MOVE ON 102191c). Holding for story 4's final head (fixer 7 on AC3 running), then bring-in + R8-1 P3 pins.
