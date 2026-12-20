@@ -195,3 +195,4 @@ Line numbers are as of `e03bab90`. Find each line by its quoted words, since `ma
 - **Fakes with `WIN_STATE_TRIES=3`:** an empty Run read twice gave `run read=ok tries=3`. Three times gave `run read=FAILED tries=3` and `READ FAILED: run`. The masks came out as `***(1)`, `My ***(6)`, `Ste***(5)`, `git***(22)` and `des***(11)`. `calls.log` held exactly the five read calls.
 
 ## Approved (Justin, 2026-12-20: "go") — ⭐ answers: Q1 Python, Q2 shorter masks for short names, Q3 12-hex data hash per Run value. Pipeline Mini; every role Opus 5.5.
+- 2026-12-20: ACCEPTED (8/8, review 1 clean, verifier + blind auditor), rebased pure to 549eba7, merged ff into setup main and synced; live snap on desktop exit 0, self-diff SAME. Follow-ups: evidence/win-state-check/follow-ups.md (P3s kept by Justin).
