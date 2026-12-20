@@ -551,3 +551,4 @@ Forecast and receipt (planner): planned for 60–90 minutes, took about 100. Com
 - 2026-12-20: fixer 5 → 050d5af (entry-chain pins: nested desktop tests, built programs; 55/55 hop mutants killed); review 6 (delta) dispatched.
 - 2026-12-20: review 6 clean (MOVE ON 050d5af; P3 R6-1..3). Waiting for story 4 review 7: if MOVE ON, bring story 4's head (with story 3) into story 5, plus R6-1 test fix, then review → verifier → auditor.
 - 2026-12-20: bring-in of story 4 (5329358, holds story 3) dispatched; conflict switch.go; plus R6-1 test fix.
+- 2026-12-20: bring-in-4 → merge c235348 + f4c5432 (ownChat: leorna private takes this terminal's own chat) + docs + tests; head 71cfe0d. Open: WSL leorna private gap (asked Justin); make check e2e >600 s. Review 7 dispatched.
