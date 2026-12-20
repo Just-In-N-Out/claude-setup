@@ -535,3 +535,4 @@ The builder returns: branch, head SHA, base SHA (story 2's client head it starte
 ## Plan after story 3 accepted (2026-12-20)
 - Story 3 accepted at 14c64ae (READY FOR THE USER; AC11 owed to Justin). Live check dispatched.
 - Merge story 3 final (14c64ae) into story 4 after its review 6 gives MOVE ON, and into story 5 after its verifier 2 (story 5 also takes story 4 once accepted); each merge → fresh review → verifier → auditor on the merged head (saves a round on the pre-merge head).
+- 2026-12-20: story 5 will take story 3 through story 4's final head (one merge).
