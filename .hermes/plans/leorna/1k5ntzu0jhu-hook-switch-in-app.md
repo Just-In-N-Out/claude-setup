@@ -506,3 +506,4 @@ Forecast and receipt (planner): planned for 60 to 90 minutes. Comparable receipt
 - 2026-12-21T05:48:44Z fixer 2 ready at c5e0658 (R2-1 Check finishes a pending off; R2-2 AddAgain needs yes, not offered under no; mutants killed). Next: review 3 (delta 51ebbd4..c5e0658).
 - 2026-12-21T05:49:04Z review 3 dispatched (Opus high, delta 51ebbd4..c5e0658).
 - 2026-12-21T06:12:33Z review 3: ASK JUSTIN (P2-only R3-1: under-lock answer check untested) → standing 'Medium gets fixed' recorded in review-3/justin.json; fixer 3 (test-only).
+- 2026-12-21T06:13:06Z fixer 3 dispatched (Opus high, test-only R3-1).
