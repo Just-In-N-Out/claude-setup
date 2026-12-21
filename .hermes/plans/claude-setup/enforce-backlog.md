@@ -546,3 +546,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-21 | ctxsw-batch1 delta review c00baed | leorna | script: gates.sh commit-check exits 1 unless the 'Leorna OK' line printed; expected address from the story worktree, not the cwd | offered
 - 2026-12-21 | 1k5ntzu0jhv re-verifier | feature-dispatch ac-verification | script: ac-check.sh (or a pre-handback lint) lists every '. <path>'/'source <path>' in <role>/bin/* pointing outside the evidence folder and fails unless a same-named copy is in <role>/bin/ | offered
 - 2026-12-21 | 1k5ntzu0jhv auditor | leorna gates | script: ac-check.sh flags a receipt whose last line is EXIT=0 while it holds a '--- FAIL:' or '^FAIL$' line (broken exit capture) | offered
+- 2026-12-21 | ctxsw-batch1 live check | leorna | script: the live walk's picture saver refuses to save a picture whose page text contains $(hostname) (real computer name on /admin/audit, /admin/client-devices) | offered
