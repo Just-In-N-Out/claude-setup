@@ -7,6 +7,10 @@ Batch of three stories, combined once (batch-combine "already-built branches"), 
 - Verifiers: at 0b4dd3d jjv `verifier-2` clean, jhv `verifier` clean, jhu `verifier` NOT clean (AC6, fixed in c00baed). Re-verifiers on c00baed dispatched: jjv → `verifier-3/`, jhv → `verifier-2/`, jhu → `verifier-2/` (briefs `briefs/<id>-*-reverifier-c00baed-client.md`).
 - Justin's decisions: jjv AC8 reading (`evidence/1k5ntzu0jjv/justin-decisions.md`), jhv AC11 login-shell proof by ruling 4 (`evidence/1k5ntzu0jhv/justin-decisions.md`). Guard hook (block codex/claude with real HOME): "Later".
 
+## Status 2026-12-21T11:17Z
+- Re-verifiers on c00baed all clean: jjv verifier-3 ALL ACCEPTED 8/8; jhu verifier-2 READY 8/9 (AC9 live); jhv verifier-2 READY 12/13 (AC13 live).
+- Blind auditors running: jjv → auditor-3/, jhu → auditor/, jhv → auditor/ (briefs `<id>-*-auditor-combined.md`). Verifier ac.json paths: jjv verifier-3/ac.json, jhu verifier-2/ac.json, jhv verifier-2/ac.json.
+
 ## Next
 1. Each re-verifier clean → blind AC auditor per story (Opus xhigh; given only plan-approved.md, worktree, head c00baed, base 3f83b0c, its own folder: jjv `auditor-3/`, jhv `auditor/`, jhu `auditor/`; plus justin-decisions.md where present) → `ac-check.sh --repo <combined wt> --base 3f83b0c --plan <ev>/plan-approved.md --reviews <ev> <verifier ac.json> <auditor ac.json>` per story.
 2. All three READY/ACCEPTED → one live check for the batch on Justin's live server (server.env in `evidence/1k5ntzu0b0k/live/`, never print it): each story's "Live check (agent)" lines + whole-app walk; live ACs owed to Justin: jhu AC9, jhv AC13.
