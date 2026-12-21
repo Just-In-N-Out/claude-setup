@@ -1,0 +1,15 @@
+# ctxsw-batch1 handoff (session notes, not a design doc)
+
+Batch of three stories, combined once (batch-combine "already-built branches"), stacked on story 5 (`3f83b0c`, never main):
+- 1k5ntzu0jjv (bug, helper threads), 1k5ntzu0jhu (hook switch in app), 1k5ntzu0jhv (usage-limit offers).
+- Combined branch `feat/1k5ntzu0jhu-ctxsw-batch1`, worktree `~/Leorna/leorna-client/.claude/worktrees/ctxsw-batch1`, head **c00baed** (122aed7 combine → 0b4dd3d jhv AC12 config fix → c00baed jhu AC6 test fix). Combine evidence: `evidence/ctxsw-batch1/combine-1/`.
+- Reviews clean (MOVE ON) at c00baed: jhv review-5, jjv review-4, jhu review-7.
+- Verifiers: at 0b4dd3d jjv `verifier-2` clean, jhv `verifier` clean, jhu `verifier` NOT clean (AC6, fixed in c00baed). Re-verifiers on c00baed dispatched: jjv → `verifier-3/`, jhv → `verifier-2/`, jhu → `verifier-2/` (briefs `briefs/<id>-*-reverifier-c00baed-client.md`).
+- Justin's decisions: jjv AC8 reading (`evidence/1k5ntzu0jjv/justin-decisions.md`), jhv AC11 login-shell proof by ruling 4 (`evidence/1k5ntzu0jhv/justin-decisions.md`). Guard hook (block codex/claude with real HOME): "Later".
+
+## Next
+1. Each re-verifier clean → blind AC auditor per story (Opus xhigh; given only plan-approved.md, worktree, head c00baed, base 3f83b0c, its own folder: jjv `auditor-3/`, jhv `auditor/`, jhu `auditor/`; plus justin-decisions.md where present) → `ac-check.sh --repo <combined wt> --base 3f83b0c --plan <ev>/plan-approved.md --reviews <ev> <verifier ac.json> <auditor ac.json>` per story.
+2. All three READY/ACCEPTED → one live check for the batch on Justin's live server (server.env in `evidence/1k5ntzu0b0k/live/`, never print it): each story's "Live check (agent)" lines + whole-app walk; live ACs owed to Justin: jhu AC9, jhv AC13.
+3. ClickUp per card: poster uploads verified evidence, main session sets "in verification".
+4. One finisher: drafts only (no PR: Justin "I do not want a pr yet").
+Model rule this conversation: Opus only (builders/auditors xhigh, others high).
