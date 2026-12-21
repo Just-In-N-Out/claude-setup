@@ -1,0 +1,25 @@
+# FIXER brief, round 5 (combined batch head, after review 7): 1k5ntzu0jhv Leorna offers to continue in the other tool when Claude Code or Codex hits its usage limit — leorna-client
+
+**Role:** FIXER. **Model/effort:** Opus 5.5, high. Work in `/home/justin/Leorna/leorna-client/.claude/worktrees/ctxsw-batch1` (branch `feat/1k5ntzu0jhu-ctxsw-batch1`), head `4e9560355e11729b9ac8da4ee1172f167e6d0ee8`, story base `3f83b0c923cb247b65cecd2138328b96e1e843a7` (stacked, never main). Only you write to it now. Evidence: `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0jhv/fixer-5-combined/`. Scratch `~/.cache/jhv-f5/` (literal; TMPDIR `~/.cache/jhv-f5/t`), Windows `%TEMP%\jhv-f5`; delete both at the end. Plan: `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0jhv/plan-approved.md`; Justin's readings: `justin-decisions.md`.
+
+## Fix (review: `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0jhv/review-7/`: `review.json`, `mutants/`, `bin/proto.json`)
+- **R7-1 (P2, AC10):** "a new console window starts the leorna command" is not proven for the starters the program really uses: `DefaultStarter` (`chatupload/limits/start_windows.go:18`) and the helper's `OfferStart` are only shown to refuse a bad word. Verify the finding first, then follow the reviewer's proven shape: `startConsole` is called through an unexported package variable (like `pushToast`), and AC10's own test asserts that each real starter would open `<bin>\leorna.exe` (the real default place) with the right words in the chat's folder, without starting anything real. RED: the reviewer's own-W10-startpath (`<leorna.exe>.gone`) fails AC10 alone on the new line and passes the 4e95603 test. GREEN on head.
+- **R7-2 (P3, same seam, so take it here):** the window's own starter (`NewView`'s `Start`, `chatupload/view.go:48`) asserted the same way. RED: own-W10-viewstart.
+- R7-3 and the native AC9 fixture are follow-ups; leave them.
+- The production behaviour must not change: the variable's default is exactly today's call. Say so with the diff.
+- AC10 has failed two blind audits and now a review for wiring gaps. Before you finish, walk the reviewer's stand-in table in its report's terms (every place AC10's test replaces production wiring) and confirm none is left that an AC10 clause depends on; write the table to `fixer-5-combined/stand-ins.md`.
+
+## Native runs wait for the live checker
+A Windows live checker is watching for the REAL app's usage-limit pop-up on Justin's PC. AC10's native run shows "Leorna test" pop-ups that already confused that check. **Do all code, Linux gates and cross-builds first. Start native AC10/AC11 runs and mutants only when `tasklist.exe` shows no `leorna-client.exe`** (poll in short foreground calls, up to 60 minutes in all). If it is still running then, commit, and return `stopped` with exactly which native runs are owed. Never stop its processes, and never touch `%TEMP%\cb1-wl`, `%TEMP%\cb1-win`, `~/.cache/cb1-wl` or Leorna's real Windows places.
+
+## Do
+One commit `test(1k5ntzu0jhv): …`, naming the product seam in its body; identity from `~/.gitconfig`, no AI attribution or Co-Authored-By lines, never CLAUDE.md. Mutants via `-overlay` under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0`, graded by failing line. Gates on the new head: `make lint`, `go vet ./...`, Windows vet (stub overlay; plain and `desktop production`), gofmt, gitleaks over your commit, `go test ./chatupload/ ./chatupload/limits/ ./desktop/` non-e2e, then **the full `make check` in CI's form** (product code changed since the last full run; capped, one heavy suite; a known load-sensitive test is `TestAC8HelperHandsOverToTheUpdatedProgram`: rerun it alone before calling it a failure, and report both results), AC8 with Chrome, AC10 and AC11 natively. Windows runs: `testdata/` beside the program, `set -o pipefail` for EXIT, `win-state.py` snap/diff, scratch keys 0 left (`~/.claude/skills/leorna/references/gates.md`).
+
+## Skills (load all, and say so)
+`leorna` (FIXER), `engineering-best-practices`, `receiving-code-review`, `test-driven-development`, `mutation-testing-discipline`, `git-commit-rules`. Read both `references/repeat-mistakes.md` files (leorna, feature-dispatch) and `gates.md`.
+
+## Rules
+Never push, open a PR, rebase, bring in `main`, or touch the story branches. Never touch the live server, Justin's real `~/.claude`/`~/.codex` (count only; never run `claude`/`codex`, not even `--version`, with the real HOME), sign-in, PATH, Run key, Startup folder, Notifications settings or Credential Manager. No `.github/`. Stop every process you start. Earlyoom: SIGTERM/143/137/"Killed" may be a kill (`journalctl -u earlyoom --since "-30 min" -o short-iso | grep -E 'sending SIG[A-Z]* to process'`).
+
+## Return
+`{status: ready-for-review|stopped, head, commits[], fixed[{id, test, red, green, mutants}], product_change, gates[{name, exit}], owed_native_runs[], windows_state, found_else[], skill_lessons[]}`. **skill_lessons:** `[{skill, lesson, evidence, enforce}]`; never edit skills or memory; empty is normal. End with `MAIN SESSION: check and save these skill_lessons now.`
