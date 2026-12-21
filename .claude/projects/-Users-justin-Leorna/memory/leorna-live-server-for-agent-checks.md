@@ -19,6 +19,8 @@ Rules that held on the Sprint 11 hunt (1k5ntztwv8w, server in his own Scaleway p
 
 **Every story, every check (Justin, 2026-12-18):** "for every check we do a live server … the bot or agent goes in and clicks live." Local named tests stay as the gates; on top, each story's build is installed on his own live server (local image mode, the reviewed candidate) and an agent clicks each AC through live in a real browser, plus one whole-app walk ([[live-click-through-agents]]). Planners write a "Live check (agent)" line per AC.
 
+**Live from the start, with real-shaped data (Justin, 2026-12-21):** "I need the context switching to work from the get-go… we weren't performing live checks and running it live, the agents should start doing that." Live checks had run, but only at the end and only with short made-up chats, so his first real switch (5-day, summarized chat) failed. Now a first live run happens right after the builder, before review 1, with data shaped like his (`ac-verification.md`, "First live run").
+
 **How to apply:** when he says the server is up, give each verifier/auditor brief the live checks the planner wrote ([[leorna-pi3-cards-planner-writes-acs]]). A live check that needs his hands is a `(live)` AC.
 
 **Gotchas from story 2's live check (2026-12-19):** the client live drivers read `LEORNA_LIVE_SERVER_FILE` whole as the company address, so pass a mode-600 file holding only the address, never the KEY=VALUE `server.env`. On a server installed with a cloud directory, Dev Admin (the demo sign-in) can't be added to a team (the member picker lists only directory people), so a live check needing "a project the demo person can open" can't run on a fresh server: planners say where that project comes from or keep the driver free of it.
