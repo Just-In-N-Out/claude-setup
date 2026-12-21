@@ -503,3 +503,4 @@ Forecast and receipt (planner): planned for 60 to 90 minutes. Comparable receipt
 - 2026-12-21T04:41:57Z review 2 dispatched (Opus high, full 3f83b0c..51ebbd4).
 - 2026-12-21T05:03:50Z review 2: REVIEW AGAIN (R2-1 P2 off with stopped WSL can't be finished, switch turns hook back on; R2-2 P2 AddAgain flips global no to yes). Fixer 2 next.
 - 2026-12-21T05:04:29Z fixer 2 dispatched (Opus high): R2-1 per D2/WSL-caveat reading, R2-2.
+- 2026-12-21T05:48:44Z fixer 2 ready at c5e0658 (R2-1 Check finishes a pending off; R2-2 AddAgain needs yes, not offered under no; mutants killed). Next: review 3 (delta 51ebbd4..c5e0658).
