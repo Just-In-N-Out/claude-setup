@@ -632,3 +632,4 @@ The story is done when: all eight criteria pass on one reviewed head (verifier a
 
 ## Approved (Justin, 2026-12-20: "yeah go on that") — all ⭐ answers (Q1 drop helper threads everywhere; Q2 Leorna deletes copies an older build uploaded, once; Q3 `--chat <helper id>` always refused, naming the main chat; Q4 checkers may count his real Codex files). Build waits until stories 3–5 are accepted and combined (Justin, 2026-12-20). Every role Opus 5.5.
 - 2026-12-21T01:25:22Z Builder dispatched (Opus xhigh) in worktree from story 5 head 3f83b0c (stories 1–4 already inside: no combine needed); card set to in progress. Siblings jhu/jhv/jjv build in parallel, combined once later.
+- 2026-12-21T02:46:10Z builder ready-for-review at efe88fb (10 commits, 8/8 ACs, M1–M14 killed). Ruling 4: AC8 hook clause narrowed (Codex 0.166 review sends no SessionStart) → asking Justin. Next: review 1.

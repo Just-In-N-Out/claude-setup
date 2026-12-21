@@ -538,3 +538,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-20 | 1k5ntzu0b0u review 11 | leorna gates.md | script: role setup.sh checks pg_database holds every e2e database it names before printing SETUP-DONE | offered
 - 2026-12-20 | 1k5ntzu0b0u verifier 4 | mutation-testing-discipline | script: mutant harness prints every spec dropped as a duplicate, naming both tests, and refuses the drop when the tests differ | offered
 - 2026-12-20 | 1k5ntzu0b0u live check | feature-dispatch | script: ac-check.sh (or verifier step) greps head for each TestLiveX named on a plan 'Live check (agent)' line and prints MISSING LIVE STEP when absent | offered
+- 2026-12-20 | 1k5ntzu0jjv builder | memory codex-cli-offline-checks | test: real-tool tests' scratch-Codex config writer fails if config.toml lacks check_for_update_on_startup=false or the three plugin feature keys | offered

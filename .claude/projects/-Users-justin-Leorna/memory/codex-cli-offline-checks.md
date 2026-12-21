@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: 661afd37-191a-487a-b222-38b83f19c5d5
-  modified: 2026-11-08T01:35:31.679Z
+  modified: 2026-12-21T02:46:10.000Z
 ---
 
 Codex CLI 0.163 can be checked offline, with no sign-in and no quota (codex-parity planner probes, 2026-10-28):
@@ -33,4 +33,4 @@ Related: [[claude-code-hook-internals]], [[zsh-bash-tool-gotchas]]
 
 - **Usage-limit record in a scratch home** (Codex 0.165.0): a custom model provider at a loopback stand-in answering 429 with body type `usage_limit_reached` and header `x-codex-rate-limit-reached-type` → rollout `task_complete` with `error.codex_error_info: "usage_limit_exceeded"`. The screen then shows a model-switch menu: Esc, never Enter. A `codex app-server` and its updater outlive the screen: find them by the scratch home in `/proc/<pid>/environ` and kill only those (1k5ntzu0jhv planner; recipe in `~/.cache/jhv-planner/x1/`).
 
-- **Helper (sub-agent) thread offline** (0.165.0): the stand-in answers POST /v1/responses with a `function_call` item with `"namespace":"collaboration"`, name `spawn_agent`, arguments `task_name` + `message`, then `wait_agent`, then a message (no namespace → "unsupported call"). `codex review --uncommitted` in a git folder writes a `{"subagent":"review"}` thread. It leaves `git ls-remote …/openai/plugins.git` children running: kill by the exact `CODEX_HOME=<path>` line (`grep -x -F`) in `/proc/<pid>/environ`, skipping `$$`, or the loop kills its own shell (1k5ntzu0jjv planner; `evidence/1k5ntzu0jjv/planner/scratch-codex/`).
+- **Helper (sub-agent) thread offline** (0.165.0): the stand-in answers POST /v1/responses with a `function_call` item with `"namespace":"collaboration"`, name `spawn_agent`, arguments `task_name` + `message`, then `wait_agent`, then a message (no namespace → "unsupported call"). `codex review --uncommitted` in a git folder writes a `{"subagent":"review"}` thread. It leaves `git ls-remote …/openai/plugins.git` children running: kill by the exact `CODEX_HOME=<path>` line (`grep -x -F`) in `/proc/<pid>/environ`, skipping `$$`, or the loop kills its own shell (1k5ntzu0jjv planner; `evidence/1k5ntzu0jjv/planner/scratch-codex/`). Better: `[features] plugins = false`, `remote_plugin = false`, `plugin_discovery_prefetch = false` in the scratch `config.toml` stops that plugin fetch at start (0.166.0; helper threads and hooks still work). `codex exec review --uncommitted --dangerously-bypass-hook-trust` sends no SessionStart hook input, only UserPromptSubmit and SessionEnd, and top-level `codex review` has no hook-trust bypass flag (1k5ntzu0jjv builder, `evidence/1k5ntzu0jjv/builder/probes/codex-0.166.0-review-hooks/`).
