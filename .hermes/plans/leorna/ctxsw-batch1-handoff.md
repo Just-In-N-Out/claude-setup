@@ -61,3 +61,6 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
   - Fixer briefs template: briefs/1k5ntzu0jhv-usage-limit-nudge-fixer-6-combined-client.md; give fixer the three auditor folders (fixer may open them; the next auditors may not).
 - 2026-12-21T20:30:45Z Session now on Opus 5.6 (agents confirmed claude-opus-5-6). Fixer 7 dispatched: briefs/ctxsw-batch1-fixer-7-combined.md (jjv fixer-4-combined, jhu fixer-6-combined, jhv fixer-7-combined). Justin: from now on never Fable; all roles Opus 5.6 at their effort (rule files being updated).
 - 2026-12-21T20:33:25Z UX review of the client app dispatched (report only; briefs/ux-review-client-2026-12-21.md → evidence/ux-review-2026-12-21/). Not part of the batch.
+- 2026-12-21T20:46:15Z SHOW COPY for Justin: Linux build of bacd80c in ~/.cache/lcshow (bwrap, HOME=/home/demo, made-up chats, file vault by overlay; start with ~/.cache/lcshow/sandbox.sh /home/demo/.app/leorna-client). Touches no real setup. Delete ~/.cache/lcshow (holds a demo sign-in) and stop its helper when he's done; chats he uploads there land on his live server.
+- UX review done: evidence/ux-review-2026-12-21/report.md (10 proposals, 9 small bugs; suggested first story = proposals 1, 2, 6 + bugs). Not started; Justin decides.
+- Pipeline rules switched to Opus 5.6, never Fable, synced.
