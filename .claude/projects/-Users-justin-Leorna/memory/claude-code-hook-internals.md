@@ -19,3 +19,5 @@ Checked in Claude Code 2.1.310 on 2026-10-23 (binary: `~/.local/share/claude/ver
 Related: [[zsh-bash-tool-gotchas]], [[claude-md-loads-at-session-start]]
 
 - A hook that starts a background worker with `perl -e 'POSIX::setsid(); exec …' &` loses it when the caller kills the hook's process group right after it returns (5/5 in an experiment). Fork, setsid and a pipe handshake, so the hook returns only once the child is in its own session (codex-parity `setup-sync-push.sh`, 2026-10-28).
+
+- **Older messages after a compaction:** Claude Code 2.1.354 shows the messages from before a compaction after `--resume` only when the `isCompactSummary` text holds the sentence "If you need specific details from before compaction … read the full transcript at: <path>" (7 of 7 shown with it, 1 of 7 without; 1k5ntzu0v9x planner, 2026-12-21).

@@ -554,3 +554,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-21 | 1k5ntzu0jhv auditor-3 | leorna | script: win-state.py snap also counts HKCU\...\Notifications\Settings\Leorna.Test.* so a toast test's leftover key shows CHANGED, not SAME | offered
 - 2026-12-21 | 1k5ntzu0jhu auditor-3 | leorna | script (builder gate + verifier): for each ACn in plan-approved.md, every double-quoted UI label must appear as a literal in the body of the AC's named test (go/ast); print the missing ones | offered
 - 2026-12-21 | 1k5ntzu0jhu auditor-3 | mutation-testing-discipline | Claude Code PreToolUse hook on Bash: warn when mut.py or mutation_probe.py runs under timeout (left manager.go mutated) | offered
+- 2026-12-21 | 1k5ntzu0v9x planner | claude-code-headless-agent-runs | script: before evidence is uploaded, refuse a .jsonl that contains `"type":"instructions"` or `/.claude/CLAUDE.md` | offered

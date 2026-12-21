@@ -39,3 +39,5 @@ Never use `--dangerously-skip-permissions`. `claude agents` lists background ses
 Related: [[codex-cli-offline-checks]]
 
 - **Usage-limit record with no sign-in** (Claude Code 2.1.353): scratch `HOME` + `CLAUDE_CONFIG_DIR`, `ANTHROPIC_BASE_URL` at a loopback stand-in, a made-up `CLAUDE_CODE_OAUTH_TOKEN`, and a 429 carrying `anthropic-ratelimit-unified-status: rejected` plus `-reset` and `-representative-claim` headers → an `assistant` line with `isApiErrorMessage: true`, `apiError: "usage_limit_reached"`. With an API key or without the `unified` headers there's no `apiError`; `error: "rate_limit"` appears in every case, so it doesn't mark a usage limit (1k5ntzu0jhv planner).
+
+- **A scratch HOME is not enough:** when the project folder is under `/home/justin`, Claude Code still loads `~/.claude/CLAUDE.md` as project instructions and writes it into the transcript. Put scratch projects outside `/home/justin`, and never save raw transcripts as evidence (1k5ntzu0v9x planner, 2026-12-21).
