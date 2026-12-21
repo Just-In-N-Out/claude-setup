@@ -572,3 +572,4 @@ Forecast and receipt (planner): planned for 60–90 minutes, took about 100. Com
 - 2026-12-21T01:20:49Z live check clean: AC1–AC14 accepted live; AC15 no live step (plan named TestLiveChooseAC15, build lacks it) → asking Justin; AC16 owed.
 - 2026-12-21T01:21:38Z Justin: AC15 'Accept locally (Recommended)': live step missing recorded as follow-up; proceed to ClickUp + finisher.
 - 2026-12-21T01:31:12Z finisher ready: drafts in finisher/ (pr-client.md, review-prompt, team-message SEND AFTER MERGE, steps-for-justin). No PR (Justin).
+- 2026-12-21T01:31:38Z ClickUp: 35 images + comment 1800650000109201 posted (poster); status set to in verification. Story 5 handed over; AC16 owed to Justin.
