@@ -1,0 +1,11 @@
+---
+name: video-channel-project
+description: Justin's faceless TikTok + YouTube 3D animation channel at /home/justin/video-channel; niche, goals, quality bar
+metadata:
+  type: project
+---
+
+Started 2026-12-21 in `/home/justin/video-channel` (its `CLAUDE.md` and `docs/VIRAL-LOGIC.md` hold the rules). Niche Justin picked: "build it, it breaks, fix it" 3D animation. He is in the US, so TikTok pay comes first, YouTube Shorts for reach. End goal: he says "run" and videos get made and uploaded.
+
+**Why:** he turned down the first flat, toy-looking test clip twice: look and movement must match the viral reference videos.
+**How to apply:** compare stills and motion with the references before any long render, and show him stills early. Voice notes: he wants short, plain answers.
