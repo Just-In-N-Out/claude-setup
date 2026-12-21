@@ -519,3 +519,4 @@ Forecast and receipt (planner): planned for 60 to 90 minutes. Comparable receipt
 - 2026-12-21T10:51:06Z verifier on combined 0b4dd3d: NOT clean — AC6 test misses plan mutant M14 flag-only form (aria-pressed on the failed page). Fixer 4 (test-only).
 - 2026-12-21T10:52:22Z fixer 4 (combined, test-only AC6 aria-pressed) dispatched. Then: delta review of that commit for all three; a light re-verifier for jjv/jhv on the new head; full re-verifier for jhu; then blind auditors.
 - 2026-12-21T10:58:09Z fixer 4 ready at c00baed (AC6 aria-pressed checks; M14a killed). Next: delta review c00baed for all three.
+- 2026-12-21T11:03:37Z delta review c00baed clean for all three; re-verifiers dispatched on c00baed.
