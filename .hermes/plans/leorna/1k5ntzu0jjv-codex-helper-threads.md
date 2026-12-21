@@ -649,3 +649,4 @@ The story is done when: all eight criteria pass on one reviewed head (verifier a
 - 2026-12-21T07:37:52Z delta review of 0b4dd3d clean for all three (MOVE ON); verifiers dispatched on combined 0b4dd3d (jjv → verifier-2/; Opus high; 1 heavy suite each).
 - 2026-12-21T10:51:06Z verifier-2 on combined 0b4dd3d: clean, ALL ACCEPTED 8/8.
 - 2026-12-21T11:03:37Z delta review c00baed clean for all three; re-verifiers dispatched on c00baed.
+- 2026-12-21T11:10:46Z re-verifier (verifier-3) on c00baed: clean, ALL ACCEPTED 8/8. Blind auditor-3 dispatched (Opus xhigh).
