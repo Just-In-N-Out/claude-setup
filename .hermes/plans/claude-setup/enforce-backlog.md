@@ -536,3 +536,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-20 | 1k5ntzu0b0t live check | leorna (evidence-capture) | script: give ~/.cache/b0k-live/mask.sh (the shared live mask) the references/mask-ipv6.py step, with a self-test line that fails if an IPv6 literal passes through | offered
 - 2026-12-20 | 1k5ntzu0b0u verifier 3 | mutation-testing-discipline | script: the verifier's mutant regrader marks a run INVALID when its output holds '[setup failed]', '[build failed]' or 'illegal character', even with a --- FAIL line (nested go test) | offered
 - 2026-12-20 | 1k5ntzu0b0u review 11 | leorna gates.md | script: role setup.sh checks pg_database holds every e2e database it names before printing SETUP-DONE | offered
+- 2026-12-20 | 1k5ntzu0b0u verifier 4 | mutation-testing-discipline | script: mutant harness prints every spec dropped as a duplicate, naming both tests, and refuses the drop when the tests differ | offered
