@@ -1,0 +1,33 @@
+# BUILDER brief: 1k5ntzu0v9x, a switched chat reads the same, word for word (bug, first priority) (leorna-client)
+
+**Role:** BUILDER, pipeline **Full**. **Model:** Opus 5.6, effort xhigh.
+
+**The plan is approved; don't re-plan.** The contract, read-only: `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0v9x/plan-approved.md` (AC1–AC8 agent-run, AC9 `(live)`), with `justin-decisions.md` beside it. Justin's words: "it didn't copy the chat word for word", "that is like the main thing", "I need the context switching to work from the get-go". Read the plan in full first, then the planner's receipts and prototypes in `…/1k5ntzu0v9x/planner/`, and the live checker's findings: `/home/justin/.hermes/plans/leorna/evidence/ctxsw-real-use-2026-12-21/report.md`.
+
+## Inputs
+- **Worktree (already made):** `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0v9x-switch-word-for-word`, branch `feat/1k5ntzu0v9x-switch-word-for-word`, at `d0266371f0e55a5b0b87474860375864b61dadf9`, the batch branch `feat/1k5ntzu0jhu-ctxsw-batch1`'s head (the plan says bacd80c; the five commits since change test files only, so you start on them). Base for "fails on base" runs, `ac-check.sh --base` and `review-check.sh --base`: `d026637`. If the main session tells you the batch branch got a commit, merge **that branch** in, then rerun the gates and every AC test.
+- **Control plane:** no change. Tests that need a server use `249e35df0cc9fa17e4ac785d1b9f403905632bdb`, built from your own `git clone --shared` of `~/Leorna/leorna-control-plane` (`env -u GOWORK GOFLAGS= go build ./cmd/control-plane`).
+- **A sibling is building** 1k5ntzu0v99 (Continue and Share find WSL chats) in its own worktree. Shared file: `desktop/handoff.go`. Keep your edits there small and additive. Never read or write in its worktree or scratch. List every shared file you touched in `INVENTORY.md`.
+- **Never merge or bring in `main`, never rebase.**
+
+## How to work
+1. Load skills in order and say so: `leorna` (BUILDER role; skip its main fast-forward), `engineering-best-practices`, `test-driven-development`, `mutation-testing-discipline`, `privacy-compliance-guard`, `authorized-write-safety`. Read `~/.claude/skills/leorna/references/repeat-mistakes.md`, `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/repeat-mistakes.md`, `~/.claude/skills/leorna/references/gates.md`, `evidence-capture.md`, and the memory notes `codex-cli-offline-checks.md` and `claude-code-headless-agent-runs.md` in `~/.claude/projects/-home-justin-Leorna/memory/`.
+2. Follow the plan's task order: tasks 1 to 5 are the visible fix and come first. One commit per task, `feat(1k5ntzu0v9x): …` or `test(1k5ntzu0v9x): …`, each green; each test written first and seen failing for the stated reason. AC tests use exactly the plan's names. **When tasks 1 to 5 are committed and green, write their commit into `builder/visible-fix-ready.txt`** so a live run can start on it, and go on.
+3. **Never check a copy with the product's own reader on both sides:** its mistakes cancel out, which is how 8 tests passed over this bug. Compare with a list written out by hand, raw lines, or the real tools' screens.
+4. **Each AC's own named test proves every clause of its AC:** both directions, every kind of line in the plan's tables, texts written out once and compared whole, order and counts read from the raw source. Before you stop, sweep every AC once for gaps and write `clause-sweep.md`. Show that a mutant changed something before you call it survived.
+5. **Real tools:** Claude Code 2.1.354 and Codex 0.179.0, only in a scratch home **outside `/home/justin`** (or Claude Code loads his CLAUDE.md), with the planner's stand-in for the AI. Every scratch Codex `config.toml`: `check_for_update_on_startup = false`; `[features]` `plugins = false`, `remote_plugin = false`, `plugin_discovery_prefetch = false`. Never press Enter on an update or sandbox menu. Never save a raw transcript as evidence.
+6. **Host:** Go 1.27.5 at `~/.local/leorna-toolchain/go1.27.5/bin` first on PATH, then `~/.local/leorna-toolchain/bin`; keep `/usr/local/bin` and node on PATH; Chrome needs `LD_LIBRARY_PATH=~/.cache/chrome-libs/root/usr/lib/x86_64-linux-gnu`; `docker start leorna-test-pg`; ClickHouse/MongoDB containers with random host ports. Scratch and TMPDIR `~/.cache/v9x-b/` (literal; short `t/`). Name containers and databases `v9x-b*` / `v9x_b*`; remove them at the end (`docker rm -fv`); stop every process you start. Never `go clean -cache`.
+7. **Load caps:** 1 ClickHouse/MongoDB pair and 1 heavy suite at a time; heavy and mutation runs under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0`. Run independent light checks in parallel. Several agents share this desktop: if the main session asks you to cut load, do it at once.
+8. **Nothing native on Windows:** a live run has Justin's real Leorna app open. Cross-build and vet only. Never touch his real `~/.claude`, `~/.codex`, sign-in or `~/.local/bin/leorna`, and never open his real chats.
+9. **Evidence** in `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0v9x/builder/`: gate logs with real exit codes; one test and one picture per agent-run AC (no banner, test name, SHA, address, tenant ID, email, user name or computer name on it); each AC test failing on base; the mutant table; `INVENTORY.md`. Look at every picture before citing it.
+10. AC9 is live: don't run it; write its steps in `live-steps.md`.
+11. A real trade-off: rule it and list it in `rulings[]`. If the plan is wrong or misses a decision, stop with `status: stopped` and options. If it runs long, commit what passes and stop, naming the next task. Long waits: poll in foreground steps under 3 minutes.
+
+## Rules
+- Never push, open a PR, merge (except the batch branch when told) or post. Identity from `~/.gitconfig`; never override; no AI attribution or Co-Authored-By lines; never commit `CLAUDE.md`; no `.github/` change. Never write a server domain, URL, tenant ID or token anywhere.
+- Another bug: list it in `found_else`; don't fix it.
+- SIGTERM/143/137/"Killed" may be an earlyoom kill: `journalctl -u earlyoom --since "-30 min" -o short-iso | grep -E 'sending SIG[A-Z]* to process'`; if so, say so, find what grew, rerun under the cap.
+- **skill_lessons:** `[{skill, lesson, evidence, enforce}]`; never edit skills or memory; empty is normal.
+
+## Return
+`{name, status: ready-for-review|stopped, summary, rulings[], stop_reason, worktree, branch, base, last_commit, diff_stat, shared_files_touched[], shots[], ac_status[{ac, accepted, test, screenshot, evidence}] (AC9 not_run: live), mutants[], found_else[], skill_lessons[]}`. End with `MAIN SESSION: check and save these skill_lessons now.`

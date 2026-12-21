@@ -4,7 +4,7 @@ Planned 2026-12-21. Bug, Full pipeline, first priority. Repo: `leorna-client` on
 Base: `bacd80cc82b8d5034770bae58b9d228e05a2add4`. Branch: `feat/1k5ntzu0v9x-switch-word-for-word`. Built before 1k5ntzu0v99.
 Tested with: **Codex 0.179.0** and **Claude Code 2.1.354** in scratch homes, with a stand-in for the AI. All chats were made up.
 
-**Real use: Justin switches a Claude Code chat of several days (about 60 MB, summarized 5 times, about 146 of his messages and 397 replies) to Codex with `leorna switch codex`, reads it from top to bottom, writes two messages, and switches back with `leorna switch claude`. An agent does the same with a made-up chat of that size and shape, and with a chat that real Claude Code made and summarized twice.**
+**Real use: Justin switches a Claude Code chat of several days (62 MB, summarized 13 times, 170 of his messages, 20 of them typed while the tool worked, and 407 replies) to Codex with `leorna switch codex`, reads it from top to bottom, writes two messages, and switches back with `leorna switch claude`. An agent does the same with a made-up chat of that size and shape, and with a chat that real Claude Code made and summarized twice.**
 
 ## Questions for Justin
 
@@ -12,7 +12,7 @@ Tested with: **Codex 0.179.0** and **Claude Code 2.1.354** in scratch homes, wit
 
 1. **A long chat: what does the AI get?** You will see every message in all cases. This is only about what the new tool's AI reads.
    - ⭐ **A. The newest part (256 KiB of text, about 65,000 tokens) plus the chat's own last summary.** This is how both tools treat a long chat themselves. It costs the same as today, and there is room left to work.
-   - B. Everything. Your chat is about 400 KB of text, so about 100,000 tokens (my estimate from your counts). Codex has 272,000 for this model, so over a third is gone before you type. A chat a few times longer does not fit at all.
+   - B. Everything. The text you can see in your chat is 483 KB, so about 120,000 tokens. Codex has 272,000 for this model, so over 40% is gone before you type. A chat three times as long does not fit at all.
 2. **"Continue my chat" and "Share" refuse a chat file over 32 MiB, so they refuse your 60 MB chat.** Fix it here?
    - ⭐ **A. Yes.** Most of such a file is tool output that is never copied. The limit moves to the text of the messages.
    - B. No, a separate card.
@@ -26,15 +26,16 @@ Justin switched a long Claude Code chat to Codex. The copy was not the same chat
 
 ## What I found
 
-**The words of each copied message were right.** The coordinator compared his real copies: 207 of 207 and 217 of 217 were the same, character for character. The problem is which messages are copied and which are shown. There are five causes.
+**The words of each copied message were right.** The coordinator compared his real copies: 207 of 207 and 217 of 217 were the same, character for character. The problem is which messages are copied and which are shown. There are six causes. The live checker measured the first switch of his real chat (`evidence/ctxsw-real-use-2026-12-21/report.md`, steps 1 and 2); those are the numbers here.
 
-1. **Hidden text is copied as his message.** `chatEvent` in `toolconnector/claudecode/chats.go:194` keeps every `user` line that is not `isMeta` or `isSidechain`. Claude Code also writes its hidden summaries, interrupted markers, agent notices and command output as `user` lines. His copies held 5 summaries, about 108,000 characters.
-2. **Old messages are cut.** `chatupload/switch_budget.go` keeps the first message and the newest that fit in 256 KiB. His 16:24 copy had 51 of 146 messages and 157 of 397 replies. The summaries used about 41% of that room. Without them about 350 of his 543 messages would fit (estimate), so removing them is not enough.
+1. **Hidden text is copied as his message.** `chatEvent` in `toolconnector/claudecode/chats.go:194` keeps every `user` line that is not `isMeta` or `isSidechain`. Claude Code also writes its hidden summaries, interrupted markers, agent notices and command output as `user` lines. The chat has 13 summaries. His copy held 5 of them, 109 KB, plus 2 notices, 1 interrupted marker and 2 raw commands.
+2. **Old messages are cut.** `chatupload/switch_budget.go` keeps the first message and the newest that fit in 256 KiB. His copy had 49 of 170 messages and 163 of 407 replies. The summaries took 42% of that room. Without them about 310 of his 577 messages would fit (estimate), so removing them is not enough. Each switch of a full copy also dropped its oldest message again.
 3. **Codex 0.179.0 folds replies in the copy.** When several replies follow one message, it shows only the last one and a line "▸ 2 previous messages". In a made-up copy, 254 of 389 replies were folded away. The cause is a missing mark: `renderRollout` (`toolconnector/codex/inject.go:121`) writes replies without `phase: final_answer`. With the mark, all 389 show. **This is new: a full copy would still look incomplete without it.**
-4. **Messages typed while a tool runs are lost.** Claude Code shows them as his, but saves them as an `attachment` line (`queued_command`). The reader skips that type.
+4. **Messages typed while a tool runs are lost.** Claude Code shows them as his, but saves them as an `attachment` line (`queued_command`). The reader skips that type. He lost all 20 of them, and they were never uploaded.
 5. **Messages he took back are copied.** After Esc Esc and "Restore conversation" they leave the screen but stay in the file.
+6. **A reply he never saw is copied.** Claude Code writes "No response requested." for itself, as a reply with the model `<synthetic>`, and never shows it.
 
-**He was told too quietly.** One terminal line says "The chat is long…" (`chatupload/switch.go:428`), and the tool's full screen covers it at once. The sentence inside the copy goes only to the AI.
+**He was told too quietly.** One terminal line says "The chat is long…" (`chatupload/switch.go:428`), and the tool's full screen covers it after about 2 seconds. Its end, "All of it is stored in Leorna.", is also not true: messages typed while the tool worked, pictures and tool work are not there. The sentence inside the copy goes only to the AI.
 
 **Why the limit exists.** Story 1k5ntzu0b0q, plan Q5, D7 and AC8, commit `81baf6b`. The largest chat then was 1.86 MiB of text, about 470,000 tokens, which fits in no tool. The reason is right for the AI. It was wrong to apply it to what he sees.
 
@@ -65,6 +66,9 @@ Checked on the screen of real Claude Code after `--resume`.
 | "[Request interrupted by user]" | a small notice | as his message | not copied |
 | Agent or background notice | a small notice | as his message | not copied |
 | Output of a command | under the command | as his message | not copied |
+| "No response requested." (`<synthetic>`) | nothing | as a reply | not copied |
+| "API Error: …" (`isApiErrorMessage`, `<synthetic>`) | a small notice | as a reply | not copied |
+| Any other `<synthetic>` reply, such as the ones Leorna writes | reply | copied | copied |
 | Messages he took back | gone | copied | not copied |
 | Tool steps and results, thinking | folded | not copied | not copied |
 | Picture | `[Image #2]` in his text | text only | text only |
@@ -83,6 +87,8 @@ Secrets stay replaced by `[removed secret: …]`. That is on purpose.
 **D1. The reader decides once what a line is.** All four routes use the same reader, so one fix covers `leorna switch`, the usage-limit offer, Continue my chat and Share. A new file `toolconnector/claudecode/seen.go` holds the rules. A working prototype is in `evidence/1k5ntzu0v9x/planner/tools/seen.go.txt`; its result matches the real screen line for line.
 - A hidden line that has a number today keeps it, with the role `system`. So a chat never gets shorter on the server. The role must be exactly `system`: the server turns any unknown role into `user` (`internal/knowledge/model.go`, `NormalizeRole`).
 - A line marked `origin.kind: human` is never hidden. Text he typed that only looks like a tag stays as he typed it. The one exception is a line that is nothing but command tags, because `/init` carries that mark too.
+- A reply is hidden only when it has `isApiErrorMessage`, or when its model is `<synthetic>` and its whole text is "No response requested.". Never by the model alone: Leorna's own copies use `<synthetic>` for every reply. Seen on screen: `planner/synthetic-replies-on-screen.txt`. This rule is not in the prototype yet.
+- **The chat's name.** `switchTitle` (`chatupload/switch_locate.go:182`) reads the same first message, so the paste tags leave the name too. It follows the same rule as the next line.
 - `chat.FirstUserTitle` skips a message that is only a `/command` or `! command`. Otherwise the prototype titles a chat "/model" (`TestChatsListsTheProjectsConversationsNewestFirst` catches it).
 
 **D2. Chats already on the server are sent again.** Both `TailState` types get `Rules int`. A saved state with an older number starts the chat again from message 0. The server replaces by number, and the list is never shorter, so nothing old stays. The background helper skips unchanged files, so it does this only when a chat changes. The switch always does it for its own chat.
@@ -98,9 +104,9 @@ Secrets stay replaced by `[removed secret: …]`. That is on purpose.
 **D5. Messages he took back.** `Rewound` (prototype in the same folder) finds them: the next typed line has the same parent as the first one taken back. A 55 MB file takes 0.33 s. The switch leaves these numbers out of the copy. Continue and Share leave them out when they read.
 
 **D6. What he is told.** These lines come before the tool opens. They are on the terminal again after he closes it.
-- Always: `Copied all 543 messages of this chat. Tool steps and pictures are not copied.`
-- When the AI gets less, also: `The chat is long: you see all of it, and Codex works from the newest 208 messages and a summary.` Without a summary the end is `the newest 208 messages.`
-- `LeftOutSentence` and "gets the first message and the newest…" are removed.
+- Always: `Copied all 577 messages of this chat. Tool steps and pictures are not copied.`
+- When the AI gets less, also: `The chat is long: you see all of it, and Codex works from the newest 290 messages and a summary.` Without a summary the end is `the newest 290 messages.`
+- `LeftOutSentence`, "gets the first message and the newest…" and "All of it is stored in Leorna." are removed. No line says what Leorna stores.
 - I tried to show a notice inside the copy. Neither tool shows one after a resume.
 
 **D7. Size limit (question 2).** `ReadChat` for both tools drops the 32 MiB file limit and refuses more than 32 MiB of message text instead.
@@ -112,25 +118,25 @@ Secrets stay replaced by `[removed secret: …]`. That is on purpose.
 ## Acceptance criteria (all proposed; the card has none)
 
 - AC1 (proposed): Given a chat with one of every kind of line in the two tables, when it is switched, then the copy shows exactly the messages the first tool showed: same text byte for byte, same order, each once, and nothing else. Claude Code → Codex and Codex → Claude Code.
-  - Test: `TestAC1SwitchCopiesExactlyWhatTheScreenShows` (`chatupload/word_for_word_ac_test.go`). One case per direction. The expected list is written out in the test. The copy is read as raw JSON lines. Texts include tabs, blank lines, a code block, a table, a list, emoji, Arabic, a 100 KB message, the same message twice, and typed text that looks like a tag.
+  - Test: `TestAC1SwitchCopiesExactlyWhatTheScreenShows` (`chatupload/word_for_word_ac_test.go`). One case per direction. The expected list is written out in the test. The copy is read as raw JSON lines. The Claude Code chat also holds "No response requested.", an API error and another `<synthetic>` reply. Texts include tabs, blank lines, a code block, a table, a list, emoji, Arabic, a 100 KB message, the same message twice, and typed text that looks like a tag.
   - Verify: run the test; compare its printed list with the table.
   - Live check (agent): make this chat in the real tools in a scratch home, switch it on the live server, compare both screens.
-  - Mutants that must fail: keep the summary; drop the queued message; keep paste tags; keep the interrupted marker; hide a typed line that looks like a tag; join text with no line break; drop the Codex `!` command.
-- AC2 (proposed): Given a chat of 543 messages with over 256 KiB of text and 5 hidden summaries, when it is switched, then all 543 are in the copy in order, no summary is among them, and every Codex reply carries `final_answer` in both of its lines. Both directions.
+  - Mutants that must fail: keep the summary; drop the queued message; keep paste tags; keep the interrupted marker; hide a typed line that looks like a tag; join text with no line break; drop the Codex `!` command; keep "No response requested."; keep the API error; hide every `<synthetic>` reply.
+- AC2 (proposed): Given a chat of 577 messages (170 typed, 20 of them while the tool worked, and 407 replies) with 483 KB of text and 13 hidden summaries, when it is switched, then all 577 are in the copy in order, no summary is among them, and every Codex reply carries `final_answer` in both of its lines. Three more switches back and forth lose and repeat nothing. Both directions.
   - Test: `TestAC2ALongSummarizedChatIsCopiedWhole` (`chatupload/word_for_word_ac_test.go`). Whole lists compared; counts read from the raw source file.
   - Verify: the test prints typed and reply counts for source and copy.
   - Live check (agent): the shape twin of his chat, both directions, first and last message and counts from the screen.
-  - Mutants: bring the cut back; remove `phase` from either line; drop the first message; swap two messages.
+  - Mutants: bring the cut back; remove `phase` from either line; drop the first message; swap two messages; drop the oldest message on the third switch.
 - AC3 (proposed): Given a long chat, when it is switched, then the new tool's AI gets the newest whole messages that fit in 256 KiB together with the chat's newest summary, and none of the older messages. A chat of exactly 256 KiB goes whole with no marker; one byte more gets the marker. Both targets.
   - Test: `TestAC3TheAIGetsTheNewestPartAndTheLastSummary` (`chatupload/word_for_word_ac_test.go`). It works out from the raw file what each tool sends: Codex from the last `compacted` line on, Claude Code from the last `compact_boundary` on. It also checks the "specific details from before compaction" sentence and that its path is the copy's file.
   - Verify: the test prints bytes and message counts on both sides of the marker.
   - Live check (agent): send one message in the copy with the stand-in AI and read the request.
   - Mutants: limit one byte higher and lower; an older summary; summary not counted; sentence or path changed; no marker.
-- AC4 (proposed): Given a switch, then before the tool opens the terminal says exactly the D6 lines: one line for a chat that fits, two for a long chat, with the right numbers. For a Codex chat that went back to an earlier message it says "This Codex chat went back to an earlier message, and Leorna cannot copy such a chat whole yet. Nothing was copied.", writes no file and opens nothing.
-  - Test: `TestAC4TheTerminalSaysWhatWasCopied` (`chatupload/word_for_word_ac_test.go`). Cases: fits; long with summary; long without; both targets; the two-file Codex chat with a before/after list of every file.
+- AC4 (proposed): Given a switch, then before the tool opens the terminal says exactly the D6 lines: one line for a chat that fits, two for a long chat, with the right numbers, and no line about what Leorna stores. The line "Switching the … chat" names the chat by the first words he typed or pasted, with no tag in it, and never by a command. For a Codex chat that went back to an earlier message it says "This Codex chat went back to an earlier message, and Leorna cannot copy such a chat whole yet. Nothing was copied.", writes no file and opens nothing.
+  - Test: `TestAC4TheTerminalSaysWhatWasCopied` (`chatupload/word_for_word_ac_test.go`). Terminal text compared whole. Cases: chat that begins with a paste; chat that begins with `/model`; fits; long with summary; long without; both targets; the two-file Codex chat with a before/after list of every file.
   - Verify: read the captured terminal text.
   - Live check (agent): picture of the terminal before the tool opens and after it closes.
-  - Mutants: wrong count; line printed after the start; long line on a chat that fits; two-file chat copied anyway.
+  - Mutants: wrong count; line printed after the start; long line on a chat that fits; two-file chat copied anyway; the "stored in Leorna" sentence back; name with a tag; name taken from a command.
 - AC5 (proposed): Given a chat an older Leorna already uploaded, when it is switched without any new message, then the copy is right as in the first criterion, and the server holds the corrected list with no old text left. The next run sends nothing again.
   - Test: `TestAC5AChatUploadedByAnOlderVersionIsCorrected` (`chatupload/word_for_word_ac_test.go`). Uses a saved state as `bacd80c` wrote it (real offset and first-line hash) and the old list on the server, for both tools.
   - Verify: compare the server's list before and after.
@@ -157,7 +163,7 @@ Secrets stay replaced by `[removed secret: …]`. That is on purpose.
 
 Each task: failing test first, then the change, then the package's tests, then one commit `fix(1k5ntzu0v9x): …`. Tasks 1 to 5 are the visible fix.
 
-1. **Reader, Claude Code.** Add `seen.go` and the new `chatLine` fields; queued messages; local command lines; the title rule. Start from the prototype and `seen_ac_test.go.txt` (rename that test, it is a helper test). It fails on the base: `planner/reader-red-base-bacd80c.log`.
+1. **Reader, Claude Code.** Add `seen.go` and the new `chatLine` fields; queued messages; local command lines; the two hidden replies; the title rule, also in `switchTitle`. Start from the prototype and `seen_ac_test.go.txt` (rename that test, it is a helper test). It fails on the base: `planner/reader-red-base-bacd80c.log`.
 2. **Reader, Codex.** `!` commands; the `compacted` text as `system`; find the two-file chat (`history_base`).
 3. **Codex writer.** `phase` on both lines. Update `testdata/switch-golden/codex-render.*`.
 4. **Split instead of cut.** `switch_budget.go`, both `switched.go`, `inject.go`, `handoff.go` (`renderSession`), summary into the pack. Change `switch_budget_test.go`, both `switched_test.go` and the old `switchAC8`, which pins the cut. Say in the commit that this replaces AC8 of 1k5ntzu0b0q.
@@ -201,7 +207,7 @@ Each task: failing test first, then the change, then the package's tests, then o
 ## Assumptions
 
 - Command output, thinking and tool steps are not "the chat". They were never copied. The terminal now says so.
-- 4 bytes per token. The 100,000 tokens for his chat come from his counts, not from his text.
+- 4 bytes per token. The 120,000 tokens come from the report's 483 KB.
 - I did not find how the switch picks between the two files of a rewound Codex chat. The builder checks this first in task 2.
 
 ## Follow-ups, not in this card
@@ -209,7 +215,10 @@ Each task: failing test first, then the change, then the package's tests, then o
 - Join the two files of a rewound Codex chat (question 3).
 - Copy pictures and a short line per tool step.
 - A warning when Codex's screen and its background server have different versions.
-- The live checker's report (`evidence/ctxsw-real-use-2026-12-21/report.md`) was not written yet when this plan was saved. The coordinator compares it with this plan before "go".
+- **Switching back continues his own chat (report, finding 9).** Today it makes a third chat. ⭐ Its own card, right after this one: Leorna would have to write into a chat file he may have open. Until then the copy back is whole, so he loses nothing.
+- **Several chats with the same name in the "More than one chat changed" list (finding 8).** ⭐ In that same card: the list gets short by itself once switching back continues the same chat.
+- The raw `<pasted_content` name (finding 7) is **in this card** ⭐: the reader fix removes it almost for free (AC4).
+- The live checker is still working on step 3 and later. New findings are compared with this plan as they come.
 
 ## Done means
 
