@@ -509,3 +509,4 @@ Forecast and receipt (planner): planned for 60 to 90 minutes. Comparable receipt
 - 2026-12-21T06:13:06Z fixer 3 dispatched (Opus high, test-only R3-1).
 - 2026-12-21T06:22:14Z fixer 3 ready at b575c0d (K2a killed 3/3, K2b equivalent). Next: review 4 (delta c5e0658..b575c0d).
 - 2026-12-21T06:22:31Z review 4 dispatched (Opus high, delta c5e0658..b575c0d).
+- 2026-12-21T06:30:53Z review 4 clean: MOVE ON at b575c0d. All three now clean on own heads (jjv efe88fb accepted, jhv f8a13be, jhu b575c0d) → batch combine next.
