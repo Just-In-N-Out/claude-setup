@@ -566,3 +566,4 @@ Forecast and receipt (planner): planned for 60–90 minutes, took about 100. Com
 - 2026-12-20: fixer 8 → 3f83b0c (AC13 pair too-old/no-choice; 36 row moves graded). Review 11 (delta) dispatched.
 - 2026-12-20: review 11 clean (MOVE ON at 3f83b0c). Verifier 4 dispatched.
 - 2026-12-21T00:13:00Z verifier 4 CLEAN on 3f83b0c (15/15, AC16 live owed); selfcheck READY FOR THE USER. Next: blind auditor 2.
+- 2026-12-21T00:13:33Z blind auditor 2 dispatched (Opus xhigh, auditor-2/, head 3f83b0c).
