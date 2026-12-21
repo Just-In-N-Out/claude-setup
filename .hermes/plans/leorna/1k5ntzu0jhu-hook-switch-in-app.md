@@ -512,3 +512,4 @@ Forecast and receipt (planner): planned for 60 to 90 minutes. Comparable receipt
 - 2026-12-21T06:30:53Z review 4 clean: MOVE ON at b575c0d. All three now clean on own heads (jjv efe88fb accepted, jhv f8a13be, jhu b575c0d) → batch combine next.
 - 2026-12-21T06:32:15Z batch combine dispatched (ctxsw-batch1: jjv → jhu → jhv onto feat/1k5ntzu0jhu-ctxsw-batch1 from 3f83b0c; evidence/ctxsw-batch1/combine-1/).
 - 2026-12-21T07:07:38Z combine-1 ready: feat/1k5ntzu0jhu-ctxsw-batch1 at 122aed7 (only style.css conflict, keep both; full gates 0; 28/28 AC tests pass). Next: per-story delta reviews on 122aed7.
+- 2026-12-21T07:08:43Z per-story delta review on combined 122aed7 dispatched (jjv r2, jhu r5, jhv r3; Opus high, 1 heavy suite each).
