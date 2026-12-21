@@ -49,3 +49,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-21T19:06:18Z jjv verifier-5 clean 8/8 on bacd80c. Auditor briefs ready: briefs/<id>-*-auditor-bacd80c.md (jjv auditor-5 dispatched; jhu auditor-3, jhv auditor-3 after their verifiers).
 - 2026-12-21T19:21:36Z jhu verifier-4 clean (AC1-8; AC9 live) on bacd80c. jjv auditor-5 running; jhu auditor-3 dispatched next.
 - 2026-12-21 jjv auditor-5 on bacd80c: NOT ACCEPTED 3 of 8 (AC1, AC3, AC4; test gaps only; ready edits P1, P3, P4 in auditor-5/bin/mutants.py). HOLD the fixer until the jhu auditor-3, jhv verifier-4 and jhv auditor-3 are back (they need the head to stay at bacd80c), then ONE combined fixer for every story's gaps.
+- 2026-12-21 jhv verifier-4 clean (AC1-12; AC13 live), batch full gates all EXIT 0 on bacd80c. jhv auditor-3 dispatched. Then: ac-check all three, list every open gap for Justin (fix all or some to follow-ups), one combined fixer.
