@@ -28,3 +28,4 @@ Batch of three stories, combined once (batch-combine "already-built branches"), 
 3. ClickUp per card: poster uploads verified evidence, main session sets "in verification".
 4. One finisher: drafts only (no PR: Justin "I do not want a pr yet").
 Model rule this conversation: Opus only (builders/auditors xhigh, others high).
+- 2026-12-21T15:45:32Z fixer 3 → 9c4a53b (72dc7e9 AC8 label, 9c4a53b AC10 real install/remove). Delta review brief: briefs/ctxsw-batch1-delta-review-9c4a53b.md (jhv review-6, jjv review-5, jhu review-8). Live check running in parallel at c00baed (test-only diff since).
