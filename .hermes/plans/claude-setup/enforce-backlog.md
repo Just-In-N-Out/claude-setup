@@ -551,3 +551,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-21 | ctxsw-batch1 Windows live | leorna | script: the app picture helper reads every Edit element's value and refuses to save when one holds the server host | offered
 - 2026-12-21 | ctxsw-batch1 Windows live | leorna | script: the live-check click helper refuses 'Sign out' or 'Delete' unless a --confirm flag is given | offered
 - 2026-12-21 | 1k5ntzu0jhv fixer 5 | leorna | script: shared appgone.sh in leorna/scripts, exits 0 only on a complete process list without leorna-client.exe, called by every native Windows runner first | offered
+- 2026-12-21 | 1k5ntzu0jhv auditor-3 | leorna | script: win-state.py snap also counts HKCU\...\Notifications\Settings\Leorna.Test.* so a toast test's leftover key shows CHANGED, not SAME | offered
