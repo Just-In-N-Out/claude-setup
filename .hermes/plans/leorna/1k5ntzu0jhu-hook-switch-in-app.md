@@ -516,3 +516,4 @@ Forecast and receipt (planner): planned for 60 to 90 minutes. Comparable receipt
 - 2026-12-21T07:22:32Z review 5 on combined 122aed7: clean, MOVE ON. Waits for jhv review 3.
 - 2026-12-21T07:33:34Z one delta reviewer for fix 0b4dd3d (test-only, one file) writing jhv review-4, jjv review-3, jhu review-6.
 - 2026-12-21T07:37:52Z delta review of 0b4dd3d clean for all three (MOVE ON); verifiers dispatched on combined 0b4dd3d (jjv → verifier-2/; Opus high; 1 heavy suite each).
+- 2026-12-21T10:51:06Z verifier on combined 0b4dd3d: NOT clean — AC6 test misses plan mutant M14 flag-only form (aria-pressed on the failed page). Fixer 4 (test-only).

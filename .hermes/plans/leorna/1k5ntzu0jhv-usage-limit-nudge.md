@@ -502,3 +502,4 @@ The builder stops at `ready-for-review` with: the combined base's SHA; the branc
 - 2026-12-21T07:33:34Z one delta reviewer for fix 0b4dd3d (test-only, one file) writing jhv review-4, jjv review-3, jhu review-6.
 - 2026-12-21T07:37:52Z delta review of 0b4dd3d clean for all three (MOVE ON); verifiers dispatched on combined 0b4dd3d (jjv → verifier-2/; Opus high; 1 heavy suite each).
 - 2026-12-21T08:24:53Z verifier on combined 0b4dd3d: clean, 12/12 + AC13 live owed (READY FOR THE USER self-check). F1: AC11 clause '(a value set only in the scratch shell profile is seen)' proven via builder ruling 4 (login PATH) — no plan amendment; asking Justin.
+- 2026-12-21T10:51:06Z Justin accepted AC11 login-shell proof via ruling 4 (justin-decisions.md). Guard hook story: 'Later'.
