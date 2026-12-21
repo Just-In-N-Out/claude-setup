@@ -569,3 +569,4 @@ Forecast and receipt (planner): planned for 60–90 minutes, took about 100. Com
 - 2026-12-21T00:13:33Z blind auditor 2 dispatched (Opus xhigh, auditor-2/, head 3f83b0c).
 - 2026-12-21T00:59:43Z auditor 2 clean 15/15; ac-check-3f83b0c.txt: REVIEWS CLEAN, READY FOR THE USER 15/16 (AC16 owed). Next: live check.
 - 2026-12-21T01:00:44Z live check dispatched (Opus high, live/, brief 1k5ntzu0b0u-choose-chats-upload-live-check.md).
+- 2026-12-21T01:20:49Z live check clean: AC1–AC14 accepted live; AC15 no live step (plan named TestLiveChooseAC15, build lacks it) → asking Justin; AC16 owed.
