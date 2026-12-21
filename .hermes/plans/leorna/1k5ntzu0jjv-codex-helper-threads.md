@@ -635,3 +635,4 @@ The story is done when: all eight criteria pass on one reviewed head (verifier a
 - 2026-12-21T02:46:10Z builder ready-for-review at efe88fb (10 commits, 8/8 ACs, M1–M14 killed). Ruling 4: AC8 hook clause narrowed (Codex 0.166 review sends no SessionStart) → asking Justin. Next: review 1.
 - 2026-12-21T02:47:01Z review 1 dispatched (Opus high, full, 3f83b0c..efe88fb).
 - 2026-12-21T02:47:56Z Justin: AC8 ruling 4 'Accept it (Recommended)' → evidence/1k5ntzu0jjv/justin-decisions.md (444); review-run hook gap → follow-ups.
+- 2026-12-21T03:34:33Z review 1 clean: MOVE ON at efe88fb (4 P3 → follow-ups). Next: verifier.
