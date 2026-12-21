@@ -650,3 +650,4 @@ The story is done when: all eight criteria pass on one reviewed head (verifier a
 - 2026-12-21T10:51:06Z verifier-2 on combined 0b4dd3d: clean, ALL ACCEPTED 8/8.
 - 2026-12-21T11:03:37Z delta review c00baed clean for all three; re-verifiers dispatched on c00baed.
 - 2026-12-21T11:10:46Z re-verifier (verifier-3) on c00baed: clean, ALL ACCEPTED 8/8. Blind auditor-3 dispatched (Opus xhigh).
+- 2026-12-21T11:36:16Z auditor-3 on c00baed: clean 8/8. ac-check --reviews: ALL ACCEPTED 8 of 8 on c00baed (ac-check-c00baed.txt). Waits for jhu/jhv auditors, then batch live check.
