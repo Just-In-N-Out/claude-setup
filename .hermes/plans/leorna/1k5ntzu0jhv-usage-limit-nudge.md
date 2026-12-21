@@ -500,3 +500,4 @@ The builder stops at `ready-for-review` with: the combined base's SHA; the branc
 - 2026-12-21T07:28:46Z review 3 on combined 122aed7: ASK JUSTIN (P2-only R3-2: AC12 scratch Codex config lacks plugin-off lines) → standing 'Medium gets fixed'; fixer 2 (test-only) on the combined branch.
 - 2026-12-21T07:32:58Z fixer 2 (combined) ready: 0b4dd3d (AC12 config plugins off + toml check; AC12 passes as committed). Next: delta review 122aed7..0b4dd3d for all three stories.
 - 2026-12-21T07:33:34Z one delta reviewer for fix 0b4dd3d (test-only, one file) writing jhv review-4, jjv review-3, jhu review-6.
+- 2026-12-21T07:37:52Z delta review of 0b4dd3d clean for all three (MOVE ON); verifiers dispatched on combined 0b4dd3d (jjv → verifier-2/; Opus high; 1 heavy suite each).
