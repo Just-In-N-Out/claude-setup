@@ -31,3 +31,4 @@
 - [Tool hooks and terminals](tool-hooks-and-terminals.md) — Claude Code/Codex SessionStart hooks run with no terminal; Codex daemon and trust step; fake-terminal test tricks
 - [Desktop freeze: Windows commit](desktop-freeze-windows-commit.md) — 2026-12-20 freeze was Windows commit 51.5/52.1 GB with WSL at 18 GB; earlyoom blind to it
 - [Setup repo pathspecs](setup-repo-pathspecs.md) — run archive/ls-tree on ~/.claude-setup.git from $HOME, or paths look missing
+- [Windows live checks by agent](leorna-windows-live-checks-by-agent.md) — Windows (live) ACs: agent runs the real app with a scratch setup, counts as proof; portable llvm-mingw build (2026-12-21)
