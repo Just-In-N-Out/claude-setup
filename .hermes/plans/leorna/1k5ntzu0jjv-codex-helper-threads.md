@@ -641,3 +641,4 @@ The story is done when: all eight criteria pass on one reviewed head (verifier a
 - 2026-12-21T04:11:21Z blind auditor dispatched (Opus xhigh, auditor/, head efe88fb).
 - 2026-12-21T04:41:09Z auditor clean 8/8; ac-check-efe88fb.txt: REVIEWS CLEAN, ALL ACCEPTED 8/8. Next: live check (after siblings? per plan: each story's live check) — live check now.
 - 2026-12-21T04:41:41Z Accepted on own head; waits for jhu and jhv acceptance, then the batch combine (batch-combine.md 'already-built branches': combine, per-story delta review/verifier/auditor on the combined head, one live check).
+- 2026-12-21T06:32:15Z batch combine dispatched (ctxsw-batch1: jjv → jhu → jhv onto feat/1k5ntzu0jhu-ctxsw-batch1 from 3f83b0c; evidence/ctxsw-batch1/combine-1/).

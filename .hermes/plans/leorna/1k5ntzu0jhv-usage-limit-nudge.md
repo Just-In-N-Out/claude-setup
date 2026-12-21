@@ -494,3 +494,4 @@ The builder stops at `ready-for-review` with: the combined base's SHA; the branc
 - 2026-12-21T04:16:15Z fixer 1 ready at f8a13be (R1-1 fixed, per-place first look; M1–M3 killed). Next: review 2 (full).
 - 2026-12-21T04:16:36Z review 2 dispatched (Opus high, full from 3f83b0c to f8a13be).
 - 2026-12-21T04:50:34Z review 2 clean: MOVE ON at f8a13be (2 P3 → follow-ups). Combined trial tree (jhv+jjv+jhu) builds and vets clean; style.css conflict keep-both. Waits for jhu, then the batch combine; verifier/auditor on the combined head.
+- 2026-12-21T06:32:15Z batch combine dispatched (ctxsw-batch1: jjv → jhu → jhv onto feat/1k5ntzu0jhu-ctxsw-batch1 from 3f83b0c; evidence/ctxsw-batch1/combine-1/).
