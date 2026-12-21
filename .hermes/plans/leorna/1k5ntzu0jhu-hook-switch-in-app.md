@@ -498,3 +498,4 @@ Forecast and receipt (planner): planned for 60 to 90 minutes. Comparable receipt
 - 2026-12-21T03:11:18Z builder ready-for-review at cb34202 (19 commits, AC1–AC8, 32/33 mutants killed by expected tests, M22b by lock test). Ruling 12: AC5 live expects +5 not +3. Next: review 1.
 - 2026-12-21T03:12:20Z review 1 dispatched (Opus high, full, 3f83b0c..cb34202). Builder scratch ~/.cache/jhu-bl deleted (held env password files).
 - 2026-12-21T03:51:44Z review 1: REVIEW AGAIN (R1-1 P1 Keep-it-off after failed click, R1-2 P2 Add-it-again writes everywhere, R1-3 P2 card wording). Fixer 1 dispatched.
+- 2026-12-21T03:52:24Z fixer 1 dispatched (Opus high).
