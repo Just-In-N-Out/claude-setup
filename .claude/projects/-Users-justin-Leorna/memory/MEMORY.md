@@ -32,3 +32,4 @@
 - [Desktop freeze: Windows commit](desktop-freeze-windows-commit.md) — 2026-12-20 freeze was Windows commit 51.5/52.1 GB with WSL at 18 GB; earlyoom blind to it
 - [Setup repo pathspecs](setup-repo-pathspecs.md) — run archive/ls-tree on ~/.claude-setup.git from $HOME, or paths look missing
 - [Windows live checks by agent](leorna-windows-live-checks-by-agent.md) — Windows (live) ACs: agent runs the real app with a scratch setup, counts as proof; portable llvm-mingw build (2026-12-21)
+- [Opus 5.6 only, never Fable](opus-5-6-only-never-fable.md) — every pipeline role in every project, at its role's effort (2026-12-21); how to check what an agent runs on

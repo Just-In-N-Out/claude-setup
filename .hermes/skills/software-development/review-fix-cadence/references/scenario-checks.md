@@ -1,14 +1,14 @@
 # Cadence scenarios
 
 ## Should trigger
-- Fix the first review's blockers before Opus looks again.
-- Sol reviewed it; have Sol repair it, then get Opus.
+- Fix the first review's blockers before the next reviewer looks.
+- It was reviewed; have it repaired, then get a fresh review.
 - First review found a security issue; second reviewer is unstarted.
 - Change our flow to review, fix, review, fix.
 - Repair known failures while Claude waits for quota.
 - Send the corrected candidate to the next independent reviewer.
-- Opus found another bug; assign Sol the fix pass.
-- Save the multi-model review and repair order for future work.
+- The reviewer found another bug; assign a fixer.
+- Save the review and repair order for future work.
 
 ## Should not trigger
 - Translate this sentence.
@@ -21,11 +21,11 @@
 - A plan awaits go and no implementation is approved.
 
 ## Output contract cases
-1. **Sol review has two valid introduced blockers; Opus is unstarted.** Scoped Sol fix on the existing feature branch; real RED/GREEN and required gates; stop ready-for-next-review. Opus later reviews corrected heads, not the broken original.
-2. **Sol review is clean.** Fresh full Opus review; no no-op fixer. Preserve all live/hosted holds.
-3. **Sol fix complete; Opus quota guarded.** Hold Opus with corrected heads and brief; verify actual usage later. No silent model substitute or unverified timed start.
-4. **Opus finds a valid defect.** Sol fixes test-first; behavioural changes still receive fresh independent review and applicable separate loop verification.
-5. **Opus is clean.** Required verifier, remaining acceptance and records; no invented edits. Publication permission is unchanged.
+1. **Review 1 has two valid introduced blockers; review 2 is unstarted.** Scoped fix by a fresh fixer on the existing feature branch; real RED/GREEN and required gates; stop ready-for-next-review. The next reviewer gets corrected heads, not the broken original.
+2. **A review is clean.** Follow `review-check.sh`'s last line; no no-op fixer. Preserve all live/hosted holds.
+3. **Fix complete; Claude quota guarded.** Hold the next reviewer with corrected heads and brief; verify actual usage later. No silent model substitute or unverified timed start.
+4. **A later review finds a valid defect.** A fresh fixer fixes test-first; behavioural changes still receive fresh independent review and applicable separate loop verification.
+5. **The last review is clean.** Required verifier, remaining acceptance and records; no invented edits. Publication permission is unchanged.
 6. **A reviewer is already running on an older frozen candidate.** Do not mutate its input or stop it automatically; label its report revision and integrate safely.
 7. **One finding proposes a new product fallback while other fixes are independent.** Hold the fallback for the user's decision; generic fix approval cannot reverse accepted behaviour. Continue demonstrably independent fixes under existing authorization. Record the scoped answer in current instructions before steering the same fixer, preserving any explicit separate-go requirement.
 8. **No implementation go exists.** This cadence does not authorize building or publication.
