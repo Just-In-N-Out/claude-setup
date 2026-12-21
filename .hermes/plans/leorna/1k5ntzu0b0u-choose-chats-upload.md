@@ -567,3 +567,4 @@ Forecast and receipt (planner): planned for 60–90 minutes, took about 100. Com
 - 2026-12-20: review 11 clean (MOVE ON at 3f83b0c). Verifier 4 dispatched.
 - 2026-12-21T00:13:00Z verifier 4 CLEAN on 3f83b0c (15/15, AC16 live owed); selfcheck READY FOR THE USER. Next: blind auditor 2.
 - 2026-12-21T00:13:33Z blind auditor 2 dispatched (Opus xhigh, auditor-2/, head 3f83b0c).
+- 2026-12-21T00:59:43Z auditor 2 clean 15/15; ac-check-3f83b0c.txt: REVIEWS CLEAN, READY FOR THE USER 15/16 (AC16 owed). Next: live check.

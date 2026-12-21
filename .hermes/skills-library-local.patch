@@ -372,7 +372,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..801cf72 100644
+index f2d882d..575d0b6 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -633,7 +633,7 @@ index f2d882d..801cf72 100644
 +   a grader looking for `t.Fatal` on the reported line then calls a real kill
 +   "failed without a t.Fatal line": read the message, 1k5ntzu0b0q fixer 6; with
 +   `-v` subtests, grade from the failing subtest's own `=== RUN` block, since
-+   parent `--- FAIL` lines print after later subtests' logs, 1k5ntzu0b0u verifier);
++   parent `--- FAIL` lines print after later subtests' logs, 1k5ntzu0b0u verifier; when wiring subtests run first under `|| t.FailNow()`, a kill there hides the clause: rerun with `-run '^TestX$/^NONE$'` so only the parent's own steps run, and grade from the control's `--- PASS: TestX`, not Go's `[no tests to run]` line, which prints even though the parent body ran, 1k5ntzu0b0u auditor 2);
 +   an external command the wiring runs (`wsl.exe`) is faked by copying the test
 +   program under that name into a folder first on PATH, `TestMain` switching on
 +   `filepath.Base(os.Args[0])` (1k5ntzu0b0t fixer 3: W1–W6 killed);
