@@ -505,3 +505,4 @@ The builder stops at `ready-for-review` with: the combined base's SHA; the branc
 - 2026-12-21T10:51:06Z Justin accepted AC11 login-shell proof via ruling 4 (justin-decisions.md). Guard hook story: 'Later'.
 - 2026-12-21T11:03:37Z delta review c00baed clean for all three; re-verifiers dispatched on c00baed.
 - 2026-12-21T11:17:05Z re-verifier (verifier-2) on c00baed: clean, READY 12/13 (AC13 live). Blind auditor dispatched.
+- 2026-12-21T12:00:44Z auditor on c00baed: NOT clean. ac-check --reviews: NOT ACCEPTED 2 of 13 (AC8: switch label not asserted, P8label survives; AC10: helper's install/remove steps not run by the AC test, W10a/b sibling-only). Next: fixer 3 (test-only), fresh review, then re-verify/re-audit per batch rule.

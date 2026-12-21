@@ -11,6 +11,17 @@ Batch of three stories, combined once (batch-combine "already-built branches"), 
 - Re-verifiers on c00baed all clean: jjv verifier-3 ALL ACCEPTED 8/8; jhu verifier-2 READY 8/9 (AC9 live); jhv verifier-2 READY 12/13 (AC13 live).
 - Blind auditors running: jjv → auditor-3/, jhu → auditor/, jhv → auditor/ (briefs `<id>-*-auditor-combined.md`). Verifier ac.json paths: jjv verifier-3/ac.json, jhu verifier-2/ac.json, jhv verifier-2/ac.json.
 
+## Status 2026-12-21 (latest; supersedes the lines above)
+- jjv: ALL ACCEPTED 8/8 on c00baed (`evidence/1k5ntzu0jjv/ac-check-c00baed.txt`; verifier-3 + auditor-3).
+- jhu: READY FOR THE USER 8/9 on c00baed (AC9 live owed; verifier-2 + auditor).
+- jhv: NOT ACCEPTED 2 of 13 on c00baed (AC8 label only logged; AC10 install/remove steps not run by the AC test). **Fixer brief ready, not yet dispatched:** `briefs/1k5ntzu0jhv-usage-limit-nudge-fixer-3-combined-client.md` (Opus high).
+- Live-check brief ready, not yet dispatched: `briefs/ctxsw-batch1-live-check.md` (head inside must be updated to the final head).
+
+## Next (from here)
+1. Dispatch the jhv fixer 3. Then one delta review of its commits writing three review.json (jhv review-6, jjv review-5, jhu review-8), like `briefs/ctxsw-batch1-delta-review-c00baed.md`.
+2. The head moves, so per batch-combine step 6: re-verify all three on the new head (light re-verifier briefs like `briefs/<id>-*-reverifier-c00baed-client.md`; jhv re-proves AC8 and AC10 in full), then fresh blind auditors (briefs `<id>-*-auditor-combined.md` with head and folder updated: jjv auditor-4, jhu auditor-2, jhv auditor-2), then `ac-check.sh --reviews` per story.
+3. Then the batch live check (update the head in its brief), ClickUp poster per card + "in verification", one finisher (drafts only, no PR).
+
 ## Next
 1. Each re-verifier clean → blind AC auditor per story (Opus xhigh; given only plan-approved.md, worktree, head c00baed, base 3f83b0c, its own folder: jjv `auditor-3/`, jhv `auditor/`, jhu `auditor/`; plus justin-decisions.md where present) → `ac-check.sh --repo <combined wt> --base 3f83b0c --plan <ev>/plan-approved.md --reviews <ev> <verifier ac.json> <auditor ac.json>` per story.
 2. All three READY/ACCEPTED → one live check for the batch on Justin's live server (server.env in `evidence/1k5ntzu0b0k/live/`, never print it): each story's "Live check (agent)" lines + whole-app walk; live ACs owed to Justin: jhu AC9, jhv AC13.
