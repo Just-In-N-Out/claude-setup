@@ -494,3 +494,4 @@ Forecast and receipt (planner): planned for 60 to 90 minutes. Comparable receipt
 ## Approval
 - 2026-12-20: Justin said **"go"**: this plan, its proposed ACs and every ⭐ answer to its questions are approved as written. Build waits until stories 3–5 are accepted and combined (his "plan now, build later", 2026-12-19); the builder starts from that combined head and re-checks the cited lines.
 - 1k5ntzu0jhu note: the lost-"off" race (plan D9/S5) is being fixed in story 4 itself (fixer 5, a lock around every read-modify-write of the hook state, Justin 2026-12-20 "Fix both in story 4"). The builder takes story 4's fix from the combined head and drops D9/S5's own fix if it is already there, keeping the regression test.
+- 2026-12-21T01:25:22Z Builder dispatched (Opus xhigh) in worktree from story 5 head 3f83b0c (stories 1–4 already inside: no combine needed); card set to in progress. Siblings jhu/jhv/jjv build in parallel, combined once later.

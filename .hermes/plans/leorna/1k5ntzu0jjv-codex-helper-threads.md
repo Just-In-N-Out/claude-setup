@@ -631,3 +631,4 @@ The story is done when: all eight criteria pass on one reviewed head (verifier a
 "go" approves this plan, the eight proposed criteria, and the ⭐ answers to Q1, Q2, Q3 and Q4. The build starts later, after stories 3, 4 and 5 are accepted and combined.
 
 ## Approved (Justin, 2026-12-20: "yeah go on that") — all ⭐ answers (Q1 drop helper threads everywhere; Q2 Leorna deletes copies an older build uploaded, once; Q3 `--chat <helper id>` always refused, naming the main chat; Q4 checkers may count his real Codex files). Build waits until stories 3–5 are accepted and combined (Justin, 2026-12-20). Every role Opus 5.5.
+- 2026-12-21T01:25:22Z Builder dispatched (Opus xhigh) in worktree from story 5 head 3f83b0c (stories 1–4 already inside: no combine needed); card set to in progress. Siblings jhu/jhv/jjv build in parallel, combined once later.
