@@ -500,3 +500,4 @@ Forecast and receipt (planner): planned for 60 to 90 minutes. Comparable receipt
 - 2026-12-21T03:51:44Z review 1: REVIEW AGAIN (R1-1 P1 Keep-it-off after failed click, R1-2 P2 Add-it-again writes everywhere, R1-3 P2 card wording). Fixer 1 dispatched.
 - 2026-12-21T03:52:24Z fixer 1 dispatched (Opus high).
 - 2026-12-21T04:41:41Z fixer 1 ready at 51ebbd4 (R1-1/R1-2/R1-3 fixed, 19/19 mutants; AddAgain bridge call added). Next: review 2 (full).
+- 2026-12-21T04:41:57Z review 2 dispatched (Opus high, full 3f83b0c..51ebbd4).
