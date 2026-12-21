@@ -487,3 +487,4 @@ The builder stops at `ready-for-review` with: the combined base's SHA; the branc
 ## Approval
 - 2026-12-20: Justin said **"go"**: this plan, its proposed ACs and every ⭐ answer to its questions are approved as written. Build waits until stories 3–5 are accepted and combined (his "plan now, build later", 2026-12-19); the builder starts from that combined head and re-checks the cited lines.
 - 2026-12-21T01:25:22Z Builder dispatched (Opus xhigh) in worktree from story 5 head 3f83b0c (stories 1–4 already inside: no combine needed); card set to in progress. Siblings jhu/jhv/jjv build in parallel, combined once later.
+- 2026-12-21T03:22:18Z builder ready-for-review at d7e5f27 (14 commits, AC1–AC12, AC13 live owed). found_else: possible P1 Codex 0.165 rollouts lack event_msg user_message lines (toolconnector/codex/chats.go:193) — unverified; open_tool_windows.go CREATE_NEW_CONSOLE P2 pre-existing. Next: review 1.
