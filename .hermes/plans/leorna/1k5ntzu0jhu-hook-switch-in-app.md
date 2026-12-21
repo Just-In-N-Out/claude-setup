@@ -514,3 +514,4 @@ Forecast and receipt (planner): planned for 60 to 90 minutes. Comparable receipt
 - 2026-12-21T07:07:38Z combine-1 ready: feat/1k5ntzu0jhu-ctxsw-batch1 at 122aed7 (only style.css conflict, keep both; full gates 0; 28/28 AC tests pass). Next: per-story delta reviews on 122aed7.
 - 2026-12-21T07:08:43Z per-story delta review on combined 122aed7 dispatched (jjv r2, jhu r5, jhv r3; Opus high, 1 heavy suite each).
 - 2026-12-21T07:22:32Z review 5 on combined 122aed7: clean, MOVE ON. Waits for jhv review 3.
+- 2026-12-21T07:33:34Z one delta reviewer for fix 0b4dd3d (test-only, one file) writing jhv review-4, jjv review-3, jhu review-6.
