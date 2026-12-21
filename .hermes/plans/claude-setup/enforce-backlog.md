@@ -541,3 +541,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-20 | 1k5ntzu0jjv builder | memory codex-cli-offline-checks | test: real-tool tests' scratch-Codex config writer fails if config.toml lacks check_for_update_on_startup=false or the three plugin feature keys | offered
 - 2026-12-20 | 1k5ntzu0jhv builder | leorna | script: win-state.py snap also records masked subkey names under HKCU\...\Notifications\Settings so diff reports a new toast key | offered
 - 2026-12-20 | 1k5ntzu0jhv builder | leorna | lint: go/parser test or forbidigo rule in leorna-client flagging CREATE_NEW_CONSOLE in an exec.Cmd SysProcAttr (would also flag application/open_tool_windows.go:408) | offered
+- 2026-12-20 | 1k5ntzu0jhv fixer 1 | leorna | script: run-win-ac.sh-style native receipt scripts exit non-zero at start unless command -v reg.exe (and codex for real-tools ACs) succeeds | offered

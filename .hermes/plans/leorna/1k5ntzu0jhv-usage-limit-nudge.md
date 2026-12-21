@@ -491,3 +491,4 @@ The builder stops at `ready-for-review` with: the combined base's SHA; the branc
 - 2026-12-21T03:23:19Z review 1 dispatched (Opus high, full, 3f83b0c..d7e5f27), incl. checking the Codex event_msg side-note.
 - 2026-12-21T03:52:24Z review 1: REVIEW AGAIN (R1-1 P2 new WSL source read as new history). Codex side-note disproven. Fixer 1 dispatched.
 - 2026-12-21T03:52:55Z fixer 1 dispatched (Opus high).
+- 2026-12-21T04:16:15Z fixer 1 ready at f8a13be (R1-1 fixed, per-place first look; M1–M3 killed). Next: review 2 (full).
