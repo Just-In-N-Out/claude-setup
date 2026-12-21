@@ -639,3 +639,4 @@ The story is done when: all eight criteria pass on one reviewed head (verifier a
 - 2026-12-21T03:35:17Z verifier dispatched (Opus high, verifier/, head efe88fb).
 - 2026-12-21T04:10:36Z verifier clean: ALL ACCEPTED 8/8 self-check on efe88fb. Q4 real-~/.codex count probe refused by auto mode (optional receipt; planner numbers stand). Next: blind auditor.
 - 2026-12-21T04:11:21Z blind auditor dispatched (Opus xhigh, auditor/, head efe88fb).
+- 2026-12-21T04:41:09Z auditor clean 8/8; ac-check-efe88fb.txt: REVIEWS CLEAN, ALL ACCEPTED 8/8. Next: live check (after siblings? per plan: each story's live check) — live check now.
