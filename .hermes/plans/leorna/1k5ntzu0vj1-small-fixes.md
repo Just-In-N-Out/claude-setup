@@ -55,7 +55,7 @@ Tested with real Codex 0.179.0, a scratch home and a stand-in for the AI (`evide
 
 **So it is not only the label. In every copy Codex thinks less than he set.**
 **Cause.** Codex takes the thinking level of a reopened chat from the chat's own file (its last `turn_context` line). Leorna writes no such line (`codex/inject.go:121`, `renderRollout`). Codex then takes the model's default, not his setting. The copy then saves "no level" with each turn, so it stays like that.
-@@MODEL@@
+**Not explained: the other model name.** He saw GPT-6.3-Astra in a new chat and GPT-6-Astra in the copies. In my test both had the same model, the one in the settings file. I did not open his settings. The PC's memory gate stayed closed for the last checks (listed in the receipt). So the fix passes the model too, and task 2 and AC10 check it.
 
 **Writing the line into the file is not the fix.** Codex ignores that line unless it also holds the permissions (approval and sandbox). With them, the copy keeps those permissions: my test copy ran as "read-only". Leorna must not choose his permissions. Two smaller lines without permissions were ignored by Codex.
 
@@ -90,9 +90,10 @@ Privacy choices do not change: a noted chat uploads later only when his own rule
 **D2. Repair of old ones, by the helper.** Once each time the helper starts, it reads the hidden note at the start of each copy on this computer (the reader from 1k5ntzu0vgc). For a source chat that is in `chats.db` with position 0, it asks the server for that chat. The server has it → D1's note. It does not (404) → nothing changes. No answer → next start. At most 20 questions per round. Only the chat's id is sent. The answer is counted in memory and dropped, never written or logged.
 **Limit:** if he deleted the copy, the computer has no trace. Then only `leorna delete <tool> <id>` helps. This goes into the README.
 
-**D3. Codex opens a new copy with his settings.** Leorna adds `-m <model> -c model_reasoning_effort=<level>` to `codex resume <id>`. The values come from the newest chat Codex itself wrote in the same Codex home (its last `turn_context`; not a Leorna copy, not a helper thread). None there → the top-level `model` and `model_reasoning_effort` in `config.toml`. None there either → no flags, as today. Each value must match `^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$`, or it is left out.
+**D3. Codex opens a new copy with his settings.** Leorna adds `-c model=<model> -c model_reasoning_effort=<level>` to `codex resume <id>`. The values come from the newest chat Codex itself wrote in the same Codex home (its last `turn_context`; not a Leorna copy, not a helper thread). None there → the top-level `model` and `model_reasoning_effort` in `config.toml`. None there either → no flags, as today. Each value must match `^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$`, or it is left out.
 Used in all places that open or print the command: the switch, the script inside Ubuntu (one new result line `settings: <model> <level>`, checked by the script with the same pattern), Continue and Import in the app, and "Ready. Continue with:". Only for a new copy: a chat that already has Codex turns keeps its own settings.
 Permissions are never read, written or passed.
+Proven with real Codex: the level flag. Not yet run: the model flag, and that the copy keeps both when he opens it again without flags. Task 2 runs these before any code for D3.
 
 **D4. A switch while the tool still answers** goes on, and says one more line: "Claude Code had not finished its last answer. The part it writes after this moment is not in the copy." (or "Codex …"). Unfinished means:
 - Codex: a `task_started` with no `task_complete` or `turn_aborted` after it.
@@ -123,7 +124,7 @@ The line is also true when the tool was closed in the middle of an answer. So no
   - Test: `TestSmallFixesAC2TheHelperFindsChatsAnOlderLeornaSent` (`chatupload/small_fixes_ac_test.go`)
   - Verify: the list of requests is compared whole; 21 candidates give 20 requests in the first round.
   - Live check (agent): make the old state with the base build, start the new helper, and see "In Leorna" with Delete.
-- AC3 (proposed): Given Codex chats of his with model A and level xhigh, a newer Leorna copy and a newer helper thread, when a chat is switched to Codex, then Codex is started with `resume <id> -m A -c model_reasoning_effort=xhigh`, in this terminal, through the Ubuntu script, and in the command the app and "Ready. Continue with:" show. With no chat of his own the values come from `config.toml`; with none there, no flags are added. A value with a space, a quote, a `;` or 65 characters is left out, and one of 64 is used. The copy's file holds no `turn_context` and no permission. A switch to Claude Code gets no flags.
+- AC3 (proposed): Given Codex chats of his with model A and level xhigh, a newer Leorna copy and a newer helper thread, when a chat is switched to Codex, then Codex is started with `resume <id> -c model=A -c model_reasoning_effort=xhigh`, in this terminal, through the Ubuntu script, and in the command the app and "Ready. Continue with:" show. With no chat of his own the values come from `config.toml`; with none there, no flags are added. A value with a space, a quote, a `;` or 65 characters is left out, and one of 64 is used. The copy's file holds no `turn_context` and no permission. A switch to Claude Code gets no flags.
   - Test: `TestSmallFixesAC3CodexOpensTheCopyWithHisSettings` (`chatupload/small_fixes_settings_ac_test.go`)
   - Verify: the started command lines are compared whole; the script runs in a real `sh` with a stand-in `codex`.
   - Live check (agent): real Codex 0.179.0 with the AI stand-in: the request of a new chat and of a copy name the same model and level.
@@ -174,7 +175,7 @@ The line is also true when the tool was closed in the middle of an answer. So no
 Each task: test first, see it fail for the right reason, smallest change, focused tests, one commit. Commits `fix(1k5ntzu0vj1): …`.
 
 1. **Page texts and start** (D11, Q1): `index.html:273` and `:311`, `team-handoff.js:90`, `sync.js:304`, `app.js`, `login.js`, `navigation.js`, `README.md`, the constant in `hook_switch_ac_test.go:42`. Can be built early.
-2. **Look at real files first** (for D4): real Claude Code and real Codex in a scratch home with the AI stand-in answering slowly. Save the last lines of a chat that is answering, in a tool step, interrupted and finished, as made-up fixtures. If a shape differs from D4, stop and tell the main session.
+2. **Look at the real tools first** (for D3 and D4). D3: run the checks in `evidence/1k5ntzu0vj1/planner/tools/batch2.sh`. If the model flag does not work, or a copy opened again loses the settings, stop and tell the main session. D4: real Claude Code and real Codex in a scratch home with the AI stand-in answering slowly. Save the last lines of a chat that is answering, in a tool step, interrupted and finished, as made-up fixtures. If a shape differs from D4, stop and tell the main session.
 3. **Note every upload** (D1): `handoff/upload.go`, `handoff/send.go`, `desktop/handoff.go`, `desktop/chats.go`, `chatupload/runner.go`, `view_store.go`, a new `view_sent.go`, `switch.go`. The numbering rule goes in first, before anything writes a note.
 4. **Repair** (D2): new `chatupload/sent_before.go`, called from the helper like `forgetHelperThreads`. Uses the note reader of 1k5ntzu0vgc.
 5. **Codex settings** (D3): new `toolconnector/codex/settings.go`, `switch.go`, `command/wsl.go` (its marker line stays, so an old script is replaced), `desktop/handoff.go`.
@@ -203,7 +204,7 @@ Stacking rule: `main` is never merged in.
 | 1k5ntzu0vgc | `switch.go`, `switch_locate.go`, `view_actions.go`, `codex/inject.go`, the note reader |
 | 1k5ntzu0vge | `switch.go`, `command/wsl.go`, `desktop/handoff.go`, `team-handoff.js` |
 
-@@HEADS@@
+Heads when this was saved (2026-12-21 18:41): batch `734d61d` (fixer 8's commits, not yet accepted), 1k5ntzu0v9x `899b56b` (still being built), 1k5ntzu0v99 `0b1a019`. 1k5ntzu0vgd and 1k5ntzu0vgc have only early new files; 1k5ntzu0vge has not started.
 
 ## Security and privacy
 
@@ -222,6 +223,7 @@ Stacking rule: `main` is never merged in.
 
 ## Risks
 
+- **The model name on his screen is not explained yet** (see above). If task 2 cannot show it either, only AC10 can.
 - **Codex flags can change** in a later Codex. Then the copy opens with an error. The criterion's live check uses the real program, and the README names the tested version.
 - **"His newest Codex chat" can be one where he tried another model for once.** The copy then opens with that one. It is on the screen, and `/model` changes it.
 - **An older chat noted by D1 and switched on later is sent again whole.** That is the cost of never storing a message twice.
