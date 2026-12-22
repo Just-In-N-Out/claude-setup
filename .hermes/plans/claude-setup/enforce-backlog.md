@@ -563,3 +563,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-21 | igloo video | video-channel CLAUDE.md, This machine | script: anim/serve.sh start checks server.log for 'accept4 failed' until READY appears and restarts once | offered
 - 2026-12-21 | igloo video | video-channel CLAUDE.md, This machine | script: anim/job.sh refuses a full-length 100% render unless check_hits.py and check_moves.py have run since the last change to anim/*.py | offered
 - 2026-12-21 | igloo video review 2 | video-channel CLAUDE.md, check_hits.py | script: check_hits.py reports time ranges where a hand tip changes side of the person's own coat surface; before the full render | being built in the igloo job
+- 2026-12-21 | youtube-uploader fixer 2 | engineering-best-practices | Claude Code hook (PreToolUse on Bash): refuse a command that reads `/tasks/*.output` or `/tasks/*` with a wildcard, and say to name the file | offered
