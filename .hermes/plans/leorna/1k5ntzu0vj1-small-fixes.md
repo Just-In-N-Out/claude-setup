@@ -2,13 +2,28 @@
 
 Card: [Context switching: small fixes from the first real-use test](https://app.clickup.com/t/1k5ntzu0vj1) (Sprint 13, bug, no ACs on the card). Repo: `leorna-client` only. No server change, no OpenAPI change.
 Planned 2026-12-21. Code read at `d0266371f0e55a5b0b87474860375864b61dadf9`. Status: **approved by Justin on 2026-12-21** ("go": AC1 to AC10, Q1 A, Q2 A, Full). Changed the same day: AC11 added with his "yes", the build order, and the results of the four open Codex checks. AC1 to AC10 are word for word as approved. (amended 2026-12-21)
+**New on 2026-12-22, waiting for Justin's "go": AC12 to AC15**, from the live run on Windows. AC1 to AC11 did not change. (amended 2026-12-22)
 Pipeline: **Full** ⭐ (reason under "Size").
 
 **Real use:** Justin continues a long, several days old chat of the Leorna folder in the app and with `leorna switch codex` from Ubuntu, looks it up in "What uploads", deletes test chats, and opens the app the next day. Data: long summarized chats in both tools, an older chat from before his upload choice, chats he deleted in the tool, his Ubuntu home used from Windows and from Ubuntu.
 
 ## Questions for Justin
 
-Both answered on 2026-12-21: **Q1 A, Q2 A.** (amended 2026-12-21)
+(amended 2026-12-22) Three open questions. "Go" takes the ⭐ answers and the four new criteria (AC12 to AC15). It also changes one rule you approved before: a usage-limit offer is used up when the copy exists, not at the click (D15).
+
+**Q3. The sentence for a long chat.** Today: "The chat is long: you see all of it, and Claude Code works from …". That is not always true: Claude Code's classic screen draws only the newest 200 messages of any chat.
+- ⭐ A: "The chat is long: the copy has all of it, and Claude Code works from the newest 348 messages and a summary."
+- B: keep "you see all of it".
+
+**Q4. The line to copy in the app on Windows.** Today it does not work in your PowerShell.
+- ⭐ A: it says "Run this in PowerShell", and works there. PowerShell is what Windows Terminal opens by default.
+- B: one longer line for PowerShell and Command Prompt. It is not proven yet, and it breaks on some folder names.
+
+**Q5. Enter, when Leorna does not know which chat belongs to your tab.**
+- ⭐ A: Enter picks nothing. You type the number. The list also shows chats that were quiet for a while.
+- B: Enter keeps taking the newest chat. That can be the chat of your other tab.
+
+**Answered on 2026-12-21: Q1 A, Q2 A.**
 
 **Q1. The sentence on Chats > Terminal** (and on the card after sign-in). Today: "Then a switch always takes the chat of the terminal you type in, also when several terminals are open." That is not true for two Codex screens in one folder.
 - ⭐ A: "Then a switch takes the chat of the terminal you type in, also when several terminals are open. With two Codex screens open in one folder, Leorna sometimes cannot tell which one you mean. Then it shows a list and you choose."
@@ -80,6 +95,28 @@ With no model and no level in the settings, a new chat and a copy are the same (
 | Jump to Account & tools | At start `app.js:13` sends `company-changed` when the saved company is loaded, and `navigation.js:38-41` then always opens Account & tools. A click before the sign-in is known is also refused (`navigation.js:20`) and then forgotten |
 | Three pages hide the real reason (amended 2026-12-21) | Integrations (`integrations.js:18`), sign-in (`login.js:11`) and Install tools (`tools.js:32`) use the reason only when it is plain text. The app's own bridge (Wails) gives an Error object. So they show a general sentence, for example "Integrations could not be loaded. Try again." instead of "Sign in to Leorna again". Their page tests throw plain text, so they pass. Proof: `evidence/1k5ntzu0v99/fixer-1/other-pages/` (3 of 6 tests fail) |
 
+### The live run on Windows: four more things
+
+(amended 2026-12-22) Read again at `06d220f`. Sources: `evidence/ctxsw-windows-diagnosis/diagnosis.md`, `evidence/ctxsw-live-joined/report.md`.
+
+**1. Leorna takes the chat of the other tab. The worst one, and it can happen without a question.**
+- On Windows the hook sees only Codex's shared background program, not the tab (`terminals/key_windows.go`, `HookPlace`). So Leorna does not know which Codex chat is in this tab.
+- Then it lists the chats changed in the last 10 minutes, and Enter takes the newest (`chatupload/switch.go:539-543`).
+- **If your own chat was quiet for more than 10 minutes, there is no list at all.** `Locate` stops at that age (`switch_locate.go:125`) and `pick` asks only when there are others (`switch.go:528`). Leorna takes the other tab's chat.
+- **Proven with a failing test** on the real code (`planner/silent-pick.txt`): your chat quiet for 9 minutes → a list, and Enter takes the other chat. Quiet for 11 minutes → no question, the other chat is taken. The same with two Codex screens in one folder on Linux. The test uses a made-up note with the shape seen on Windows; it did not run on Windows.
+- **`leorna private` uses the same code** (`private_here.go:100`). In the same test it marked the other tab's chat private, without a question. His own chat goes on uploading.
+
+**2. The command Leorna shows does not work in PowerShell, and Leorna opens another program than his terminal.**
+- In PowerShell, `claude` and `codex` find npm's `.ps1` file. Windows refuses to run it. `claude.cmd` and `codex.cmd` work (seen live).
+- Leorna starts the first program of a fixed list and never looks at PATH (`application/open_tool_windows.go:300-333`, `resolve` after it). On his PC that is Claude Code 2.1.310. His terminal finds 2.1.325 first.
+- Four places show the bare name: `desktop/handoff.go:282-294` with `:606-608`, and `chatupload/switch.go:465`, `:475`, `:480`.
+
+**3. An offer is used up without a copy.**
+- The click marks the offer used before the window opens (`limits/start.go:75`, `book.go`, `Accept`). It comes back only when Windows cannot start the program at all (`start.go:91`).
+- The window can close by itself without a word. The Ubuntu script ends with 0 when the Windows program says nothing (`command/wsl.go:63`). Also, "Press Enter to close" is part of the Ubuntu command (`limits/console.go:41`), so it is not there when `wsl.exe` itself fails. Seen once live; which of the two it was is not known.
+
+**4. "You see all of it" is not always true** (`chatupload/switch.go:782`). See Q3.
+
 ### Already fixed by another card: not in this plan
 - "Trust the hook" after off and on: fixer 8 of the batch.
 - Raw `<pasted_content…` names: 1k5ntzu0v9x. Which copy is which: 1k5ntzu0vgc.
@@ -121,6 +158,34 @@ The line is also true when the tool was closed in the middle of an answer. So no
 **D11. Page texts and start.** Share, Import and Sync all say: "No authorized projects are available. Contact your administrator to get a project assigned." Loading the saved company at start does not change the page. A click made before the sign-in is known is kept, and opens that page when he turns out to be signed in. A real change of company still opens Account & tools.
 
 **D12. The real reason on three more pages.** (amended 2026-12-21) Integrations, sign-in and Install tools read the reason the way the other pages do: the text itself, or the `message` of an Error object. An empty reason gives the general sentence they have today. Card 1k5ntzu0v99 already did this for Continue and Share. Its `scripts/wails-bridge.cjs` runs the shipped Wails runtime in a page test, and the new test uses it. The three pages' older tests move to it too. (amended 2026-12-21)
+
+**D13. Never the wrong tab's chat.** (amended 2026-12-22) Only when the hook is on and Leorna found no chat for this terminal:
+- The list holds the chats of this folder changed in the last 10 minutes, as today, **and** every chat of this folder whose note may belong to this terminal, whatever its age. On Windows that is each Codex note whose background program still runs and names no tab. On Linux and in Ubuntu it is each note that names this terminal, or names it as one of several Codex screens. Newest first, at most 5, as today.
+- The question has no default: `Choose 1 to 2: `. Enter says "Type a number from 1 to 2." and asks once more. A second Enter ends with "Nothing was sent.", exit code 1.
+- When a chat in the list is older than 10 minutes, the heading is "More than one Codex chat of this folder could be the one you mean:". Otherwise it is today's.
+- Only one chat to choose from: it is taken, with today's line. With no terminal: the list with ids, and exit code 3, as today.
+- `leorna private` gets the same, because it uses the same function.
+- With the hook off, nothing changes.
+- **Approved lines this replaces:** 1k5ntzu0b0q question 4 A and its seventh criterion, "Enter takes the newest", and 1k5ntzu0b0t's fourth criterion, "the switch then behaves exactly as story 3". Both only for this case.
+
+**D14. The command that works, and the same program.** (amended 2026-12-22) Windows only.
+- Each known place of a tool also gets its command name and its folder: `claude.exe` in `.local\bin` or WinGet's `Links`, `claude.cmd` in npm's folder, `codex.exe` or `codex.cmd` the same way. The known place whose folder comes first on PATH is taken. None on PATH: today's order. **Only the known places are ever started.** PATH changes the order, nothing else.
+- `leorna switch` uses the PATH of the terminal it runs in. The app may have an old PATH, so it reads the saved one (computer, then user), as a new terminal does.
+- One function makes the command for all four places. It uses the short name (`claude.cmd --resume <id>`) only when that name leads to the program Leorna opens. Otherwise it gives the full path: `& 'C:\…\claude.exe' --resume <id>`, with `'` doubled.
+- The app says: "The chat is in Claude Code. Run this in PowerShell to continue it there:" with `Set-Location -LiteralPath '<folder>'; claude.cmd --resume <id>`. macOS and Linux keep "in a terminal". Ubuntu chats keep their Linux commands.
+- The model and level of D3 are in the shown and in the opened command.
+- **Approved lines this replaces:** in 1k5ntzu0b0q D4, the names in "Ready. Continue with: codex resume <id>" and "… run codex resume <id> in <folder>.", on Windows only. And `README.md:747-749`.
+
+**D15. An offer is used up only when the copy exists.** (amended 2026-12-22)
+- A click sets a new state, `started`. A second click then opens nothing.
+- The switch that the window runs finds its offer by chat, tool and place. The command stays as approved. Copy written → `used`. He says no to the upload question → `declined`. Any other end → `open`.
+- While that switch runs, also while it waits for an answer, it renews the time of `started` every 30 seconds. After 2 minutes without that, the offer counts as open again. This covers a window that never started the switch and a window he closed.
+- The card then shows it again, as long as the limit has not reset. There is no second notification. A click on the old notification works again too.
+- When the Ubuntu script gets no result line, it says "Leorna gave no answer, so nothing was opened. Try again." and ends with 1. The window then waits for Enter.
+- On macOS and Linux Leorna opens no window. There the click shows the command and uses the offer up, as today.
+- **Approved lines this replaces, in 1k5ntzu0jhv:** D6, "`Accept(id)` marks the offer used and asks the starter for one terminal." → "marks the offer started and …". D4 rule 6, "Accept changes `open` to `used` under the lock; only the first caller wins." → "`open` to `started`". D4's list of states gets `started`. In the fourth criterion, "the offer is marked used, and accepting it a second time starts nothing" stays true once the copy is written. The ninth stays as it is.
+
+**D16. The long-chat sentence** (Q3 A). (amended 2026-12-22) "The chat is long: the copy has all of it, and <tool> works from <part>." The end of the sentence does not change. It replaces the sentence in D6 of 1k5ntzu0v9x, which that card's fourth criterion quotes.
 
 ## Proposed acceptance criteria
 
@@ -168,6 +233,25 @@ The line is also true when the tool was closed in the middle of an answer. So no
   - Verify: the three page scripts run behind `wailsBridge` from `scripts/wails-bridge.cjs`; each whole message is compared, for each call. (amended 2026-12-21)
   - Live check (agent): in the scratch app window, stop the test server and press Check on Integrations, then sign in; both show the real reason. Install tools: with an installer that fails. (amended 2026-12-21)
 
+(amended 2026-12-22) **Justin's live rule: a criterion counts as proven only when it was also seen live.** So a passing test is not enough: each "Live check" line must be done, with a picture, before the criterion is called proven. The four below are from the live run on Windows and wait for his "go".
+
+- AC12 (proposed): Given the terminal hook is on and two Codex chats of one folder, and Leorna cannot know which one is in this terminal, when he types `leorna switch claude` or `leorna private`, then the list shows both, also when his own was quiet for 11 minutes or for a day. The question is `Choose 1 to 2: `. Enter asks once more, and a second Enter ends with "Nothing was sent." and exit code 1: nothing is sent, copied or marked private. "2" takes the second chat. With no terminal both are named with their ids, and the exit code is 3. With one chat to choose from it is taken, as today. With the hook off, the 10 minutes, `[1]` and Enter are as today. (amended 2026-12-22)
+  - Test: `TestSmallFixesAC12EnterNeverPicksAChatLeornaIsUnsureOf` (`chatupload/small_fixes_pick_ac_test.go`)
+  - Verify: the printed lines are compared whole, for the Windows note, two Linux screens and the Ubuntu script; quiet for 9 minutes, 11 minutes and a day. The first version is written and red on `06d220f`: `planner/tools/silent-pick_test.go.txt`.
+  - Live check (agent), in his real Windows tools: two Windows Terminal tabs in one folder, each with a real Codex test chat. Wait 11 minutes in tab 1 and write in tab 2. In tab 1: Enter twice switches nothing; the right number switches the chat of tab 1. Then the same with `leorna private`. Then one tab alone.
+- AC13 (proposed): Given Windows with the native Claude Code and the npm one, when a chat is continued or imported in the app, or switched in the terminal, then the shown command and the program Leorna opens are the one that comes first on PATH. The shown line opens the chat in Windows PowerShell with its default script rule, also in a folder with a space and a `'` in its name. The same is true for Codex, for WinGet, for only one install, and for an install that is not on PATH (full path). A program with the same name in another folder on PATH is never started by Leorna, and never by the shown line. (amended 2026-12-22)
+  - Test: `TestSmallFixesAC13TheShownCommandIsTheProgramThatOpens` (`application/small_fixes_command_windows_test.go`)
+  - Verify: runs on Windows with scratch folders and stand-in programs that write down which one ran; real PowerShell 5.1 runs the shown line with the script rule `Restricted`. The whole texts are compared in `desktop/handoff_test.go`.
+  - Live check (agent), in his real Windows tools: continue a test chat in the app, copy the line, paste it into a new PowerShell tab: his real Claude Code opens with the chat. `claude.cmd --version` and the version on the screen after `leorna switch claude` are the same. Then the same with Codex.
+- AC14 (proposed): Given an open offer, when he clicks it on the card or in the notification and the window ends without a copy (the switch never began, it failed, he closed the window, or the Windows program said nothing), then the offer is on the card again at most 2 minutes later, without a second notification, and a new click works. While the switch still runs or waits for his answer, it does not come back, also after 3 minutes. After a copy, or after "no", it never comes back. A second click while the first one is starting opens nothing. (amended 2026-12-22)
+  - Test: `TestSmallFixesAC14AnOfferIsUsedUpOnlyWhenTheCopyExists` (`chatupload/small_fixes_offer_ac_test.go`)
+  - Verify: the offer file's states are compared after each step with a clock the test moves: 1:59 is not open, 2:01 is. The real script runs in `sh` with a stand-in program that says nothing: its line and exit code 1 are compared.
+  - Live check (agent), in his real Windows tools: a made-up limit line in a test chat. Click the real Windows notification of an Ubuntu chat and close the window at once: the card shows the offer again within 2 minutes. Click it there: one copy, the offer is gone, and there is no second notification.
+- AC15 (proposed): Given a long chat, when it is switched to Codex or to Claude Code, then the terminal says the whole D16 sentence with the right tool and part, for each of the four endings, and "you see all of it" is nowhere in the program or the README. A chat that fits gets no such line. (amended 2026-12-22)
+  - Test: `TestSmallFixesAC15TheLongChatSentenceIsTrue` (`chatupload/small_fixes_long_chat_ac_test.go`)
+  - Verify: the lines are compared whole. The old sentence in `word_for_word_ac_test.go:558-576` changes with it.
+  - Live check (agent), in his real Windows tools: switch the copy of his long chat in PowerShell and read the sentence before Claude Code opens.
+
 ### Breaks that each test must catch
 
 | Break | Must fail in the test of |
@@ -183,12 +267,16 @@ The line is also true when the tool was closed in the middle of an answer. So no
 | Note on every row; compare paths without the system's name; do not save the folder; report an error for a missing one; open an Ubuntu path before the running check | the eighth |
 | Old text on one of the pages; first load changes the page; forget the early click; ignore a real company change | the ninth |
 | Accept only plain text, as today, on Integrations, sign-in or Install tools (three breaks); put "Error:" before the reason; show an empty line for an empty reason; run the test with plain text instead of the bridge (amended 2026-12-21) | the eleventh |
+| Put the default back; leave the quiet chat out; list it only up to a day; remove the default also with the hook off; ask when there is only one chat; let `leorna private` keep the old way; use the Windows rule for Claude Code notes too (amended 2026-12-22) | the twelfth |
+| The fixed order again; the bare name `claude`; `.exe` for the npm install; the short name when another program has it first; start a program from an unknown PATH folder; no doubled `'`; leave out the model and level (amended 2026-12-22) | the thirteenth |
+| Used at the click; never given back; given back after a copy; given back after "no"; no renewal while he is asked; a second notification; the script ends with 0 (amended 2026-12-22) | the fourteenth |
+| The old sentence for one of the two tools; the sentence also for a chat that fits (amended 2026-12-22) | the fifteenth |
 
 ## Tasks, in build order
 
 **Two parts, two branches.** (amended 2026-12-21)
-- **Part 1, first:** task 5 with its test for the third criterion, then its own first live run, review, verifier and auditor. (amended 2026-12-21)
-- **Part 2, later:** tasks 1 to 4 and 6 to 11, with all the other criteria. It also runs the third criterion's test again, because the cards in between change the same switch code. (amended 2026-12-21)
+- **Part 1, first:** tasks 5 and 12 to 15, in this order: the third criterion, the twelfth, the thirteenth with the fifteenth, the fourteenth. Then its own first live run, review, verifier and auditor. They are together because each one stops a switch or sends it the wrong way. (amended 2026-12-22)
+- **Part 2, later:** tasks 1 to 4 and 6 to 11, with all the other criteria. It also runs the tests of part 1 again, because the cards in between change the same switch code. (amended 2026-12-22)
 
 Each task: test first, see it fail for the right reason, smallest change, focused tests, one commit. Commits `fix(1k5ntzu0vj1): …`.
 
@@ -202,20 +290,26 @@ Each task: test first, see it fail for the right reason, smallest change, focuse
 8. **Remember the folder** (D10): `desktop/handoff.go`, new `desktop/continue_folder.go`.
 9. README, changelog lines, evidence, one screenshot per criterion. In the README also correct any line that still shows a "trust" sentence fixer 8 replaced (follow-up p). (amended 2026-12-21)
 10. **The three pages** (D12): `integrations.js`, `login.js`, `tools.js`, the new page test, and the three pages' older tests on the real bridge. Built together with task 1, because both change `login.js`. (amended 2026-12-21)
-11. **First live run**, before review 1: a fresh agent does the "Real use" line with real tools and long chats of several days, before and after. (amended 2026-12-21)
+11. **First live run**, before review 1 of each part: a fresh agent does the "Real use" line with real tools and long chats of several days, before and after. (amended 2026-12-21)
+12. **The right tab's chat** (D13), part 1, second: `terminal_pick.go` collects the chats that may be this terminal's, `pick` in `switch.go` asks. `switch_locate.go` stays as it is: the noted chats are found with `ByID`, so 1k5ntzu0vgd can change that file. Approved tests that change: `terminal_pick_ac_test.go:292` (Enter took the newest) and `:521` (`[1]`). `:641` and `switch_ac_test.go:549-631` are cases with the hook off and must stay green unchanged. (amended 2026-12-22)
+13. **The command and the program on Windows** (D14), part 1, third: `application/open_tool_windows.go`, `run_tool_windows.go`, a new `application/tool_command*.go`, `desktop/handoff.go`, three lines in `switch.go`, `desktop/handoff_test.go:202`, `:239`, `:310`. (amended 2026-12-22)
+14. **The long-chat sentence** (D16), part 1, together with task 13: `switch.go:782`, `word_for_word_ac_test.go:558-576`. (amended 2026-12-22)
+15. **Offers** (D15), part 1, last: `limits/book.go`, `limits/start.go`, `switch_offer.go`, the end of `switchChat`, `command/wsl.go:63`, `limit_switch_ac_test.go:254` (still `used` after a copy), the README part about offers. (amended 2026-12-22)
 
 Checks: the focused tests, then `make check`, page tests included, behind the desktop's memory gate and one at a time. Record the tally of the existing suites on the base first.
 
 ## Base, order and shared files
 
 Stacking rule: `main` is never merged in.
-- **Part 1 starts on the accepted head of 1k5ntzu0v9x**, branch `feat/1k5ntzu0vj1-codex-settings`. Not on today's `887c12a`: that head is not accepted yet. If 1k5ntzu0v99 is already combined into it by then, start on that combined head. (amended 2026-12-21)
+- **Part 1 starts on the joined head, once it is accepted**, branch `feat/1k5ntzu0vj1-codex-settings`. The joined head is `feat/ctxsw-joined`: the batch, 1k5ntzu0v99 and 1k5ntzu0v9x together, with the join tasks J1 to J4 in. Not on today's `06d220f`: it is not accepted, and the newer commits of both cards and J1 to J4 are missing there. (amended 2026-12-22)
+- **Part 1 and the join tasks.** J2 (one name for a chat) changes `desktop/handoff.go`, as task 13 does. J3 changes `README.md`, as every task here does. J1 changes only `chatupload/window_wsl.go`, which part 1 does not touch. J4 (hidden messages in an older Claude Code) is built in 1k5ntzu0v9x and does not touch the sentence of D16. Because the base has all four, nothing is built twice. If the accepted head comes without J2 or J3, task 13 and the README lines wait for them; tasks 5 and 12 can start. (amended 2026-12-22)
 - **Part 1 and 1k5ntzu0vgd** share two files, in different functions: `chatupload/switch.go` (here: the start line and the "Ready" line; there: which chat is taken and its sentences) and `desktop/handoff.go` (here: the command under "The chat is in Codex"; there: what Continue sends). Part 1 also reads the list of Codex files (`AllRolloutFiles` in `codex/tail.go`), which 1k5ntzu0vgd changes. It must not edit it. (amended 2026-12-21)
-- **Order after that:** 1k5ntzu0v9x → part 1 → 1k5ntzu0vgd → 1k5ntzu0vgc → 1k5ntzu0vge → part 2. If part 1 is not accepted when 1k5ntzu0vgd can start, 1k5ntzu0vgd does not wait. Both then start on 1k5ntzu0v9x, and the one that ends last takes the other in and runs the third criterion's test again. (amended 2026-12-21)
+- **Part 1 and the next cards, since it is bigger now:** 1k5ntzu0vgd and 1k5ntzu0vgc both change `pick` and its lines in `switch.go`; 1k5ntzu0vgc also changes the names in that list; 1k5ntzu0vge changes `command/wsl.go` and `desktop/handoff.go`. They must keep D13's "no default" and run the twelfth criterion's test after they take part 1 in. (amended 2026-12-22)
+- **Order after that:** joined head → part 1 → 1k5ntzu0vgd → 1k5ntzu0vgc → 1k5ntzu0vge → part 2. If part 1 is not accepted when 1k5ntzu0vgd can start, 1k5ntzu0vgd does not wait. Both then start on the joined head, and the one that ends last takes the other in and runs the tests of part 1 again. (amended 2026-12-22)
 - **Part 2 is a second branch**, `feat/1k5ntzu0vj1-small-fixes`, from the accepted head of 1k5ntzu0vge, with 1k5ntzu0v99 in. One branch cannot do both: the cards in between are built on part 1. (amended 2026-12-21)
 - **Part 2 can start early** with tasks 1 and 10 only (pages), once the batch and 1k5ntzu0v99 are accepted: task 10 needs its `wails-bridge.cjs`. (amended 2026-12-21)
 - **Part 2 must wait** for the rest: task 4 needs the reader of 1k5ntzu0vgc; tasks 3 and 6 change the same functions as 1k5ntzu0v9x and 1k5ntzu0vgd; tasks 7 and 8 need `folderKey` and the Ubuntu chats of 1k5ntzu0v99. (amended 2026-12-21)
-- **Checking part 1 alone:** `ac-check.sh` wants every criterion of the plan it gets. So part 1 has its own short plan with only the third criterion, word for word: `1k5ntzu0vj1-part1-codex-settings.md`. Its evidence goes to `evidence/1k5ntzu0vj1/part1/`. (amended 2026-12-21)
+- **Checking part 1 alone:** `ac-check.sh` wants every criterion of the plan it gets. So part 1 has its own short plan with only its five criteria, word for word: `1k5ntzu0vj1-part1-codex-settings.md`. Its evidence goes to `evidence/1k5ntzu0vj1/part1/`. (amended 2026-12-22)
 - The builder reads each cited line again on the real base: line numbers will have moved.
 
 | Card | Files it shares with this one |
@@ -228,6 +322,7 @@ Stacking rule: `main` is never merged in.
 | 1k5ntzu0vge | `switch.go`, `command/wsl.go`, `desktop/handoff.go`, `team-handoff.js` |
 
 Heads when this was changed (2026-12-21 21:18): batch `a8059a6`, 1k5ntzu0v9x `887c12a`, 1k5ntzu0v99 `8f6c52f`, 1k5ntzu0vgd `8dd8dfd`, 1k5ntzu0vgc `4398987`. 1k5ntzu0vge has no branch yet. All five start at `d026637`; none is merged into another. (amended 2026-12-21)
+Heads on 2026-12-22 at 00:42: joined `06d220f`, batch `a8059a6`, 1k5ntzu0v9x `f9fe275`, 1k5ntzu0v99 `3b261d3`, 1k5ntzu0vgd `8dd8dfd`, 1k5ntzu0vgc `4398987`. 1k5ntzu0vge has no branch yet. (amended 2026-12-22)
 
 ## Security and privacy
 
@@ -238,6 +333,9 @@ Heads when this was changed (2026-12-21 21:18): batch `a8059a6`, 1k5ntzu0v9x `88
 - Leorna never sets Codex permissions.
 - The reasons the three pages will show for sign-in and Integrations are fixed sentences in `login/manager.go` and `application/integrations.go`; I found no server address in them. The builder checks the installer's reasons the same way before showing them. (amended 2026-12-21)
 - Hiding a row never deletes the private mark.
+- D13 also stops a privacy mistake: `leorna private` could mark the other tab's chat and leave his own uploading. (amended 2026-12-22)
+- D14 starts only programs from the known places. A program someone puts in another folder on PATH is never started. Folder names and paths in the shown line are quoted. (amended 2026-12-22)
+- D15 adds no chat text to the offer file, only a state and a time. An older Leorna reads `started` as "not open", so the file version stays 1. (amended 2026-12-22)
 
 ## Windows and WSL
 
@@ -253,10 +351,16 @@ Heads when this was changed (2026-12-21 21:18): batch `a8059a6`, 1k5ntzu0v9x `88
 - **An older chat noted by D1 and switched on later is sent again whole.** That is the cost of never storing a message twice.
 - **Five cards before this one move the code.** The plan names functions; the builder checks each on the base.
 
+- **One more key press.** With the hook on, Windows and more than one Codex chat in the folder, he types a number each time, also with one tab open, because Leorna cannot see the tab there. The follow-up "exactly one Codex open" would remove most of that. (amended 2026-12-22)
+- **A chat that began before the hook was on has no note.** If it was quiet for more than 10 minutes, it is still not in the list. The line "Leorna has no record of a Codex chat in this terminal" is then the only warning. (amended 2026-12-22)
+- **A very slow PC:** if the window needs more than 2 minutes to start the switch, the card shows the offer again and a second click opens a second window. The second switch opens the copy the first one made. (amended 2026-12-22)
+- **The app and his terminal can still differ** when he changes PATH only inside one terminal. (amended 2026-12-22)
+
 ## Size
 
 **Full** ⭐. The code is small: about 25 files, roughly 600 lines plus tests. But the first item changes how messages are numbered on the server and what he is told about his private data, and six files are shared with cards that are still moving. Mini's single full review is too little for that.
 **Left out on purpose:** one row for the Ubuntu home (Q2 B), and going through old copies on its own: a copy opened before is put right when Leorna opens it again (D3), or by him with `/model`. (amended 2026-12-21)
+(amended 2026-12-22) Part 1 grows from one criterion to five: about 12 files and 400 lines plus tests. It stays Full, because it changes which chat is sent and when an offer is used up.
 **If it must be smaller:** leave out the remembered folder and the two-rows line (the eighth criterion). Nothing depends on them.
 
 ## Assumptions
@@ -273,13 +377,15 @@ Heads when this was changed (2026-12-21 21:18): batch `a8059a6`, 1k5ntzu0v9x `88
 - The tables in the approved plans of 1k5ntzu0b0t and 1k5ntzu0jhu still show the two old "trust" sentences (the plan part of item p). They are records, so I leave them. The README part is in task 9. (amended 2026-12-21)
 - One name for a chat that starts with a paste, in Continue and in "What uploads" (item r): belongs to 1k5ntzu0v9x (its fourth criterion) and 1k5ntzu0vgc (its fifth), which must share one name function. Not built here. This plan's lists use whatever name function they leave. (amended 2026-12-21)
 - Item q is the eleventh criterion here. (amended 2026-12-21)
+- On Windows, find the tab when exactly one Codex is open. Needs its own test on Windows first. (amended 2026-12-22)
+- `leorna private` in a tab where first Claude Code and then Codex ran on Windows: Leorna knows only the Claude Code chat and takes it (`private_here.go`, `ownChat`). It prints the name. Read from the code, not run. (amended 2026-12-22)
 - Continue in the app could also say "the last answer was not finished". Today only the terminal and Ubuntu chats do.
 
 ## Completion contract
 
-Part 1 is done when the third criterion is accepted on its own reviewed head and its live run is clean. (amended 2026-12-21)
+Part 1 is done when its five criteria (the third and the twelfth to the fifteenth) are accepted on one reviewed head, and each was seen live in his real Windows tools, with a picture. (amended 2026-12-22)
 The card is done when all criteria pass on one reviewed head of part 2, the first live run is fixed or clean, `ac-check.sh` says `READY FOR THE USER` (AC10 is live), and Justin has the diff, PR text and evidence draft. Nothing is pushed or posted without his word. (amended 2026-12-21)
 
 ## Receipts
 
-`/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vj1/planner/`: `codex-settings.txt` (the Codex runs, both rounds) (amended 2026-12-21), `tools/` (the scripts to repeat them). Everything else is read from code at the named commit, not run.
+`/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vj1/planner/`: `codex-settings.txt` (the Codex runs, both rounds) (amended 2026-12-21), `silent-pick.txt` (the failing test of the wrong-tab bug, on `06d220f`) (amended 2026-12-22), `tools/` (the scripts to repeat them). Everything else is read from code at the named commit, not run.
