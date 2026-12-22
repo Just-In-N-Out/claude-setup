@@ -386,7 +386,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..d7a2f63 100644
+index f2d882d..a3cb5c8 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -1037,7 +1037,7 @@ index f2d882d..d7a2f63 100644
 +    Likewise, when a validator or a gate's exit code stops a data mutant before
 +    the test's own clause check, rerun it with that guard switched off by
 +    overlay so the test's own line must catch it; keep the guarded run as the
-+    realistic result (901a auditor 3).
++    realistic result (901a auditor 3). Mutants of a test that creates records with fixed names on a real server each need a fresh database: on a reused one the setup answers 409, which looks like a kill and is no verdict (1k5ntzu0vge builder 2).
 +12. **A path-traversal test can be unable to fail.** When the guarded path is
 +    `<dir>/<prefix>.<id>`, an `../../evil` id makes `<prefix>.` a missing
 +    folder, so the OS refuses the path even with the sanitizer deleted. Create
