@@ -385,7 +385,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..06c6cd9 100644
+index f2d882d..c584d61 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -828,7 +828,7 @@ index f2d882d..06c6cd9 100644
 +   mutants with a case past the limit whose wrong measure looks inside it
 +   (web-capture fixer 9: three box-sizing/border mutants survived until a
 +   border-box box with min-width beating max-width).
-+7. **The test derived its expectation from the code under test.** Exit codes and limits too: a cited test holds the plan's number, never the product's constant (`code != exitFailed` stayed green with the constant changed from 1 to 4; 1k5ntzu0jjv auditor 6). Reading a
++7. **The test derived its expectation from the code under test.** Exit codes and limits too: a cited test holds the plan's number, never the product's constant (`code != exitFailed` stayed green with the constant changed from 1 to 4; 1k5ntzu0jjv auditor 6). Two mutants of one clause that fail with the same values: read each from/to text against its name, one is often mislabelled (`!=` to `==` is not "always"; 1k5ntzu0v9x). Reading a
     constant out of the source by regex means changing the source changes the
     test — it can never disagree. Pin external contract values (registered IDs,
     API enums) as literals, with a comment recording where they are registered
