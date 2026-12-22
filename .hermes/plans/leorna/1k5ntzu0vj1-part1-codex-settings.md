@@ -1,6 +1,6 @@
 # Plan, part 1 of 1k5ntzu0vj1: a switch takes the right chat, opens it the right way, and an offer is not lost
 
-(amended 2026-12-22) Part 1 was only the third criterion. It now also has AC12 to AC15, from the live run on Windows. **AC3 is approved (2026-12-21) and unchanged. AC12 to AC15 are approved (2026-12-22, "Yeah go": Q3 A, Q4 A, Q5 A) and unchanged. AC16, from the second live run, is new and waits for his "go".**
+(amended 2026-12-22) Part 1 was only the third criterion. It now also has AC12 to AC15, from the live run on Windows. **AC3 is approved (2026-12-21) and unchanged. AC12 to AC15 are approved (2026-12-22, "Yeah go": Q3 A, Q4 A, Q5 A) and unchanged. AC16, from the second live run, is approved too (2026-12-22, "go").**
 The designs and criteria are word for word from `1k5ntzu0vj1-small-fixes.md`. That plan is the full one: read its "The Codex copy opens on another setting", "The live run on Windows", "The second live run on Windows", "Base, order and shared files", "Security and privacy" and "Risks". This file exists so that `ac-check.sh` can check part 1 alone.
 
 **Real use:** Justin has two Codex tabs open in one folder on Windows and long chats of several days. He types `leorna switch claude` in a tab that was quiet for a while. He continues a chat in the app and pastes the line into PowerShell. He hits his limit and clicks the notification. In Codex he goes on with the model and level he always uses.

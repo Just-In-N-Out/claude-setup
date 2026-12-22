@@ -3,14 +3,14 @@
 Card: [Context switching: small fixes from the first real-use test](https://app.clickup.com/t/1k5ntzu0vj1) (Sprint 13, bug, no ACs on the card). Repo: `leorna-client` only. No server change, no OpenAPI change.
 Planned 2026-12-21. Code read at `d0266371f0e55a5b0b87474860375864b61dadf9`. Status: **approved by Justin on 2026-12-21** ("go": AC1 to AC10, Q1 A, Q2 A, Full). Changed the same day: AC11 added with his "yes", the build order, and the results of the four open Codex checks. AC1 to AC10 are word for word as approved. (amended 2026-12-21)
 **Approved by Justin on 2026-12-22: AC12 to AC15, from the live run on Windows** ("Yeah go": Q3 A, Q4 A, Q5 A). AC1 to AC11 did not change. (amended 2026-12-22)
-**New after that, waiting for his "go": AC16 and Q6**, from the second live run on Windows. AC1 to AC15 are word for word as approved. (amended 2026-12-22)
+**Then the sixteenth criterion and Q6 A, from the second live run on Windows: approved by Justin on 2026-12-22** ("go"). AC1 to AC15 are word for word as approved. (amended 2026-12-22)
 Pipeline: **Full** ⭐ (reason under "Size").
 
 **Real use:** Justin continues a long, several days old chat of the Leorna folder in the app and with `leorna switch codex` from Ubuntu, looks it up in "What uploads", deletes test chats, and opens the app the next day. Data: long summarized chats in both tools, an older chat from before his upload choice, chats he deleted in the tool, his Ubuntu home used from Windows and from Ubuntu.
 
 ## Questions for Justin
 
-(amended 2026-12-22) One question is open, Q6. "Go" takes its ⭐ answer and the new criterion AC16.
+(amended 2026-12-22) No question is open. **Q6 was answered on 2026-12-22: A**, with "go" to the sixteenth criterion.
 
 **Q6. The sentence on Chats > Terminal again.** (amended 2026-12-22) You picked one in Q1. It speaks of two Codex screens in one folder. The live run showed: on Windows Leorna never knows the tab of a Codex chat, also with one tab.
 - ⭐ A: "Then a switch takes the chat of the terminal you type in, also when several terminals are open. With Codex, Leorna cannot always tell which terminal a chat is in, and on Windows it never can. If it could be more than one chat, it shows a list and you choose."

@@ -7,7 +7,7 @@ Planned 2026-12-22. Code read, not run: control plane `249e35d`, client `af6784a
 
 ## Questions for Justin
 
-"Go" takes the ⭐ answers and the criteria below.
+**Approved by Justin on 2026-12-22 ("go"): Q1 A, Q2 A, Q3 A and the six criteria.** No question is open.
 
 **Q1. Sharing leaves two copies on the server, not one.** One is the copy your team opens. The other is a hidden upload that the app makes first, to build the team's copy from. After that nothing uses it. It is what "Chats stored" counted on your server (124 became 126). When should the hidden one go?
 - ⭐ **A. As soon as the share is made.** Then taking back has only one copy to delete, in one step that works fully or not at all. No database change.
