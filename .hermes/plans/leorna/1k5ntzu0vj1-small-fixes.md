@@ -2,14 +2,21 @@
 
 Card: [Context switching: small fixes from the first real-use test](https://app.clickup.com/t/1k5ntzu0vj1) (Sprint 13, bug, no ACs on the card). Repo: `leorna-client` only. No server change, no OpenAPI change.
 Planned 2026-12-21. Code read at `d0266371f0e55a5b0b87474860375864b61dadf9`. Status: **approved by Justin on 2026-12-21** ("go": AC1 to AC10, Q1 A, Q2 A, Full). Changed the same day: AC11 added with his "yes", the build order, and the results of the four open Codex checks. AC1 to AC10 are word for word as approved. (amended 2026-12-21)
-**AC12 to AC15, from the live run on Windows: approved by Justin on 2026-12-22** ("Yeah go": Q3 A, Q4 A, Q5 A). AC1 to AC11 did not change. (amended 2026-12-22)
+**Approved by Justin on 2026-12-22: AC12 to AC15, from the live run on Windows** ("Yeah go": Q3 A, Q4 A, Q5 A). AC1 to AC11 did not change. (amended 2026-12-22)
+**New after that, waiting for his "go": AC16 and Q6**, from the second live run on Windows. AC1 to AC15 are word for word as approved. (amended 2026-12-22)
 Pipeline: **Full** ⭐ (reason under "Size").
 
 **Real use:** Justin continues a long, several days old chat of the Leorna folder in the app and with `leorna switch codex` from Ubuntu, looks it up in "What uploads", deletes test chats, and opens the app the next day. Data: long summarized chats in both tools, an older chat from before his upload choice, chats he deleted in the tool, his Ubuntu home used from Windows and from Ubuntu.
 
 ## Questions for Justin
 
-**Answered on 2026-12-22: Q3 A, Q4 A, Q5 A.** No question is open. His "go" takes the ⭐ answers and the four new criteria (AC12 to AC15). It also changes one rule you approved before: a usage-limit offer is used up when the copy exists, not at the click (D15).
+(amended 2026-12-22) One question is open, Q6. "Go" takes its ⭐ answer and the new criterion AC16.
+
+**Q6. The sentence on Chats > Terminal again.** (amended 2026-12-22) You picked one in Q1. It speaks of two Codex screens in one folder. The live run showed: on Windows Leorna never knows the tab of a Codex chat, also with one tab.
+- ⭐ A: "Then a switch takes the chat of the terminal you type in, also when several terminals are open. With Codex, Leorna cannot always tell which terminal a chat is in, and on Windows it never can. If it could be more than one chat, it shows a list and you choose."
+- B: keep the sentence of Q1. It is not true for Codex on Windows.
+
+**Answered on 2026-12-22: Q3 A, Q4 A, Q5 A.** His "go" takes the ⭐ answers and the four new criteria (AC12 to AC15). It also changes one rule you approved before: a usage-limit offer is used up when the copy exists, not at the click (D15).
 
 **Q3. The sentence for a long chat.** Today: "The chat is long: you see all of it, and Claude Code works from …". That is not always true: Claude Code's classic screen draws only the newest 200 messages of any chat.
 - ⭐ A: "The chat is long: the copy has all of it, and Claude Code works from the newest 348 messages and a summary."
@@ -117,6 +124,31 @@ With no model and no level in the settings, a new chat and a copy are the same (
 
 **4. "You see all of it" is not always true** (`chatupload/switch.go:782`). See Q3.
 
+### The second live run on Windows: the file's time is old
+
+(amended 2026-12-22) Read at `af6784a` (1k5ntzu0v9x) and `3f217e2` (1k5ntzu0v99). Sources: `evidence/ctxsw-live-codex-hook/report.md`, `planner/file-time.txt`.
+
+**What happens.** On Windows, Codex adds messages to its chat file, but the file's own time stays old. Leorna sorts by that time. Right after a message in one tab, `leorna switch claude` took an older chat, with no question. My test shows the same with the hook off.
+**Opening the file does not help.** The live checker asked Windows for the time through the open file, five times: always the old time, also after Codex had stopped. So the time must come from inside the file. Why Codex leaves it old is not known. In Ubuntu 0 of 195 files were old.
+
+**Every place that uses the file's time or size:**
+
+| Place | Uses | With an old time |
+| --- | --- | --- |
+| Background upload (`runner.go:346`) | time **and** size | **No message is missed.** A new message changes the size, so the file is read. Run in a test: sent at the next run |
+| The same, if the folder listing also gives an old **size** | time and size | The chat is skipped before it is opened. The message comes **late**: at the first run after the listing is right again. How late is not known, and whether Windows does this is not known either (task 16, step 1). A switch with very much new text could then stop after the first part (`switch_sync.go:90`) |
+| "Upload now" (`view_upload.go:100`), and what a switch sends (`switch_sync.go:90`) | reads the file itself to its end | right |
+| Which chat a switch takes, its list, the 10 minutes, "changed … ago" (`switch_locate.go:38`, `:78`, `:125`, `:145`) | time | **wrong** |
+| `leorna private` (`private_here.go:212`, `:230`, `:237`, `:259`) | time | **wrong**: can mark another chat, also of the other tool |
+| Continue: order, the newest 20, the time shown (`codex/chats.go:43`, `:119`, `claudecode/chats.go:91`, `handoff/send.go:46`) | time | **wrong**: a chat in use can be missing |
+| "What uploads": order, the newest 200, the time shown (`view_actions.go:377`) | time | **wrong** order and time; the upload state is right |
+| Ubuntu chats in Continue (`window_wsl.go:375`) | time | right: Linux keeps the time |
+| Usage-limit offer, while the helper runs (`limits/watch.go:170`) | size | right |
+| Usage-limit offer, first look after the helper starts (`limits/watch.go:166`) | time | **missed**, when the limit was hit in the 15 minutes before |
+| The third criterion's "newest chat Codex itself wrote" | order of the list | would be **wrong**: model and level of an older chat |
+| Which file of one chat is the newest (1k5ntzu0vgd) | the id in the file's name | right |
+| The 3 seconds before the tool opens | no file time | right |
+
 ### Already fixed by another card: not in this plan
 - "Trust the hook" after off and on: fixer 8 of the batch.
 - Raw `<pasted_content…` names: 1k5ntzu0v9x. Which copy is which: 1k5ntzu0vgc.
@@ -187,6 +219,14 @@ The line is also true when the tool was closed in the middle of an answer. So no
 
 **D16. The long-chat sentence** (Q3 A). (amended 2026-12-22) "The chat is long: the copy has all of it, and <tool> works from <part>." The end of the sentence does not change. It replaces the sentence in D6 of 1k5ntzu0v9x, which that card's fourth criterion quotes.
 
+**D17. The last message says how new a chat is.** (amended 2026-12-22)
+- The time of a chat is **the later of two: the file's own time, and the time of the last whole line in it that has one.** The later one, because a copy Leorna just wrote holds only old messages and must still count as new.
+- Leorna reads the end of the file: the last 64 KiB, and up to 1 MiB when no whole line with a time is in it. Nothing found, or a time in the future: the file's own time stays.
+- **For both tools, with the hook on and off, for every file on this computer's own disk.** Only files read from Windows through the Ubuntu share are left out: Linux sets their time at each write (0 of 195 were old).
+- **What it costs:** one open and one short read per file. A switch reads all Codex files of the Windows home (3 on his PC) and the Claude Code files of that one folder. Through the Ubuntu share one file takes about 9 ms, so his 195 Ubuntu files would cost about 1.8 seconds each time. That is the second reason to leave them out. The builder measures 500 files on Windows; more than 1 second → tell the main session.
+- Used in every place marked wrong or missed in the table of "The second live run on Windows" (full plan), through one function in a new file. The upload keeps comparing the file's own time and size.
+- **The size.** If the first step of this task shows that a folder listing on Windows gives an old size while Codex holds the file open, the list for the upload and for a switch asks each file itself (open it and `Stat`, not `DirEntry.Info`), on Windows' own disk only.
+
 ## Proposed acceptance criteria
 
 - AC1 (proposed): Given an older chat of 2,500 messages, a chat in a folder that is off, and a chat Leorna has not seen before, when each is continued in the app, then "What uploads" says "In Leorna" with the right number of messages and offers Delete, the folder count goes up, "Keep private" then says "A copy (N messages) is still in Leorna.", and Delete removes it from the server. The same is true when writing the copy fails after the upload, and with the 1,000 messages the server took when the second part of an upload fails, in the app and in the helper. When the folder is switched on later, the server holds each message once. `leorna status` shows a time, not "never", after only a Continue and after only a switch.
@@ -233,7 +273,7 @@ The line is also true when the tool was closed in the middle of an answer. So no
   - Verify: the three page scripts run behind `wailsBridge` from `scripts/wails-bridge.cjs`; each whole message is compared, for each call. (amended 2026-12-21)
   - Live check (agent): in the scratch app window, stop the test server and press Check on Integrations, then sign in; both show the real reason. Install tools: with an installer that fails. (amended 2026-12-21)
 
-(amended 2026-12-22) **Justin's live rule: a criterion counts as proven only when it was also seen live.** So a passing test is not enough: each "Live check" line must be done, with a picture, before the criterion is called proven. The four below are from the live run on Windows and wait for his "go".
+(amended 2026-12-22) **Justin's live rule: a criterion counts as proven only when it was also seen live.** So a passing test is not enough: each "Live check" line must be done, with a picture, before the criterion is called proven. The first four below are from the first live run on Windows (approved 2026-12-22); the sixteenth is from the second and waits for his "go".
 
 - AC12 (proposed): Given the terminal hook is on and two Codex chats of one folder, and Leorna cannot know which one is in this terminal, when he types `leorna switch claude` or `leorna private`, then the list shows both, also when his own was quiet for 11 minutes or for a day. The question is `Choose 1 to 2: `. Enter asks once more, and a second Enter ends with "Nothing was sent." and exit code 1: nothing is sent, copied or marked private. "2" takes the second chat. With no terminal both are named with their ids, and the exit code is 3. With one chat to choose from it is taken, as today. With the hook off, the 10 minutes, `[1]` and Enter are as today. (amended 2026-12-22)
   - Test: `TestSmallFixesAC12EnterNeverPicksAChatLeornaIsUnsureOf` (`chatupload/small_fixes_pick_ac_test.go`)
@@ -251,6 +291,10 @@ The line is also true when the tool was closed in the middle of an answer. So no
   - Test: `TestSmallFixesAC15TheLongChatSentenceIsTrue` (`chatupload/small_fixes_long_chat_ac_test.go`)
   - Verify: the lines are compared whole. The old sentence in `word_for_word_ac_test.go:558-576` changes with it.
   - Live check (agent), in his real Windows tools: switch the copy of his long chat in PowerShell and read the sentence before Claude Code opens.
+- AC16 (proposed): Given chats on this computer's own disk whose files keep an old time while new messages are added (seen with Codex on Windows), when he uses `leorna switch`, `leorna private`, Continue or "What uploads", with the hook on or off, then the chat with the newest last message comes first, counts for the 10 minutes, and "changed … ago" is the time of that message, for Codex and for Claude Code. The third criterion takes model and level from the Codex chat with the newest last message. A usage limit hit less than 15 minutes before the helper starts is offered. A copy Leorna just wrote counts from the moment it was written. A file with no time inside, a half-written last line or a time in the future falls back as D17 says. From Windows, no file is opened for this through the Ubuntu share. (amended 2026-12-22)
+  - Test: `TestSmallFixesAC16TheLastMessageSaysWhichChatIsNewest` (`chatupload/small_fixes_time_ac_test.go`)
+  - Verify: file times are set old by the test; the printed lines, the lists and every opened path are compared whole, one case per place. It also checks that the upload still sends a new message when the file's time did not change. The first version is written and red on `af6784a`: `planner/tools/file-time_test.go.txt`.
+  - Live check (agent), in his real Windows tools: two real Codex tabs in one folder, hook off. Write in tab 1, wait 11 minutes, write in tab 2, and see that the file's time is old. `leorna switch claude` in tab 2 takes tab 2's chat and says "less than a minute ago". Continue and "What uploads" show it first, and `leorna private` in tab 2 names it. With Codex still open, the new message is on the server after the next run. A new Codex copy opens with the level tab 2 was started with. A test limit line in a test Codex chat with an old file time gives an offer after the helper starts again. Then the same switch with the hook on: the list has tab 2's chat first.
 
 ### Breaks that each test must catch
 
@@ -271,11 +315,12 @@ The line is also true when the tool was closed in the middle of an answer. So no
 | The fixed order again; the bare name `claude`; `.exe` for the npm install; the short name when another program has it first; start a program from an unknown PATH folder; no doubled `'`; leave out the model and level (amended 2026-12-22) | the thirteenth |
 | Used at the click; never given back; given back after a copy; given back after "no"; no renewal while he is asked; a second notification; the script ends with 0 (amended 2026-12-22) | the fourteenth |
 | The old sentence for one of the two tools; the sentence also for a chat that fits (amended 2026-12-22) | the fifteenth |
+| Use only the file's time; use only the time inside (a new copy sinks); fix the order but not the 10 minutes, or not "changed … ago"; leave out `leorna private`, Continue, "What uploads", the third criterion or the offer (five breaks); take the first line's time; accept a time in the future; do it for one tool only; open files through the Ubuntu share too (amended 2026-12-22) | the sixteenth |
 
 ## Tasks, in build order
 
 **Two parts, two branches.** (amended 2026-12-21)
-- **Part 1, first:** tasks 5 and 12 to 15, in this order: the third criterion, the twelfth, the thirteenth with the fifteenth, the fourteenth. Then its own first live run, review, verifier and auditor. They are together because each one stops a switch or sends it the wrong way. (amended 2026-12-22)
+- **Part 1, first:** tasks 16, 5 and 12 to 15, in this order: the sixteenth criterion (the third and the twelfth use its time), the third, the twelfth, the thirteenth with the fifteenth, the fourteenth. Then its own first live run, review, verifier and auditor. They are together because each one stops a switch or sends it the wrong way. (amended 2026-12-22)
 - **Part 2, later:** tasks 1 to 4 and 6 to 11, with all the other criteria. It also runs the tests of part 1 again, because the cards in between change the same switch code. (amended 2026-12-22)
 
 Each task: test first, see it fail for the right reason, smallest change, focused tests, one commit. Commits `fix(1k5ntzu0vj1): …`.
@@ -294,7 +339,8 @@ Each task: test first, see it fail for the right reason, smallest change, focuse
 12. **The right tab's chat** (D13), part 1, second: `terminal_pick.go` collects the chats that may be this terminal's, `pick` in `switch.go` asks. `switch_locate.go` stays as it is: the noted chats are found with `ByID`, so 1k5ntzu0vgd can change that file. Approved tests that change: `terminal_pick_ac_test.go:292` (Enter took the newest) and `:521` (`[1]`). `:641` and `switch_ac_test.go:549-631` are cases with the hook off and must stay green unchanged. (amended 2026-12-22)
 13. **The command and the program on Windows** (D14), part 1, third: `application/open_tool_windows.go`, `run_tool_windows.go`, a new `application/tool_command*.go`, `desktop/handoff.go`, three lines in `switch.go`, `desktop/handoff_test.go:202`, `:239`, `:310`. (amended 2026-12-22)
 14. **The long-chat sentence** (D16), part 1, together with task 13: `switch.go:782`, `word_for_word_ac_test.go:558-576`. (amended 2026-12-22)
-15. **Offers** (D15), part 1, last: `limits/book.go`, `limits/start.go`, `switch_offer.go`, the end of `switchChat`, `command/wsl.go:63`, `limit_switch_ac_test.go:254` (still `used` after a copy), the README part about offers. (amended 2026-12-22)
+15. **Offers** (D15), part 1, last: `limits/book.go`, `limits/start.go`, `switch_offer.go`, the end of `switchChat`, `command/wsl.go:63`, `limit_switch_ac_test.go:254` (still `used` after a copy), the README part about offers. Read `evidence/1k5ntzu0vj1/notes-for-the-builder.md` first: two ways a call between Windows and Ubuntu fails. (amended 2026-12-22)
+16. **The time of a chat** (D17), part 1, **first**. Step 1, on Windows, 10 minutes: a scratch program keeps a scratch file open and adds lines, while a second one lists the folder. Is the listed size old? Yes → the size part of D17, with its own Windows test. No → leave it out and write that down. Step 2: new `toolconnector/internal/chat/changed.go` with a small public way in for `chatupload`; one call each in `switch_locate.go` (`files`), `codex/chats.go` and `claudecode/chats.go` (`Chats`), `view_actions.go` (`lastChange`), `limits/watch.go` (first look). (amended 2026-12-22)
 
 Checks: the focused tests, then `make check`, page tests included, behind the desktop's memory gate and one at a time. Record the tally of the existing suites on the base first.
 
@@ -305,11 +351,12 @@ Stacking rule: `main` is never merged in.
 - **Part 1 and the join tasks.** J2 (one name for a chat) changes `desktop/handoff.go`, as task 13 does. J3 changes `README.md`, as every task here does. J1 changes only `chatupload/window_wsl.go`, which part 1 does not touch. J4 (hidden messages in an older Claude Code) is built in 1k5ntzu0v9x and does not touch the sentence of D16. Because the base has all four, nothing is built twice. If the accepted head comes without J2 or J3, task 13 and the README lines wait for them; tasks 5 and 12 can start. (amended 2026-12-22)
 - **Part 1 and 1k5ntzu0vgd** share two files, in different functions: `chatupload/switch.go` (here: the start line and the "Ready" line; there: which chat is taken and its sentences) and `desktop/handoff.go` (here: the command under "The chat is in Codex"; there: what Continue sends). Part 1 also reads the list of Codex files (`AllRolloutFiles` in `codex/tail.go`), which 1k5ntzu0vgd changes. It must not edit it. (amended 2026-12-21)
 - **Part 1 and the next cards, since it is bigger now:** 1k5ntzu0vgd and 1k5ntzu0vgc both change `pick` and its lines in `switch.go`; 1k5ntzu0vgc also changes the names in that list; 1k5ntzu0vge changes `command/wsl.go` and `desktop/handoff.go`. They must keep D13's "no default" and run the twelfth criterion's test after they take part 1 in. (amended 2026-12-22)
+- **Part 1 builds the sixteenth criterion, not 1k5ntzu0vgd.** 1k5ntzu0vgd is being built now (`c9050ba`) and changes `codex/tail.go`, `codex/chats.go` and `switch_locate.go`. Its plan and its checks do not know this criterion. In those files part 1 adds only one call each, plus one line in `codex/tail.go` if step 1 of task 16 says so. The rest is in a new file. The one that ends last takes the other in and runs the tests of both. 1k5ntzu0vgd itself is safe: it picks a chat's newest file by the id in the name, not by time. (amended 2026-12-22)
 - **Order after that:** joined head → part 1 → 1k5ntzu0vgd → 1k5ntzu0vgc → 1k5ntzu0vge → part 2. If part 1 is not accepted when 1k5ntzu0vgd can start, 1k5ntzu0vgd does not wait. Both then start on the joined head, and the one that ends last takes the other in and runs the tests of part 1 again. (amended 2026-12-22)
 - **Part 2 is a second branch**, `feat/1k5ntzu0vj1-small-fixes`, from the accepted head of 1k5ntzu0vge, with 1k5ntzu0v99 in. One branch cannot do both: the cards in between are built on part 1. (amended 2026-12-21)
 - **Part 2 can start early** with tasks 1 and 10 only (pages), once the batch and 1k5ntzu0v99 are accepted: task 10 needs its `wails-bridge.cjs`. (amended 2026-12-21)
 - **Part 2 must wait** for the rest: task 4 needs the reader of 1k5ntzu0vgc; tasks 3 and 6 change the same functions as 1k5ntzu0v9x and 1k5ntzu0vgd; tasks 7 and 8 need `folderKey` and the Ubuntu chats of 1k5ntzu0v99. (amended 2026-12-21)
-- **Checking part 1 alone:** `ac-check.sh` wants every criterion of the plan it gets. So part 1 has its own short plan with only its five criteria, word for word: `1k5ntzu0vj1-part1-codex-settings.md`. Its evidence goes to `evidence/1k5ntzu0vj1/part1/`. (amended 2026-12-22)
+- **Checking part 1 alone:** `ac-check.sh` wants every criterion of the plan it gets. So part 1 has its own short plan with only its six criteria, word for word: `1k5ntzu0vj1-part1-codex-settings.md`. Its evidence goes to `evidence/1k5ntzu0vj1/part1/`. (amended 2026-12-22)
 - The builder reads each cited line again on the real base: line numbers will have moved.
 
 | Card | Files it shares with this one |
@@ -322,7 +369,7 @@ Stacking rule: `main` is never merged in.
 | 1k5ntzu0vge | `switch.go`, `command/wsl.go`, `desktop/handoff.go`, `team-handoff.js` |
 
 Heads when this was changed (2026-12-21 21:18): batch `a8059a6`, 1k5ntzu0v9x `887c12a`, 1k5ntzu0v99 `8f6c52f`, 1k5ntzu0vgd `8dd8dfd`, 1k5ntzu0vgc `4398987`. 1k5ntzu0vge has no branch yet. All five start at `d026637`; none is merged into another. (amended 2026-12-21)
-Heads on 2026-12-22 at 00:42: joined `06d220f`, batch `a8059a6`, 1k5ntzu0v9x `f9fe275`, 1k5ntzu0v99 `3b261d3`, 1k5ntzu0vgd `8dd8dfd`, 1k5ntzu0vgc `4398987`. 1k5ntzu0vge has no branch yet. (amended 2026-12-22)
+Heads on 2026-12-22 at 00:42: joined `06d220f`, batch `a8059a6`, 1k5ntzu0v9x `f9fe275`, 1k5ntzu0v99 `3b261d3`, 1k5ntzu0vgd `8dd8dfd`, 1k5ntzu0vgc `4398987`. 1k5ntzu0vge has no branch yet. At the second amendment of that day: 1k5ntzu0v9x `af6784a`, 1k5ntzu0v99 `3f217e2`, 1k5ntzu0vgd `c9050ba` (its lists are done). (amended 2026-12-22)
 
 ## Security and privacy
 
@@ -353,6 +400,7 @@ Heads on 2026-12-22 at 00:42: joined `06d220f`, batch `a8059a6`, 1k5ntzu0v9x `f9
 
 - **One more key press.** With the hook on, Windows and more than one Codex chat in the folder, he types a number each time, also with one tab open, because Leorna cannot see the tab there. The follow-up "exactly one Codex open" would remove most of that. (amended 2026-12-22)
 - **A chat that began before the hook was on has no note.** If it was quiet for more than 10 minutes, it is still not in the list. The line "Leorna has no record of a Codex chat in this terminal" is then the only warning. (amended 2026-12-22)
+- **A chat file with an old time that no one wrote to for long** costs one short read more at each switch. With thousands of Codex files on Windows a switch gets slower; the builder measures it (D17). (amended 2026-12-22)
 - **A very slow PC:** if the window needs more than 2 minutes to start the switch, the card shows the offer again and a second click opens a second window. The second switch opens the copy the first one made. (amended 2026-12-22)
 - **The app and his terminal can still differ** when he changes PATH only inside one terminal. (amended 2026-12-22)
 
@@ -360,12 +408,13 @@ Heads on 2026-12-22 at 00:42: joined `06d220f`, batch `a8059a6`, 1k5ntzu0v9x `f9
 
 **Full** ⭐. The code is small: about 25 files, roughly 600 lines plus tests. But the first item changes how messages are numbered on the server and what he is told about his private data, and six files are shared with cards that are still moving. Mini's single full review is too little for that.
 **Left out on purpose:** one row for the Ubuntu home (Q2 B), and going through old copies on its own: a copy opened before is put right when Leorna opens it again (D3), or by him with `/model`. (amended 2026-12-21)
-(amended 2026-12-22) Part 1 grows from one criterion to five: about 12 files and 400 lines plus tests. It stays Full, because it changes which chat is sent and when an offer is used up.
+(amended 2026-12-22) Part 1 grows from one criterion to six: about 17 files and 500 lines plus tests. It stays Full, because it changes which chat is sent and when an offer is used up.
 **If it must be smaller:** leave out the remembered folder and the two-rows line (the eighth criterion). Nothing depends on them.
 
 ## Assumptions
 
 - The switch goes on while the tool answers. It says so and does not wait.
+- With Q6 A, the ninth criterion's "the whole sentence Justin picks in Q1" is the sentence of Q6. (amended 2026-12-22)
 - The model follows his newest own Codex chat, because that is what a normal chat on his screen shows.
 - A repaired chat is not uploaded again by the repair itself.
 - Texts in quotes above are final unless Justin changes them with his "go".
@@ -383,9 +432,9 @@ Heads on 2026-12-22 at 00:42: joined `06d220f`, batch `a8059a6`, 1k5ntzu0v9x `f9
 
 ## Completion contract
 
-Part 1 is done when its five criteria (the third and the twelfth to the fifteenth) are accepted on one reviewed head, and each was seen live in his real Windows tools, with a picture. (amended 2026-12-22)
+Part 1 is done when its six criteria (the third and the twelfth to the sixteenth) are accepted on one reviewed head, and each was seen live in his real Windows tools, with a picture. (amended 2026-12-22)
 The card is done when all criteria pass on one reviewed head of part 2, the first live run is fixed or clean, `ac-check.sh` says `READY FOR THE USER` (AC10 is live), and Justin has the diff, PR text and evidence draft. Nothing is pushed or posted without his word. (amended 2026-12-21)
 
 ## Receipts
 
-`/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vj1/planner/`: `codex-settings.txt` (the Codex runs, both rounds) (amended 2026-12-21), `silent-pick.txt` (the failing test of the wrong-tab bug, on `06d220f`) (amended 2026-12-22), `tools/` (the scripts to repeat them). Everything else is read from code at the named commit, not run.
+`/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vj1/planner/`: `codex-settings.txt` (the Codex runs, both rounds) (amended 2026-12-21), `silent-pick.txt` (the failing test of the wrong-tab bug, on `06d220f`) (amended 2026-12-22), `file-time.txt` (the failing test of the old file time and the upload check, on `af6784a`) (amended 2026-12-22), `tools/` (the scripts to repeat them). Everything else is read from code at the named commit, not run.

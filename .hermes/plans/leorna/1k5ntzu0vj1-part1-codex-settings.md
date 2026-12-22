@@ -1,13 +1,13 @@
 # Plan, part 1 of 1k5ntzu0vj1: a switch takes the right chat, opens it the right way, and an offer is not lost
 
-(amended 2026-12-22) Part 1 was only the third criterion. It now also has AC12 to AC15, from the live run on Windows. **AC3 is approved (2026-12-21) and unchanged. AC12 to AC15 are approved (2026-12-22, "Yeah go": Q3 A, Q4 A, Q5 A).**
-The designs and criteria are word for word from `1k5ntzu0vj1-small-fixes.md`. That plan is the full one: read its "The Codex copy opens on another setting", "The live run on Windows", "Base, order and shared files", "Security and privacy" and "Risks". This file exists so that `ac-check.sh` can check part 1 alone.
+(amended 2026-12-22) Part 1 was only the third criterion. It now also has AC12 to AC15, from the live run on Windows. **AC3 is approved (2026-12-21) and unchanged. AC12 to AC15 are approved (2026-12-22, "Yeah go": Q3 A, Q4 A, Q5 A) and unchanged. AC16, from the second live run, is new and waits for his "go".**
+The designs and criteria are word for word from `1k5ntzu0vj1-small-fixes.md`. That plan is the full one: read its "The Codex copy opens on another setting", "The live run on Windows", "The second live run on Windows", "Base, order and shared files", "Security and privacy" and "Risks". This file exists so that `ac-check.sh` can check part 1 alone.
 
 **Real use:** Justin has two Codex tabs open in one folder on Windows and long chats of several days. He types `leorna switch claude` in a tab that was quiet for a while. He continues a chat in the app and pastes the line into PowerShell. He hits his limit and clicks the notification. In Codex he goes on with the model and level he always uses.
 
 ## Questions for Justin
 
-**Answered on 2026-12-22: Q3 A, Q4 A, Q5 A.** No question is open.
+**Answered on 2026-12-22: Q3 A, Q4 A, Q5 A.** No question is open for part 1. (Q6 in the full plan is about a page text of part 2.) (amended 2026-12-22)
 
 **Q3. The sentence for a long chat.** Today: "The chat is long: you see all of it, and Claude Code works from …". That is not always true: Claude Code's classic screen draws only the newest 200 messages of any chat.
 - ⭐ A: "The chat is long: the copy has all of it, and Claude Code works from the newest 348 messages and a summary."
@@ -57,6 +57,14 @@ Proven with real Codex 0.179.0: both flags together work, and the copy keeps mod
 
 **D16. The long-chat sentence** (Q3 A). (amended 2026-12-22) "The chat is long: the copy has all of it, and <tool> works from <part>." The end of the sentence does not change. It replaces the sentence in D6 of 1k5ntzu0v9x, which that card's fourth criterion quotes.
 
+**D17. The last message says how new a chat is.** (amended 2026-12-22)
+- The time of a chat is **the later of two: the file's own time, and the time of the last whole line in it that has one.** The later one, because a copy Leorna just wrote holds only old messages and must still count as new.
+- Leorna reads the end of the file: the last 64 KiB, and up to 1 MiB when no whole line with a time is in it. Nothing found, or a time in the future: the file's own time stays.
+- **For both tools, with the hook on and off, for every file on this computer's own disk.** Only files read from Windows through the Ubuntu share are left out: Linux sets their time at each write (0 of 195 were old).
+- **What it costs:** one open and one short read per file. A switch reads all Codex files of the Windows home (3 on his PC) and the Claude Code files of that one folder. Through the Ubuntu share one file takes about 9 ms, so his 195 Ubuntu files would cost about 1.8 seconds each time. That is the second reason to leave them out. The builder measures 500 files on Windows; more than 1 second → tell the main session.
+- Used in every place marked wrong or missed in the table of "The second live run on Windows" (full plan), through one function in a new file. The upload keeps comparing the file's own time and size.
+- **The size.** If the first step of this task shows that a folder listing on Windows gives an old size while Codex holds the file open, the list for the upload and for a switch asks each file itself (open it and `Stat`, not `DirEntry.Info`), on Windows' own disk only.
+
 ## Acceptance criteria
 
 **Justin's live rule: a criterion counts as proven only when it was also seen live.** Each "Live check" line must be done, with a picture.
@@ -81,6 +89,10 @@ Proven with real Codex 0.179.0: both flags together work, and the copy keeps mod
   - Test: `TestSmallFixesAC15TheLongChatSentenceIsTrue` (`chatupload/small_fixes_long_chat_ac_test.go`)
   - Verify: the lines are compared whole. The old sentence in `word_for_word_ac_test.go:558-576` changes with it.
   - Live check (agent), in his real Windows tools: switch the copy of his long chat in PowerShell and read the sentence before Claude Code opens.
+- AC16 (proposed): Given chats on this computer's own disk whose files keep an old time while new messages are added (seen with Codex on Windows), when he uses `leorna switch`, `leorna private`, Continue or "What uploads", with the hook on or off, then the chat with the newest last message comes first, counts for the 10 minutes, and "changed … ago" is the time of that message, for Codex and for Claude Code. The third criterion takes model and level from the Codex chat with the newest last message. A usage limit hit less than 15 minutes before the helper starts is offered. A copy Leorna just wrote counts from the moment it was written. A file with no time inside, a half-written last line or a time in the future falls back as D17 says. From Windows, no file is opened for this through the Ubuntu share. (amended 2026-12-22)
+  - Test: `TestSmallFixesAC16TheLastMessageSaysWhichChatIsNewest` (`chatupload/small_fixes_time_ac_test.go`)
+  - Verify: file times are set old by the test; the printed lines, the lists and every opened path are compared whole, one case per place. It also checks that the upload still sends a new message when the file's time did not change. The first version is written and red on `af6784a`: `planner/tools/file-time_test.go.txt`.
+  - Live check (agent), in his real Windows tools: two real Codex tabs in one folder, hook off. Write in tab 1, wait 11 minutes, write in tab 2, and see that the file's time is old. `leorna switch claude` in tab 2 takes tab 2's chat and says "less than a minute ago". Continue and "What uploads" show it first, and `leorna private` in tab 2 names it. With Codex still open, the new message is on the server after the next run. A new Codex copy opens with the level tab 2 was started with. A test limit line in a test Codex chat with an old file time gives an offer after the helper starts again. Then the same switch with the hook on: the list has tab 2's chat first.
 
 **The third criterion, live in his real Windows tools too.** Its approved live check uses a stand-in for the AI. Because of the live rule, part 1 also does this: in his real Codex on Windows, start a new test chat, then switch a test chat to Codex. Both screens show the same model and level.
 
@@ -93,6 +105,7 @@ Breaks each test must catch:
 | The fixed order again; the bare name `claude`; `.exe` for the npm install; the short name when another program has it first; start a program from an unknown PATH folder; no doubled `'`; leave out the model and level (amended 2026-12-22) | the thirteenth |
 | Used at the click; never given back; given back after a copy; given back after "no"; no renewal while he is asked; a second notification; the script ends with 0 (amended 2026-12-22) | the fourteenth |
 | The old sentence for one of the two tools; the sentence also for a chat that fits (amended 2026-12-22) | the fifteenth |
+| Use only the file's time; use only the time inside (a new copy sinks); fix the order but not the 10 minutes, or not "changed … ago"; leave out `leorna private`, Continue, "What uploads", the third criterion or the offer (five breaks); take the first line's time; accept a time in the future; do it for one tool only; open files through the Ubuntu share too (amended 2026-12-22) | the sixteenth |
 
 One more test, beside the third criterion: a copy that was opened before and has no level saved gets the flags; one with a level saved gets none.
 
@@ -100,14 +113,15 @@ One more test, beside the third criterion: a copy that was opened before and has
 
 Each task: test first, red on the base for the right reason, smallest change, focused tests, one commit `fix(1k5ntzu0vj1): …`.
 
-1. **Model and level** (D3). New `toolconnector/codex/settings.go`: his newest own chat's model and level, then `config.toml`, with the pattern check. It uses `AllRolloutFiles` and does not change `codex/tail.go`. Then `chatupload/switch.go` (start line and "Ready" line), `chatupload/command/wsl.go` (the `settings:` line, checked again in the script), `desktop/handoff.go` (the command on the page).
-2. **The right tab's chat** (D13). `chatupload/terminal_pick.go` collects the chats that may be this terminal's; `pick` in `switch.go` asks. `switch_locate.go` stays as it is: noted chats are found with `ByID`. Start with the ready test `evidence/1k5ntzu0vj1/planner/tools/silent-pick_test.go.txt` (four of four cases red on `06d220f`, see `silent-pick.txt`). Approved tests that change: `terminal_pick_ac_test.go:292` and `:521`. `:641` and `switch_ac_test.go:549-631` have the hook off and must stay green unchanged.
-3. **The command and the program on Windows** (D14), and **the long-chat sentence** (D16). `application/open_tool_windows.go`, `run_tool_windows.go`, a new `application/tool_command*.go`, `desktop/handoff.go`, `switch.go:465`, `:475`, `:480`, `:782`; tests `desktop/handoff_test.go:202`, `:239`, `:310` and `word_for_word_ac_test.go:558-576`.
-4. **Offers** (D15). `limits/book.go`, `limits/start.go`, `switch_offer.go`, the end of `switchChat`, `command/wsl.go:63`; `limit_switch_ac_test.go:254` stays `used` after a copy.
-5. README: the switch, `leorna private`, the command on Windows (`:747-749`), the offers. Focused tests, then `make check` behind the memory gate.
-6. First live run before review 1, in his real Windows tools with test chats: the "Real use" line, before and after. The Codex scripts are in `evidence/1k5ntzu0vj1/planner/tools/`.
+1. **The time of a chat** (D17), first, because the next two use it. Step 1, on Windows, 10 minutes: a scratch program keeps a scratch file open and adds lines, while a second one lists the folder. Is the listed size old? Yes → the size part of D17, with its own Windows test. No → leave it out and write that down. Step 2: new `toolconnector/internal/chat/changed.go` with a small public way in for `chatupload`; one call each in `switch_locate.go` (`files`), `codex/chats.go` and `claudecode/chats.go` (`Chats`), `view_actions.go` (`lastChange`), `limits/watch.go` (first look). Start with the ready test `evidence/1k5ntzu0vj1/planner/tools/file-time_test.go.txt`. (amended 2026-12-22)
+2. **Model and level** (D3). New `toolconnector/codex/settings.go`: his newest own chat's model and level, then `config.toml`, with the pattern check. It uses `AllRolloutFiles` and does not change `codex/tail.go`. Then `chatupload/switch.go` (start line and "Ready" line), `chatupload/command/wsl.go` (the `settings:` line, checked again in the script), `desktop/handoff.go` (the command on the page).
+3. **The right tab's chat** (D13). `chatupload/terminal_pick.go` collects the chats that may be this terminal's; `pick` in `switch.go` asks. Apart from task 1's one call, `switch_locate.go` stays as it is: noted chats are found with `ByID`. Start with the ready test `evidence/1k5ntzu0vj1/planner/tools/silent-pick_test.go.txt` (four of four cases red on `06d220f`, see `silent-pick.txt`). Approved tests that change: `terminal_pick_ac_test.go:292` and `:521`. `:641` and `switch_ac_test.go:549-631` have the hook off and must stay green unchanged.
+4. **The command and the program on Windows** (D14), and **the long-chat sentence** (D16). `application/open_tool_windows.go`, `run_tool_windows.go`, a new `application/tool_command*.go`, `desktop/handoff.go`, `switch.go:465`, `:475`, `:480`, `:782`; tests `desktop/handoff_test.go:202`, `:239`, `:310` and `word_for_word_ac_test.go:558-576`.
+5. **Offers** (D15). Read `evidence/1k5ntzu0vj1/notes-for-the-builder.md` first: two ways a call between Windows and Ubuntu fails. `limits/book.go`, `limits/start.go`, `switch_offer.go`, the end of `switchChat`, `command/wsl.go:63`; `limit_switch_ac_test.go:254` stays `used` after a copy.
+6. README: the switch, `leorna private`, the command on Windows (`:747-749`), the offers. Focused tests, then `make check` behind the memory gate.
+7. First live run before review 1, in his real Windows tools with test chats: the "Real use" line, before and after. The Codex scripts are in `evidence/1k5ntzu0vj1/planner/tools/`.
 
-Line numbers are from `06d220f`; read each one again on the real base.
+Line numbers are from `06d220f`, those of task 1 from `af6784a`; read each one again on the real base.
 
 ## Base and shared files
 
@@ -116,13 +130,13 @@ Line numbers are from `06d220f`; read each one again on the real base.
 | Other work | Files it shares with part 1 | Rule |
 | --- | --- | --- |
 | J1, big Ubuntu share | none | – |
-| J2, one name for a chat | `desktop/handoff.go` | must be in the base before task 3 |
-| J3, README | `README.md` | must be in the base before task 5 |
+| J2, one name for a chat | `desktop/handoff.go` | must be in the base before task 4 |
+| J3, README | `README.md` | must be in the base before task 6 |
 | J4, hidden messages (in 1k5ntzu0v9x) | none | in the base |
-| 1k5ntzu0vgd | `switch.go` (`pick` and its lines), `desktop/handoff.go`; it changes `codex/tail.go`, which part 1 only calls | after part 1; keeps "no default" and runs the twelfth criterion's test again |
+| 1k5ntzu0vgd, being built now (`c9050ba`) | `switch.go` (`pick` and its lines), `desktop/handoff.go`, `switch_locate.go` and `codex/chats.go` (one call each from task 1), perhaps one line in `codex/tail.go` | **part 1 builds the sixteenth criterion.** The one that ends last takes the other in, keeps "no default", and runs the tests of both |
 | 1k5ntzu0vgc | `switch.go` (`pick`, the names in the list, the end of `switchChat`) | after 1k5ntzu0vgd, the same rule |
 | 1k5ntzu0vge | `switch.go`, `command/wsl.go`, `desktop/handoff.go` | after 1k5ntzu0vgc |
 
-If the accepted head comes without J2 or J3, tasks 1 and 2 can start; the others wait.
+If the accepted head comes without J2 or J3, tasks 1 to 3 can start; the others wait.
 
-**Done** when the five criteria are accepted on one reviewed head and each was seen live in his real Windows tools, with a picture.
+**Done** when the six criteria are accepted on one reviewed head and each was seen live in his real Windows tools, with a picture.
