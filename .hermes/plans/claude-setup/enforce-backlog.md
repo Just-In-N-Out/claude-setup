@@ -587,3 +587,5 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-22 | ctxsw-live-joined-2 | leorna (live-acceptance-setup.md) | script in the live kit: the restore step refuses to overwrite chats.db when a row that isn't a test chat has changed | offered
 - 2026-12-22 | 1k5ntzu0xe6 fixer 2 | leorna (gates.md) | script: turn.sh refuses to start when $HOME differs from the user's home | not needed: turn.sh takes the real home itself since 2026-12-22 16:05
 - 2026-12-22 | 1k5ntzu0vj1 fixer 1 | memory (zsh-bash-tool-gotchas) | script: turn.sh runs `bash -n` on the waiting script and the files it sources before it takes a lane, and keeps the ticket while they don't parse | offered
+- 2026-12-22 | 1k5ntzu0vgd join | leorna (gates.md) | script: proofs.sh lists added lines that both parents have once and the merge has twice, run at every bring-in | offered
+- 2026-12-22 | 1k5ntzu0vgd join | leorna (gates.md) | test: a chattest helper that names a chat's next file with a greater id, used instead of ids joined by hand | offered
