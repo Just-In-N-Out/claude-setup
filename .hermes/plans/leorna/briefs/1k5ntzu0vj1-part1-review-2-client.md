@@ -1,0 +1,12 @@
+# REVIEWER brief, round 2 (full): 1k5ntzu0vj1 part 1, small fixes that stop a wrong switch — leorna-client
+
+**Role:** fresh, independent REVIEWER, report only. **Model:** Opus 5.6, effort high. Write only into `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vj1/part1/review-2/` and your scratch `~/.cache/rvj2/` (`TMPDIR=/tmp/rvj2`; delete both at the end).
+**Range:** **`20d97f6fad7eeee9d5bfcf1980e13143264e75ad..HEAD`** (your prompt names HEAD): the whole story on top of the word-for-word branch that was merged in. Your own detached `git clone --shared` at HEAD.
+**Everything in `briefs/1k5ntzu0vj1-part1-review-1-client.md` applies** (contract, what to look at, load, skills, output, rules), with these changes: folder `review-2`, ids `R2-n`, `"round": 2, "scope": "full", "from": "20d97f6fad7eeee9d5bfcf1980e13143264e75ad"`, `review-check.sh --base 20d97f6fad7eeee9d5bfcf1980e13143264e75ad`. Every test program gets its empty HOME through `GOFLAGS="-mod=vendor '-exec=/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgc/planner/tools/empty-home.sh'"`. `make check` and the full end-to-end run come later, on the head after one more merge from below: name them as open, don't run them.
+**New since round 1:** `briefs/1k5ntzu0vj1-part1-fixer-1-client.md`, its evidence `evidence/1k5ntzu0vj1/part1/fixer-1/` (decision table), `part1/later-changes.md` (a ruling), findings of round 1 in `review-1/`.
+
+## Look hardest at
+1. **The one rule about which chat is this terminal's** (0258c2d): "a chat known as this tab's is taken, unless a chat that may be this tab's was noted after it AND its last message is not older". Go through the decision table row by row with your own probes: `switch` to both tools and `private`, hook on and off, own chat older or newer, the other's note names this tab, another tab or none, a finished chat, a helper thread, a Leorna copy, two notes with the same time, a clock set back, more than 5 chats, no terminal (both ids, exit code 3), Windows and Linux. Two failures count equally: the wrong chat is taken without a question, and a question where Leorna does know.
+2. **Merges** cc3eab0 and c211b0a: both sides' meaning is kept (the terminal's lines "Reading the chat back from Leorna…", "Stopped. Nothing was switched."; the reader's rules about words beside a "yes" with the last-message time of AC16).
+3. **The tests changed on purpose:** privateCannotTellCodex for one row only; the two added tests fail with their break.
+Rerun at least 10 of the fixer's breaks and at least 10 of your own.
