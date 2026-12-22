@@ -1,5 +1,7 @@
 # Share fails for good when the summary is cut in the middle of a character
 
+> **Moved on 2026-12-22 into the card 1k5ntzu0xe6 (Justin: "Yes", Q1 A and Q2 A).** Its plan, `1k5ntzu0xe6-revoke-deletes-copy.md`, holds these criteria as 7 to 9 and is the one to build from. This file stays for the cause and the evidence only.
+
 Bug · control plane only · size **S** (about 40 lines of code, about 250 lines of tests) · no app update, no database change
 Planned 2026-12-22. Code read, nothing run: `249e35d` and `feat/1k5ntzu0xe6-revoke-deletes-copy` at `b7af4b4`. `internal/knowledge/normalize.go` is the same file on both, so both have the fault.
 

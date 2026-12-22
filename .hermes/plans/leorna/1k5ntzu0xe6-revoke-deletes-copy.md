@@ -2,12 +2,15 @@
 
 Card 1k5ntzu0xe6 · bug · Sprint 13 · Full pipeline · size **S to M** · control plane first, then a small client part
 Planned 2026-12-22. Code read, not run: control plane `249e35d`, client `af6784a` and `3f217e2` (both still in review).
+**Added 2026-12-22: criteria 7 to 9, Share fails for good when the summary is cut inside a character.** Cause, evidence and the list of all places: `share-cut-character.md`. Control plane only, about 40 lines of code and 250 lines of tests.
 
 **Real use: Justin shares his long chat (several days, summarized many times) with a project, sees that a teammate can import it, and takes the share back. He expects that nothing of that share is left on the server, and that his own chat is still there. An agent does exactly this in the real app, on his own server, with a copy of such a chat.**
 
 ## Questions for Justin
 
 **Approved by Justin on 2026-12-22 ("go"): Q1 A, Q2 A, Q3 A and the six criteria.** No question is open.
+
+**Added, approved by Justin on 2026-12-22 at 08:31 ("Yes"):** criteria 7 to 9 belong to this card, so his server is updated once; and for text it can never store the server answers 400 instead of "retry later". The live check may share a few made-up long chats on his own server and removes them afterwards, each by its exact id.
 
 **Q1. Sharing leaves two copies on the server, not one.** One is the copy your team opens. The other is a hidden upload that the app makes first, to build the team's copy from. After that nothing uses it. It is what "Chats stored" counted on your server (124 became 126). When should the hidden one go?
 - ⭐ **A. As soon as the share is made.** Then taking back has only one copy to delete, in one step that works fully or not at all. No database change.
@@ -85,7 +88,11 @@ The existing chat delete (`retention.Purger.PurgeSession`, `internal/knowledge/r
 | **Older client** | as today | everything is deleted; the old sentence shows |
 | **New client** | works; the app does not claim a delete | works, with the new sentence |
 
-## Acceptance criteria (all proposed)
+**D6. A summary is never cut inside a character (criteria 7 and 8).** Today `transcript` in `internal/knowledge/normalize.go:93-95` keeps the first and the last 16,384 bytes. Half a character can be left at each cut, Postgres refuses it in `context_shares.summary`, and that chat can never be shared. Move the first cut back, and the last cut forward, to the start of a character (`utf8.RuneStart`), at most 3 bytes each. The summary never gets longer than today. Count the left-out messages from the real cuts. Correct the comment at lines 80-81. A chat whose cuts fall between characters gets exactly the summary it gets today. This one fix covers Share, every upload, the hand-off answer, the nightly summary and the text sent to the AI.
+
+**D7. An honest answer for text that can never be stored (criterion 9).** `PublishShare` turns Postgres error 22021 into a new `knowledge.ErrUnstorableText`, on the share row and on its messages. `CreateContextShare` answers 400 `INVALID_CONTEXT_REQUEST`, "This chat holds text that cannot be stored", and logs one warning with the upload's storage id, never the text. Every other database error stays 503. Not 409: the app would say "the chat changed; review it and try again", which is also wrong. The contract already lists 400. After D6 the known way to get here is a chat title with a zero byte in it.
+
+## Acceptance criteria (1 to 6 approved with "go", 7 to 9 added and approved 2026-12-22)
 
 - AC1 (proposed): Given a person shares a chat, when the share is made, then the upload made for it is gone from every store, the share still opens with every message, and the person's own uploaded chat with the same text is unchanged. The same holds after a retry. Test: `TestAC1SharingKeepsOnlyTheTeamsCopy`
 - AC2 (proposed): Given a shared chat, when the sharer takes it back, then no row, title, summary or message of it is left in the share tables, the sharer's own chat and other shares are unchanged, a teammate's import answers 404, and Change history shows who shared it and who took it back. Test: `TestAC2TakingBackDeletesTheSharedCopy`
@@ -93,6 +100,9 @@ The existing chat delete (`retention.Purger.PurgeSession`, `internal/knowledge/r
 - AC4 (proposed): Given the upload cannot be deleted when the share is made, then sharing still succeeds, the upload is hidden at once, and the next nightly clean-up deletes it. Test: `TestAC4TheNightlyCleanUpFinishesALeftoverUpload`
 - AC5 (proposed): Given shares that were taken back before this fix, in two companies, when the nightly clean-up runs, then they are deleted with their messages, and shares that are still active and younger than a year stay. Test: `TestAC5SharesTakenBackBeforeTheFixAreDeleted`
 - AC6 (proposed): Given the app, when a share is taken back, then it says the copy was deleted only when the server said so, gives the shorter sentence for an older server or a share already taken back, and on a failure says it is not confirmed and keeps the chat in the list. Test: `AC6 taking back a share says what was deleted`
+- AC7 (approved 2026-12-22): Given a chat longer than 32 KiB with a character of 2, 3 or 4 bytes across the first cut, the last cut or both, when the person shares it, then it is shared the first time, it opens with every message unchanged, and its summary has the start and the end of the chat and no broken character. Test: `TestAShareWorksWhereverTheSummaryIsCut`
+- AC8 (approved 2026-12-22): Given the same chats, when they are uploaded, continued or summarized at night, then no stored or sent summary has a broken character, none is longer than its limit allows today, and a chat cut between characters gets exactly the same summary as before. Test: `TestNoSummaryHoldsABrokenCharacter`
+- AC9 (approved 2026-12-22): Given a share with text the database can never store, when the person shares it, then the server answers 400 and not "retry later", no share is stored, and the log says why without the text; when the database really fails, the answer is still 503. Test: `TestAShareThatCanNeverBeStoredSaysSo`
 
 ### How each one is checked
 
@@ -105,6 +115,15 @@ The existing chat delete (`retention.Purger.PurgeSession`, `internal/knowledge/r
 | 5 | age rule only; every share deleted; one company only | On Justin's server, the first night: the log line `chat clean-up finished` counts the taken-back shares (2 known today) |
 | 6 | header ignored; always "deleted"; 404 shown as a failure; chat removed from the list after a failure | The real app window: the new sentence on the new server; the short one on a server at `249e35d`; the failure with the local server stopped |
 
+Criteria 7 to 9:
+
+| Criterion | Verify | Deliberate breaks its test must catch | Live check (agent) |
+|---|---|---|---|
+| 7 | Real routes and real Postgres. Every position inside a character of 2, 3 and 4 bytes, at each cut. The test first checks that its chat really has a character across the cut | only the first cut fixed; only the last cut fixed; moved by one byte only; broken bytes replaced with "�" instead of moving the cut; summary left empty | On Justin's server, in the real app: the chats that fail today are shared the first time. Import each into Claude Code and Codex and compare all messages |
+| 8 | Same routes: the stored pack and summary, and the hand-off answer. Direct calls for the nightly summary and the AI text | fix put only in `Summarize` or only in Share; the last cut moved the wrong way, so the summary grows; the limit changed | On his server: upload one of those chats and read its hand-off answer: no "�" that the chat itself does not have |
+| 9 | Real Postgres. Title with a zero byte, then a database trigger that makes the insert fail | 22021 not translated; every error turned into 400; the title written in the log | On a local server with real databases only. The app cannot send such a title, and a failing database is never tried on his server |
+
+- Criteria 7 to 9 must fail on `249e35d` and on `b7af4b4`: 7 with 503, 8 with "�" in the hand-off answer, 9 with 503. Their tests use only names that exist before the fix, so they also compile on the old code.
 - Criteria 1 to 5 run through the real routes with real Postgres. ClickHouse and MongoDB are the in-memory ones of `context_upload_race_postgres_test.go`, with the real purge. The real stores are covered by the existing purge test, by task 7 and by the live check.
 - Every one must fail on the old code, test by test. Criterion 3 does: the old code runs no delete, so the trigger does not stop it and it answers 204.
 
@@ -122,13 +141,25 @@ The existing chat delete (`retention.Purger.PurgeSession`, `internal/knowledge/r
 4. Contract: header and descriptions in `contracts/control-plane.openapi.yaml`, `make generate`, set the header in `RevokeContextShare`. `packages/contracts/roundtrip_test.go` may need the new response type.
 5. Fix the README lines (`internal/knowledge/README.md:107`, `:121`), add the story to `delivery/stories.json`, run `make check` and the Postgres, ClickHouse and MongoDB tests. No migration, so no version pins move.
 
-**Part 2: client.** Starts when part 1 has a clean review. Base: the newest accepted joined context-switching head on that day (it will hold 1k5ntzu0v99 and 1k5ntzu0v9x; both touch the same files). Never `main`. The main session names the commit in the brief.
+**Part 1b: control plane, the cut (criteria 7 to 9).** Same branch and worktree, on top of `b7af4b4`. It comes **after task 5 and before the update of Justin's server, review 1 and part 2**, although its numbers are higher.
+
+9. Tests for criteria 7 and 8 in a new file `internal/web/context_share_cut_ac_test.go` (uses `newShareWorld`, with its own upload helper because the shared one has a fixed short text). Red. Then D6 in `internal/knowledge/normalize.go`. Green.
+10. The test for criterion 9 in the same file. Red. Then D7 in `internal/knowledge/shares.go`, `internal/store/postgres/context_shares.go` and `internal/web/context_shares.go`. Green.
+11. One line in `internal/knowledge/README.md`, criteria 7 to 9 in the story record in `delivery/stories.json`, full gates once, then the deliberate breaks. In `evidence/1k5ntzu0xe6/builder/live-steps.md`, replace `b7af4b4` with the new head and add the live steps below.
+
+**Part 2: client.** Starts when part 1, with 1b, has a clean review. Base: the newest accepted joined context-switching head on that day (it will hold 1k5ntzu0v99 and 1k5ntzu0v9x; both touch the same files). Never `main`. The main session names the commit in the brief.
 
 6. Copy the full contract file, `make generate`. The page test for criterion 6 in `scripts/team-handoff-ui.test.cjs`. Red. Then D5 in `handoff/share.go`, `desktop/handoff.go` and `team-handoff.js`. Supporting Go test in its own file: `TestRevokeShareReportsTheServersAnswer` (header, no header, 404, 503, no answer). Teach `handoff/handofftest` to take back a share. Green.
 7. Real stores: `TestShareAndTakeBackLeaveNothingInAnyStore` in `chatupload`, with the helpers of `e2e_stores_test.go` against the part 1 server. Counts in Postgres, ClickHouse and MongoDB are the same before the share and after taking it back.
 8. README (`### Share or import a teammate's chat`) and `handoff/README.md` ("Sharing with a teammate"). `make check` and all page tests.
 
-**Live, part 1 (right after its builder, before review 1).** An agent updates **Justin's own server** from `249e35d` to the part 1 commit, with the resume recipe in `evidence/1k5ntzu0b0k/live/install-record.md` (local image). Justin only signs in to Scaleway and picks the project, if the installer asks. Then the live checks with today's client, which already works with it. The chat is a copy of a long real one with a new id (`mkcopy.py`), and the share needs a project the signed-in person can open (the 2026-12-21 live run had one). The same person does the import, because the test sign-in has only one person; that a second person is refused stays proven by tests only.
+**Live, part 1 (right after the builder of part 1b, before review 1).** An agent updates **Justin's own server** once, from `249e35d` to the part 1b commit, with the resume recipe in `evidence/1k5ntzu0b0k/live/install-record.md` (local image). Justin only signs in to Scaleway and picks the project, if the installer asks. Then the live checks with today's client, which already works with it. The chat is a copy of a long real one with a new id (`mkcopy.py`), and the share needs a project the signed-in person can open (the 2026-12-21 live run had one). The same person does the import, because the test sign-in has only one person; that a second person is refused stays proven by tests only.
+
+**Live, criteria 7 to 9, in the same run.** The update keeps the rules in `justin-decisions.md`: a database backup that is read back first, the old version kept ready, only his own server, no cloud resource deleted.
+- Before: the checker's failures on `249e35d` (`evidence/ctxsw-live-joined-2/share-cut.md`) count as "before" and are not repeated. Note "Chats stored" and the number of shares.
+- After the update: share the checker's made-up chats (`tools/share-cut_test.go.txt`), one with an emoji across the last cut, and the 1,273-message Codex copy that fails today, with a new id. Import each into both tools and compare message by message. Read the hand-off answer of one uploaded chat.
+- Then take every share back and delete the test uploads, each by its exact id. The counts must be what they were before.
+- Criterion 9 runs on the local server with real databases only.
 
 **Live, part 2.** The real app window with both parts, then the full list again on the reviewed heads.
 
@@ -148,6 +179,8 @@ No migration. The old server runs on the same database, so going back is install
 - **Sharing takes a little longer**, because it waits for the purge (at most 20 seconds). Measure it live with the long chat.
 - **The answer is lost and the purge failed too:** a retry answers 503 until the clean-up has run. The share itself exists and is in the team list. Accepted.
 - **The purge removes the day and project summaries the upload fed.** This is how the chat delete works today. With Q1 A it is rare, because the upload is gone before the night.
+- **A symbol made of several characters** (a family emoji) can still be cut between its parts. It then shows as fewer people, never as "�", and Postgres takes it.
+- **Summaries stored earlier with a broken character** stay until the chat is uploaded or summarized again. Nobody is blocked by them.
 
 ## Assumptions
 
@@ -161,7 +194,11 @@ No migration. The old server runs on the same database, so going back is install
 2. A nightly summary being written at the same moment as a purge can leave one behind. The chat delete has the same gap.
 3. Change history shows "shared" and "taken back" with their technical names (`context.share`, `context.share.revoke`), because `audit_words.go` has no words for them.
 4. A sharer who lost access to the project cannot take back their own share. An administrator can.
+5. A failed Share leaves its hidden upload on the server until the one-year limit.
+6. The server log hides the database's error code (`orgError`, `internal/store/postgres/teams.go:250-270`). Adding the code, without any text, would have shown the cut fault at once.
+7. A kinder sentence in the app for the 400 answer.
+8. The app cuts by bytes too: `toolconnector/normalize.go:59`, a chat's first line at 120 bytes. Not checked what a person sees.
 
 ## Completion contract
 
-Done when all six criteria are accepted on one reviewed head per repo, each with its test, a picture and its live result; the live report says which part ran on Justin's server and which on the local one; and the server holds the same number of chats as before the checks. Pushing, PRs and bringing in `main` wait for Justin's word, as for the other context-switching stories.
+Done when all nine criteria are accepted on one reviewed head per repo, each with its test, a picture and its live result; the live report says which part ran on Justin's server and which on the local one; and the server holds the same number of chats as before the checks. Pushing, PRs and bringing in `main` wait for Justin's word, as for the other context-switching stories.
