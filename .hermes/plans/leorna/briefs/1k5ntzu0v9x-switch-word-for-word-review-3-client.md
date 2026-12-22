@@ -1,0 +1,16 @@
+# REVIEWER brief, round 3 (fix commits only): 1k5ntzu0v9x, the slow-line fix and its terminal lines — leorna-client
+
+**Role:** fresh, independent REVIEWER, report only. **Model:** Opus 5.6, effort high. Write only into `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0v9x/review-3/` and your scratch `~/.cache/r9x3/` (`TMPDIR=/tmp/r9x3`; delete both at the end).
+**Range:** **`e688bfbccd8ea877242cd97620afe1c5b687e746..9df598d7a250d7f897a5c138f27607d3943b0eb5`** (bc8d557, 982f2e0, f2cf512, 9df598d) and what these commits touch. Your own detached `git clone --shared` at 9df598d.
+**Contract:** `evidence/1k5ntzu0v9x/plan-approved.md` with `justin-decisions.md` and `later-changes.md` (Justin's exact words for the three lines). The job of the fixer: `briefs/1k5ntzu0v9x-switch-word-for-word-fixer-2-slow-line-client.md`. Live measurements: `evidence/ctxsw-live-joined-2/report.md` (last sections).
+**The rules for tests, load, skills, output and safety in `briefs/1k5ntzu0v9x-switch-word-for-word-review-2-client.md` and `…-review-1-client.md` apply.** `review.json`: `"round": 3, "scope": "delta", "from": "e688bfbccd8ea877242cd97620afe1c5b687e746"`, your HEAD, ids `R3-n`; then run `review-check.sh --repo <your clone> --base 3f217e229fbaa36876336169026d2ca54f705147 evidence/1k5ntzu0v9x` and quote its last line.
+**Known and being fixed on its own branch at the same time, not a finding here:** R2-1 of review 2 (words typed beside a "yes").
+
+## What to look at hardest
+1. **Can a repeat do harm?** For every call that is sent again (upload part, halves of a part, share, the read, Import, private mark, take-back, the question about the company's rule, sign-in refresh): what if the server did the first one and only the answer was lost? Nothing twice, nothing lost, nothing sent that a person stopped, made private or that the company switched off in between. Both server versions: `249e35d` (today's) and `1232f40` (card 1k5ntzu0xe6: a bare repeat of a share answers 404; the 10 s limit).
+2. **Can it wait for ever, or too short?** Every way out: a line that trickles one byte at a time, a server that answers 503 or 429 each time, the PC asleep in between, a clock that jumps, a proxy that accepts and never answers. Upper limit per call and for the whole switch; Ctrl+C at every point; no goroutine, connection or file left behind.
+3. **Who must not wait:** the background helper, the app's pages, notices at start, `leorna private`. Did any call without a person get slower or repeat more?
+4. **Tokens and privacy:** a repeat after the sign-in was refreshed, after sign-out, or after the workspace changed; nothing of the chat or a token in an error or a log.
+5. **The words:** exactly Justin's; once per new try; "Stopped. Nothing was switched." never when something was written; the Ubuntu script takes none for a result line; `--no-open`, a pipe instead of a terminal.
+6. **Tests:** do they measure with literals, and can they fail? Rerun at least 10 of the fixer's breaks and at least 10 of your own. A test that depends on real seconds: does it hold on a busy PC (only your own test slowed, `CPUQuota=20%`)?
+A P0–P2 needs a concrete real-use scenario with steps; anything else is P3. Justin wants no new cards: small finds are P3.
