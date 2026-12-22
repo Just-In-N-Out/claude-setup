@@ -3,7 +3,7 @@
 - [CLAUDE.md loads at session start](claude-md-loads-at-session-start.md) — running sessions keep the old rules; restart after editing
 - [Resuming stopped sessions](resuming-stopped-sessions.md) — where subagent reports live; SendMessage resumes agents; check for a duplicate live process first
 - [Concurrent sessions share skill files](concurrent-sessions-share-skill-files.md) — re-read right before writing skills, CLAUDE.md, settings
-- [Disk full recovery](disk-full-recovery.md) — what to clear when the disk fills mid-pipeline (go clean -cache is safe; scratch/Docker need Justin)
+- [Disk full recovery](disk-full-recovery.md) — what to clear when the disk fills mid-pipeline (while builds run: only Go cache files unused for a day; scratch/Docker need Justin; drive C needs a compact)
 - [Codex CLI offline checks](codex-cli-offline-checks.md) — prompt-input/mcp get/doctor/sandbox/execpolicy and `claude doctor` need no login; fake homes outside $TMPDIR; codex exec needs a probe home
 - [Update main before a Leorna worktree](leorna-update-main-before-worktree.md) — ff the main checkout's main too, not just the worktree
 - [Claude Code headless agent runs](claude-code-headless-agent-runs.md) — prove a project agent ran via claude -p stream-json; allowlist and CLAUDE.md gotchas
