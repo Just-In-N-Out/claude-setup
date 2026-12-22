@@ -37,7 +37,7 @@ Earlyoom: SIGTERM/143/137/"Killed" may be a kill: `journalctl -u earlyoom --sinc
 
 ## Added for a8059a6 (these lines win)
 - Never open any earlier audit of this story (`/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0jhv/auditor/` and every numbered `auditor-N/` but your own `auditor-4/`), any `verifier*/`, `review-*/`, `fixer-*/`, `ac-check-*`, `live*/` or `winlive*/` folder, `justin.json`, any `/home/justin/.hermes/plans/leorna/evidence/ctxsw-*/` folder but the two named files below, or a story's `follow-ups.md`.
-- Heavy steps only as `flock ~/.cache/ctxsw-heavy.lock bash -c '/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgc/planner/tools/gate.sh && <command>'`, at most about 15 minutes per turn. Test files in memory: `TMPDIR=/tmp/jhv-au4`, `GOFLAGS="-mod=vendor '-exec=env -u GOTMPDIR'"`.
+- Heavy steps only as `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgc/planner/tools/turn.sh <command>` (a pipeline: `turn.sh bash -c '…'`; exit 75 = no turn yet, do lighter work and call it again), at most about 15 minutes per turn. Test files in memory: `TMPDIR=/tmp/jhv-au4`, `GOFLAGS="-mod=vendor '-exec=env -u GOTMPDIR'"`.
 - **While the file `/home/justin/.hermes/plans/leorna/evidence/ctxsw-batch1/SCREEN` exists, start nothing native on Windows.** Do the rest first; if only the native part is left, return with `status: waiting-for-screen`.
 - The installed Codex in Ubuntu is 0.179.0 now (read a version from the package file, never by running it with the real HOME). Never use the live server and start no live run: live proof is judged separately. In your report name, per AC, what the cited test replaces with a stand-in.
 - Blender and programs you didn't start belong to others: never touch them.
