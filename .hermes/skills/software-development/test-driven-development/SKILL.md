@@ -161,7 +161,9 @@ pytest tests/ -q
 Confirm:
 - The unchanged test passes for the expected reason and actually executed
   (Node 22: `node --test '<glob>'` that matches no file prints `# tests 0` and
-  exits 0, so quote the pattern and require a count above 0).
+  exits 0, so quote the pattern and require a count above 0. A test that starts
+  `node --test` itself must delete `NODE_TEST_CONTEXT` from the child's env, or the
+  child runs nothing and exits 0).
 - Affected regression and required project checks pass at their proper boundary;
   do not run every expensive suite after every line or silently omit a required gate.
   Run the quick whole suite (e.g. `npm run check`) right after the targeted tests go
