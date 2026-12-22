@@ -39,3 +39,4 @@ Claude Code's safety check refuses `rm -rf $VAR/sub` when it can't resolve the v
 ugrep also rejects lookaheads `(?!…)` in `grep -E` and large `.{0,N}` ("exceeds complexity limits"), exiting 2; with `|| echo none` that prints a false "none" into an evidence log. Do negative checks in python, or test `$? -eq 1` explicitly (1k5ntztyun5 builder).
 
 - Counting matches in big chat `.jsonl` files: use `/usr/bin/grep -a`; without `-a` files grep takes for binary are skipped silently and the count is low (1k5ntzu0jhv planner: 13 vs 17).
+- In every script that copies or deletes, write folder variables as `"${dir:?}"`: an empty one turned `cp -r "$dir/"` into a copy of `/` (2026-12-22, 756 MB with `~/.ssh` in it, before the agent stopped it), and `rm -rf "$dir/"*` would be worse.
