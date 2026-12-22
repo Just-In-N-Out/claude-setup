@@ -34,3 +34,4 @@
 - [Windows live checks by agent](leorna-windows-live-checks-by-agent.md) — Windows (live) ACs: agent runs the real app with a scratch setup, counts as proof; portable llvm-mingw build (2026-12-21)
 - [Opus 5.6 only, never Fable](opus-5-6-only-never-fable.md) — every pipeline role in every project, at its role's effort (2026-12-21); how to check what an agent runs on
 - [Codex flashing: version mismatch](codex-flashing-version-mismatch.md) — screen older than its self-updated server; plain npm -g updates the wrong copy (nvm one runs)
+- [No new cards unless big](no-new-cards-unless-big.md) — 2026-12-22: finish the cards in progress; small finds go to follow-ups without asking, a new card only for a pretty big issue
