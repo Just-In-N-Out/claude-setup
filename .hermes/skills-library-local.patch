@@ -1135,6 +1135,19 @@ index cebff53..f68012d 100644
  - Retention/deletion behavior meets requirements.
  - No unresolved critical privacy/compliance findings.
  
+diff --git a/skills/python-debugger/SKILL.md b/skills/python-debugger/SKILL.md
+index 95b7b66..45e1ce8 100644
+--- a/skills/python-debugger/SKILL.md
++++ b/skills/python-debugger/SKILL.md
+@@ -32,7 +32,7 @@ platforms: [linux, macos]
+ 3. Classify the bug:
+    - Exception: inspect traceback, exception chain, locals, and boundary where invalid state first appears.
+    - Wrong result: add or use a focused assertion near the invariant, then inspect inputs and intermediate values.
+-   - Hang/deadlock: use timeout, faulthandler stack dump, thread/task inventory, and blocking call inspection.
++   - Hang/deadlock: use timeout, faulthandler stack dump, thread/task inventory, and blocking call inspection. Two known causes: a run started with `&` ignores SIGINT, so `_thread.interrupt_main()` does nothing until the runner sets `signal.signal(signal.SIGINT, signal.default_int_handler)`; `requests` sends a bytes body in one go under the connect timeout, so large uploads always fail on slow lines: pass `io.BytesIO(data)` and test with a server that reads slowly.
+    - Async/asyncio: enable asyncio debug mode, warnings, debug logging, and inspect never-awaited coroutines, unretrieved task exceptions, slow callbacks, and blocking code.
+    - Memory/resource leak: start tracemalloc early, compare snapshots, and check unclosed files/sockets/sessions.
+    - Performance regression: prove correctness first, then profile the narrowed workload.
 diff --git a/skills/security-best-practices/SKILL.md b/skills/security-best-practices/SKILL.md
 index 6f12e3e..7ce611d 100644
 --- a/skills/security-best-practices/SKILL.md
