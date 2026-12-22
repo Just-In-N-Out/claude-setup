@@ -386,7 +386,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..a3cb5c8 100644
+index f2d882d..e62d57c 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -1072,7 +1072,7 @@ index f2d882d..a3cb5c8 100644
 +17. **A "stays still" check that reads the end state after a wait passes on a looping thing that never paused** when the wait is a whole number of its cycles (3 slides × 900 ms read after 2.7 s): count the events during the wait and add a control that it moves again afterwards (site-slider, 2026-11-09).
 +
 +18. **A value looked up per member of a set** (a stand-in box per width, a rule per tier) needs a fixture whose value differs across the set and a test line asserting it differs, or the mutant "the first member's value for every member" survives (site-reviews, 2026-11-09).
-+19. **A "can be pressed again" clause is proven only by pressing it and counting the effect** (requests at the server): a script re-entry flag left set (`started = true`) keeps the button looking enabled while the click sends nothing, so disabled/label/spinner checks pass (1k5ntztyunx auditor P6). **"No row", "prints no X", "changes nothing more":** list every place it can show (each table of the schema, stdout and stderr) and run one break per place; a read of one table or of stderr alone passed 7 visible breaks after six earlier rounds (1k5ntzu0jjv verifier 7).
++19. **A "can be pressed again" clause is proven only by pressing it and counting the effect** (requests at the server): a script re-entry flag left set (`started = true`) keeps the button looking enabled while the click sends nothing, so disabled/label/spinner checks pass (1k5ntztyunx auditor P6). **"No row", "prints no X", "changes nothing more":** list every place it can show (each table of the schema, stdout and stderr) and run one break per place; a read of one table or of stderr alone passed 7 visible breaks after six earlier rounds (1k5ntzu0jjv verifier 7). When a product works in several places (this computer, each WSL system) or has a table of states, list places × states per clause first, and run one break that acts only in the untested place (`&& place.Name == ""`) and one per untested state: breaks that act everywhere all die and hide the gap (1k5ntzu0jhu verifier 6: six survivors after 209 breaks in five earlier rounds).
  
  ## Specialized harnesses
  
