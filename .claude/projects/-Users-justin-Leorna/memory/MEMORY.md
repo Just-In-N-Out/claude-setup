@@ -29,7 +29,7 @@
 - [ClickUp evidence and status as you go](leorna-clickup-evidence-and-status-as-you-go.md) — status in progress → in verification → complete; upload verified evidence when verified, not after merge (2026-12-18)
 - [Medium findings get fixed](medium-findings-get-fixed.md) — round-3+ "only P2 left: fix or follow-up?" → fix without asking (2026-12-19)
 - [Tool hooks and terminals](tool-hooks-and-terminals.md) — Claude Code/Codex SessionStart hooks run with no terminal; Codex daemon and trust step; fake-terminal test tricks
-- [Desktop freeze: Windows commit](desktop-freeze-windows-commit.md) — 2026-12-20 freeze was Windows commit 51.5/52.1 GB with WSL at 18 GB; earlyoom blind to it
+- [Desktop freeze: Windows commit](desktop-freeze-windows-commit.md) — 2026-12-20 freeze was Windows commit 51.5/52.1 GB with WSL at 18 GB; earlyoom blind to it; SignalRgb leaked 12.6 GB of commit (2026-12-22)
 - [Setup repo pathspecs](setup-repo-pathspecs.md) — run archive/ls-tree on ~/.claude-setup.git from $HOME, or paths look missing
 - [Windows live checks by agent](leorna-windows-live-checks-by-agent.md) — Windows (live) ACs: agent runs the real app with a scratch setup, counts as proof; portable llvm-mingw build (2026-12-21)
 - [Opus 5.6 only, never Fable](opus-5-6-only-never-fable.md) — every pipeline role in every project, at its role's effort (2026-12-21); how to check what an agent runs on
