@@ -2,14 +2,14 @@
 
 Card: [Context switching: small fixes from the first real-use test](https://app.clickup.com/t/1k5ntzu0vj1) (Sprint 13, bug, no ACs on the card). Repo: `leorna-client` only. No server change, no OpenAPI change.
 Planned 2026-12-21. Code read at `d0266371f0e55a5b0b87474860375864b61dadf9`. Status: **approved by Justin on 2026-12-21** ("go": AC1 to AC10, Q1 A, Q2 A, Full). Changed the same day: AC11 added with his "yes", the build order, and the results of the four open Codex checks. AC1 to AC10 are word for word as approved. (amended 2026-12-21)
-**New on 2026-12-22, waiting for Justin's "go": AC12 to AC15**, from the live run on Windows. AC1 to AC11 did not change. (amended 2026-12-22)
+**AC12 to AC15, from the live run on Windows: approved by Justin on 2026-12-22** ("Yeah go": Q3 A, Q4 A, Q5 A). AC1 to AC11 did not change. (amended 2026-12-22)
 Pipeline: **Full** ⭐ (reason under "Size").
 
 **Real use:** Justin continues a long, several days old chat of the Leorna folder in the app and with `leorna switch codex` from Ubuntu, looks it up in "What uploads", deletes test chats, and opens the app the next day. Data: long summarized chats in both tools, an older chat from before his upload choice, chats he deleted in the tool, his Ubuntu home used from Windows and from Ubuntu.
 
 ## Questions for Justin
 
-(amended 2026-12-22) Three open questions. "Go" takes the ⭐ answers and the four new criteria (AC12 to AC15). It also changes one rule you approved before: a usage-limit offer is used up when the copy exists, not at the click (D15).
+**Answered on 2026-12-22: Q3 A, Q4 A, Q5 A.** No question is open. His "go" takes the ⭐ answers and the four new criteria (AC12 to AC15). It also changes one rule you approved before: a usage-limit offer is used up when the copy exists, not at the click (D15).
 
 **Q3. The sentence for a long chat.** Today: "The chat is long: you see all of it, and Claude Code works from …". That is not always true: Claude Code's classic screen draws only the newest 200 messages of any chat.
 - ⭐ A: "The chat is long: the copy has all of it, and Claude Code works from the newest 348 messages and a summary."

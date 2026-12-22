@@ -1,11 +1,13 @@
 # Plan, part 1 of 1k5ntzu0vj1: a switch takes the right chat, opens it the right way, and an offer is not lost
 
-(amended 2026-12-22) Part 1 was only the third criterion. It now also has AC12 to AC15, from the live run on Windows. **AC3 is approved (2026-12-21) and unchanged. AC12 to AC15 wait for Justin's "go".**
+(amended 2026-12-22) Part 1 was only the third criterion. It now also has AC12 to AC15, from the live run on Windows. **AC3 is approved (2026-12-21) and unchanged. AC12 to AC15 are approved (2026-12-22, "Yeah go": Q3 A, Q4 A, Q5 A).**
 The designs and criteria are word for word from `1k5ntzu0vj1-small-fixes.md`. That plan is the full one: read its "The Codex copy opens on another setting", "The live run on Windows", "Base, order and shared files", "Security and privacy" and "Risks". This file exists so that `ac-check.sh` can check part 1 alone.
 
 **Real use:** Justin has two Codex tabs open in one folder on Windows and long chats of several days. He types `leorna switch claude` in a tab that was quiet for a while. He continues a chat in the app and pastes the line into PowerShell. He hits his limit and clicks the notification. In Codex he goes on with the model and level he always uses.
 
 ## Questions for Justin
+
+**Answered on 2026-12-22: Q3 A, Q4 A, Q5 A.** No question is open.
 
 **Q3. The sentence for a long chat.** Today: "The chat is long: you see all of it, and Claude Code works from …". That is not always true: Claude Code's classic screen draws only the newest 200 messages of any chat.
 - ⭐ A: "The chat is long: the copy has all of it, and Claude Code works from the newest 348 messages and a summary."
