@@ -12,6 +12,10 @@ On the Windows desktop (WSL Ubuntu 26.04), `libnss3`, `libnspr4`, `libnssutil3`,
 
 Screenshots from that Chrome show some emoji (🤝, 🙌, 😂) as empty boxes: there's no colour emoji font. That's the test machine, not a page bug; don't "fix" it in the page (seen again 2026-11-25 on the tennis-with-elsa artifact).
 
+Fonts there are also wider: without Segoe UI it falls back to DejaVu Sans, so a page's longest line read 67 characters in the test and 78 in Justin's Windows Chrome (2026-12-21, FallForge page). Check line lengths in a scratch copy with an `@font-face` pointing at `/mnt/c/Windows/Fonts/segoeui.ttf`; never commit that font.
+
+To test a reader's 200% text size, start that Chrome with `--blink-settings=defaultFontSize=32`: font sizes and `em` media queries both respond. Assert that the body text really doubled first.
+
 Related Node gotcha from the same job: on Node 22, `node --test test/` doesn't run the folder's tests. Node treats the argument as a file (MODULE_NOT_FOUND). Use `node --test "test/*.test.js"` instead.
 
 Related: [[desktop-docker-gotchas]], [[desktop-disk-fills-c]]
