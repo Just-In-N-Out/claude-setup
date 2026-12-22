@@ -1,12 +1,14 @@
 # Plan: 1k5ntzu0vj1 — Context switching: small fixes from the first real-use test
 
 Card: [Context switching: small fixes from the first real-use test](https://app.clickup.com/t/1k5ntzu0vj1) (Sprint 13, bug, no ACs on the card). Repo: `leorna-client` only. No server change, no OpenAPI change.
-Planned 2026-12-21. Code read at `d0266371f0e55a5b0b87474860375864b61dadf9`. Status: **waiting for Justin's "go"**.
+Planned 2026-12-21. Code read at `d0266371f0e55a5b0b87474860375864b61dadf9`. Status: **approved by Justin on 2026-12-21** ("go": AC1 to AC10, Q1 A, Q2 A, Full). Changed the same day: AC11 added with his "yes", the build order, and the results of the four open Codex checks. AC1 to AC10 are word for word as approved. (amended 2026-12-21)
 Pipeline: **Full** ⭐ (reason under "Size").
 
 **Real use:** Justin continues a long, several days old chat of the Leorna folder in the app and with `leorna switch codex` from Ubuntu, looks it up in "What uploads", deletes test chats, and opens the app the next day. Data: long summarized chats in both tools, an older chat from before his upload choice, chats he deleted in the tool, his Ubuntu home used from Windows and from Ubuntu.
 
 ## Questions for Justin
+
+Both answered on 2026-12-21: **Q1 A, Q2 A.** (amended 2026-12-21)
 
 **Q1. The sentence on Chats > Terminal** (and on the card after sign-in). Today: "Then a switch always takes the chat of the terminal you type in, also when several terminals are open." That is not true for two Codex screens in one folder.
 - ⭐ A: "Then a switch takes the chat of the terminal you type in, also when several terminals are open. With two Codex screens open in one folder, Leorna sometimes cannot tell which one you mean. Then it shows a list and you choose."
@@ -55,7 +57,9 @@ Tested with real Codex 0.179.0, a scratch home and a stand-in for the AI (`evide
 
 **So it is not only the label. In every copy Codex thinks less than he set.**
 **Cause.** Codex takes the thinking level of a reopened chat from the chat's own file (its last `turn_context` line). Leorna writes no such line (`codex/inject.go:121`, `renderRollout`). Codex then takes the model's default, not his setting. The copy then saves "no level" with each turn, so it stays like that.
-**Not explained: the other model name.** He saw GPT-6.3-Astra in a new chat and GPT-6-Astra in the copies. In my test both had the same model, the one in the settings file. I did not open his settings. The PC's memory gate stayed closed for the last checks (listed in the receipt). So the fix passes the model too, and task 2 and AC10 check it.
+**The other model name.** With GPT-6-Astra and xhigh in the settings file, a copy shows exactly what he saw: "GPT-6-Astra default". So a copy takes the model from the settings file and drops the level. (amended 2026-12-21)
+What is still open is why his new chats show GPT-6.3-Astra. In my test a new chat showed the model in the settings file. I did not open his settings. So D3 looks at his newest own chat first, not at the settings file, and AC10 checks it on his PC. (amended 2026-12-21)
+With no model and no level in the settings, a new chat and a copy are the same (GPT-6.3-Astra default, `low`). So adding no flags is right there. (amended 2026-12-21)
 
 **Writing the line into the file is not the fix.** Codex ignores that line unless it also holds the permissions (approval and sandbox). With them, the copy keeps those permissions: my test copy ran as "read-only". Leorna must not choose his permissions. Two smaller lines without permissions were ignored by Codex.
 
@@ -74,6 +78,7 @@ Tested with real Codex 0.179.0, a scratch home and a stand-in for the AI (`evide
 | "No authorized projects…" | `team-handoff.js:90` and `sync.js:304` miss the next step; `sync.js:73` has it |
 | "last upload never" | Clear from the code, not run by me: only the helper (`runner.go:252`) and "Upload now" (`view_upload.go:116`) save the time that `status.go:78` prints. `leorna switch` and Continue never do. So it says "never" as long as only those two uploaded |
 | Jump to Account & tools | At start `app.js:13` sends `company-changed` when the saved company is loaded, and `navigation.js:38-41` then always opens Account & tools. A click before the sign-in is known is also refused (`navigation.js:20`) and then forgotten |
+| Three pages hide the real reason (amended 2026-12-21) | Integrations (`integrations.js:18`), sign-in (`login.js:11`) and Install tools (`tools.js:32`) use the reason only when it is plain text. The app's own bridge (Wails) gives an Error object. So they show a general sentence, for example "Integrations could not be loaded. Try again." instead of "Sign in to Leorna again". Their page tests throw plain text, so they pass. Proof: `evidence/1k5ntzu0v99/fixer-1/other-pages/` (3 of 6 tests fail) |
 
 ### Already fixed by another card: not in this plan
 - "Trust the hook" after off and on: fixer 8 of the batch.
@@ -91,9 +96,10 @@ Privacy choices do not change: a noted chat uploads later only when his own rule
 **Limit:** if he deleted the copy, the computer has no trace. Then only `leorna delete <tool> <id>` helps. This goes into the README.
 
 **D3. Codex opens a new copy with his settings.** Leorna adds `-c model=<model> -c model_reasoning_effort=<level>` to `codex resume <id>`. The values come from the newest chat Codex itself wrote in the same Codex home (its last `turn_context`; not a Leorna copy, not a helper thread). None there → the top-level `model` and `model_reasoning_effort` in `config.toml`. None there either → no flags, as today. Each value must match `^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$`, or it is left out.
-Used in all places that open or print the command: the switch, the script inside Ubuntu (one new result line `settings: <model> <level>`, checked by the script with the same pattern), Continue and Import in the app, and "Ready. Continue with:". Only for a new copy: a chat that already has Codex turns keeps its own settings.
+Used in all places that open or print the command: the switch, the script inside Ubuntu (one new result line `settings: <model> <level>`, checked by the script with the same pattern), Continue and Import in the app, and "Ready. Continue with:". For a new copy, and for a copy whose Codex turns have no level saved (below). (amended 2026-12-21)
 Permissions are never read, written or passed.
-Proven with real Codex: the level flag. Not yet run: the model flag, and that the copy keeps both when he opens it again without flags. Task 2 runs these before any code for D3.
+Proven with real Codex 0.179.0: both flags together work, and the copy keeps model and level when it is opened again without flags. (amended 2026-12-21)
+**A copy he already opened** has turns with no level saved. When Leorna opens such a chat again, its last `turn_context` names no level, so it gets the flags too. Only a chat whose last `turn_context` names a level keeps its own settings. (amended 2026-12-21)
 
 **D4. A switch while the tool still answers** goes on, and says one more line: "Claude Code had not finished its last answer. The part it writes after this moment is not in the copy." (or "Codex …"). Unfinished means:
 - Codex: a `task_started` with no `task_complete` or `turn_aborted` after it.
@@ -113,6 +119,8 @@ The line is also true when the tool was closed in the middle of an answer. So no
 **D10. Continue remembers the folder** in `continue.json` beside `chats.db` (only the path, mode 600). At start it is only read. A folder that no longer exists is forgotten without an error. For an Ubuntu folder nothing is opened before the running check of 1k5ntzu0v99.
 
 **D11. Page texts and start.** Share, Import and Sync all say: "No authorized projects are available. Contact your administrator to get a project assigned." Loading the saved company at start does not change the page. A click made before the sign-in is known is kept, and opens that page when he turns out to be signed in. A real change of company still opens Account & tools.
+
+**D12. The real reason on three more pages.** (amended 2026-12-21) Integrations, sign-in and Install tools read the reason the way the other pages do: the text itself, or the `message` of an Error object. An empty reason gives the general sentence they have today. Card 1k5ntzu0v99 already did this for Continue and Share. Its `scripts/wails-bridge.cjs` runs the shipped Wails runtime in a page test, and the new test uses it. The three pages' older tests move to it too. (amended 2026-12-21)
 
 ## Proposed acceptance criteria
 
@@ -155,6 +163,11 @@ The line is also true when the tool was closed in the middle of an answer. So no
 - AC10 (proposed) (live): In the real Windows app with his real Ubuntu and his real Codex sign-in, a new copy opens with the same model and level as a new Codex chat, and Ctrl+C at the list of chats ends the switch at once.
   - Verify: an agent runs it, with his OK for each place it writes, as in the earlier Windows checks. Only his real account shows which model names Codex offers.
 
+- AC11 (proposed): Given the app's own bridge, when Integrations cannot load or an action there fails, when any sign-in call fails (check, start, finish, sign out), or when installing a tool fails, then the page shows the reason Leorna's program gave, word for word, without "Error:" before it. On Integrations and sign-in it starts with a capital letter, as today. Only an empty reason shows the page's general sentence. (amended 2026-12-21)
+  - Test: `small fixes: three more pages say the real reason` (`scripts/small-fixes-errors-ui.test.cjs`) (amended 2026-12-21)
+  - Verify: the three page scripts run behind `wailsBridge` from `scripts/wails-bridge.cjs`; each whole message is compared, for each call. (amended 2026-12-21)
+  - Live check (agent): in the scratch app window, stop the test server and press Check on Integrations, then sign in; both show the real reason. Install tools: with an installer that fails. (amended 2026-12-21)
+
 ### Breaks that each test must catch
 
 | Break | Must fail in the test of |
@@ -169,42 +182,52 @@ The line is also true when the tool was closed in the middle of an answer. So no
 | Hide rows that have a copy; delete the row (private mark lost); treat a place that was not read as deleted; leave the count, the older list or status as it was (three breaks) | the seventh |
 | Note on every row; compare paths without the system's name; do not save the folder; report an error for a missing one; open an Ubuntu path before the running check | the eighth |
 | Old text on one of the pages; first load changes the page; forget the early click; ignore a real company change | the ninth |
+| Accept only plain text, as today, on Integrations, sign-in or Install tools (three breaks); put "Error:" before the reason; show an empty line for an empty reason; run the test with plain text instead of the bridge (amended 2026-12-21) | the eleventh |
 
 ## Tasks, in build order
+
+**Two parts, two branches.** (amended 2026-12-21)
+- **Part 1, first:** task 5 with its test for the third criterion, then its own first live run, review, verifier and auditor. (amended 2026-12-21)
+- **Part 2, later:** tasks 1 to 4 and 6 to 11, with all the other criteria. It also runs the third criterion's test again, because the cards in between change the same switch code. (amended 2026-12-21)
 
 Each task: test first, see it fail for the right reason, smallest change, focused tests, one commit. Commits `fix(1k5ntzu0vj1): …`.
 
 1. **Page texts and start** (D11, Q1): `index.html:273` and `:311`, `team-handoff.js:90`, `sync.js:304`, `app.js`, `login.js`, `navigation.js`, `README.md`, the constant in `hook_switch_ac_test.go:42`. Can be built early.
-2. **Look at the real tools first** (for D3 and D4). D3: run the checks in `evidence/1k5ntzu0vj1/planner/tools/batch2.sh`. If the model flag does not work, or a copy opened again loses the settings, stop and tell the main session. D4: real Claude Code and real Codex in a scratch home with the AI stand-in answering slowly. Save the last lines of a chat that is answering, in a tool step, interrupted and finished, as made-up fixtures. If a shape differs from D4, stop and tell the main session.
+2. **Look at the real tools first** (for D4). The checks for D3 are done (`planner/codex-settings.txt`). (amended 2026-12-21) Real Claude Code and real Codex in a scratch home with the AI stand-in answering slowly. Save the last lines of a chat that is answering, in a tool step, interrupted and finished, as made-up fixtures. If a shape differs from D4, stop and tell the main session.
 3. **Note every upload** (D1): `handoff/upload.go`, `handoff/send.go`, `desktop/handoff.go`, `desktop/chats.go`, `chatupload/runner.go`, `view_store.go`, a new `view_sent.go`, `switch.go`. The numbering rule goes in first, before anything writes a note.
 4. **Repair** (D2): new `chatupload/sent_before.go`, called from the helper like `forgetHelperThreads`. Uses the note reader of 1k5ntzu0vgc.
-5. **Codex settings** (D3): new `toolconnector/codex/settings.go`, `switch.go`, `command/wsl.go` (its marker line stays, so an old script is replaced), `desktop/handoff.go`.
+5. **Codex settings** (D3), **built first, as part 1** (amended 2026-12-21): new `toolconnector/codex/settings.go`, `switch.go`, `command/wsl.go` (its marker line stays, so an old script is replaced), `desktop/handoff.go`.
 6. **Terminal lines** (D4 to D7): `switch.go`, `switch_locate.go`, `private_here.go`, `switch_offer.go`, a small `Unfinished` reader in each connector.
 7. **Lists** (D8, D9): `discover.go`, `runner.go`, `view_actions.go`, `view_older.go`, `status.go`, `chat-upload.js` for the line under a row.
 8. **Remember the folder** (D10): `desktop/handoff.go`, new `desktop/continue_folder.go`.
-9. README, changelog lines, evidence, one screenshot per criterion.
-10. **First live run**, before review 1: a fresh agent does the "Real use" line with real tools and long chats of several days, before and after.
+9. README, changelog lines, evidence, one screenshot per criterion. In the README also correct any line that still shows a "trust" sentence fixer 8 replaced (follow-up p). (amended 2026-12-21)
+10. **The three pages** (D12): `integrations.js`, `login.js`, `tools.js`, the new page test, and the three pages' older tests on the real bridge. Built together with task 1, because both change `login.js`. (amended 2026-12-21)
+11. **First live run**, before review 1: a fresh agent does the "Real use" line with real tools and long chats of several days, before and after. (amended 2026-12-21)
 
 Checks: the focused tests, then `make check`, page tests included, behind the desktop's memory gate and one at a time. Record the tally of the existing suites on the base first.
 
 ## Base, order and shared files
 
 Stacking rule: `main` is never merged in.
-- **Branch:** `feat/1k5ntzu0vj1-small-fixes`, from the accepted head of **1k5ntzu0vge**, the last of 1k5ntzu0v9x → 1k5ntzu0vgd → 1k5ntzu0vgc → 1k5ntzu0vge, with 1k5ntzu0v99 in.
-- **Can start now:** only task 1, from the batch head after fixer 8 is accepted. It shares only `team-handoff.js` (one line here) and `README.md` with the five cards.
-- **Must wait:** task 4 needs the reader of 1k5ntzu0vgc; tasks 3, 5 and 6 change the same functions as 1k5ntzu0v9x and 1k5ntzu0vgd; tasks 7 and 8 need `folderKey` and the Ubuntu chats of 1k5ntzu0v99.
+- **Part 1 starts on the accepted head of 1k5ntzu0v9x**, branch `feat/1k5ntzu0vj1-codex-settings`. Not on today's `887c12a`: that head is not accepted yet. If 1k5ntzu0v99 is already combined into it by then, start on that combined head. (amended 2026-12-21)
+- **Part 1 and 1k5ntzu0vgd** share two files, in different functions: `chatupload/switch.go` (here: the start line and the "Ready" line; there: which chat is taken and its sentences) and `desktop/handoff.go` (here: the command under "The chat is in Codex"; there: what Continue sends). Part 1 also reads the list of Codex files (`AllRolloutFiles` in `codex/tail.go`), which 1k5ntzu0vgd changes. It must not edit it. (amended 2026-12-21)
+- **Order after that:** 1k5ntzu0v9x → part 1 → 1k5ntzu0vgd → 1k5ntzu0vgc → 1k5ntzu0vge → part 2. If part 1 is not accepted when 1k5ntzu0vgd can start, 1k5ntzu0vgd does not wait. Both then start on 1k5ntzu0v9x, and the one that ends last takes the other in and runs the third criterion's test again. (amended 2026-12-21)
+- **Part 2 is a second branch**, `feat/1k5ntzu0vj1-small-fixes`, from the accepted head of 1k5ntzu0vge, with 1k5ntzu0v99 in. One branch cannot do both: the cards in between are built on part 1. (amended 2026-12-21)
+- **Part 2 can start early** with tasks 1 and 10 only (pages), once the batch and 1k5ntzu0v99 are accepted: task 10 needs its `wails-bridge.cjs`. (amended 2026-12-21)
+- **Part 2 must wait** for the rest: task 4 needs the reader of 1k5ntzu0vgc; tasks 3 and 6 change the same functions as 1k5ntzu0v9x and 1k5ntzu0vgd; tasks 7 and 8 need `folderKey` and the Ubuntu chats of 1k5ntzu0v99. (amended 2026-12-21)
+- **Checking part 1 alone:** `ac-check.sh` wants every criterion of the plan it gets. So part 1 has its own short plan with only the third criterion, word for word: `1k5ntzu0vj1-part1-codex-settings.md`. Its evidence goes to `evidence/1k5ntzu0vj1/part1/`. (amended 2026-12-21)
 - The builder reads each cited line again on the real base: line numbers will have moved.
 
 | Card | Files it shares with this one |
 | --- | --- |
 | Batch, fixer 8 | `terminal_pick.go`, `toolhooks/switch.go`, `hook_switch_ac_test.go`, `README.md` |
 | 1k5ntzu0v9x | `switch.go`, `switch_locate.go`, `view_actions.go`, `codex/inject.go`, both `tail.go` |
-| 1k5ntzu0v99 | `desktop/handoff.go`, `desktop/chats.go`, `team-handoff.js`, `README.md` |
+| 1k5ntzu0v99 | `desktop/handoff.go`, `desktop/chats.go`, `team-handoff.js`, `README.md`, `scripts/wails-bridge.cjs` (only used here) (amended 2026-12-21) |
 | 1k5ntzu0vgd | `handoff/send.go`, `desktop/handoff.go`, `runner.go` |
 | 1k5ntzu0vgc | `switch.go`, `switch_locate.go`, `view_actions.go`, `codex/inject.go`, the note reader |
 | 1k5ntzu0vge | `switch.go`, `command/wsl.go`, `desktop/handoff.go`, `team-handoff.js` |
 
-Heads when this was saved (2026-12-21 18:41): batch `734d61d` (fixer 8's commits, not yet accepted), 1k5ntzu0v9x `899b56b` (still being built), 1k5ntzu0v99 `0b1a019`. 1k5ntzu0vgd and 1k5ntzu0vgc have only early new files; 1k5ntzu0vge has not started.
+Heads when this was changed (2026-12-21 21:18): batch `a8059a6`, 1k5ntzu0v9x `887c12a`, 1k5ntzu0v99 `8f6c52f`, 1k5ntzu0vgd `8dd8dfd`, 1k5ntzu0vgc `4398987`. 1k5ntzu0vge has no branch yet. All five start at `d026637`; none is merged into another. (amended 2026-12-21)
 
 ## Security and privacy
 
@@ -213,6 +236,7 @@ Heads when this was saved (2026-12-21 18:41): batch `734d61d` (fixer 8's commits
 - `continue.json` holds one folder path, mode 600, on this computer only.
 - Model and level come from files on his computer and go into a command line. Only the checked pattern passes, on Windows and again inside Ubuntu.
 - Leorna never sets Codex permissions.
+- The reasons the three pages will show for sign-in and Integrations are fixed sentences in `login/manager.go` and `application/integrations.go`; I found no server address in them. The builder checks the installer's reasons the same way before showing them. (amended 2026-12-21)
 - Hiding a row never deletes the private mark.
 
 ## Windows and WSL
@@ -223,7 +247,7 @@ Heads when this was saved (2026-12-21 18:41): batch `734d61d` (fixer 8's commits
 
 ## Risks
 
-- **The model name on his screen is not explained yet** (see above). If task 2 cannot show it either, only AC10 can.
+- **Why his new chats show GPT-6.3-Astra is not known** (see above). If his newest own Codex chat does not hold the model he sees, the copy still opens on another one. Only AC10 can show that. (amended 2026-12-21)
 - **Codex flags can change** in a later Codex. Then the copy opens with an error. The criterion's live check uses the real program, and the README names the tested version.
 - **"His newest Codex chat" can be one where he tried another model for once.** The copy then opens with that one. It is on the screen, and `/model` changes it.
 - **An older chat noted by D1 and switched on later is sent again whole.** That is the cost of never storing a message twice.
@@ -232,7 +256,7 @@ Heads when this was saved (2026-12-21 18:41): batch `734d61d` (fixer 8's commits
 ## Size
 
 **Full** ⭐. The code is small: about 25 files, roughly 600 lines plus tests. But the first item changes how messages are numbered on the server and what he is told about his private data, and six files are shared with cards that are still moving. Mini's single full review is too little for that.
-**Left out on purpose:** one row for the Ubuntu home (Q2 B), and fixing copies that were already opened in Codex: he can set the level there with `/model`.
+**Left out on purpose:** one row for the Ubuntu home (Q2 B), and going through old copies on its own: a copy opened before is put right when Leorna opens it again (D3), or by him with `/model`. (amended 2026-12-21)
 **If it must be smaller:** leave out the remembered folder and the two-rows line (the eighth criterion). Nothing depends on them.
 
 ## Assumptions
@@ -245,12 +269,17 @@ Heads when this was saved (2026-12-21 18:41): batch `734d61d` (fixer 8's commits
 ## Follow-ups, not in this story
 
 - A server call "list my chats". Then the window could always show the truth, also for a chat whose copy is gone. Control plane, own card.
+- "Codex asks you once to trust it…" (`chatupload/terminal_hooks.go:89`, `terminal-hook.js:34`, `:178`) is not true after off and on: Codex already trusts the line (item o). These are approved texts and no criterion here covers them, so Justin decides. (amended 2026-12-21)
+- The tables in the approved plans of 1k5ntzu0b0t and 1k5ntzu0jhu still show the two old "trust" sentences (the plan part of item p). They are records, so I leave them. The README part is in task 9. (amended 2026-12-21)
+- One name for a chat that starts with a paste, in Continue and in "What uploads" (item r): belongs to 1k5ntzu0v9x (its fourth criterion) and 1k5ntzu0vgc (its fifth), which must share one name function. Not built here. This plan's lists use whatever name function they leave. (amended 2026-12-21)
+- Item q is the eleventh criterion here. (amended 2026-12-21)
 - Continue in the app could also say "the last answer was not finished". Today only the terminal and Ubuntu chats do.
 
 ## Completion contract
 
-Done means: all criteria pass on one reviewed head, the first live run is fixed or clean, `ac-check.sh` says `READY FOR THE USER` (AC10 is live), and Justin has the diff, PR text and evidence draft. Nothing is pushed or posted without his word.
+Part 1 is done when the third criterion is accepted on its own reviewed head and its live run is clean. (amended 2026-12-21)
+The card is done when all criteria pass on one reviewed head of part 2, the first live run is fixed or clean, `ac-check.sh` says `READY FOR THE USER` (AC10 is live), and Justin has the diff, PR text and evidence draft. Nothing is pushed or posted without his word. (amended 2026-12-21)
 
 ## Receipts
 
-`/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vj1/planner/`: `codex-settings.txt` (the Codex runs), `tools/` (the scripts to repeat them). Everything else is read from code at the named commit, not run.
+`/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vj1/planner/`: `codex-settings.txt` (the Codex runs, both rounds) (amended 2026-12-21), `tools/` (the scripts to repeat them). Everything else is read from code at the named commit, not run.
