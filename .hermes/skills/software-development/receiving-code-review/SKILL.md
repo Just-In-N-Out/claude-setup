@@ -46,6 +46,7 @@ Turn a review report into verified fixes and reasoned pushback. Understand the c
 4. **Separate bug corrections from product decisions.** Restoring already-approved behaviour does not require another design pick. A new fallback, rejection rule, accepted limitation, reversal of an earlier decision, or data/API contract change outside the approved plan does require Justin's decision. Send a short 1-3-1 (`one-three-one-rule`): the problem, three options with user-visible tradeoffs, your pick. Hold only decision-dependent work; use `review-fix-cadence` to continue independent fixes. Record the exact answer in the plan, current brief, board and handoff before steering the existing fixer; do not restart completed work. Preserve any explicit separate-go gate: selecting a policy is not blanket build, release or publication permission.
 
 5. **Fix, one finding at a time, test first.** Order: blockers (security, data loss, broken acceptance criteria), then simple fixes, then complex ones. For each:
+   - first list every place or combination with the same mistake (all routes that send, all orders of the records) and fix the kind, not the one path the reviewer showed; when the finding is the second of its kind, generate the table and check it against a small separate model (Justin, 2026-12-22: "make sure that the agent does not do that same mistake again"; 1k5ntzu0vj1 `leorna private` came back in review 2 by another path);
    - the test fails for the right reason;
    - fix;
    - the test passes;
