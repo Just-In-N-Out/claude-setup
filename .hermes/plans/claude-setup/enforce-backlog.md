@@ -565,3 +565,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-21 | igloo video review 2 | video-channel CLAUDE.md, check_hits.py | script: check_hits.py reports hands in the coat and trousers through the coat; before the full render | built in the igloo job (anim/check_hits.py)
 - 2026-12-21 | youtube-uploader fixer 2 | engineering-best-practices | Claude Code hook (PreToolUse on Bash): refuse a command that reads `/tasks/*.output` or `/tasks/*` with a wildcard, and say to name the file | offered
 - 2026-12-21 | ctxsw live suite | leorna | test in leorna-client `chatupload/live_test.go`: `TestLiveAC7HelperProcess` deletes its own chat in `t.Cleanup` and checks it reads back 404; runs with the live suite | offered
+- 2026-12-21 | igloo v2 round 4 | video-channel CLAUDE.md | script: compare the first and last 3 frames of a replacement folder with the film's frames and refuse under 55 dB; run before anim/assemble.sh | offered
