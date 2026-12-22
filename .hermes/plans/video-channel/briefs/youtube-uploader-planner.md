@@ -31,8 +31,10 @@ He chose the Full pipeline.
 1. Check that everything is ready without any network call, and say in plain words what is missing.
 2. Sign in once, only when Justin runs it himself: loopback address, PKCE and a state check, least access. The token is stored in
    `~/.config/video-channel/` as mode 600, written safely, never shown.
-3. Upload one finished video: a dry run first that shows exactly what would be sent; resumable; careful retries; private by default. Public or
-   scheduled only with an explicit choice for that one video. Never upload the same video twice, also after a crash in the middle.
+3. Upload one finished video: a dry run first that shows exactly what would be sent; resumable; careful retries. **Changed by
+   Justin, 2026-12-21: videos go out public, not private.** The privacy setting is always sent explicitly. Each public upload needs his own yes for
+   that one video after the dry run. No unattended posting in this version. Private and unlisted stay possible as a choice. Compare public straight
+   away with private plus a publish time, and recommend one. Never upload the same video twice, also after a crash in the middle.
 4. Give clear messages for: login expired (Testing), wrong or missing credential, not a test user, daily limit reached, no channel yet, bad file.
 5. Never print or log a secret, code or token, also not in errors or tracebacks.
 
