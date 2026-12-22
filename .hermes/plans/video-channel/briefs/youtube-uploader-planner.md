@@ -52,3 +52,8 @@ acceptance criteria marked **proposed** with one named test each (`(live)` where
 Aim to finish in about 15 minutes. Final message: five lines on the design, the ACs one line each, the questions, what Justin has to do before
 sign-in, `skill_lessons` (list of {skill, lesson, evidence, enforce}; empty is normal) and the line:
 MAIN SESSION: check and save these skill_lessons now.
+
+## Go given ahead of time (Justin, 2026-12-21)
+"Once the plan is ready, proceed with the local build and tests under the existing constraints; do not install, authorize Google, upload, publish, or
+enable unattended posting. Show the plan and results." So: no stop at the plan. The main session shows it, saves it as plan-approved.md and starts the
+builder. This go covers local building and testing only, never a live step.
