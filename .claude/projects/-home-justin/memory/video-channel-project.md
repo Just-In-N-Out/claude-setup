@@ -11,3 +11,7 @@ Started 2026-12-21 in `/home/justin/video-channel` (its `CLAUDE.md` and `docs/VI
 **How to apply:** compare stills and motion with the references before any long render, and show him stills early. Voice notes: he wants short, plain answers.
 
 **Speed (2026-12-21):** Justin wants each finished video in under 20 minutes, not hours, and the render on his graphics card through Blender for Windows. Plan: `~/.hermes/plans/video-channel/twenty-minute-video.md`.
+
+**Look feedback (2026-12-21):** the flat toy test clip was too cheap, the realistic igloo was "too hyperrealistic". Aim between them: polished,
+clearly animated 3D. He also wants ideas to flow into each other, a sharper hook, tighter shots and brighter dark scenes.
+**Why:** he judges by the finished clip on a phone. **How to apply:** show him look stills in two or three versions before animating.
