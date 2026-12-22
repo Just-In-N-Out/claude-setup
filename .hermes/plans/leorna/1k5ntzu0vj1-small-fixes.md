@@ -4,13 +4,14 @@ Card: [Context switching: small fixes from the first real-use test](https://app.
 Planned 2026-12-21. Code read at `d0266371f0e55a5b0b87474860375864b61dadf9`. Status: **approved by Justin on 2026-12-21** ("go": AC1 to AC10, Q1 A, Q2 A, Full). Changed the same day: AC11 added with his "yes", the build order, and the results of the four open Codex checks. AC1 to AC10 are word for word as approved. (amended 2026-12-21)
 **Approved by Justin on 2026-12-22: AC12 to AC15, from the live run on Windows** ("Yeah go": Q3 A, Q4 A, Q5 A). AC1 to AC11 did not change. (amended 2026-12-22)
 **Then the sixteenth criterion and Q6 A, from the second live run on Windows: approved by Justin on 2026-12-22** ("go"). AC1 to AC15 are word for word as approved. (amended 2026-12-22)
+**New, waiting for Justin's "go": the seventeenth criterion** (part 2), found by the verifier of 1k5ntzu0v99. No question comes with it. The first sixteen are word for word as approved. (amended 2026-12-22)
 Pipeline: **Full** ⭐ (reason under "Size").
 
 **Real use:** Justin continues a long, several days old chat of the Leorna folder in the app and with `leorna switch codex` from Ubuntu, looks it up in "What uploads", deletes test chats, and opens the app the next day. Data: long summarized chats in both tools, an older chat from before his upload choice, chats he deleted in the tool, his Ubuntu home used from Windows and from Ubuntu.
 
 ## Questions for Justin
 
-(amended 2026-12-22) No question is open. **Q6 was answered on 2026-12-22: A**, with "go" to the sixteenth criterion.
+(amended 2026-12-22) No question is open. The seventeenth criterion needs only his "go". **Q6 was answered on 2026-12-22: A**, with "go" to the sixteenth criterion.
 
 **Q6. The sentence on Chats > Terminal again.** (amended 2026-12-22) You picked one in Q1. It speaks of two Codex screens in one folder. The live run showed: on Windows Leorna never knows the tab of a Codex chat, also with one tab.
 - ⭐ A: "Then a switch takes the chat of the terminal you type in, also when several terminals are open. With Codex, Leorna cannot always tell which terminal a chat is in, and on Windows it never can. If it could be more than one chat, it shows a list and you choose."
@@ -149,6 +150,30 @@ With no model and no level in the settings, a new chat and a copy are the same (
 | Which file of one chat is the newest (1k5ntzu0vgd) | the id in the file's name | right |
 | The 3 seconds before the tool opens | no file time | right |
 
+### "A handoff is already running" while nothing runs
+
+(amended 2026-12-22) Read at `af143fa`. Seen by the verifier of 1k5ntzu0v99 in 9 of about 250 page loads (`evidence/1k5ntzu0v99/verifier-1/shots/repeat.log`).
+
+**Cause, confirmed.** One lock (`desktop/handoff.go`, `handoffState.mu`) does two jobs: it protects the chosen folder and project, and it says "a handoff is running". All eleven calls that take it give up at once when it is taken. Some only read, and keep it during a server request:
+
+| Call | Changes something? | Holds the lock | Gives the false sentence to others |
+| --- | --- | --- | --- |
+| `HandoffTeamSetup` (`:393`) | no | during a server request, up to 20 s, once a team project is chosen | **yes, this is the one seen** |
+| `HandoffTeamChats`, the search (`:513`) | no | during server requests, up to 30 s | **yes** |
+| `SelectHandoffTeamProject` (`:353`) | only the choice | during a server request, up to 20 s | **yes** |
+| `HandoffTeamTargets` (`:545`) | no | while it looks for the tools; 1k5ntzu0vge lets go earlier | **yes** |
+| `HandoffSetup` (`:101`), `HandoffChats` (`:140`) | no | for a moment | hardly, but they **get** it |
+| Continue, Share, Import, Revoke, the folder picker | yes | until they end | right: something runs |
+
+**When he sees it:** after he chose a team project under Share. Each time the window gets the focus, the Share panel asks the server (`team-handoff.js:178`) and Continue reads its list (`handoff.js:215`).
+**Run with the two real page scripts and a stand-in bridge** (`planner/page-lock.txt`):
+- The window gets the focus twice in a short time: the list is empty and his chosen chat is gone.
+- He comes back and clicks "Continue in …" at once: the same sentence, and nothing happens.
+- **Wrong too, while a real Share runs:** he looks at another window and comes back. The chat list is empty, both pages show the sentence in red, and after the Share worked the page says "Cannot read properties of null (reading 'remoteProjectName')" as an error. He may then share it twice.
+
+When `HandoffSetup` gets it after a reload, the page says nothing and shows no folder (`handoff.js:235`, `.catch(() => {})`).
+**Not affected:** the project list, "What uploads", the offers and the Terminal page. They do not take this lock, and the Terminal page's own lock is taken only by its three changes.
+
 ### Already fixed by another card: not in this plan
 - "Trust the hook" after off and on: fixer 8 of the batch.
 - Raw `<pasted_content…` names: 1k5ntzu0v9x. Which copy is which: 1k5ntzu0vgc.
@@ -227,6 +252,15 @@ The line is also true when the tool was closed in the middle of an answer. So no
 - Used in every place marked wrong or missed in the table of "The second live run on Windows" (full plan), through one function in a new file. The upload keeps comparing the file's own time and size.
 - **The size.** If the first step of this task shows that a folder listing on Windows gives an old size while Codex holds the file open, the list for the upload and for a switch asks each file itself (open it and `Stat`, not `DirEntry.Info`), on Windows' own disk only.
 
+**D18. Only a real handoff counts as one.** (amended 2026-12-22)
+- `handoffState.mu` protects only the fields. Every call waits for it and holds it only to copy or set them, never during a file read, a server request or a window. No `TryLock` is left in this file.
+- A new field `running` says that something really runs. Only Continue, Share, Import, Revoke and the folder picker set it, and they clear it at every end. A second one of these gets today's sentence.
+- The five reading calls take a copy of folder and project, and never look at `running`. This is safe: they change nothing, `HandoffChats` already reads its files without the lock, and the parts below it have their own locks.
+- Choosing a team project does not set `running`. While something real runs it is refused, as today. If two choices overlap, the later one stays.
+- Share and Import work with the copy taken at their start. The check that the project is still the one he reviewed stays.
+- The Share page (`team-handoff.js`), three small changes: no reload on focus while it is busy, as Continue does; an answer asked for before he chose another project is dropped, and the menu shows his choice; Share keeps the project's name before it starts.
+- **Same as today:** the sentence, and that a second click during a real handoff is refused. **Different during a real one:** the lists stay, and searching works.
+
 ## Proposed acceptance criteria
 
 - AC1 (proposed): Given an older chat of 2,500 messages, a chat in a folder that is off, and a chat Leorna has not seen before, when each is continued in the app, then "What uploads" says "In Leorna" with the right number of messages and offers Delete, the folder count goes up, "Keep private" then says "A copy (N messages) is still in Leorna.", and Delete removes it from the server. The same is true when writing the copy fails after the upload, and with the 1,000 messages the server took when the second part of an upload fails, in the app and in the helper. When the folder is switched on later, the server holds each message once. `leorna status` shows a time, not "never", after only a Continue and after only a switch.
@@ -295,6 +329,10 @@ The line is also true when the tool was closed in the middle of an answer. So no
   - Test: `TestSmallFixesAC16TheLastMessageSaysWhichChatIsNewest` (`chatupload/small_fixes_time_ac_test.go`)
   - Verify: file times are set old by the test; the printed lines, the lists and every opened path are compared whole, one case per place. It also checks that the upload still sends a new message when the file's time did not change. The first version is written and red on `af6784a`: `planner/tools/file-time_test.go.txt`.
   - Live check (agent), in his real Windows tools: two real Codex tabs in one folder, hook off. Write in tab 1, wait 11 minutes, write in tab 2, and see that the file's time is old. `leorna switch claude` in tab 2 takes tab 2's chat and says "less than a minute ago". Continue and "What uploads" show it first, and `leorna private` in tab 2 names it. With Codex still open, the new message is on the server after the next run. A new Codex copy opens with the level tab 2 was started with. A test limit line in a test Codex chat with an old file time gives an offer after the helper starts again. Then the same switch with the hook on: the list has tab 2's chat first.
+- AC17 (proposed): Given a chosen folder with chats and a chosen team project, when the Share page waits for the server (its setup, a search or a new project choice) or looks for the tools, and at that moment he loads the page, comes back to the window, clicks Refresh chats, chooses another project or clicks Continue, Share, Import or Revoke (as far as the page lets him), then each does its work, the list and his chosen chat stay, and "A handoff is already running; wait for it to finish" is not shown. While a real Continue, Share, Import or Revoke runs, a second one is refused with that sentence and sends nothing; coming back to the window changes neither the lists nor the messages, and a Share that worked ends with "Shared “…” with …". (amended 2026-12-22)
+  - Test: `TestSmallFixesAC17OnlyARealHandoffSaysOneIsRunning` (`desktop/small_fixes_running_ac_test.go`)
+  - Verify: the stand-in server holds its answer until the test lets it go, so nothing depends on luck. Each waiting call is paired with each other call, on the real Go bridge, with the race detector on; answers and the server's requests are compared whole. After an error in each of the five real ones, the next one works. The same test runs new cases of the two real page scripts (`runPageTests`, `scripts/team-handoff-ui.test.cjs`, where only the Go side is made up): list, chosen chat and both messages are compared whole. The verifier also runs the real page on the real bridge 250 times, as in `repeat.log`: 0 false sentences.
+  - Live check (agent), in the real app on his Windows, with test chats and a test project: choose the project under Share, then 30 times: go to another window, come back, click Refresh chats or Continue at once. The list is never empty and the sentence never comes. Share a test chat, change windows while it runs, and see "Shared". Revoke it at the end. The same steps on the old app first, for the picture before.
 
 ### Breaks that each test must catch
 
@@ -316,12 +354,13 @@ The line is also true when the tool was closed in the middle of an answer. So no
 | Used at the click; never given back; given back after a copy; given back after "no"; no renewal while he is asked; a second notification; the script ends with 0 (amended 2026-12-22) | the fourteenth |
 | The old sentence for one of the two tools; the sentence also for a chat that fits (amended 2026-12-22) | the fifteenth |
 | Use only the file's time; use only the time inside (a new copy sinks); fix the order but not the 10 minutes, or not "changed … ago"; leave out `leorna private`, Continue, "What uploads", the third criterion or the offer (five breaks); take the first line's time; accept a time in the future; do it for one tool only; open files through the Ubuntu share too (amended 2026-12-22) | the sixteenth |
+| Give one reading call the `running` check back (five breaks); let the project choice set `running`; hold the lock during the server request again; never set `running` in one of the five real calls; do not clear it after an error; let an old answer replace his new project; reload the Share page on focus while it is busy; read the project's name only after the Share (amended 2026-12-22) | the seventeenth |
 
 ## Tasks, in build order
 
 **Two parts, two branches.** (amended 2026-12-21)
 - **Part 1, first:** tasks 16, 5 and 12 to 15, in this order: the sixteenth criterion (the third and the twelfth use its time), the third, the twelfth, the thirteenth with the fifteenth, the fourteenth. Then its own first live run, review, verifier and auditor. They are together because each one stops a switch or sends it the wrong way. (amended 2026-12-22)
-- **Part 2, later:** tasks 1 to 4 and 6 to 11, with all the other criteria. It also runs the tests of part 1 again, because the cards in between change the same switch code. (amended 2026-12-22)
+- **Part 2, later:** tasks 1 to 4, 6 to 11 and 17, with all the other criteria. Task 17 comes after tasks 1 and 10 and before tasks 3 and 8, which change the same functions. It also runs the tests of part 1 again, because the cards in between change the same switch code. (amended 2026-12-22)
 
 Each task: test first, see it fail for the right reason, smallest change, focused tests, one commit. Commits `fix(1k5ntzu0vj1): …`.
 
@@ -341,6 +380,7 @@ Each task: test first, see it fail for the right reason, smallest change, focuse
 14. **The long-chat sentence** (D16), part 1, together with task 13: `switch.go:782`, `word_for_word_ac_test.go:558-576`. (amended 2026-12-22)
 15. **Offers** (D15), part 1, last: `limits/book.go`, `limits/start.go`, `switch_offer.go`, the end of `switchChat`, `command/wsl.go:63`, `limit_switch_ac_test.go:254` (still `used` after a copy), the README part about offers. Read `evidence/1k5ntzu0vj1/notes-for-the-builder.md` first: two ways a call between Windows and Ubuntu fails. (amended 2026-12-22)
 16. **The time of a chat** (D17), part 1, **first**. Step 1, on Windows, 10 minutes: a scratch program keeps a scratch file open and adds lines, while a second one lists the folder. Is the listed size old? Yes → the size part of D17, with its own Windows test. No → leave it out and write that down. Step 2: new `toolconnector/internal/chat/changed.go` with a small public way in for `chatupload`; one call each in `switch_locate.go` (`files`), `codex/chats.go` and `claudecode/chats.go` (`Chats`), `view_actions.go` (`lastChange`), `limits/watch.go` (first look). (amended 2026-12-22)
+17. **Only a real handoff counts** (D18), part 2, after tasks 1 and 10, before tasks 3 and 8: `desktop/handoff.go`, `team-handoff.js`, `scripts/team-handoff-ui.test.cjs`, the new test. `desktop/handoff_test.go:276-281` takes the lock itself to play "busy": it must set `running` instead, or it waits for ever. `planner/tools/page-lock.cjs` shows the four cases on the old scripts. (amended 2026-12-22)
 
 Checks: the focused tests, then `make check`, page tests included, behind the desktop's memory gate and one at a time. Record the tally of the existing suites on the base first.
 
@@ -356,6 +396,7 @@ Stacking rule: `main` is never merged in.
 - **Part 2 is a second branch**, `feat/1k5ntzu0vj1-small-fixes`, from the accepted head of 1k5ntzu0vge, with 1k5ntzu0v99 in. One branch cannot do both: the cards in between are built on part 1. (amended 2026-12-21)
 - **Part 2 can start early** with tasks 1 and 10 only (pages), once the batch and 1k5ntzu0v99 are accepted: task 10 needs its `wails-bridge.cjs`. (amended 2026-12-21)
 - **Part 2 must wait** for the rest: task 4 needs the reader of 1k5ntzu0vgc; tasks 3 and 6 change the same functions as 1k5ntzu0v9x and 1k5ntzu0vgd; tasks 7 and 8 need `folderKey` and the Ubuntu chats of 1k5ntzu0v99. (amended 2026-12-21)
+- **Task 17 is not for part 1 or an earlier card.** Part 1 is built (`7ff5668`), and 1k5ntzu0vge changes the same two files now (`325177a`): its `HandoffTeamTargets` already lets go of the lock early, and its page already drops old answers for the tools (`targetsAsked`). Task 17 keeps both and uses the same way for the project. (amended 2026-12-22)
 - **Checking part 1 alone:** `ac-check.sh` wants every criterion of the plan it gets. So part 1 has its own short plan with only its six criteria, word for word: `1k5ntzu0vj1-part1-codex-settings.md`. Its evidence goes to `evidence/1k5ntzu0vj1/part1/`. (amended 2026-12-22)
 - The builder reads each cited line again on the real base: line numbers will have moved.
 
@@ -366,7 +407,7 @@ Stacking rule: `main` is never merged in.
 | 1k5ntzu0v99 | `desktop/handoff.go`, `desktop/chats.go`, `team-handoff.js`, `README.md`, `scripts/wails-bridge.cjs` (only used here) (amended 2026-12-21) |
 | 1k5ntzu0vgd | `handoff/send.go`, `desktop/handoff.go`, `runner.go` |
 | 1k5ntzu0vgc | `switch.go`, `switch_locate.go`, `view_actions.go`, `codex/inject.go`, the note reader |
-| 1k5ntzu0vge | `switch.go`, `command/wsl.go`, `desktop/handoff.go`, `team-handoff.js` |
+| 1k5ntzu0vge | `switch.go`, `command/wsl.go`, `desktop/handoff.go`, `team-handoff.js`, `scripts/team-handoff-ui.test.cjs` (amended 2026-12-22) |
 
 Heads when this was changed (2026-12-21 21:18): batch `a8059a6`, 1k5ntzu0v9x `887c12a`, 1k5ntzu0v99 `8f6c52f`, 1k5ntzu0vgd `8dd8dfd`, 1k5ntzu0vgc `4398987`. 1k5ntzu0vge has no branch yet. All five start at `d026637`; none is merged into another. (amended 2026-12-21)
 Heads on 2026-12-22 at 00:42: joined `06d220f`, batch `a8059a6`, 1k5ntzu0v9x `f9fe275`, 1k5ntzu0v99 `3b261d3`, 1k5ntzu0vgd `8dd8dfd`, 1k5ntzu0vgc `4398987`. 1k5ntzu0vge has no branch yet. At the second amendment of that day: 1k5ntzu0v9x `af6784a`, 1k5ntzu0v99 `3f217e2`, 1k5ntzu0vgd `c9050ba` (its lists are done). (amended 2026-12-22)
@@ -403,12 +444,14 @@ Heads on 2026-12-22 at 00:42: joined `06d220f`, batch `a8059a6`, 1k5ntzu0v9x `f9
 - **A chat file with an old time that no one wrote to for long** costs one short read more at each switch. With thousands of Codex files on Windows a switch gets slower; the builder measures it (D17). (amended 2026-12-22)
 - **A very slow PC:** if the window needs more than 2 minutes to start the switch, the card shows the offer again and a second click opens a second window. The second switch opens the copy the first one made. (amended 2026-12-22)
 - **The app and his terminal can still differ** when he changes PATH only inside one terminal. (amended 2026-12-22)
+- **Two things at once.** A list can now be read while a copy is written. The new chat may be missing until the next refresh, as today when a tool writes one. (amended 2026-12-22)
 
 ## Size
 
 **Full** ⭐. The code is small: about 25 files, roughly 600 lines plus tests. But the first item changes how messages are numbered on the server and what he is told about his private data, and six files are shared with cards that are still moving. Mini's single full review is too little for that.
 **Left out on purpose:** one row for the Ubuntu home (Q2 B), and going through old copies on its own: a copy opened before is put right when Leorna opens it again (D3), or by him with `/model`. (amended 2026-12-21)
 (amended 2026-12-22) Part 1 grows from one criterion to six: about 17 files and 500 lines plus tests. It stays Full, because it changes which chat is sent and when an offer is used up.
+(amended 2026-12-22) The seventeenth criterion adds about 80 changed lines in two files, plus about 250 lines of tests.
 **If it must be smaller:** leave out the remembered folder and the two-rows line (the eighth criterion). Nothing depends on them.
 
 ## Assumptions
@@ -437,4 +480,4 @@ The card is done when all criteria pass on one reviewed head of part 2, the firs
 
 ## Receipts
 
-`/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vj1/planner/`: `codex-settings.txt` (the Codex runs, both rounds) (amended 2026-12-21), `silent-pick.txt` (the failing test of the wrong-tab bug, on `06d220f`) (amended 2026-12-22), `file-time.txt` (the failing test of the old file time and the upload check, on `af6784a`) (amended 2026-12-22), `tools/` (the scripts to repeat them). Everything else is read from code at the named commit, not run.
+`/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vj1/planner/`: `codex-settings.txt` (the Codex runs, both rounds) (amended 2026-12-21), `silent-pick.txt` (the failing test of the wrong-tab bug, on `06d220f`) (amended 2026-12-22), `file-time.txt` (the failing test of the old file time and the upload check, on `af6784a`) (amended 2026-12-22), `page-lock.txt` (the false sentence, on the page scripts of `af143fa`) (amended 2026-12-22), `tools/` (the scripts to repeat them). Everything else is read from code at the named commit, not run.
