@@ -18,3 +18,5 @@ metadata:
 
 **Why:** the CortexOS planner (2026-11-06) hit the permission error on artifacts written by a root container, and the first CortexOS start failed on the 5432 clash.
 **How to apply:** brief agents running containers on the desktop with these.
+
+**Windows ⇄ Ubuntu link under load (2026-12-21):** a program started from Ubuntu can fail after about 10 s with `UtilAcceptVsock: accept4 failed 110` (it never ran: start it again), and a Windows connection to a port Ubuntu opened less than half a second ago can be lost (5 of 36 at once, 0 of 46 after 0.5 s; the retry always worked). For tests, keep one PowerShell running, and log arrivals on the Ubuntu side before blaming the program.
