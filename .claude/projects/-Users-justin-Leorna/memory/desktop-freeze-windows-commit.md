@@ -9,3 +9,5 @@ The desktop froze around 10:56–11:00 on 2026-12-20 (WSL restarted ~11:02). Lin
 **Why:** earlyoom watches only Linux; Windows can run out of commit while Linux still reports plenty "available", because the WSL VM keeps its cache. So a freeze report needs the Windows log too, not only the Linux one.
 
 **How to apply:** after a freeze, read both crashlogs and look at `commit=` near the cap. While several agents run, keep containers and parallel suites low (at most 2 ClickHouse/Mongo pairs per agent) and watch `commit=` in the Windows log. Related: [[desktop-stuck-mouse-under-load]], [[wsl-restart-truncates-files]]
+
+**Ubuntu's file cache does not go back to Windows (tried 2026-12-22):** with 15 GB of buff/cache in Ubuntu and 0.9 GB free on Windows, telling Linux to forget 61 GB of cached files (`posix_fadvise`) freed 0.9 GB inside Ubuntu, and `wsl_vm` stayed at 18.3 GB. Don't retry it: wait for the memory gate, or restart WSL when Justin agrees.
