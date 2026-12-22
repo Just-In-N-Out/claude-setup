@@ -14,4 +14,5 @@ Started 2026-12-21 in `/home/justin/video-channel` (its `CLAUDE.md` and `docs/VI
 
 **Look feedback (2026-12-21):** the flat toy test clip was too cheap, the realistic igloo was "too hyperrealistic". Aim between them: polished,
 clearly animated 3D. He also wants ideas to flow into each other, a sharper hook, tighter shots and brighter dark scenes.
+He chose look A, "clean model" (`docs/look/look-options-2026-12-21.png` in the project), for the channel's videos.
 **Why:** he judges by the finished clip on a phone. **How to apply:** show him look stills in two or three versions before animating.
