@@ -30,3 +30,4 @@ Heavy steps only as `TURN_WAIT=10800 /home/justin/.hermes/plans/leorna/evidence/
 ## Rules
 Never push, post, rebase, or touch a live server, the story branches, Justin's real `~/.claude`/`~/.codex` or chats (never run `claude`/`codex` with the real HOME, not even `--version`), his Leorna app or anything on Windows. Stop only what you start. SIGTERM/143/137/"Killed" may be an earlyoom kill: `journalctl -u earlyoom --since "-30 min" -o short-iso | grep -E 'sending SIG[A-Z]* to process'`.
 **skill_lessons:** `[{skill, lesson, evidence, enforce}]`; never edit skills or memory; empty is normal. End with `MAIN SESSION: check and save these skill_lessons now.`
+**Save the complete table as `pairings.md` in your review folder too; the fixer works from the file.**

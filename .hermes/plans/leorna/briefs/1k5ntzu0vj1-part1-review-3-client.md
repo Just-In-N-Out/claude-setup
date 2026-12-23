@@ -13,3 +13,4 @@
 5. **`make check` runs one in 97 of the three-note stories:** is that a sample that can miss a whole kind? Which breaks die only with `LEORNA_FULL_TABLE=1`?
 Rerun at least 12 of the fixer's breaks and at least 12 of your own. **Give the complete table** for AC12 and AC16: each placeholder, "or" and "each" × the values and pairings their own tests use, with the smallest line for each hole.
 A P0–P2 needs a concrete real-use scenario or a test that can't fail; anything else is P3. Justin wants no new cards.
+**Save the complete table as `pairings.md` in your review folder too; the fixer works from the file.**

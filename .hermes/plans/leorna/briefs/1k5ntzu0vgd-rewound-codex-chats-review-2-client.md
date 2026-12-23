@@ -11,3 +11,4 @@
 3. **The merges:** every sending of this story asks first (`UploadEmpty`, `UploadEmptyAgain`, `uploadEmpty`): a no between the last message and the empty ones; `row.Tail == ""` now means "from number 0"; which chat is this terminal's (`noteSays`) with a chat of several files; words beside a "yes"; slow lines.
 4. **Tests:** R1-3's random test can no longer fail by chance and still fails for a real mistake. **Give the complete table:** each placeholder, "or", "each" and "exactly" of AC1 to AC6 × the values and pairings its own test uses, with the smallest test line for each hole; the blind check that follows refuses exactly these.
 Rerun at least 15 of the fixer's breaks and at least 15 of your own. A P0–P2 needs a concrete real-use scenario or a test that can't fail; anything else is P3. Justin wants no new cards.
+**Save the complete table as `pairings.md` in your review folder too; the fixer works from the file.**

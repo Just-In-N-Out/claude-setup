@@ -14,3 +14,4 @@
 6. **AC8's test (31d28f6):** can it still fail when a message is really missing?
 Rerun at least 12 of the fixer's breaks and at least 15 of your own, graded by the named line. **Give the complete table** for AC1 to AC7: each placeholder, "or" and "each" × the values their own tests use, with the smallest line for each hole.
 A P0–P2 needs a concrete real-use scenario or a test that can't fail; anything else is P3. Justin wants no new cards.
+**Save the complete table as `pairings.md` in your review folder too; the fixer works from the file.**
