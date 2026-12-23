@@ -442,3 +442,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 04:17 local: v9x review 6 second P2 on 8bb2995: server down behind a proxy -> row says 'In Leorna' though nothing sent. Ruled: read the rules fresh before a first upload. Fixer 4: next commit on e00d84c = the id the branches take (NOT e00d84c). Full gates held.
 - 2026-12-23 04:21 local: v9x fix4 = b197c6f (v99 AC6 line); fresh-rules commit in work incl. delete's 404 only with Leorna's own code.
 - 2026-12-23 04:21 local: vj1 RULE COMMIT 8cfc9a03843e0f26ecfed40eca4f41e5cd41a53b (on 4d69e65), turn 11 green, nothing got worse in the oracle. Review 4 runs on it; vgd merges it now; native check + every story queued. Second id (v9x commit on e00d84c) still in work.
+- 2026-12-23 04:26 local: xe6 test commit b712447c65b95ba4453e70b873df1e1ebad1c762 (on 1dd82c0; product unchanged; 219 breaks, none survived). REVIEW 6 (short) dispatched; then verifier-1, auditor-1 on b712447.

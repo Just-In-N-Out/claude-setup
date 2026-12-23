@@ -1,7 +1,7 @@
 # VERIFIER brief: 1k5ntzu0xe6 server part, taking back a share deletes the copy — leorna-control-plane
 
 **Role:** fresh, independent VERIFIER, read-only: change no source, commit nothing. **Model:** Opus 5.6, effort high.
-**Head** `1dd82c02ad3415f34b7b7974a3c83b6dd9f79985` (worktree `/home/justin/Leorna/leorna-control-plane/.claude/worktrees/1k5ntzu0xe6-revoke-deletes-copy`, read only), **base** `249e35df0cc9fa17e4ac785d1b9f403905632bdb` (what his server runs; never main).
+**Head** `b712447c65b95ba4453e70b873df1e1ebad1c762` (worktree `/home/justin/Leorna/leorna-control-plane/.claude/worktrees/1k5ntzu0xe6-revoke-deletes-copy`, read only), **base** `249e35df0cc9fa17e4ac785d1b9f403905632bdb` (what his server runs; never main).
 **Contract:** `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0xe6/plan-approved.md` (AC1 to AC9), `justin-decisions.md`, `later-changes.md`. AC6 is the app's and comes later: `not_run`, and say so. Live clauses are owed to the live run on his server: name them, don't run them.
 **Your folder:** `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0xe6/verifier-1/`. Read the reviews (`review-1/` to the newest), `fixer-3/pairings.md` and `fixer-3/mutants/results.tsv` as your start, not as proof.
 
