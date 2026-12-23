@@ -540,3 +540,6 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 12:00 local: v9x 141030a85ab99886c2ac1b2548830e9c946d3ad9 (two tests repaired, on d1262be) → told vj1 and review 6; second id (desktop time, login margins) follows = final head.
 - 2026-12-23 12:05 local: vgd: merge of d1b90f4 resolved, its light run (10 min) goes first (TURN_FIRST) after a build error in its own break; id follows.
 - 2026-12-23 12:14 local: ARCHITECTURE VIDEO DONE (5:02, sha b2b2279f…), sent and opened on his screen 12:13. Maker aab6c84c5e59cf373 resumable for changes; ~/.cache/varch kept until he's happy.
+- 2026-12-23 12:14 local: vgc R2-1 confirmed, fix built (tab rule skips messages Leorna wrote), waits for its turn; decided A: a switch to Codex opened and closed without typing leaves no note = follow-up.
+- 2026-12-23 12:18 local: vj1 merge (141030a in place of d1262be): 2 old AC4 test lines fixed, 5-min part goes first, id soon; long chain after it at its normal place. RULE: vgd/vgc merge only vj1's ids, never fix4 directly (else the same two lines).
+- 2026-12-23 12:23 local: vgd MERGED HEAD 82479c75510cdacdd523a758c384b3d6130f88d0 (e5272a5 + d1b90f4), light gates green, 31 breaks caught → sent to vgc (a0c2) and review 3 (a0ca). Next: vj1's id → vgd merges it → long gates once + QUIET SLOT for timing (promised).
