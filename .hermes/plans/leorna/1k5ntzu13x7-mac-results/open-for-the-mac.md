@@ -19,7 +19,7 @@ Each row is one fact about macOS that the code takes for granted. "Right" means 
 |---|---|---|---|
 | 9 | A disk image and the hidden place of an app opened in Downloads are mounted read-only (`MNT_RDONLY`) | `chatupload/startup/readonly_darwin.go:11` | The app would leave an entry and a link to a place that goes away. Add the test for `/AppTranslocation/` in this one function. |
 | 10 | `leorna version` through the link starts in under 0.5 s (the program loads the window's libraries) | `chatupload/command/mac.go`, `scripts/build-mac-app.sh` | Over 0.5 s in the middle: the app brings the small `cmd/leorna` along (one more `go build` in the script, and the link points to it). |
-| 11 | zsh, asked by the app without a terminal, prints the same PATH as a new tab | `chatupload/command/mac_shell_unix.go:44` | If its start files wait for a terminal, the question ends at its time limit and no PATH line is written: "What uploads" then shows the line to add by hand. |
+| 11 | zsh, asked by the app without a terminal, prints the same PATH as a new tab | `chatupload/command/mac_shell_unix.go:44` | If its start files wait for a terminal, the question ends after 5 seconds without an answer. Leorna then adds its lines to `~/.zshrc` all the same (plan D2; they change nothing when the folder is on the PATH already). Only with `ZDOTDIR` set in such a start file would that be the wrong file. |
 | 12 | The helper stays able to run from a read-only place without an entry (it is still started, as before) | `chatupload/startup/entries.go` (`Ensure`) | It can keep a disk image busy, so that it does not eject. Then do not start it from such a place. |
 
 ## The tools
