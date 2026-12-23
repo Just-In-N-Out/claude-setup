@@ -525,3 +525,5 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 10:56 local: BATCH ecec73c: reviews 19/17/16 CLEAN (MOVE ON); three verifiers dispatched with briefs/ctxsw-batch1-reverifiers-ecec73c.md (jhu verifier-7, jhv verifier-7, jjv verifier-8). Then blind auditors xhigh, ac-check base 3f83b0c.
 - 2026-12-23 10:57 local: a1821 FINAL REPORT: v99 AC8 + v9x both ways live OK on 167210a; PC restored (85 chat rows/12 folders as before); server 141 (4 hidden Share uploads). Free to delete now: ~/.cache/vcs1k; ~/.cache/lvn (11 MB) kept until accepted. Lessons saved. His Leorna app may be opened again.
 - 2026-12-23 10:58 local: ~/.cache/vcs1k/backup deleted (private copies, restore confirmed); three live pictures sent to Justin.
+- 2026-12-23 10:59 local: vgd head e5272a530f07bc550e33bc36de1754f113ccb6b6 (tests only on c3769e7; 39 pass, 0 races). Rehearsal on ffd1e26 runs. Waits for vj1's head.
+- 2026-12-23 11:09 local: vj1 head a56dddc0c34d4ecaa8717a6f0f399f51a2611848 (R4-4, R4-5); merge of ffd1e26 ready, its test turn goes first (TURN_FIRST), id ~11:30. vgd waits for the MERGE id, not a56dddc.
