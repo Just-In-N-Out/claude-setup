@@ -21,3 +21,6 @@ Windows has 1 to 3 GB free and other agents run tests: voice, renders and ffmpeg
 
 ## Return
 Part 1: ready or not, the scenes with their sentences, the list of screen steps with minutes, what could show something private and how it's hidden. Part 2: the file, its length, what is real and what is a card, the frame check, what is left on the server and the PC. `skill_lessons[{skill, lesson, evidence, enforce}]`; end with `MAIN SESSION: check and save these skill_lessons now.` Never upload or post anything.
+
+## Changed 2026-12-23, 08:58 (Justin's words)
+"Can you record a video showcasing the sharing chats between teammates and like like context switching live on a large chat? For my team to show them what I am building". Two main scenes, 75 to 90 s: (1) `leorna switch codex` live on a readable made-up chat of about 1,200 messages, waiting cut but with the real time named; (2) share in the app, then import it as a teammate would (one account on his server: nothing on the screen claims to be another person, no second sign-in).
