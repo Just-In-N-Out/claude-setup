@@ -471,3 +471,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 08:36 local: vgd review 3 at c3769e7: product clean (R3-1, R3-2 fixed; 148,000 sequences, 0 lost); one P2 in a test helper (R3-3 race, fixer has it). Its turn 2 waits for the final id.
 - 2026-12-23 08:39 local: vgd review 3: histories may go 150 -> 100, not below 86; four P3 test holes (V06, V01, V05, V09) given to the fixer.
 - 2026-12-23 08:43 local: LIVE H1.1, H1.2 passed (597 of 597, line standing still 20 s). Windows calls from Ubuntu hung 08:31-08:42 (memory in small pieces): cure in memory note wsl-windows-calls-hang.md. Last input at the PC ~08:36: no window until Justin's OK.
+- 2026-12-23 08:47 local: Justin's OK for screen, mouse, keyboard (asked: until ~15:00, live run then video): 'nah you will take control of my windows and do everything ok.' LIVE RUN has the screen now, hands it over 13:45, video records 14:00. Database-login question NOT answered by this.
