@@ -408,3 +408,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 02:31 local: vgc REVIEW 1 interim: AC1–AC6 pass on e92ca7e, no P0–P2 open, R1-1 and R1-2 closed. Its last turn (AC7 with the real tools, rest of breaks, light gates) is queued.
 - 2026-12-23 02:37 local: vgd fixer 1: trial merge with 995f6fe written (conflicts runner.go, store.go, switch.go; 5 changes to its note of the newest file; 50 breaks), short turn queued; may COMMIT the merge when green (review 2 works in its own clone at de42b0f); writes fixer-1/states.md; next review must write its own table first.
 - 2026-12-23 02:39 local: v9x FINAL HEAD now 92c547e1c6a5c0a599a38d7f028ab951cb323512 (four test lines on f5b893e; 34 of 34 breaks of the cure caught).
+- 2026-12-23 02:42 local: vgd REVIEW 2 written: 4 P3, no P0–P2 at de42b0f (report to come). fixer-1/states.md found four more gaps in the trial merge, closed (53 breaks); short turn queued, then merge commit.
