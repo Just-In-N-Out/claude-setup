@@ -455,3 +455,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 05:08 local: xe6 REVIEW 6 CLEAN at b712447 (MOVE ON). VERIFIER 1 dispatched; then blind auditor-1 (xhigh) on b712447, then ac-check.
 - 2026-12-23 05:10 local: v9x: one more test-only commit on cc8bd8c (stand-in server answers 404 like the real one); 44 of 45 breaks killed, the last one with it. Then new head -> review 6 + full gates.
 - 2026-12-23 05:10 local: vgc head 7701191 (on e92ca7e; test holes + one no-op hook haveRead), 168 of 170 breaks killed, 2 harmless. Waits for vgd's final head.
+- 2026-12-23 05:15 local: vgd review 3 oracle done: with the trial fix 0 losses in 4,500 short + 96,000 random sequences; no further P0–P2; waits for the final id.
