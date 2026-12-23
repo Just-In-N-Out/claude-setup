@@ -33,6 +33,8 @@ How Justin wants a video that shows what he is building. His words of 2026-12-23
 - **It works first, then it is recorded** ("Let's check first all this works", 2026-12-23): only what a live run on the same build has shown. No made-up numbers, no dates promised.
 - **Real recordings** for the product; only the overview, before/after and end cards are drawn. Waiting may be cut when the real time is named.
 - One connected story: crossfades, no hard cuts, no dips to black; each scene as long as its voice line plus about 1 s; the last picture holds about 2 s after the voice.
+- **Music and transitions** (Justin, 2026-12-23): calm music under the voice, made by our own script or CC0 with its source noted, never from Spotify or YouTube; one transition style for the whole video.
+- **For the CEO or COO:** what it is worth to the company first, no command-line detail in the voice, text readable on a projector.
 - Plain words, "we" and "Leorna", no card ids, no jargon in the voice.
 - No script to approve: make a draft, show it, change it. Never upload or post it unasked.
 - **Private things in no frame:** server address, email, real names, user folders, PC name, ids, other chats. Made-up chats that read well, never scrambled text and never a real chat. One account on the server means nothing on the screen claims to be a second person.

@@ -27,3 +27,6 @@ Part 1: ready or not, the scenes with their sentences, the list of screen steps 
 
 ## Changed 2026-12-23, 09:05 (Justin's words)
 "at the start [I] want to give the teammate an overview of what we are building with this context switching and like the features that like it will have ... sort of like a video which showcases what I really have been working on and give an importance and how it's really going to help the team." → one connected story, 2 to 2.5 min: the problem; what we are building and its features (unfinished ones marked "coming next"); live switch of the large chat; live share and import; how it helps the team. Before that: "Let's check first all this works": nothing is recorded that the live run hasn't shown.
+
+## Changed 2026-12-23, ~09:15 (Justin's words)
+"Let me know when the video is done ok add music have a nice transition this will be showcased to the CEO and COO". Audience CEO and COO: what it is worth, no jargon, readable on a projector; music we may use (own script or CC0), quiet under the voice; one transition style; original Leorna end card. Main session looks at 8 to 10 stills before he gets it. Tell him when it's done (push notification too).

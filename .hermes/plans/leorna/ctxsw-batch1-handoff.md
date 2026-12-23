@@ -476,3 +476,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 08:55 local: video scenes set by Justin: live switch of a LARGE chat (~1,200 made-up messages) + sharing between teammates; for his team; 14:00. Live run: v99 AC8 list + private refused (Continue, Share) shown, 3 pictures sent.
 - 2026-12-23 08:59 local: video grows to 2-2.5 min: problem + features overview first, then the two live scenes, then how it helps the team (Justin's words in the brief). 'Let's check first all this works' = live run first.
 - 2026-12-23 08:59 local: review 6 read v9x's new commits (409821a, afaab1a, 3192266, 789d06c): no P0-P2 by reading; runs on the merged head when its id comes. New skill team-video (Justin asked).
+- 2026-12-23 09:02 local: the video is for the CEO and COO: music, nice transitions; tell Justin when it's done. I look at stills first.
