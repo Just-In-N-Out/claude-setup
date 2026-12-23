@@ -527,3 +527,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 10:58 local: ~/.cache/vcs1k/backup deleted (private copies, restore confirmed); three live pictures sent to Justin.
 - 2026-12-23 10:59 local: vgd head e5272a530f07bc550e33bc36de1754f113ccb6b6 (tests only on c3769e7; 39 pass, 0 races). Rehearsal on ffd1e26 runs. Waits for vj1's head.
 - 2026-12-23 11:09 local: vj1 head a56dddc0c34d4ecaa8717a6f0f399f51a2611848 (R4-4, R4-5); merge of ffd1e26 ready, its test turn goes first (TURN_FIRST), id ~11:30. vgd waits for the MERGE id, not a56dddc.
+- 2026-12-23 11:12 local: xe6 SERVER PART DONE: auditor 1 accepts AC1-5, 7-9 on b712447 (218 breaks, 211 caught, 7 explained); ac-check-b712447.txt: only AC6 (app part) open. Owed: live run on Justin's server (waits for the password answer), app part AC6 on the joined client head.
