@@ -407,3 +407,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 02:27 local: vj1 fixer 2: three everyday cases checked (clock margin 2 min added), short turn first in line, then commit, then merge of 995f6fe, then every story + full gates once on the merged head.
 - 2026-12-23 02:31 local: vgc REVIEW 1 interim: AC1–AC6 pass on e92ca7e, no P0–P2 open, R1-1 and R1-2 closed. Its last turn (AC7 with the real tools, rest of breaks, light gates) is queued.
 - 2026-12-23 02:37 local: vgd fixer 1: trial merge with 995f6fe written (conflicts runner.go, store.go, switch.go; 5 changes to its note of the newest file; 50 breaks), short turn queued; may COMMIT the merge when green (review 2 works in its own clone at de42b0f); writes fixer-1/states.md; next review must write its own table first.
+- 2026-12-23 02:39 local: v9x FINAL HEAD now 92c547e1c6a5c0a599a38d7f028ab951cb323512 (four test lines on f5b893e; 34 of 34 breaks of the cure caught).
