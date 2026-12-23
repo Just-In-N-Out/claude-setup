@@ -1,0 +1,9 @@
+# REVIEWER brief (very short delta, combined batch head): the last four test holes of three cards — leorna-client
+
+**Role:** fresh, independent REVIEWER, report only. **Model:** Opus 5.6, effort high. All paths under `/home/justin/.hermes/plans/leorna/`.
+**Range:** `5ee720009d79e338d5d0bf753adb2315cd25cc4c..ecec73c7571db4320f8b797fbb4ed7ac081a46c5` on `feat/1k5ntzu0jhu-ctxsw-batch1-fix10`, story base `3f83b0c923cb247b65cecd2138328b96e1e843a7`. 7 files, tests only: check that yourself. They close R16-1, R16-2, R18-1, R18-2 and the open "tool × place" columns (jhu AC2, AC3, AC4; jhv AC4).
+**The load, skills, rules, output and safety sections of `briefs/ctxsw-batch1-delta-review-fix10.md` apply, and "Look at" 1 to 6 of `briefs/ctxsw-batch1-delta-review-fix10c.md`**, with scratch `~/.cache/dr19/`, `TMPDIR=/tmp/dr19`, containers `dr19-*`, `"from": "5ee720009d79e338d5d0bf753adb2315cd25cc4c"`, and the files `evidence/1k5ntzu0jhu/review-19/` (N 19, ids R19-n), `evidence/1k5ntzu0jhv/review-17/` (N 17, R17-n), `evidence/1k5ntzu0jjv/review-16/` (N 16, R16-n). Every test program gets an empty HOME: `GOFLAGS="-mod=vendor '-exec=/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgc/planner/tools/empty-home.sh'"`; scripts through `turn.sh bash <script>`; folder variables as `"${dir:?}"`.
+**Breaks:** the 15 that survived last time, all of them; at least 10 more of the fixer's 62 (newest lists in `evidence/ctxsw-batch1/fixer-10/mutants/`); at least 8 of your own in the new loops.
+**Size:** this is the last look before three verifiers. A P3 only for a cell the criterion's own words name and that a realistic mistake would hit alone.
+C: has about 19 GB free: small files, own containers and folders removed at the end. `make check` and the whole end-to-end run on this head are the fixer's: read the logs at the end; if they aren't there yet, name them as open.
+Say on the last line of each card's verdict what `review-check.sh` prints for its folder.
