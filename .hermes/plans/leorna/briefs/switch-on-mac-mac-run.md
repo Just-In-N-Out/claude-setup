@@ -1,6 +1,6 @@
 # MACBOOK RUN brief: 1k5ntzu13x7, switching chats from the terminal works on Mac
 
-**STATUS: READY (2026-12-23). The branch is on GitHub, no pull request.**
+**STATUS: NOT READY. The branch was taken off GitHub again on 2026-12-23. If this line is still here, tell Justin "the PC is not ready yet" and stop.**
 
 You are the Claude Code session on Justin's MacBook. For this job **you are the live checker, not the orchestrator**: you do the steps and the clicking yourself, because only this session is sure to have screen control. A fix in the code goes to a fixer agent (Opus 5.6, effort high) you start here. Ask for `/model opus` and `/effort high` if this session runs on something else. Talk to Justin in short, plain English.
 

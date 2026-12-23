@@ -609,3 +609,8 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 18:02 local: Mac branch at 47258a0 (one more test commit), open-for-the-mac.md copied again; waits for after8.
 - 2026-12-23 18:03 local: **vgd AC6-delete red EXPLAINED: slow server (> 15 s), person is told, next click deletes; no program change** (fixer-1/probe/). Rest of half 2 running.
 - 2026-12-23 18:10 local: vj1 p1: 32 MiB list takes 0.2-0.6 s without -race = NO program fault; -race comparison queued. **JUSTIN ASKED TO REMOVE 'the branch' FROM GITHUB: asked which (Mac feat/1k5ntzu13x7-switch-on-mac or context-switching in both repos); wait for his answer; no push of the Mac branch until then.**
+- 2026-12-23 18:15 local: **JUSTIN: both pushed branches DELETED from the LeornaAI GitHub** (feat/1k5ntzu13x7-switch-on-mac, context-switching in client + control plane). Local: branches context-switching in both repos, Mac branch, plus bundles in evidence/branch-backup-2026-12-23/. NO push to LeornaAI again without his word. MacBook run: code must come another way, brief back to NOT READY.
+- 2026-12-23 18:21 local: vge light gates green on 63e95aa; make check hit its own 4 GB cap (no result), 6 GB allowed for make check only (vgc peaked at 5.1); e2e queued.
+- 2026-12-23 18:22 local: **vge REVIEW 2: no P0-P2, AC1-6 pass on 63e95aa**; writes review.json only after vge's make check (6 GB) + e2e are green: wake a46ab15d7e80a31a1 then.
+- 2026-12-23 18:33 local: **vgc REVIEW 2 CLEAN, MOVE ON at 4477ecf**; verifier 1 dispatched (brief ...-verifier-1-client.md). R2-6 + older fault in follow-ups.
+- 2026-12-23 18:34 local: Mac: after8 on 47258a0 nearly green, 2 reds = test mistakes, fixed in 6395d29, rerun after8b queued; AC8 three rounds not proven yet.
