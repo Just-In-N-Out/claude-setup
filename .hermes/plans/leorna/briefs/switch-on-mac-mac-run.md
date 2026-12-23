@@ -9,6 +9,7 @@ You are the Claude Code session on Justin's MacBook. For this job **you are the 
 
 ## This run is M0, the first look
 Do the plan's section "M0, in this order", points 1 to 7. Nothing else is judged yet. For each point: **works, broken or confusing**, with the measured facts.
+The builder's list of 18 facts only a Mac can answer (file, line, what changes for each answer): `~/.hermes/plans/leorna/1k5ntzu13x7-mac-results/open-for-the-mac.md`. Answer each one you can; row 17 first (does macOS ask about Documents because the helper looks at the project folder?).
 Write down in any case, because the PC waits for these answers:
 1. How long `leorna version` takes through the link (20 times, the middle one). Over 0.5 s: stop there and report.
 2. The probe's output in two tabs each of Terminal, iTerm2 if it is there, VS Code and tmux; from the hook of the real Claude Code; from the hook of two real Codex screens. Does Codex run its hooks inside the screen's own process or in a background program?
