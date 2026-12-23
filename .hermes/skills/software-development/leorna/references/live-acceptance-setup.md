@@ -45,6 +45,8 @@ Require the intended module, clean VCS revision and OS/architecture when those m
 
 ## 2. Discover current process ownership
 
+A local test server on a fixed port: check first that the port is free (`ss -ltnH "sport = :PORT"` prints nothing) and stop if it is not. A readiness loop with curl also talks to another agent's program there, and the scripts then send it their requests and passes (1k5ntzu0xe6).
+
 Read full-width process data into a parser, not into chat:
 
 ```sh
