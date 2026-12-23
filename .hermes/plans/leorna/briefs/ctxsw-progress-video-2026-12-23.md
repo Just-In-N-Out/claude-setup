@@ -24,3 +24,6 @@ Part 1: ready or not, the scenes with their sentences, the list of screen steps 
 
 ## Changed 2026-12-23, 08:58 (Justin's words)
 "Can you record a video showcasing the sharing chats between teammates and like like context switching live on a large chat? For my team to show them what I am building". Two main scenes, 75 to 90 s: (1) `leorna switch codex` live on a readable made-up chat of about 1,200 messages, waiting cut but with the real time named; (2) share in the app, then import it as a teammate would (one account on his server: nothing on the screen claims to be another person, no second sign-in).
+
+## Changed 2026-12-23, 09:05 (Justin's words)
+"at the start [I] want to give the teammate an overview of what we are building with this context switching and like the features that like it will have ... sort of like a video which showcases what I really have been working on and give an importance and how it's really going to help the team." → one connected story, 2 to 2.5 min: the problem; what we are building and its features (unfinished ones marked "coming next"); live switch of the large chat; live share and import; how it helps the team. Before that: "Let's check first all this works": nothing is recorded that the live run hasn't shown.
