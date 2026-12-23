@@ -543,3 +543,5 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 12:14 local: vgc R2-1 confirmed, fix built (tab rule skips messages Leorna wrote), waits for its turn; decided A: a switch to Codex opened and closed without typing leaves no note = follow-up.
 - 2026-12-23 12:18 local: vj1 merge (141030a in place of d1262be): 2 old AC4 test lines fixed, 5-min part goes first, id soon; long chain after it at its normal place. RULE: vgd/vgc merge only vj1's ids, never fix4 directly (else the same two lines).
 - 2026-12-23 12:23 local: vgd MERGED HEAD 82479c75510cdacdd523a758c384b3d6130f88d0 (e5272a5 + d1b90f4), light gates green, 31 breaks caught → sent to vgc (a0c2) and review 3 (a0ca). Next: vj1's id → vgd merges it → long gates once + QUIET SLOT for timing (promised).
+- 2026-12-23 12:28 local: vj1 NEXT HEAD daefacfca98ebbec1d5a05e8f382ca283c459dd5 (d1b90f4 + 141030a = fix4's 3 program fixes) → sent to vgd. vj1's long chain queued (2-2.5 h); make check waits for v9x's second id.
+- 2026-12-23 12:28 local: vgc warm start 06747321dad53f4be90ab2e0b267ec3c7a5e96c0; R2-1 red/green + merge 82479c7 in its next turn (rehearsed, 2 conflicts).
