@@ -599,3 +599,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-23 | ctxsw live run | leorna (gates) | test: a first upload over 16 MiB made private between two steps leaves 0 messages or is told | being built by the v9x fixer (b85192e)
 - 2026-12-23 | context switching video | team-video | script: the recorder's `term.sh say` refuses a shell line unless the last screen line is an empty prompt | offered
 - 2026-12-23 | context switching video | team-video | script: `cut.py` ends with an ffprobe check (yuv420p, tv, bt709) | offered
+- 2026-12-23 | 1k5ntzu0jhv review 17 | leorna (gates) | script: break graders report INCONCLUSIVE when the only failing line holds 'the desktop sign-in: could not' | offered
