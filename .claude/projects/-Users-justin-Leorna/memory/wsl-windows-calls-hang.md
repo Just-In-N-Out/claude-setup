@@ -9,7 +9,7 @@ metadata:
 
 It comes back within an hour while tests run (again 09:11–09:50 the same day), and the Leorna app then logs "the WSL system did not answer" and shows no Ubuntu chats: test with `timeout 9 cmd.exe /c exit` before a live run or a recording, and let a loop repeat the cure during it.
 
-Cure without root, about 2 s, worked 4 of 4: take about 1.5 GB in 2 MB pieces and give it back (only with that much memory available):
+Cure without root, about 2 s: take about 1.5 GB in 2 MB pieces and give it back (only with that much memory available). Call `cmd.exe /c exit` right after to see that it worked: with ten test runs going 1.5 GB no longer helped (17:14 the same day) and 3 GB (`range(60)`) taken twice did:
 `python3 -c "import mmap;L=[mmap.mmap(-1,50<<20,flags=mmap.MAP_PRIVATE|mmap.MAP_ANONYMOUS) for _ in range(30)];[(m.madvise(mmap.MADV_HUGEPAGE),[m.__setitem__(o,1) for o in range(0,50<<20,2<<20)]) for m in L]"`
 
 A long run with many Windows calls keeps one Windows helper process open and talks to it, instead of starting a new program each time. Not a fault of the app under test, and no reason to restart WSL. Related: [[desktop-freeze-windows-commit]], [[docker-desktop-crash-wsl]].

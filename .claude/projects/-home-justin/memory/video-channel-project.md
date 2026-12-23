@@ -21,3 +21,7 @@ He chose look A, "clean model" (`docs/look/look-options-2026-12-21.png` in the p
 uploader is merged into local main (`tools/youtube.py`, guide `docs/YOUTUBE-UPLOAD.md`), never signed in. The Vercel page and the privacy and terms
 drafts are local only: import only `site/public`, and only when `node tools/site.mjs check` in `site/` says READY.
 **How to apply:** he wants videos public, each after his own typed yes; he does every sign-in himself.
+
+**Script feedback (2026-12-23):** after watching the finished igloo he did not find the script smooth: "check the script the other guys use and
+imitate it". **Why:** ours used clipped, clever lines and too many problems; the viral ones use full, joined sentences and about four problems.
+**How to apply:** copy how their sentences are built and joined (never the sentences themselves), and let him hear the voice before animating.
