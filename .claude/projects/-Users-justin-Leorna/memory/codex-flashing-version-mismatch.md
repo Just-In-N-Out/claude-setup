@@ -10,4 +10,6 @@ On 2026-12-21 every Codex chat on the desktop flashed, empty ones too. Cause: th
 **Two npm places on this PC:** plain `npm -g` (also Codex's own "update" prompt) installs into `~/.local/node-v22.23.3`, but the terminal runs the copy in `~/.nvm/versions/node/v22.23.4`. Update that one:
 `PATH=$HOME/.nvm/versions/node/v22.23.4/bin:$PATH npm install -g @openai/codex@<version>`
 
+The server keeps updating itself, so the gap comes back: on 2026-12-22 at 21:21 it moved to 0.180.0 while the terminal's copy stayed at 0.179.0 (no flashing reported yet).
+
 **How to apply:** when Codex flickers or stays busy while idle, compare the version in the nvm copy's `package.json` with the newest folder in `releases/` first. It is not a Leorna fault. Related: [[tool-hooks-and-terminals]], [[codex-cli-offline-checks]].
