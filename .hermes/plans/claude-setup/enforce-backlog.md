@@ -595,3 +595,5 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-22 | 1k5ntzu0vj1 review 3 | code-review-practice | test: the AC12 table test counts how often each `standing` value occurs per tool and fails when one never occurs | being built by the vj1 fixer
 - 2026-12-23 | 1k5ntzu0jhu fixer 10 | mutation-testing-discipline | script: the break runner marks a run "incomplete" when its log holds "subtest may have called FailNow on a parent test" | offered
 - 2026-12-23 | 1k5ntzu0vgd | mutation-testing-discipline | script: the turn runner refuses a log with no EXIT=0 line or with '--- FAIL' (wrapper scripts that end in echo or date exit 0) | offered
+- 2026-12-23 | ctxsw live run | leorna (live-acceptance-setup) | script: `shr.sh`/`imp.sh` of the live kit print "FAULT NOT HIT" when a fault is set and the proxy log has no line for it | offered
+- 2026-12-23 | ctxsw live run | leorna (gates) | test: a first upload over 16 MiB made private between two steps leaves 0 messages or is told | being built by the v9x fixer (b85192e)
