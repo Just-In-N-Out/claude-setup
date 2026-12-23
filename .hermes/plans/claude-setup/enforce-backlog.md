@@ -600,3 +600,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-23 | context switching video | team-video | script: the recorder's `term.sh say` refuses a shell line unless the last screen line is an empty prompt | offered
 - 2026-12-23 | context switching video | team-video | script: `cut.py` ends with an ffprobe check (yuv420p, tv, bt709) | offered
 - 2026-12-23 | 1k5ntzu0jhv review 17 | leorna (gates) | script: break graders report INCONCLUSIVE when the only failing line holds 'the desktop sign-in: could not' | offered
+- 2026-12-23 | 1k5ntzu0v9x fixer 4 | mutation-testing-discipline | script: the test wrapper (go test -exec, empty-home.sh) starts every test program inside a 4 GB memory scope, so a break run by hand can't fill the PC (10.3 GB on 2026-12-23) | offered
