@@ -462,3 +462,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 05:36 local: vgd head 91c6c7fe1362a32949b610185162c0d64eef98b9 (merge a5d154d + R3-1 + R3-2 fixes); review 3 starts its turns there; merge of e529aa1 follows = final id, then owed.sh.
 - 2026-12-23 05:44 local: vgd FINAL c3769e7e7f8d73ec156992be1c220b539752e516 (91c6c7f + merge e529aa1): owed.sh running, review 3 on it, vgc merges it now (then vgc id -> its review 2).
 - 2026-12-23 05:45 local: LIVE NOW: backup complete 05:45, kit at ~/.cache/lvn; build of 167210a goes first; second test build (test certificate, conditions given) for the 503/404 looks.
+- 2026-12-23 08:30 local: INTERNET OUT from about 05:50 (last agent answer 05:49:30) until some time before 08:26 (Justin: "hey sorry co tinue wifi"). All 10 agents failed with EAI_AGAIN; their already running turns went on until 06:50. No kills, no app open, no SCREEN file. All 10 resumed with SendMessage.
