@@ -443,3 +443,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 04:21 local: v9x fix4 = b197c6f (v99 AC6 line); fresh-rules commit in work incl. delete's 404 only with Leorna's own code.
 - 2026-12-23 04:21 local: vj1 RULE COMMIT 8cfc9a03843e0f26ecfed40eca4f41e5cd41a53b (on 4d69e65), turn 11 green, nothing got worse in the oracle. Review 4 runs on it; vgd merges it now; native check + every story queued. Second id (v9x commit on e00d84c) still in work.
 - 2026-12-23 04:26 local: xe6 test commit b712447c65b95ba4453e70b873df1e1ebad1c762 (on 1dd82c0; product unchanged; 219 breaks, none survived). REVIEW 6 (short) dispatched; then verifier-1, auditor-1 on b712447.
+- 2026-12-23 04:29 local: vgd head 20110fd4fd014df9eb61e228e3b0f718885d3aed (7369e6b = merge 8cfc9a0; 20110fd: missing file = nobody knows, asks), short turn green. Waits for the v9x fresh-rules commit; then final id, owed.sh, review 3 heavy turn.
