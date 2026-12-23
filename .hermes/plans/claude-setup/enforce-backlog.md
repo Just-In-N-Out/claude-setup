@@ -589,3 +589,5 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-22 | 1k5ntzu0vj1 fixer 1 | memory (zsh-bash-tool-gotchas) | script: turn.sh runs `bash -n` on the waiting script and the files it sources before it takes a lane, and keeps the ticket while they don't parse | offered
 - 2026-12-22 | 1k5ntzu0vgd join | leorna (gates.md) | script: proofs.sh lists added lines that both parents have once and the merge has twice, run at every bring-in | offered
 - 2026-12-22 | 1k5ntzu0vgd join | leorna (gates.md) | test: a chattest helper that names a chat's next file with a greater id, used instead of ids joined by hand | offered
+- 2026-12-22 | 1k5ntzu0vgc live run | feature-dispatch (ac-verification) | test: two concurrent Add calls on one Claude Code chat, repeated, each added id in the file once (toolconnector/internal/chat) | being built by the vgc builder
+- 2026-12-22 | 1k5ntzu0vgc live run | feature-dispatch (ac-verification) | script: clean-up check that takes the scratch folders and port range and fails if a process has its cwd, exe or HOME there or a port still listens | offered
