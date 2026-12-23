@@ -19,3 +19,4 @@ Remove them only when no Codex and no Claude program is open on Windows. Copy ea
 4. `.claude.json`: under `projects`, the whole key `C:/demo/recipes` (it holds `"hasTrustDialogAccepted": true` and the counters of that one visit).
 
 Not to be removed: `.codex\.sandbox-bin\codex-command-runner-0.180.0.exe`. Codex put it there itself.
+- live checker 2026-12-23: 4 Codex chats under C:\demo\… are still in Windows Codex's own list or record; same condition: only with his Codex closed.
