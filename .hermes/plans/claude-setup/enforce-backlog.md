@@ -603,3 +603,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-23 | 1k5ntzu0v9x fixer 4 | mutation-testing-discipline | script: the test wrapper (go test -exec, empty-home.sh) starts every test program inside a 4 GB memory scope, so a break run by hand can't fill the PC (10.3 GB on 2026-12-23) | offered
 - 2026-12-23 | 1k5ntzu0v9x review 6 | feature-dispatch | script: review-check.sh refuses MOVE ON when the evidence folder has no finished full-gate log (make check, EXIT=0) that names the reviewed head | offered
 - 2026-12-23 | 1k5ntzu0xe6 live server | leorna (live-acceptance-setup) | script: snap.mjs catches fetch errors and prints only the error code, so no server IP reaches a log | offered
+- 2026-12-23 | 1k5ntzu0xe6 live server | memory desktop-freeze-windows-commit | script: turn.sh takes a minimum for free Windows memory and checks it before it takes all lanes | offered

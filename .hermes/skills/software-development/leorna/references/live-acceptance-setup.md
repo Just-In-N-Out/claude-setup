@@ -187,6 +187,7 @@ Save source/artifact pins, exact new process/window handles, mode/architecture, 
 **Live server data (1k5ntzu0xe6, 2026-12-23):**
 - Deleting a test project also deletes its shares, taken-back ones included (`context_shares.project_id` is ON DELETE CASCADE), while their hidden uploads stay. Record the share's fingerprint and the upload's id before the project goes, or nobody can prove later which upload was its copy.
 - Backup of the managed databases from this PC: long reads get cut, so check every exit code. ClickHouse in parts (`cityHash64(session_id) % 16`) with a retry per part; `mongodump --db=leorna --numParallelCollections=1`; in the check copy `ReplacingMergeTree` in place of `ReplicatedReplacingMergeTree(...)`; run the mongo image with `--user 1000:1000` and `--entrypoint`, or it can't read a mode-600 login file.
+- A test team stays without members: the list shows real colleagues, and the demo admin can open its project anyway. The project form needs `expiresAt`, or it answers 400.
 - Error texts of node's fetch and mongodump print the server's IP: send every live check's output to a private file and mask IPv4, IPv6 and `scw.cloud` names before showing it.
 
 ## Driving the real Windows app from WSL (ctxsw-batch1 Windows live check, 2026-12-21)
