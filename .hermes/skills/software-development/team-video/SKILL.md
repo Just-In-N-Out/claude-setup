@@ -1,0 +1,45 @@
+---
+name: team-video
+description: "Use when making a Leorna video for Justin's team or shorts."
+version: 0.1.0
+author: Justin (Justin-Leorna)
+license: MIT
+metadata:
+  hermes:
+    tags: [leorna, video, demo, update, recording]
+    related_skills: [leorna]
+---
+
+# Videos for Justin's team
+
+How Justin wants a video that shows what he is building. His words of 2026-12-23: "at the start I want to give the teammate an overview of what we are building … and the features that it will have … sort of like a video which showcases what I really have been working on and give an importance and how it's really going to help the team", and "explain that it [didn't] have this before".
+
+## Pick the kind first
+| Kind | Length | Shape |
+|---|---|---|
+| **Feature showcase for the team** (a big feature) | 2–2.5 min | the five parts below |
+| **Update** (several small changes) | 3–4 videos of 30–60 s | one sentence per change, only the important parts |
+| **Architecture** (for the CTO and the team) | 2–2.5 min | one connected story, overview first, each part says why |
+| **Short / demo** | under 60 s | a problem-first opening, then the product; own concept, original Leorna end card |
+
+## Feature showcase: five parts
+1. **Before (about 15 s):** what you could not do until now, as a moment everybody knows. "Until now, a chat stayed in the tool you started it in."
+2. **What we are building (25–40 s):** the features at a glance, one short line and one simple picture each, before any demo. What isn't finished is marked "coming next".
+3. **Live, the main feature:** the real app and real terminals, with a big example, not a toy one.
+4. **Live, the team side:** what a teammate gets from it (sharing, handing over).
+5. **Why it matters (about 15 s):** before and after in one line, and how it helps the team every day.
+
+## Rules
+- **It works first, then it is recorded** ("Let's check first all this works", 2026-12-23): only what a live run on the same build has shown. No made-up numbers, no dates promised.
+- **Real recordings** for the product; only the overview, before/after and end cards are drawn. Waiting may be cut when the real time is named.
+- One connected story: crossfades, no hard cuts, no dips to black; each scene as long as its voice line plus about 1 s; the last picture holds about 2 s after the voice.
+- Plain words, "we" and "Leorna", no card ids, no jargon in the voice.
+- No script to approve: make a draft, show it, change it. Never upload or post it unasked.
+- **Private things in no frame:** server address, email, real names, user folders, PC name, ids, other chats. Made-up chats that read well, never scrambled text and never a real chat. One account on the server means nothing on the screen claims to be a second person.
+- Before a recording: ask for the screen with a start and end time, back up his settings, restore after (`leorna`, live run rules).
+
+## Tools
+Notes `desktop-video-toolchain` (WSL desktop: voice `af_heart` 1.05, static ffmpeg, page-to-video) and `demo-video-toolchain-mac` in the memory folders; scripts in `~/.hermes/plans/leorna/videos-s12/scripts/` and `videos-context-switching/scripts/`. Shorts: memory note `leorna-shorts-structure`.
+
+## Check before showing it
+Watch it once whole. Every frame free of private things, every feature sentence true today or marked "coming next", voice and picture on the same thing, sound to the end.
