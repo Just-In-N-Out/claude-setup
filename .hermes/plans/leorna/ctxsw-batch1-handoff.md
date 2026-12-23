@@ -488,3 +488,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23: batch ecec73c: full e2e -race 159/0/52, make check 0; chatupload 375 s of 600 s. Short review a36023 running.
 - 2026-12-23 09:14 local: vgd test-only commit ready in scratch (V01, V05, V06, V09, S04b, histories 100, race cured; product right), waits for its timing run; then the shared id, then full gates once. History of 8504f87/b712447 is public now: no amend, no rebase below them.
 - 2026-12-23 09:15 local: vj1 REVIEW 4 CLEAN at e529aa1 (final). Fixer a3cf closes R4-4 (11 pairings) + R4-5, then shared id, then make check; then short delta review, verifier, auditor.
+- 2026-12-23 09:18 local: vgc: privacy gap found by its builder (private mark read before the wait at 'Close it there'), fix + 6 cases come on 8504f87 (which is pushed: known gap there too); review 2 told.
