@@ -1,7 +1,7 @@
 # REVIEWER brief, round 1 (full): 1k5ntzu0vgc, switching back continues your own chat — leorna-client
 
 **Role:** fresh, independent REVIEWER, report only. Change no source, commit nothing. **Model:** Opus 5.6, effort high. Paths under `/home/justin/.hermes/plans/leorna/`. Write only into `evidence/1k5ntzu0vgc/review-1/` and your scratch `~/.cache/rvgc1/` (`TMPDIR=/tmp/rvgc1`; delete both at the end).
-**Range:** **`3de7a7e13fddfe856d77494067a1d30037267df2..HEAD`** (your prompt names HEAD): the whole story on top of the "went back in Codex" branch it stacks on. Your own detached `git clone --shared` of `/home/justin/Leorna/leorna-client` at HEAD.
+**Range:** **`78b31d079af058deb3824e79e9e4a9eeb30f7bb1..HEAD`** (your prompt names HEAD): the whole story on top of the "went back in Codex" branch it stacks on. Your own detached `git clone --shared` of `/home/justin/Leorna/leorna-client` at HEAD.
 **Contract:** `evidence/1k5ntzu0vgc/plan-approved.md` (AC1 to AC8, all D-decisions) with `justin-decisions.md`. **History:** `planner/`, `builder/`, `builder-2/` (its tests, breaks, `live-steps.md`), `live-first/report.md` (first live run), `follow-ups.md` (not findings).
 
 ## Look hardest at: this story WRITES INTO a person's own Claude Code chat. A damaged, lost, doubled or misplaced message is the worst outcome of the whole feature
@@ -23,8 +23,8 @@ Heavy steps only as `TURN_WAIT=10800 /home/justin/.hermes/plans/leorna/evidence/
 `leorna` (reviewer rules), `requesting-code-review`, `code-review-practice` (report only), `security-best-practices`, `privacy-compliance-guard`, `mutation-testing-discipline`. Read both `references/repeat-mistakes.md` files (leorna, feature-dispatch) and `gates.md` first.
 
 ## Output
-1. `review-1/review.json`: `{"round": 1, "scope": "full", "from": "3de7a7e13fddfe856d77494067a1d30037267df2", "head": "<HEAD>", "findings": [{"id": "R1-n","severity","file_line","claim","scenario"}]}` with full commit ids; empty when clean. P0 to P2 need a concrete real-use scenario or a test that can't fail; small finds are P3 (Justin wants no new cards). `feature-dispatch/references/review-loop.md` has the format and wins if this line differs.
-2. Self-check: `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/scripts/review-check.sh --repo <your clone> --base 3de7a7e13fddfe856d77494067a1d30037267df2 /home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgc`; quote its last line.
+1. `review-1/review.json`: `{"round": 1, "scope": "full", "from": "78b31d079af058deb3824e79e9e4a9eeb30f7bb1", "head": "<HEAD>", "findings": [{"id": "R1-n","severity","file_line","claim","scenario"}]}` with full commit ids; empty when clean. P0 to P2 need a concrete real-use scenario or a test that can't fail; small finds are P3 (Justin wants no new cards). `feature-dispatch/references/review-loop.md` has the format and wins if this line differs.
+2. Self-check: `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/scripts/review-check.sh --repo <your clone> --base 78b31d079af058deb3824e79e9e4a9eeb30f7bb1 /home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgc`; quote its last line.
 3. Return `{verdict, ac_status[], findings[], gates[{name, exit}], mutants[], found_else[], skill_lessons[]}`; live parts `not_run`.
 
 ## Rules

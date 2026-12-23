@@ -1,8 +1,8 @@
 # REVIEWER brief, round 2 (full): 1k5ntzu0vgd, Codex chats where the person went back — leorna-client
 
 **Role:** fresh, independent REVIEWER, report only. **Model:** Opus 5.6, effort high. Write only into `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgd/review-2/` and your scratch `~/.cache/rvgd2/` (`TMPDIR=/tmp/rvgd2`: /tmp is memory, small files only, look at its size after every killed or red run; delete both at the end).
-**Range:** **`<BASE>..HEAD`** (your prompt names both; BASE is the small-fixes head that was merged in last): the whole story. Your own detached `git clone --shared` of `/home/justin/Leorna/leorna-client` at HEAD.
-**Everything in `briefs/1k5ntzu0vgd-rewound-codex-chats-review-1-client.md` applies** (contract, what to look at hardest, load, skills, output, rules), with: folder `review-2`, ids `R2-n`, `"round": 2, "scope": "full", "from": "<BASE>"`, `review-check.sh --base <BASE>`, containers `rvgd2-*`; folder variables in scripts as `"${dir:?}"`.
+**Range:** **`91390f60d43364ca2e88ca430b402d3b1f7e9e47..HEAD`** (your prompt names both; BASE is the small-fixes head that was merged in last): the whole story. Your own detached `git clone --shared` of `/home/justin/Leorna/leorna-client` at HEAD.
+**Everything in `briefs/1k5ntzu0vgd-rewound-codex-chats-review-1-client.md` applies** (contract, what to look at hardest, load, skills, output, rules), with: folder `review-2`, ids `R2-n`, `"round": 2, "scope": "full", "from": "91390f60d43364ca2e88ca430b402d3b1f7e9e47"`, `review-check.sh --base 91390f60d43364ca2e88ca430b402d3b1f7e9e47`, containers `rvgd2-*`; folder variables in scripts as `"${dir:?}"`.
 **New since round 1:** `briefs/1k5ntzu0vgd-rewound-codex-chats-fixer-1-client.md` with `evidence/1k5ntzu0vgd/fixer-1/`; the findings with their probes in `review-1/`; `evidence/1k5ntzu0v9x/fixer-4/for-the-branches.md` (every sending asks first).
 
 ## Look hardest at
