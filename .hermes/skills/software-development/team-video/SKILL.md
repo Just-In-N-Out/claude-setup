@@ -19,7 +19,7 @@ How Justin wants a video that shows what he is building. His words of 2026-12-23
 |---|---|---|
 | **Feature showcase for the team** (a big feature) | 2–2.5 min | the five parts below |
 | **Update** (several small changes) | 3–4 videos of 30–60 s | one sentence per change, only the important parts |
-| **Architecture** (for the CTO and the team) | 2–2.5 min | one connected story, overview first, each part says why |
+| **Architecture** (for the CTO and the team) | 2–2.5 min; about 5 when he asks to "explain it slowly" (stick figures, `architecture-2026-12-23`) | one connected story, overview first, each part says why |
 | **Short / demo** | under 60 s | a problem-first opening, then the product; own concept, original Leorna end card |
 
 ## Feature showcase: five parts
