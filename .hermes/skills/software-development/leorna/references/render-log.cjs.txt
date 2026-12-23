@@ -4,6 +4,9 @@
 const { chromium } = require(process.env.PLAYWRIGHT_CORE || [require('os').homedir() + '/.cache/b3-n1a-b/driver/node_modules/playwright-core', require('os').homedir() + '/tennis-booking/node_modules/playwright-core'].find(p => require('fs').existsSync(p)));
 const fs = require('fs');
 const [logPath, png] = process.argv.slice(2);
+// The desktop has no emoji font: without this one an emoji is an empty box that looks like a broken character.
+const ttf = '/mnt/c/Windows/Fonts/seguiemj.ttf';
+const emoji = fs.existsSync(ttf) ? `<style>@font-face{font-family:E;src:url(data:font/ttf;base64,${fs.readFileSync(ttf).toString('base64')})}</style>` : '';
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--disable-software-rasterizer'] });
@@ -11,7 +14,8 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&
   const body = esc(fs.readFileSync(logPath, 'utf8'))
     .replace(/^(\s*--- PASS.*|ok\s.*|PASS|EXIT=0)$/gm, '<span style="color:#7ee07e">$1</span>')
     .replace(/^(\s*--- FAIL.*|FAIL.*|EXIT=[1-9]\d*)$/gm, '<span style="color:#ff8080">$1</span>');
-  await page.setContent(`<!doctype html><html><body style="margin:0;background:#101418;color:#e6e6e6"><pre style="margin:0;padding:16px 20px;font:13px/1.45 'DejaVu Sans Mono',monospace;white-space:pre-wrap;word-break:break-all">${body}</pre></body></html>`);
+  await page.setContent(`<!doctype html><html>${emoji}<body style="margin:0;background:#101418;color:#e6e6e6"><pre style="margin:0;padding:16px 20px;font:13px/1.45 'DejaVu Sans Mono',E,monospace;white-space:pre-wrap;overflow-wrap:anywhere">${body}</pre></body></html>`);
+  await page.evaluate(() => document.fonts.ready.then(() => 0));
   await page.screenshot({ path: png, fullPage: true });
   await browser.close();
 })().catch(e => { console.error(String(e)); process.exit(1); });

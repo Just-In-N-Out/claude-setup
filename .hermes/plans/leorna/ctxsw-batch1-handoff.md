@@ -495,3 +495,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 09:26 local: video test cut seen (2:31, drawn parts good); notes sent (teammate, bigger text, no y/N question, waiting time). Recording of the real scenes running since 09:22.
 - 2026-12-23 09:27 local: review 6 proved the P2 on a real server (33 cases); four more points to a322 (last part, main.go:335, wrong number 441 vs 1,441, same chat in two places).
 - 2026-12-23 09:32 local: LIVE: 18 extra server chats matched (15 by id, 3 Shares by count); H3 passed; silent failed delete in switch seen live = way 3 of the P2, covered by a322's fix. a182 waits for the screen.
+- 2026-12-23 09:39 local: xe6 VERIFIER 1 CLEAN on b712447 (AC1-5, 7-9 accepted; AC6 client part later). BLIND AUDITOR 1 (xhigh) dispatched. Then ac-check base 249e35d.
