@@ -386,7 +386,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..4736546 100644
+index f2d882d..90aae5f 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -770,7 +770,7 @@ index f2d882d..4736546 100644
 +   Likewise a "present" check passes when the page shows the value elsewhere
 +   (the generated host in three cards; "Scaleway" in the header): assert the
 +   specific element (its id plus `value`, or the status line) and the absence
-+   of the wrong state (86bccndx6 auditor 2); and an "absent" check alone passes on a page whose whole section vanished on the error path, so pair it with a positive assertion of the refused state (its status line; 86bccndx6 review 10).
++   of the wrong state (86bccndx6 auditor 2); and an "absent" check alone passes on a page whose whole section vanished on the error path, so pair it with a positive assertion of the refused state (its status line; 86bccndx6 review 10). Likewise a random or exhaustive step sequence: count per kind of step what it did (requests, changed rows), since a step the product refuses passes silently and looks like coverage (1k5ntzu0vgd review 3: "Upload now" sent nothing in 120 of 120).
  2. **Wrong layer.** The test exercised the base module while production
     constructed a subclass that overrode the method. Exercise the class
     production actually builds.
