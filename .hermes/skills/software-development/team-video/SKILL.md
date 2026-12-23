@@ -1,7 +1,7 @@
 ---
 name: team-video
 description: "Use when making a Leorna video for Justin's team or shorts."
-version: 0.1.0
+version: 0.2.0
 author: Justin (Justin-Leorna)
 license: MIT
 metadata:
@@ -39,9 +39,10 @@ How Justin wants a video that shows what he is building. His words of 2026-12-23
 - No script to approve: make a draft, show it, change it. Never upload or post it unasked.
 - **Private things in no frame:** server address, email, real names, user folders, PC name, ids, other chats. Made-up chats that read well, never scrambled text and never a real chat. One account on the server means nothing on the screen claims to be a second person.
 - Before a recording: ask for the screen with a start and end time, back up his settings, restore after (`leorna`, live run rules).
+- **While recording** (2026-12-23): a script types a terminal line only when the last screen line is an empty prompt (an AI tool still open takes the line as a message and answers it: twice). Put the demo chat into an "Upload" folder right before the take, or the helper has sent it already and the switch says "sent 0 new messages".
 
 ## Tools
-Notes `desktop-video-toolchain` (WSL desktop: voice `af_heart` 1.05, static ffmpeg, page-to-video) and `demo-video-toolchain-mac` in the memory folders; scripts in `~/.hermes/plans/leorna/videos-s12/scripts/` and `videos-context-switching/scripts/`. Shorts: memory note `leorna-shorts-structure`.
+Newest scripts for a showcase with real recordings: `~/.hermes/plans/leorna/videos-context-switching/progress-2026-12-23/scripts/` (2:31 made in about 3 hours). Convert every part to yuv420p, tv, bt709 before joining, or black turns green. For a zoom, interpolate the visible width (1/zoom) and keep the view inside the picture; inside one app page pan the crop, since a crossfade of two crops doubles the text. Notes `desktop-video-toolchain` (WSL desktop: voice `af_heart` 1.05, static ffmpeg, page-to-video) and `demo-video-toolchain-mac` in the memory folders; scripts in `~/.hermes/plans/leorna/videos-s12/scripts/` and `videos-context-switching/scripts/`. Shorts: memory note `leorna-shorts-structure`.
 
 ## Check before showing it
-Watch it once whole. Every frame free of private things, every feature sentence true today or marked "coming next", voice and picture on the same thing, sound to the end.
+Watch it once whole; an agent can't hear it, so say that he should listen once before showing it. Say too what was cut, covered or played by one account. Claims at the end use the same proven words as the overview ("You decide what uploads", not "the company stays in control"). Every frame free of private things, every feature sentence true today or marked "coming next", voice and picture on the same thing, sound to the end.

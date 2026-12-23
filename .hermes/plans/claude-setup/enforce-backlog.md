@@ -597,3 +597,5 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-23 | 1k5ntzu0vgd | mutation-testing-discipline | script: the turn runner refuses a log with no EXIT=0 line or with '--- FAIL' (wrapper scripts that end in echo or date exit 0) | offered
 - 2026-12-23 | ctxsw live run | leorna (live-acceptance-setup) | script: `shr.sh`/`imp.sh` of the live kit print "FAULT NOT HIT" when a fault is set and the proxy log has no line for it | offered
 - 2026-12-23 | ctxsw live run | leorna (gates) | test: a first upload over 16 MiB made private between two steps leaves 0 messages or is told | being built by the v9x fixer (b85192e)
+- 2026-12-23 | context switching video | team-video | script: the recorder's `term.sh say` refuses a shell line unless the last screen line is an empty prompt | offered
+- 2026-12-23 | context switching video | team-video | script: `cut.py` ends with an ffprobe check (yuv420p, tv, bt709) | offered
