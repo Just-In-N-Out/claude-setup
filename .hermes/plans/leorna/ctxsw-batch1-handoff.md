@@ -497,3 +497,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 09:32 local: LIVE: 18 extra server chats matched (15 by id, 3 Shares by count); H3 passed; silent failed delete in switch seen live = way 3 of the P2, covered by a322's fix. a182 waits for the screen.
 - 2026-12-23 09:39 local: xe6 VERIFIER 1 CLEAN on b712447 (AC1-5, 7-9 accepted; AC6 client part later). BLIND AUDITOR 1 (xhigh) dispatched. Then ac-check base 249e35d.
 - 2026-12-23 09:40 local: VIDEO: no scene recorded yet at 09:43 (recorder changed); screen free ~10:30, draft ~11:15; a41f may hold the queue (TURN_FIRST+ALONE, max 30 min).
+- 2026-12-23 09:48 local: vgc: three more gaps of the kind fixed in the worktree (33+6 cases), commits before the shared merge. AC7 FAILED once 09:36: Codex 'Resuming session…' 90 s in the closed net; cause wanted (P1 if real). Claude Code on the PC updated ITSELF to 2.1.357 at 09:07: AC7 with it.
