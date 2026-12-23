@@ -507,3 +507,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 10:04 local: vgc head e7cebf071123fd2a4ebef9dfeaee00812514a8cd (one sign-in per test); two more commits wait for a turn. AC7 slow Codex start: likely a NEW home copying its 413 MB server under load (not the chat, ~45 openings); not proven, 18 more openings next.
 - 2026-12-23 10:09 local: review 6: cure of the P2 right in 33 real-server cases; ONE more of the kind (Continue, then private: 'never uploaded') -> a322 fixes it in the same shared id; id later than 10:15.
 - 2026-12-23 10:09 local: Codex slow start seen: a new home copies its 413 MB server (11.7 s, ended by itself); 90 s one not reproduced yet. 0.180.0 pair goes to the joined live run (added to next-joined-run.md).
+- 2026-12-23 10:14 local: v9x shared id now ~10:50 (Continue notes what it sent; new private sentence everywhere -> longer list of tests to change, vj1 too).
