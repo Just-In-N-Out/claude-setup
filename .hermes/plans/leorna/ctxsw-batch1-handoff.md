@@ -493,3 +493,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 09:24 local: trap for the v9x UploadedAt cure (last step without a message / half line at the end) passed from vgd's fixer to a322, with the condition 'whole'. Conflict expected at row.UploadedAt when vgd merges the shared id (ae07 resolves with whole + emptying).
 - 2026-12-23 09:25 local: v9x shared id planned ~10:15 (ONE id: 789d06c = 303 + harness + 1 s sign-in, 23 of 23 e2e green in 376 s; plus take-back fix, table tests, `leorna private` during a send with a small table `sending` in chats.db).
 - 2026-12-23 09:26 local: video test cut seen (2:31, drawn parts good); notes sent (teammate, bigger text, no y/N question, waiting time). Recording of the real scenes running since 09:22.
+- 2026-12-23 09:27 local: review 6 proved the P2 on a real server (33 cases); four more points to a322 (last part, main.go:335, wrong number 441 vs 1,441, same chat in two places).
