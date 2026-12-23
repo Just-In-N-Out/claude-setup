@@ -410,3 +410,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 02:39 local: v9x FINAL HEAD now 92c547e1c6a5c0a599a38d7f028ab951cb323512 (four test lines on f5b893e; 34 of 34 breaks of the cure caught).
 - 2026-12-23 02:42 local: vgd REVIEW 2 written: 4 P3, no P0–P2 at de42b0f (report to come). fixer-1/states.md found four more gaps in the trial merge, closed (53 breaks); short turn queued, then merge commit.
 - 2026-12-23 02:50 local: BATCH fixer 10 DONE at 5ee7200: full e2e with -race 159 pass / 0 fail / 52 skip, make check 0, all light gates 0. Next: its short review (running), then verifiers jhu 7, jhv 7, jjv 8.
+- 2026-12-23 02:55 local: vgd REVIEW 2 report in: CLEAN (AC1–AC6 pass, AC6 with real tools; 44 + 25 breaks killed). Fixer 1 takes R2-1, R2-3, R2-4 after the merge commit. Next for vgd: merge 995f6fe, merge vj1 head, owed.sh, review 3 (delta; own state table first), verifier, auditor.
