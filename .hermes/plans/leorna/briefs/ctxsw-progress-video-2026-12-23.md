@@ -30,3 +30,6 @@ Part 1: ready or not, the scenes with their sentences, the list of screen steps 
 
 ## Changed 2026-12-23, ~09:15 (Justin's words)
 "Let me know when the video is done ok add music have a nice transition this will be showcased to the CEO and COO". Audience CEO and COO: what it is worth, no jargon, readable on a projector; music we may use (own script or CC0), quiet under the voice; one transition style; original Leorna end card. Main session looks at 8 to 10 stills before he gets it. Tell him when it's done (push notification too).
+
+## Changed 2026-12-23, ~09:20 (Justin's words)
+"Make sure at the end of the video I talk about the features I am working on now ok and tell me what they are before you mention in the video". List shown to him in chat (five lines: back into your own chat; import into Ubuntu; take back a share deletes the server's copy; Codex chats that went back; picks the right chat or asks). Not in the final cut before his word.
