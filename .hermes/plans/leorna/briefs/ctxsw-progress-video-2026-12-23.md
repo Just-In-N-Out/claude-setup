@@ -33,3 +33,4 @@ Part 1: ready or not, the scenes with their sentences, the list of screen steps 
 
 ## Changed 2026-12-23, ~09:20 (Justin's words)
 "Make sure at the end of the video I talk about the features I am working on now ok and tell me what they are before you mention in the video". List shown to him in chat (five lines: back into your own chat; import into Ubuntu; take back a share deletes the server's copy; Codex chats that went back; picks the right chat or asks). Not in the final cut before his word.
+**Justin's answer, ~09:30:** "Ok mention 1,2,3 and mention they are being built". Exactly these three: back into your own original chat; import straight into Ubuntu; taking back a share deletes the server's copy. Said as "being built now".

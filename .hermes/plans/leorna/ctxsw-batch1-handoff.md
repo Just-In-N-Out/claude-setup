@@ -481,3 +481,5 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-23 09:05 local: vj1 review 4: MOVE ON at e529aa1 (provisional: 3 breaks wait for a turn, one decides R3-3). Next for vj1: harness/product commits from v9x merged on 6134025 -> short delta review -> verifier, auditor.
 - 2026-12-23 09:07 local: video end part 'What we're working on now': five features listed to Justin, WAITS for his word -> forward to a41f.
 - 2026-12-23 09:08 local: v9x P2 REAL (private during switch leaves a part, no word): fixer a322 cures it on part-known with a table test; then ONE id with all (303 line, harness, sign-in wait, this) -> vj1 a3cf, vgd ae07, vgc a0c2, review 6 a083.
+- 2026-12-23 09:08 local: video end: Justin: 'Ok mention 1,2,3 and mention they are being built' (forwarded).
+- 2026-12-23 09:10 local: VIDEO earlier: live checker hands the screen over ~09:40, then I tell a41f 'the screen is yours, record' (~45 min), then the screen goes back to a182. Draft ~11:00; told Justin 'around noon'.
