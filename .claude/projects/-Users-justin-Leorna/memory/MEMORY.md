@@ -35,3 +35,4 @@
 - [Opus 5.6 only, never Fable](opus-5-6-only-never-fable.md) — every pipeline role in every project, at its role's effort (2026-12-21); how to check what an agent runs on
 - [Codex flashing: version mismatch](codex-flashing-version-mismatch.md) — screen older than its self-updated server; plain npm -g updates the wrong copy (nvm one runs)
 - [No new cards unless big](no-new-cards-unless-big.md) — 2026-12-22: finish the cards in progress; small finds go to follow-ups without asking, a new card only for a pretty big issue
+- [Windows calls from WSL hang](wsl-windows-calls-hang.md) — "accept4 failed 110" = Ubuntu memory in small pieces; no-root one-liner fixes it in 2 s, no WSL restart needed
