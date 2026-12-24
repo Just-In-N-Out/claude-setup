@@ -388,7 +388,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..2d1c380 100644
+index f2d882d..d422bb8 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -635,7 +635,7 @@ index f2d882d..2d1c380 100644
 +   exact times on each side. A hostile-title escaping test whose payload calls `alert()` turns an
 +   innerHTML mutant into a headless-Chrome hang graded "killed" with no
 +   assertion: use a payload that only sets a marker (or neutralise the alert in
-+   the mutant) and require the test's own assertion line (1k5ntzu0b0u review 1). A scripted page test gives the page a turn after every click (`await sleep(0)` in the driver) and starts an outside change only once every asked-for answer is back: otherwise two clicks land in one task and the reading asked for on leaving a tab stands in for the one coming back should ask for (1k5ntzu0jhu fixer 15: two navigation mutants lived until then). A "tool Y is never
++   the mutant) and require the test's own assertion line (1k5ntzu0b0u review 1). A scripted page test gives the page a turn after every click (`await sleep(0)` in the driver) and starts an outside change only once every asked-for answer is back: otherwise two clicks land in one task and the reading asked for on leaving a tab stands in for the one coming back should ask for (1k5ntzu0jhu fixer 15: two navigation mutants lived until then). For "an older answer never replaces a newer click", hold the answer back after the reading is made: held before it, the late answer carries the new state and the break can't show (review 22). A "tool Y is never
 +   started" clause tested with no Y on PATH can't fail (a mutant that also
 +   starts Y and ignores not-found passes): install a recording fake for every
 +   tool the clause names. An "in the same terminal" clause needs the fake to
