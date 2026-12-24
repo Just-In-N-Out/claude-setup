@@ -388,7 +388,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..dbbc3e2 100644
+index f2d882d..263cdb2 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -513,7 +513,7 @@ index f2d882d..dbbc3e2 100644
  
  ## Procedure
  
-@@ -71,42 +157,228 @@ itself prove that the entire test is worthless.
+@@ -71,42 +157,231 @@ itself prove that the entire test is worthless.
     prove its sensitivity without pretending it supplied the original RED.
  2. **Enumerate mutations.** One per claim selected for sensitivity proof. Write them as
     *reverting* edits: disable the guard, restore the old operator, delete the
@@ -624,7 +624,10 @@ index f2d882d..dbbc3e2 100644
 +   survivor there unreached (1k5ntzu0b0q fixer 3). For an AC's upper bound
 +   ("at most 16 MiB", "at most 256 KiB") narrower mutants still meet the
 +   words: also assert the bound is used (each chunk but the last within one
-+   input line of the cap, a greedy fill within one item of the budget). A window measured on a
++   input line of the cap, a greedy fill within one item of the budget). A "never again in this
++   period" clause needs its check one second before the period ends, once per state
++   the item can be in (declined, used, open): checks at 18 and 30 minutes let a
++   60-minute snooze survive (1k5ntzu0jhv verifier 7). A window measured on a
 +   coarse real clock (Linux moves a tty's access time in 8 s steps) can't be
 +   edged by real typing: copy a real recorded note into the AC test and set
 +   exact times on each side. A hostile-title escaping test whose payload calls `alert()` turns an
@@ -719,7 +722,7 @@ index f2d882d..dbbc3e2 100644
     apply→run→restore in try/finally, because a harness exception can otherwise
     leave mutated source behind. After a mid-cycle crash, compare the working
     file with the saved green bytes and restore before launching another probe.
-+   **When a build per mutant is too slow** (a memory gate, a big package): build one test program with `go test -c -overlay` that holds every mutant behind `mut("ID")`, which reads an env var (a small file instead when the test starts a child process with its own environment; put `mut` in an existing package, since `go vet` fails on a folder only the overlay has), and run it once per mutant after an unmutated control (Leorna 1k5ntzu0vgc: 71 mutants in about 10 minutes). An `sh` program can be mutated as text at run time; check that the text occurs exactly once.
++   **When a build per mutant is too slow** (a memory gate, a big package): build one test program with `go test -c -overlay` that holds every mutant behind `mut("ID")`, which reads an env var (a small file instead when the test starts a child process with its own environment; put `mut` in an existing package, since `go vet` fails on a folder only the overlay has), and run it once per mutant after an unmutated control (Leorna 1k5ntzu0vgc: 71 mutants in about 10 minutes). An `sh` program can be mutated as text at run time; check that the text occurs exactly once. When only page files change that a Go test reads from disk by a relative path, run the head's prebuilt test program inside the changed copy, with a comment-only page edit as the control (12 s instead of 41 to 140 s).
  4. **Require the intended failure for every mutation.** A nonzero exit from
 -   compilation, setup or an unrelated guard is not a killed mutation. Inspect
 +   compilation, setup or an unrelated guard is not a killed mutation. With in-memory load-hook
@@ -754,7 +757,7 @@ index f2d882d..dbbc3e2 100644
     Validate evidence against the exact intentional variant and actual process
     return, not pristine-only assumptions or attempted-publication flags.
     Repair diagnostic readers offline against retained output; preserve their
-@@ -130,7 +402,7 @@ itself prove that the entire test is worthless.
+@@ -130,7 +405,7 @@ itself prove that the entire test is worthless.
     When that restored matrix already passed and the allocation is closed,
     verify its source/input bindings rather than rerunning it for a grader
     repair or repeated freshness notice. Report original RED/GREEN, later
@@ -763,7 +766,7 @@ index f2d882d..dbbc3e2 100644
  
  `scripts/mutation_probe.py` enforces steps 3-6.
  
-@@ -142,12 +414,22 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -142,12 +417,22 @@ transcripts in `references/blind-test-patterns.md`.
  1. **The assertion matched a comment.** A test regexed a window of source and
     found its keyword inside an explanatory comment, not the code. Parse the
     *construct* (e.g. just the set literal) and strip comments before matching.
@@ -787,7 +790,7 @@ index f2d882d..dbbc3e2 100644
  4. **A different guard masked the one under test.** A per-person cap test
     passed because a dedup guard fired first; deleting the cap entirely stayed
     green. Build fixtures that isolate the guard under test, and add a
-@@ -155,12 +437,33 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -155,12 +440,33 @@ transcripts in `references/blind-test-patterns.md`.
   `assert result == []` passes trivially. The same masking happens inside a
   single bad-input case: a non-loopback host given an out-of-range port is
   rejected by the port check, so widening the host check survives. Make each
@@ -822,7 +825,7 @@ index f2d882d..dbbc3e2 100644
     Execute the real producer-to-consumer path with inert external transport,
     keep the decision backend real, and assert its state change. For added
     identity fields, observe the actual published object and fail on an
-@@ -170,16 +473,32 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -170,16 +476,32 @@ transcripts in `references/blind-test-patterns.md`.
     `references/blind-test-patterns.md` for concurrent callback paths.
  6. **A redundant fallback masked the primary path.** Two mechanisms resolved
     the same input, so either could be deleted invisibly. Test each path with a
@@ -858,7 +861,7 @@ index f2d882d..dbbc3e2 100644
     Preserve literal routing values in SDK fakes and assert the intended branch
     was reached: a MagicMock callback string can make `.startswith()` truthy
     and divert the test into an unrelated handler. Fake transport, not the
-@@ -189,7 +508,11 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -189,7 +511,11 @@ transcripts in `references/blind-test-patterns.md`.
     legitimately empty ones. A test filtered to a cfg-gated family lists zero
     tests when the cfg is off; a fake that returns a non-empty listing hides a
     parser that rejects that correct output. The cost lands where a run cannot
@@ -871,7 +874,7 @@ index f2d882d..dbbc3e2 100644
  9. **The assertion was satisfied by the ambient config, not the logic.** A
     clamp/floor test asserting only `scope["floor"] >= 200000` against the live
     config passes even when the clamp is deleted, because the config already
-@@ -197,7 +520,12 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -197,7 +523,12 @@ transcripts in `references/blind-test-patterns.md`.
     hostile input — point the loader at a temp config that tries to *lower* the
     floor, then assert the clamped value exactly — plus a separate
     missing-config case asserting the defaults. Rule: a guard that normalizes a
@@ -885,7 +888,7 @@ index f2d882d..dbbc3e2 100644
  10. **The test never ran.** Dependency-gated tests that early-`return` when an
      env var (a DB URL, a service endpoint, an API key) is unset report as
      PASSES, so "N passed" can mean "N minus the important ones". The suite
-@@ -208,6 +536,10 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -208,6 +539,10 @@ transcripts in `references/blind-test-patterns.md`.
      distinction is selected and authorized within the remaining allowance.
      Missing or skipped required cases block acceptance; report permitted optional
      or platform skips with reasons instead of failing every skip message.
@@ -896,7 +899,7 @@ index f2d882d..dbbc3e2 100644
      Full transcript in `references/blind-test-patterns.md`.
  
  11. **Check-then-act races are invisible to sequential tests.** A publisher that
-@@ -215,17 +547,30 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -215,17 +550,30 @@ transcripts in `references/blind-test-patterns.md`.
      `os.replace` passes every "existing target refused" test, yet a mutation
      from `os.link` to `os.replace` survives, because the check fires first.
      Kill it by patching the pre-check to report "absent" over a real foreign
@@ -931,7 +934,7 @@ index f2d882d..dbbc3e2 100644
  2. **Mutate the source the tests import.** If tests read one copy and the
     deployed service loads another, sabotaging one proves only file parity.
     Confirm which path is under test first.
-@@ -240,7 +585,15 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -240,7 +588,15 @@ transcripts in `references/blind-test-patterns.md`.
     check" is the obvious mutation; "accept MORE than intended" is the one that
     finds authorization and identity bugs — e.g. matching a shared parent ID
     instead of the specific resource binds an arbitrary sibling, and accepting
@@ -948,7 +951,7 @@ index f2d882d..dbbc3e2 100644
  5. **A long-failing test may be stale, not a real defect.** Before "fixing"
     code to satisfy it, check whether the test seeds state the code stopped
     reading: `git log -S'<key>'` on the key the fixture writes. A test can
-@@ -261,7 +614,11 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -261,7 +617,11 @@ transcripts in `references/blind-test-patterns.md`.
     very edits being tested. Stale mutated bytecode can fake either red or green
     despite correct-looking source.
  8. **Distrust an ad-hoc probe before distrusting the code.** When a quick
@@ -961,7 +964,7 @@ index f2d882d..dbbc3e2 100644
     a probe that calls the function twice on one connection (easy to do via an
     `or`-fallback expression) double-applies a stateful operation and reports
     impossible results. Reproduce through the actual test before concluding the
-@@ -290,13 +647,125 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -290,13 +650,125 @@ transcripts in `references/blind-test-patterns.md`.
      another discovery test failing does not establish this method's sensitivity.
      Preserve the old and strengthened oracles, apply the identical production
      mutation to each, and report their distinct outcomes without retroactively
@@ -1089,7 +1092,7 @@ index f2d882d..dbbc3e2 100644
  `references/mutation-evidence-validation.md` for copy-path checks, delegated
  controller qualification, diagnostic parsing, unittest subTest/exception
  behavior and compiled-function rebinding. Qualify those instruments before
-@@ -325,3 +794,11 @@ spending another product run; an unreadable report is not a failed product.
+@@ -325,3 +797,11 @@ spending another product run; an unreadable report is not a failed product.
  - Include and catch a widening mutation when permission/identity/input restrictions
    are in scope. Preserve failures and stop/narrow within the primary allowance;
    do not extend execution to make the selected mutation list green.

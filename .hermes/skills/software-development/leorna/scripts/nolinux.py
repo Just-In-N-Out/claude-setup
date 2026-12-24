@@ -16,6 +16,8 @@ def built(path, text, goos):
     tags = {goos, "cgo", "unix"} if goos != "windows" else {goos, "cgo"}
     base = os.path.basename(path)[:-len("_test.go")]
     parts = base.split("_")
+    if parts[-1] in {"amd64", "arm64", "386", "arm"} and len(parts) > 1 and parts[-2] in OSES:
+        parts = parts[:-1]  # _<os>_<arch>_test.go is that OS's file too (1k5ntzu0jhv verifier 7)
     if parts[-1] in OSES and parts[-1] != goos:
         return False
     m = re.search(r"^//go:build (.+)$", text, re.M)
