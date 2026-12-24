@@ -388,7 +388,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..1407102 100644
+index f2d882d..77d038f 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -975,86 +975,15 @@ index f2d882d..1407102 100644
     a probe that calls the function twice on one connection (easy to do via an
     `or`-fallback expression) double-applies a stateful operation and reports
     impossible results. Reproduce through the actual test before concluding the
-@@ -290,13 +652,128 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -290,13 +652,57 @@ transcripts in `references/blind-test-patterns.md`.
      another discovery test failing does not establish this method's sensitivity.
      Preserve the old and strengthened oracles, apply the identical production
      mutation to each, and report their distinct outcomes without retroactively
 -    crediting the new assertion with the old RED.
-+    crediting the new assertion with the old RED. Go, test strengthened in place:
-+    put `git show <rev>:<test file>` and the mutant in one `go test -overlay`
-+    JSON, so both oracles run on the same bytes with no second checkout.
-+    Name each mutated copy by its full repo path, not its basename: two
-+    `pack_builder.go` mutants in one overlay folder gave "found packages
-+    postgres and web", a setup failure that reads as a kill by exit code (901w M5).
-+    Run a no-mutation control first in every batch and abort unless it passes, and
-+    grade a run whose tests fail at setup (a refused database, a failed ping) as
-+    INVALID, never killed (86bcxnymy fixer 1: a scratch database not named
-+    `*_test` made every mutant "KILLED").
-+    `-overlay` never reaches a test that runs its own nested `go build`/`go run`
-+    (e.g. an `-ldflags -X` stamp test): that build reads the disk, so run such
-+    mutants on a disk copy (`git archive HEAD | tar -x`) and record the overlay
-+    run as not reached (86bcxnymy builder 2, M16). A disk copy has no repo: a
-+    test reading a fixture from history (`git show <rev>:<file>`) fails there at
-+    setup, so set `GIT_DIR=<the worktree's gitdir>` inside the mutant runner
-+    (plugin-parity fixer 1), and `cd` out of a copy before removing it: a
-+    shell left in a deleted folder can't start the next mutant, which comes back
-+    "NOT APPLIED" rather than killed (look-grouping). On Windows, `OpenProcess`
-+    fails once the last handle to a finished process closes, so a STILL_ACTIVE
-+    check's mutant needs a test holding a `SYNCHRONIZE` handle (M8w-v2).
-+    `-overlay` never reaches a test that parses source from disk (`go/parser`
-+    over the package folder): it reads the unmutated file and the mutant reads
-+    as survived, so run such guards on a mutated `git archive` copy (1k5ntztyx6q
-+    review 1, X01 vs X01-disk).
-+    `-overlay` reaches files the go command compiles, including `//go:embed`
-+    files (an embedded SQL migration mutated with nothing on disk; mutate its
-+    down file too, or the cleanup rollback fails and muddies the result, 901w
-+    S1–S6). `go build -overlay` does the same for a binary (its `vcs.modified`
-+    stamp still reads false, so that stamp can't prove a binary is unmutated: each
-+    verifier or auditor builds its own; 86bcxnymy verifier): when wiring is
-+    "proven by the real binary", build one mutant binary per removed wiring
-+    line and require the real-binary probe to flip for each (86bcm901r F6).
-+    Mutate any other run-time input (a JSON record, a diff the test applies) in the real file,
-+    restore the saved bytes in `finally`, and check hash and git status;
-+    also remove folders a mutant created (a leftover empty item folder made
-+    every later mutant fail for the wrong reason) and digest folders too.
-+    The same goes for a database: a migration mutant whose round-trip test
-+    fails never rolls back, leaving its table and schema-wide index names for
-+    the next mutant to trip on, so recreate the disposable DB before each
-+    migration mutant (86bcm901z review 5, M4 vs M4-v2).
-+    An overlay can also add a file (a Replace entry for a path not on disk),
-+    or remove one: mapping an embedded file to `""` drops it from a
-+    `//go:embed` glob, so a characterization test over a shipped set fails
-+    with nothing touched on disk (86bcm9284 AC5, dropped `clickup.json`).
-+    Adding a file:
-+    swap an unreachable call (e.g. `EvalSymlinks` on a fresh temp dir) for a
-+    failing stub, apply the same swap to old (RED) and fixed (GREEN) code, and
-+    run only the failure subtest; no test hook in production (9019). `-run '^TestX$/^sub$'` whose subtest part matches nothing still prints `--- PASS`: a control needs a `=== RUN   TestX/` line (1k5ntzu0vgc). A subtest
-+    run alone (`-run 'Parent$/^sub$'`) skips the siblings that build shared
-+    state, so its RED, GREEN and mutant runs fail or pass for the wrong reason
-+    unless it builds its own fixtures (901w fixer 1). The reverse also holds: in a
-+    full run, an earlier sibling's write under the mutant can change what a later
-+    subtest reaches, so before grading a subtest a survivor, run it alone and see
-+    which earlier sibling already killed it (902a verifier, V11). A Go helper closure that captured the parent's `t` and fails inside `t.Run` aborts the parent, so later siblings never run and a mutant's kill list names only the first subtest: pass the subtest's `t` (86bcm902w fixer 1); the log line "subtest may have called FailNow on a parent test" gives it away (1k5ntzu0jhu fixer 10). When quoting the
-+    kill line, `t.Logf` lines carry the same `file_test.go:NN:` prefix as
-+    `t.Fatalf`, and under `-v` every nested `--- FAIL` prints together after all
-+    subtests ran: assign each such line to the `=== RUN` or `=== NAME` block it
-+    follows (a parent's own lines print under `=== NAME <parent>` after its
-+    subtests; 86bccndx6 verifier 4; a `t.Fatal` inside `t.Helper` functions is
-+    reported at the first non-helper caller's line, so expect that line; 86bccndx6 auditor 4; elsewhere expect the `t.Fatal*` line itself, never the `if` above it: `grep -n 't\.Fatal'` the test file; 86bcxnykn auditor 2)
-+    (`awk '/^=== (RUN|NAME)/{run=$3} /_test.go:[0-9]+:/{print run, $0}'`) and match the
-+    expected failure text (902a verifier: V12/V20/V22 first graded on a log line;
-+    902a auditor: "last line before `--- FAIL`" named the last failing subtest).
-+    In `go test -json` a parent's own Output holds only its `=== RUN`/`--- FAIL`;
-+    the `file:line` lines sit under each subtest's `Test`, so name the failing
-+    subtests as the expected tests (902a review 3: R3M2 first graded SURVIVED).
-+    A consistency tripwire (a test-side list that must match production) is often
-+    masked when production is broken, because an earlier assertion fails first:
-+    overlay the legitimate future change instead (the tripwire must fire) and pair it
-+    with a control that also updates the list (the test must pass) (901a M3c/M3d).
-+    Likewise, when a validator or a gate's exit code stops a data mutant before
-+    the test's own clause check, rerun it with that guard switched off by
-+    overlay so the test's own line must catch it; keep the guarded run as the
-+    realistic result (901a auditor 3). Mutants of a test that creates records with fixed names on a real server each need a fresh database: on a reused one the setup answers 409, which looks like a kill and is no verdict (1k5ntzu0vge builder 2). The same for a failure in the harness's own start or sign-in; cap each run at a few minutes so one hang doesn't use up a turn.
++    crediting the new assertion with the old RED. **Go:** before you
++    use `go test -overlay`, run one subtest alone, grade a Go test log by its failing
++    line, or mutate a file or database a test reads at run time, load
++    `references/go-overlay-and-logs.md`.
 +12. **A path-traversal test can be unable to fail.** When the guarded path is
 +    `<dir>/<prefix>.<id>`, an `../../evil` id makes `<prefix>.` a missing
 +    folder, so the OS refuses the path even with the sanitizer deleted. Create
@@ -1106,7 +1035,7 @@ index f2d882d..1407102 100644
  `references/mutation-evidence-validation.md` for copy-path checks, delegated
  controller qualification, diagnostic parsing, unittest subTest/exception
  behavior and compiled-function rebinding. Qualify those instruments before
-@@ -325,3 +802,11 @@ spending another product run; an unreadable report is not a failed product.
+@@ -325,3 +731,11 @@ spending another product run; an unreadable report is not a failed product.
  - Include and catch a widening mutation when permission/identity/input restrictions
    are in scope. Preserve failures and stop/narrow within the primary allowance;
    do not extend execution to make the selected mutation list green.
