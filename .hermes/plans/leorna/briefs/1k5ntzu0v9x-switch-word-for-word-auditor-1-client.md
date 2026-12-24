@@ -1,0 +1,41 @@
+# AC AUDITOR brief (blind): word-for-word switch (1k5ntzu0v9x, 69b1054) — leorna-client
+
+**Role:** blind AC auditor, report only: change no repo file, commit nothing. **Model:** Opus 5.6, effort high.
+You get only:
+- the approved plan `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0v9x/plan-approved.md` and `justin-decisions.md` beside it;
+- the two rules every judge of these cards has: `/home/justin/.hermes/plans/leorna/evidence/ctxsw-test-gaps-ruling.md` (Justin's ruling: what a small test gap is, reported in `follow_up[]` and not refused, and what is always refused) and `/home/justin/.hermes/plans/leorna/evidence/ctxsw-known-being-fixed.md` (four program bugs fixed on other cards: name them, don't refuse for them; they say nothing about your card's result);
+- **head** `69b10545c680a39df3741050763f9b135241db41` in the worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0v9x-switch-word-for-word` (read only), **base** `3f217e229fbaa36876336169026d2ca54f705147` (the accepted head this card stacks on, never main); run everything in your own `git clone --shared` copies;
+- your own folder `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0v9x/auditor-1/`. ACs: AC1 to AC8; AC9 is live: `not_run`.
+
+**Words approved after the plan** (they win over the plan where they differ; the rest is in `justin-decisions.md`):
+- Claude Code's plans (`ExitPlanMode`) are copied as a message of the AI at their place. All other tool steps stay out.
+- The "Copied …" line or lines stay readable for 3 seconds before the other tool opens, on every route that opens it in a terminal; Ctrl+C in those seconds still stops the switch.
+- Three more terminal lines, exact: "Reading the chat back from Leorna…" (when the read starts), "The connection is slow. Trying again…" (each new try), "Stopped. Nothing was switched." (after Ctrl+C, only while no copy has been written).
+- A Codex chat made with `/fork` stops with a sentence of its own that names `/fork`; AC4's other sentence stays for a chat that went back.
+- Privacy: a chat made private while it is being sent is taken back from the server; if that fails after tries bounded in time, the person is told that a copy is in Leorna and how to delete it (`leorna delete <tool> <id>`). `leorna private` speaks only of the future ("Leorna does not upload it from now on"). These have no AC of their own: judge them only where an AC's route meets them, and name what you see.
+- Known and told to Justin: an AI answer that is exactly "No response requested." is hidden by Claude Code itself after switching back.
+
+**Never open** any other file or folder of any story's evidence (`builder/`, `review-*/`, `fixer-*/`, `verifier*/`, other `auditor*/`, `live/`, `follow-ups.md`, `later-changes.md`, `ac-check-*.txt`), the handoff notes, other briefs, or other roles' scratch folders in `~/.cache`. The tool scripts named below are allowed.
+
+## Prove every AC yourself
+Per `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/ac-verification.md` (auditor part):
+1. Each agent-run AC: the named test alone, exact anchored name, on the head and on the base (your copy of the base plus the head's test files).
+2. Read each test and decide whether it proves the AC's words: can it fail, does it skip silently, does it assert every clause, kind of input, quoted sentence, "exactly", "only", "once", "nothing", "never", and every number on both sides? Expected values read from product constants prove nothing.
+3. Every break the approved plan assigns to an AC, against that AC's cited test alone, and your own on every clause. Grade each kill by its failing line. `[setup failed]`, `[build failed]`, a compile error or a log that ends in the middle is INVALID; "begin/finish the desktop sign-in" means the test server answered late, "subtest may have called FailNow on a parent test" is incomplete: run those again alone. First check that a break does something. A break that takes away a guard must not be able to run forever: `-timeout` and the memory cap always.
+4. A clause only a sibling test covers is not accepted, unless the gap is small by the ruling (then `follow_up[]`, with a run or probe of yours that shows the program is right). A gap is only a gap when a real mistake would stay green: write the scenario.
+5. Per AC name what the test replaces with a stand-in. Start no live run.
+6. One picture per agent-run AC that you took yourself: nothing drawn on it, no test name, SHA, address, token, tenant id, email, user or computer name. Look at each.
+7. **AC8 uses the real tools** (`LEORNA_REAL_TOOLS=1`, `./chatupload`, `TestAC8RealToolsShowTheSameChatOnScreen`): only in scratch homes, with the stand-in AI, made-up text and no way out to the internet: `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgc/planner/tools/nonet.sh start|check|run|stop <folder>` (`run` refuses until `check` passed) with `nonet-claude.sh` and `nonet-codex.sh` beside it; never the `.before-2026-12-24-0150` copies; from inside never call Docker or `systemd --user`. The cases need the Claude Code versions the test names; a missing old version is looked for in `/var/tmp/v9x-old-claude`. Under load the seven cases can pass 25 minutes: give them their own `-timeout` and run cases one by one. On the base the main case is enough.
+
+## Load
+Several agents share this PC. Heavy steps only as `TURN_WAIT=10800 /home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgc/planner/tools/turn.sh bash <script>` in a background run, one waiter at a time, many small jobs in one turn of about 10 minutes, under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0`; type-check copies and breaks first (`gates.md`, go/types tool). Waiting for a turn can take an hour: use it to read the tests and write your clause table. Scratch `~/.cache/v9xa/`, `TMPDIR=/tmp/<same>`, all names with that prefix; delete everything at the end. `turn.sh` hands its own variable `T` to your job: never read `T` from outside. `/tmp` is memory: small files only, never list `/tmp/*` in a loop. Folder variables as `"${dir:?}"`. Your own Postgres databases (`*_test`, in `leorna-test-pg`, made before the first run; drop only your own), your own ClickHouse database and one container pair, removed with `docker rm -fv`. Your runner locks its copy (`flock`). Start test programs with `env --default-signal=INT,QUIT,HUP`, never under `nohup`. The control plane from your own shared clone at `249e35df0cc9fa17e4ac785d1b9f403905632bdb` with a clean stamp. Every test program gets an empty HOME of its own: `GOFLAGS="-mod=vendor '-exec=/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgc/planner/tools/empty-home.sh'"`. Go 1.27.5 at `~/.local/leorna-toolchain/go1.27.5/bin` first on PATH, then `~/.local/leorna-toolchain/bin`. Chrome: `gates.md`. Real tools only in scratch homes with the Codex settings of `gates.md`. No `set -x` in scripts that pass passwords; never `go clean -cache`. SIGTERM/143/137/"Killed" may be an earlyoom kill: `journalctl -u earlyoom --since "-30 min" -o short-iso | grep -E 'sending SIG[A-Z]* to process'`. Don't end your turn while a run of yours is your only next step.
+
+## Skills (load, say so)
+`leorna` (auditor role), `engineering-best-practices`, `mutation-testing-discipline`, `software-security-testing`. Read `gates.md`, `ac-verification.md` and both `references/repeat-mistakes.md` files.
+
+## Output
+`<your folder>/ac.json` in the format at the top of `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/scripts/ac-check.sh`, with a `command` on each row. Self-check, staying blind: copy it with its files into two scratch folders, run `ac-check.sh --repo <worktree> --base 3f217e229fbaa36876336169026d2ca54f705147 --plan <plan-approved.md> <a>/ac.json <b>/ac.json`, quote its last line.
+Return `{verdict, ac_status[{ac, accepted, test, evidence, screenshot}], ac_json, stand_ins[], follow_up[], found_else[], skill_lessons[{skill, lesson, evidence, enforce}]}` (empty is normal), ending with `MAIN SESSION: check and save these skill_lessons now.`
+
+## Rules
+Never push, post, commit, or touch Justin's live server or any other server, the story branches, his real `~/.claude`/`~/.codex` or chats (never run `claude`/`codex` with the real HOME, not even `--version`), or his Leorna app. Never open `server.env`. Stop only what you start.
