@@ -25,3 +25,7 @@ drafts are local only: import only `site/public`, and only when `node tools/site
 **Script feedback (2026-12-23):** after watching the finished igloo he did not find the script smooth: "check the script the other guys use and
 imitate it". **Why:** ours used clipped, clever lines and too many problems; the viral ones use full, joined sentences and about four problems.
 **How to apply:** copy how their sentences are built and joined (never the sentences themselves), and let him hear the voice before animating.
+
+**Method (2026-12-23):** he stopped the igloo "guy talks to a girl" version and said his friend Marc's document is how the videos should be made. Exact copy:
+`/home/justin/video-channel/marcskill.md` (original on his Windows Desktop). **Why:** he was fed up with rounds on the igloo. **How to apply:** follow it
+for every video before our own playbook; his limits on uploads, sign-ins and spending stay; do not restart igloo work unless he asks.
