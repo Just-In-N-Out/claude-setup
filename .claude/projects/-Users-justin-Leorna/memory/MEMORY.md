@@ -36,3 +36,4 @@
 - [Codex flashing: version mismatch](codex-flashing-version-mismatch.md) — screen older than its self-updated server; plain npm -g updates the wrong copy (nvm one runs)
 - [No new cards unless big](no-new-cards-unless-big.md) — 2026-12-22: finish the cards in progress; small finds go to follow-ups without asking, a new card only for a pretty big issue
 - [Windows calls from WSL hang](wsl-windows-calls-hang.md) — "accept4 failed 110" = Ubuntu memory in small pieces; no-root one-liner fixes it in 2 s, no WSL restart needed
+- [Desktop sudden power-offs](desktop-sudden-power-offs.md) — 2026-12-23 23:04 and 12-24 10:39: power lost, no Windows crash; suspected power supply or load spikes; tests capped at half the processor
