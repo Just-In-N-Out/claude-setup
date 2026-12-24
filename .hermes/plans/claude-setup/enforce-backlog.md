@@ -624,3 +624,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-24 | 1k5ntzu0vj1 fixer 2 | leorna (gates) | script: before a PR, run the tests on 2 processors with an empty Go cache and fail when a package takes over 500 s | offered
 - 2026-12-24 | 1k5ntzu0vj1 fixer 2 | leorna (gates) | lint or test: flag `OpenProcess` used to see whether a program runs without `GetExitCodeProcess` | offered
 - 2026-12-24 | 1k5ntzu0vj1 fixer 2 | leorna (gates) | script: a hand-over check that runs `make lint` on the head and prints the id only when it is green | offered
+- 2026-12-24 | 1k5ntzu0vge fixer 1 | mutation-testing-discipline | script: a break runner stops when a saved break's original text is not found exactly once in the current code (built in fixer-1/tools/mut2.py for one script; offered as a shared runner) | offered
