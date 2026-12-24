@@ -1150,10 +1150,18 @@ index cebff53..c12bcb4 100644
  
  ## Mandatory Validation and Agent Defect Loop
 diff --git a/skills/python-debugger/SKILL.md b/skills/python-debugger/SKILL.md
-index 95b7b66..1015169 100644
+index 95b7b66..21fab37 100644
 --- a/skills/python-debugger/SKILL.md
 +++ b/skills/python-debugger/SKILL.md
-@@ -32,7 +32,7 @@ platforms: [linux, macos]
+@@ -12,6 +12,7 @@ platforms: [linux, macos]
+ - Reproduce the exact failure before patching. Preserve command, cwd, env vars, Python executable, dependency versions, test selection, input, seed, service state, and traceback.
+ - Use the smallest useful loop: one test, one module, one script, one fixture, one request, or one input file.
+ - Prefer evidence over speculation: traceback, failing assertion, locals, logs, debugger frames, faulthandler dump, tracemalloc diff, profile, minimized fixture, or reproducer script.
++- A result that does not move after an edit: print the module's `__file__`. An old copy in a scratch folder at the front of `sys.path` silently wins over the real file (video-channel, 2026-12-23: two edits measured on stale copies).
+ - Keep debug instrumentation temporary or behind existing logging/config flags. Remove `print`, `breakpoint`, `pdb.set_trace`, broad logging, and ad hoc sleeps before final verification unless the repo explicitly wants them.
+ - Do not hide the bug by weakening tests, swallowing exceptions, changing timeouts blindly, or rewriting broad logic before the failure mode is understood.
+ 
+@@ -32,7 +33,7 @@ platforms: [linux, macos]
  3. Classify the bug:
     - Exception: inspect traceback, exception chain, locals, and boundary where invalid state first appears.
     - Wrong result: add or use a focused assertion near the invariant, then inspect inputs and intermediate values.

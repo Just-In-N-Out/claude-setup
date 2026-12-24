@@ -613,3 +613,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-23 | video-channel | video-channel CLAUDE.md | script: `kit/sound/mix.py` also lists words whose listed start is more than 0.15 s before their first voiced moment; runs with every mix | offered
 - 2026-12-23 | 1k5ntzu0xe6 live run | leorna (live-acceptance-setup) | script: one stop wrapper repeats the WSL link repair and the stop, and removes the SCREEN marker only when 0 Chrome processes are left on the profile | offered
 - 2026-12-23 | video-channel | kit/pic README | script: kit/pic/check.py sets 1080x1920 right after build(), before the subject checks | given to the director of video 002
+- 2026-12-23 | video-channel | python-debugger | script: a measuring script asserts that each project module's `__file__` lies inside the folder under test and stops otherwise; runs at the start of every Blender or numpy check | offered
