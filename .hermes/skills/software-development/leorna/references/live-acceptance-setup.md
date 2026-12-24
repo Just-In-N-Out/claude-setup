@@ -189,6 +189,8 @@ Save source/artifact pins, exact new process/window handles, mode/architecture, 
 - Backup of the managed databases from this PC: long reads get cut, so check every exit code. ClickHouse in parts (`cityHash64(session_id) % 16`) with a retry per part; `mongodump --db=leorna --numParallelCollections=1`; in the check copy `ReplacingMergeTree` in place of `ReplicatedReplacingMergeTree(...)`; run the mongo image with `--user 1000:1000` and `--entrypoint`, or it can't read a mode-600 login file.
 - A test team stays without members: the list shows real colleagues, and the demo admin can open its project anyway. The project form needs `expiresAt`, or it answers 400.
 - Error texts of node's fetch and mongodump print the server's IP: send every live check's output to a private file and mask IPv4, IPv6 and `scw.cloud` names before showing it.
+- **Update run:** send the installer's start script to a file, not a pipe (it keeps the pipe open and the call hangs). Remove the SCREEN marker and say "free" only when the stop script reports 0 Chrome processes on its profile: the Windows link can hang right after the image build (cure: memory note `wsl-windows-calls-hang`).
+- **Scripts that read big answers:** curl or a kept-open connection, never Python `urllib` (sends `Connection: close`): 420 KB answers came cut off 9 of 20 times, and 0 of 32 with a normal connection.
 
 ## Driving the real Windows app from WSL (ctxsw-batch1 Windows live check, 2026-12-21)
 
