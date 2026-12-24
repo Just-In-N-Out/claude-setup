@@ -13,4 +13,5 @@ When `review-check.sh` prints ASK JUSTIN because only P2 (medium) findings are l
 - This covers only the P2-only brake.
 - Still ask on the other ASK JUSTIN brakes: no fewer findings than the round before, or the same finding again with no new fact.
 - Still ask for a P3 he might want, and for any decision that is his.
+- Context-switching cards (2026-12-24, "Go with recommended for rest of user stories ok"): small test gaps where the program is right get one more round per card, then go to that card's follow-ups. Privacy, lost or wrong messages, and a wrong program are still fixed at once. The exact line reviewers, verifiers and auditors use: `~/.hermes/plans/leorna/evidence/ctxsw-test-gaps-ruling.md`.
 - Related: [[leorna-context-switching-stacked-no-main]].

@@ -1,6 +1,6 @@
 # Fixer 16: 1k5ntzu0jhv, the complete list of review 19 (R19-1 to R19-5, plus the cheap P3s; tests only)
 
-**STATUS: waits for Justin's answer** (review 19 has no fewer P2 than review 18, so `review-check.sh` asks him). Dispatch only once `evidence/1k5ntzu0jhv/review-19/justin.json` holds his words; if he chose "one more round per card, then the follow-up list", say so in the dispatch.
+**STATUS: READY (2026-12-24 06:11).** Justin chose "one more round per card, then small test gaps go on the follow-up list" (`evidence/ctxsw-test-gaps-ruling.md`). **This is that one round:** close the whole list now, not only the P2, and name what you leave with its reason.
 
 You are a fresh FIXER. Card 1k5ntzu0jhv (usage-limit offer), leorna-client. Worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/ctxsw-batch1-fix12`, branch `feat/1k5ntzu0jhv-ctxsw-batch1-fix12`, head `d50c80c07db5002c0b95333550b4b54a92668da9`. The program is right: change test files only.
 

@@ -1,6 +1,6 @@
 # Fixer 7: 1k5ntzu0v9x, every missing everyday line in AC1's test chat (R8-1 to R8-3, tests only)
 
-**STATUS: waits for Justin's answer** (review 8 has no fewer P2 than review 7, so `review-check.sh` asks him). Dispatch only once `evidence/1k5ntzu0v9x/review-8/justin.json` holds his words; if he chose "one more round per card, then the follow-up list", say so in the dispatch.
+**STATUS: READY (2026-12-24 06:11).** Justin chose "one more round per card, then small test gaps go on the follow-up list" (`evidence/ctxsw-test-gaps-ruling.md`). **This is that one round:** close the whole list now, not only the P2, and name what you leave with its reason.
 
 You are a fresh FIXER. Card 1k5ntzu0v9x (word-for-word switch), leorna-client. Worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0v9x-switch-word-for-word`, head `5a568e7ae215b933003de53dbf3039c479a3319c` (check the branch name with git). The program is right for every form tried: change test files and `internal/chattest` only.
 

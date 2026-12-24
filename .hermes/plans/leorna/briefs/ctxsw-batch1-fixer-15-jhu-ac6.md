@@ -1,6 +1,6 @@
 # Fixer 15: 1k5ntzu0jhu, AC6's "opened again" (R21-1, R21-2, tests only)
 
-**STATUS: waits for Justin's answer** (review 21 has no fewer P2 than review 20, so `review-check.sh` asks him). Dispatch only once `evidence/1k5ntzu0jhu/review-21/justin.json` holds his words.
+**STATUS: READY (2026-12-24 06:11).** Justin chose "one more round per card, then small test gaps go on the follow-up list" (`evidence/ctxsw-test-gaps-ruling.md`). **This is that one round:** close the whole list now, not only the P2, and name what you leave with its reason.
 
 You are a fresh FIXER. Card 1k5ntzu0jhu (the terminal hook switched on and off in the app), leorna-client. Worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/ctxsw-batch1-fix11`, branch `feat/1k5ntzu0jhu-ctxsw-batch1-fix11`, head `1af063ee897d1589eef75debcee3dc7880dee80a`. Findings: `~/.hermes/plans/leorna/evidence/1k5ntzu0jhu/review-21/review.json` with `probes/leave-first.diff`, `bin/`, tables. The program is right: change test files only.
 
