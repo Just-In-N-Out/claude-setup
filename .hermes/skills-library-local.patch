@@ -388,7 +388,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..2ff2856 100644
+index f2d882d..2d1c380 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -773,7 +773,7 @@ index f2d882d..2ff2856 100644
     verify its source/input bindings rather than rerunning it for a grader
     repair or repeated freshness notice. Report original RED/GREEN, later
 -   mutation kills, restored passes and read-only reconciliation separately.
-+   mutation kills, restored passes and read-only reconciliation separately. Concurrent mutation lanes name every per-run file (marker, save folder, output) by the lane's copy, not a shared tag: two lanes on one `<tag>.MUTATED` crashed each other (1k5ntzu0b0u fixer 7). Two queued turns can overlap on one copy too: the runner takes an exclusive `flock` on its copy for the whole run, and a red control that shows another break's text means a shared copy, not a flake (1k5ntzu0jhu fixer 15).
++   mutation kills, restored passes and read-only reconciliation separately. Concurrent mutation lanes name every per-run file (marker, save folder, output) by the lane's copy, not a shared tag: two lanes on one `<tag>.MUTATED` crashed each other (1k5ntzu0b0u fixer 7). Two queued turns can overlap on one copy too: the runner takes an exclusive `flock` on its copy for the whole run, and a red control that shows another break's text means a shared copy, not a flake (1k5ntzu0jhu fixer 15). A mutant that ends at `-test.timeout` skips the test's cleanup, so its servers stay: after a batch, stop your own by `/proc/<pid>/exe` under the scratch folder, before deleting it (1k5ntzu0vgc verifier 2).
  
  `scripts/mutation_probe.py` enforces steps 3-6.
  
