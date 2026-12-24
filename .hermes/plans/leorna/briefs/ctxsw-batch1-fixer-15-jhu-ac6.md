@@ -1,0 +1,21 @@
+# Fixer 15: 1k5ntzu0jhu, AC6's "opened again" (R21-1, R21-2, tests only)
+
+**STATUS: waits for Justin's answer** (review 21 has no fewer P2 than review 20, so `review-check.sh` asks him). Dispatch only once `evidence/1k5ntzu0jhu/review-21/justin.json` holds his words.
+
+You are a fresh FIXER. Card 1k5ntzu0jhu (the terminal hook switched on and off in the app), leorna-client. Worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/ctxsw-batch1-fix11`, branch `feat/1k5ntzu0jhu-ctxsw-batch1-fix11`, head `1af063ee897d1589eef75debcee3dc7880dee80a`. Findings: `~/.hermes/plans/leorna/evidence/1k5ntzu0jhu/review-21/review.json` with `probes/leave-first.diff`, `bin/`, tables. The program is right: change test files only.
+
+**Load with the Skill tool:** `leorna` (fixer), `engineering-best-practices`, `receiving-code-review`, `test-driven-development`, `mutation-testing-discipline`, `git-commit-rules`.
+**Read:** `leorna/references/gates.md`, both `references/repeat-mistakes.md` files (leorna, feature-dispatch); in the evidence folder `plan-approved.md` (AC6), `follow-ups.md`, `review-20/`, `review-21/`, `fixer-13/`.
+
+## Do
+1. **R21-1:** leave the tab, then `leorna hooks on` (or the noted chat, second place at :1137-1140), then click "Terminal": both places. Red on `nav-each-tab-once` and `nav-terminal-once`, at normal speed and with readings held back 400 ms.
+2. **The kind:** list in `fixer-15/orders.md` every place in this card's window tests where a person's step (leave, come back, open again, "Check again", switch) follows another without a turn for the page's timers, and which reading each expected state is proven by: page load, leaving, coming back, a click's own answer, sign-in change. Close each place where one reading can stand in for another. The reviewer checked AC3 and AC4 and calls them safe with reasons: check, don't repeat.
+3. **R21-2 (P3):** the moment before the tab's first own reading: add one look at the tab there if it costs no fixed wait and proves what a person sees (rows named, nothing claimed that isn't known); otherwise one line in `follow-ups.md`.
+4. **Breaks:** review 21's fifteen, fixer 13's five, auditor 4's and fixer 11's AC6 breaks, at least six of your own in the navigation and the page's timers, each against AC6 alone, normal and held back.
+5. **Tests:** AC6 five times at each speed and three times with -race; AC1 to AC5 and AC7 by exact name with -race; the other window tests that use a helper you change; page tests; gofmt, lint, vet for Linux, Windows and darwin, gitleaks on the commit, authors, no `.github/` or `CLAUDE.md`. No `make check`.
+6. One commit, message `test(1k5ntzu0jhu): …`, plain git (no author override, no AI lines), from a shell with the normal HOME. No push.
+
+**Load on the PC:** heavy runs only through `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgc/planner/tools/turn.sh` with `TURN_WAIT=10800`, never `TURN_FIRST` or `TURN_ALONE`, at most two waiting at a time, many small jobs in one turn of about 10 minutes; tests run by hand under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0` with a short `-timeout` and an empty HOME (`empty-home.sh` in the same folder); start test programs with `env --default-signal=INT,QUIT,HUP`, never under `nohup`. One test program that holds many breaks where you can. Your own databases and containers (`jh15-*`); scratch `~/.cache/jh15/` and `TMPDIR=/tmp/jh15`, deleted at the end; folder variables as `"${dir:?}"`; exit 137, 143 or "Killed": check `journalctl -u earlyoom` first. Never `claude` or `codex`, no live server, no real chats, never `go clean -cache`, never `git stash`. Split slow commands into independent parts and run them side by side when memory allows. Don't end your turn while a run of yours is your only next step.
+
+**Evidence:** `~/.hermes/plans/leorna/evidence/1k5ntzu0jhu/fixer-15/`.
+**Report:** `status: ready-for-review`, commit, each point with red and green, `orders.md` in short, breaks with the line that caught them, `ac_status[]`, gates with exit codes, what you left behind, `skill_lessons[{skill, lesson, evidence, enforce}]` (empty is normal; never edit skills yourself). End with: `MAIN SESSION: check and save these skill_lessons now.`
