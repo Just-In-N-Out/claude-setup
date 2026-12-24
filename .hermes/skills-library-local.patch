@@ -388,7 +388,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..e4136a0 100644
+index f2d882d..050b262 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -677,7 +677,7 @@ index f2d882d..e4136a0 100644
 +   and leaves them behind (1k5ntzu0b0q fixer 7);
 +   an `x_test` file that sets an internal hook in init() links the importing
 +   package into the test program: grep the package for os.Args[0]/buildinfo first,
-+   and if either appears pin the wiring by go/parser instead (1k5ntzu0b0u fixer 4);
++   and if either appears pin the wiring by go/parser instead (1k5ntzu0b0u fixer 4), or, for a function put into a field, by comparing pointers (`reflect.ValueOf(opts.X).Pointer() == reflect.ValueOf(pkg.Want).Pointer()`), which also sees a Windows-only difference on Linux (1k5ntzu0vj1 h03);
 +   a go/parser pin checks each node's kind comma-ok before reading fields, or a
 +   mutant that changes the node kind panics the pin (a crash, not its assertion);
 +   a cross-process lock test has the other process run the real operation stuck
