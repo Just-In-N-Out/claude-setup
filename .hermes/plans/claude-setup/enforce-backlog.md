@@ -614,3 +614,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-23 | 1k5ntzu0xe6 live run | leorna (live-acceptance-setup) | script: one stop wrapper repeats the WSL link repair and the stop, and removes the SCREEN marker only when 0 Chrome processes are left on the profile | offered
 - 2026-12-23 | video-channel | kit/pic README | script: kit/pic/check.py sets 1080x1920 right after build(), before the subject checks | given to the director of video 002
 - 2026-12-23 | video-channel | python-debugger | script: a measuring script asserts that each project module's `__file__` lies inside the folder under test and stops otherwise; runs at the start of every Blender or numpy check | offered
+- 2026-12-23 | 1k5ntzu0vgc verifier 1 | mutation-testing-discipline | script: the break runner (mutrun.py) marks a control NOT GREEN when its pattern has a subtest part and the output has no "=== RUN   <Test>/" line | offered

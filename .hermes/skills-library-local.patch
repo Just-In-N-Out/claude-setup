@@ -388,7 +388,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..dd841f6 100644
+index f2d882d..dbbc3e2 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -1014,7 +1014,7 @@ index f2d882d..dd841f6 100644
 +    Adding a file:
 +    swap an unreachable call (e.g. `EvalSymlinks` on a fresh temp dir) for a
 +    failing stub, apply the same swap to old (RED) and fixed (GREEN) code, and
-+    run only the failure subtest; no test hook in production (9019). A subtest
++    run only the failure subtest; no test hook in production (9019). `-run '^TestX$/^sub$'` whose subtest part matches nothing still prints `--- PASS`: a control needs a `=== RUN   TestX/` line (1k5ntzu0vgc). A subtest
 +    run alone (`-run 'Parent$/^sub$'`) skips the siblings that build shared
 +    state, so its RED, GREEN and mutant runs fail or pass for the wrong reason
 +    unless it builds its own fixtures (901w fixer 1). The reverse also holds: in a
