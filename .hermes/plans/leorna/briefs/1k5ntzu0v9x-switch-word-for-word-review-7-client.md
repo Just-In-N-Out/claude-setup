@@ -1,0 +1,23 @@
+# Review 7: 1k5ntzu0v9x, the one commit of fixer 5 (delta, report only)
+
+You are a fresh REVIEWER. You change nothing in the repo. Card 1k5ntzu0v9x (a switch shows the whole chat word for word), leorna-client.
+- **Review exactly** `56e25ac9e9f74124d73824127d74d81331db1991..44d87ba3884b589f0019fdfeff88ddc29feba526` (one commit, four files: AC1's made-up chat, two comments, one README) and what it touches. Everything before is reviewed (review 6 clean). Worktree: `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0v9x-switch-word-for-word` (read only; breaks and probes in your own `git clone --shared` under `~/.cache/rv7/`).
+
+**Load with the Skill tool:** `leorna` (reviewer; skip ClickUp and hand-over), `engineering-best-practices`, `requesting-code-review`, `code-review-practice`, `mutation-testing-discipline`.
+**Read:** `leorna/references/gates.md`, `leorna/references/repeat-mistakes.md`, `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/repeat-mistakes.md`; in `~/.hermes/plans/leorna/evidence/1k5ntzu0v9x/`: `plan-approved.md` (both line tables), `justin-decisions.md`, `later-changes.md`, `follow-ups.md`, `verifier-1/CLAUSES.md`; only after your own look at the diff `fixer-5/`.
+
+**Look at:**
+1. **Is the expected list right?** Take the plan's two line tables and the made-up chat, and write down yourself, without the test's list, which messages the other tool must show. Compare. Is any line expected or left out because the code does it, though the plan says otherwise? (42 messages Claude Code to Codex, 22 back.)
+2. **Are the made-up lines like the real ones?** Field names, order, nesting and ids as Claude Code 2.1.3xx and Codex 0.179.0 write them, judged from the readers, the repo's other fixtures and their notes, never from Justin's chats. A line no tool writes proves nothing.
+3. **Masking:** 115 breaks die, 110 of them at one line (:209, "N messages, want 42"). Would two mistakes cancel out in the count, or does the test name the first wrong message? Is any new line dropped by a second rule, so that its own rule could go unnoticed (four such are listed by the fixer: check that list)?
+4. **Nothing weaker:** all of the old chat's lines and their order are still there; the other users of `internal/chattest/chats.go` check what they checked before; `Asked` writes the same bytes.
+5. **The comments and the README** are true now, in plain words, and name no version that will be stale tomorrow.
+At least eight breaks of your own that the fixer doesn't list, against `TestAC1SwitchCopiesExactlyWhatTheScreenShows` alone. AC1 to AC7 by exact name with -race once; AC8 only by reading (its chat is unchanged: verify that).
+
+**Rules:** heavy runs through `evidence/1k5ntzu0vgc/planner/tools/turn.sh` with `TURN_WAIT=10800`, never `TURN_FIRST` or `TURN_ALONE`, at most two waiting at a time, many small jobs in one turn of about 10 minutes; hand-run tests under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0` with a short `-timeout` and an empty HOME (`empty-home.sh` in the same folder); your own databases and containers (`rv7-*`); small files only in `/tmp`, scratch deleted at the end, folder variables as `"${dir:?}"`; exit 137, 143 or "Killed": check `journalctl -u earlyoom` first; never `claude` or `codex`; no live server, no real chats; no commit, no push; never `go clean -cache`. Split slow commands into independent parts and run them side by side when memory allows.
+
+**Severities:** P0/P1 security hole, guard bypass, false AC, wrong block of normal work. P2 a bug a real person could hit, anything that breaks an AC, a test that can't fail. P3 cosmetic, docs, setups nobody has. Every P0 to P2 names a concrete real-use scenario. Justin wants no new cards. P0 to P2 to the main session at once (SendMessage to "main").
+
+**Write** `~/.hermes/plans/leorna/evidence/1k5ntzu0v9x/review-7/review.json`: `{"round": 7, "scope": "delta", "from": "56e25ac9e9f74124d73824127d74d81331db1991", "head": "44d87ba3884b589f0019fdfeff88ddc29feba526", "findings": [{"id": "R7-1","severity","file_line","claim","scenario"}]}` (format: `feature-dispatch/references/review-loop.md`). Then run `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/scripts/review-check.sh --repo <worktree> --base 3f217e229fbaa36876336169026d2ca54f705147 ~/.hermes/plans/leorna/evidence/1k5ntzu0v9x` and quote its last line.
+
+**Report:** `verdict`, findings, the five points answered with evidence, `ac_status[]` (AC1 to AC8; AC9 live not_run), your breaks, runs with exit codes, what you left behind, `skill_lessons[{skill, lesson, evidence, enforce}]` (empty is normal; never edit skills yourself). End with: `MAIN SESSION: check and save these skill_lessons now.`
