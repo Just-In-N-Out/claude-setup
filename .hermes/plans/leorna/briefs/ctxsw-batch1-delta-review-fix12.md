@@ -1,0 +1,24 @@
+# Review 18: 1k5ntzu0jhv, the one test commit of fixer 12 (delta, report only)
+
+You are a fresh REVIEWER. You change nothing in the repo. Card 1k5ntzu0jhv (usage-limit offer), leorna-client.
+- **Review exactly** `ecec73c7571db4320f8b797fbb4ed7ac081a46c5..94a0ea8d5ec35d8804e0430dfa3e8a18a4fac6ed` (one commit, eight test files, +544 -164) and what it touches. Everything before is reviewed (review 17 clean). Worktree: `/home/justin/Leorna/leorna-client/.claude/worktrees/ctxsw-batch1-fix12` (read only; breaks and probes in your own `git clone --shared` under `~/.cache/rjv18/`).
+
+**Load with the Skill tool:** `leorna` (reviewer; skip ClickUp and hand-over), `engineering-best-practices`, `requesting-code-review`, `code-review-practice`, `mutation-testing-discipline`.
+**Read:** `leorna/references/gates.md`, `leorna/references/repeat-mistakes.md`, `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/repeat-mistakes.md`; in `~/.hermes/plans/leorna/evidence/1k5ntzu0jhv/`: `plan-approved.md`, `justin-decisions.md`, `follow-ups.md`, `verifier-7/` (`ac.json`, `CLAUSES.md`), the fixer's brief `~/.hermes/plans/leorna/briefs/ctxsw-batch1-fixer-12-jhv-ac3-ac5.md`; only after your own look at the diff `fixer-12/`.
+
+**Look at:**
+1. **164 lines went away.** Is any check weaker: a case, a state, a tool, a place (this computer, WSL), a word? Compare subtests of AC1 to AC9 and AC11 before and after. AC5's 90-minute reset was replaced by two other periods: is every clause of AC5 still held?
+2. **The new edges** (one second before and after; four states; three periods; after a helper restart): do they measure the real edge of the plan, or the fixture's own clock? Which pair of state × period × tool × place is still missing although the plan's words promise it? Smallest line for each hole.
+3. **The moved helper** (`limit_env_test.go`, `watch_test.go`): same behaviour for all its users?
+4. **AC3 with a later reset, "a failed terminal gives the link back once", "y is for this one time":** expected values from the plan's words, not from the code?
+5. **Load and chance:** real sleeps, shared databases (two of the fixer's runs met "sign in to Leorna again" because two runs shared one), order, the 1 s edges on a slow PC. AC3 and AC5 three times with -race and `-shuffle=on`.
+6. **The page test** for the failed read: does it fail for the right reason?
+At least ten breaks of your own that the fixer doesn't list, most for points 2 and 4, each against the cited test alone. AC1 to AC9 by exact name with -race once. AC10 to AC12 by reading (`fixer-12/win/`, `verifier-7/`): no native run. The blind check comes next and refuses holes of exactly this kind.
+
+**Rules:** heavy runs through `evidence/1k5ntzu0vgc/planner/tools/turn.sh` with `TURN_WAIT=10800`, never `TURN_FIRST` or `TURN_ALONE`, at most two waiting at a time, many small jobs in one turn of about 10 minutes; hand-run tests under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0` with a short `-timeout` and an empty HOME (`empty-home.sh` in the same folder); your own databases and containers (`rjv18-*`); small files only in `/tmp`, scratch deleted at the end, folder variables as `"${dir:?}"`; a control for `-run '^TestX$/^sub$'` must show `=== RUN   TestX/`; exit 137, 143 or "Killed": check `journalctl -u earlyoom` first; never `claude` or `codex`; no live server, no real chats; no commit, no push; never `go clean -cache`, never `wsl --shutdown`. Split slow commands into independent parts and run them side by side when memory allows.
+
+**Severities:** P0/P1 security hole, guard bypass, false AC, wrong block of normal work. P2 a bug a real person could hit, anything that breaks an AC, a test that can't fail. P3 cosmetic, docs, setups nobody has. Every P0 to P2 names a concrete real-use scenario. Justin wants no new cards. P0 to P2 to the main session at once (SendMessage to "main").
+
+**Write** `~/.hermes/plans/leorna/evidence/1k5ntzu0jhv/review-18/review.json`: `{"round": 18, "scope": "delta", "from": "ecec73c7571db4320f8b797fbb4ed7ac081a46c5", "head": "94a0ea8d5ec35d8804e0430dfa3e8a18a4fac6ed", "findings": [{"id": "R18-1","severity","file_line","claim","scenario"}]}` (format: `feature-dispatch/references/review-loop.md`). Then run `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/scripts/review-check.sh --repo <worktree> --base 3f83b0c923cb247b65cecd2138328b96e1e843a7 ~/.hermes/plans/leorna/evidence/1k5ntzu0jhv` and quote its last line.
+
+**Report:** `verdict`, findings, the six points answered with evidence, `ac_status[]` (AC1 to AC12; AC13 live not_run), your breaks, runs with exit codes, what you left behind, `skill_lessons[{skill, lesson, evidence, enforce}]` (empty is normal; never edit skills yourself). End with: `MAIN SESSION: check and save these skill_lessons now.`
