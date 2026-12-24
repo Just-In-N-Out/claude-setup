@@ -18,7 +18,7 @@ He chose look A, "clean model" (`docs/look/look-options-2026-12-21.png` in the p
 **Why:** he judges by the finished clip on a phone. **How to apply:** show him look stills in two or three versions before animating.
 
 **State (2026-12-22):** igloo video 001 is final on pictures (`out/final-5.mp4`), waiting for Justin's ear and yes; nothing posted. The YouTube
-uploader is merged into local main (`tools/youtube.py`, guide `docs/YOUTUBE-UPLOAD.md`), never signed in. The Vercel page and the privacy and terms
+uploader is merged into local main (`tools/youtube.py`, guide `docs/YOUTUBE-UPLOAD.md`), signed in 2026-12-23 (ends 2026-12-30 while the Google app is in Testing), nothing uploaded. The Vercel page and the privacy and terms
 drafts are local only: import only `site/public`, and only when `node tools/site.mjs check` in `site/` says READY.
 **How to apply:** he wants videos public, each after his own typed yes; he does every sign-in himself.
 

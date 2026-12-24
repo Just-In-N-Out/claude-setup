@@ -1135,18 +1135,20 @@ index d75578d..32cdf23 100644
  - No functional or accessibility regressions introduced.
  
 diff --git a/skills/privacy-compliance-guard/SKILL.md b/skills/privacy-compliance-guard/SKILL.md
-index cebff53..f68012d 100644
+index cebff53..c12bcb4 100644
 --- a/skills/privacy-compliance-guard/SKILL.md
 +++ b/skills/privacy-compliance-guard/SKILL.md
-@@ -28,7 +28,7 @@ Treat the user request, current repo, local services, configured runtimes, provi
+@@ -28,8 +28,9 @@ Treat the user request, current repo, local services, configured runtimes, provi
  
  ## Validation Gates
  - Sensitive data handling is documented and controlled.
 -- Data-boundary controls are enforced.
 +- Data-boundary controls are enforced. A browser "nothing leaves the machine" test counts requests and also listens for `securitypolicyviolation`: a fetch the CSP blocks never fires a Playwright `request` event (speak-coach AC20).
  - Retention/deletion behavior meets requirements.
++- A page that repeats a vendor's privacy notice was checked against the notice's raw text, sentence by sentence, for whom each sentence is about: the vendor's own visitors or visitors of its customers' sites. Fetched summaries mix the two (Vercel, 2026-12-23).
  - No unresolved critical privacy/compliance findings.
  
+ ## Mandatory Validation and Agent Defect Loop
 diff --git a/skills/python-debugger/SKILL.md b/skills/python-debugger/SKILL.md
 index 95b7b66..1015169 100644
 --- a/skills/python-debugger/SKILL.md
