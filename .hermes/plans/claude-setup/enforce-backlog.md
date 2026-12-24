@@ -630,3 +630,6 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-24 | 1k5ntzu0vgc verifier 2 | mutation-testing-discipline | script: the break runner lists processes whose /proc/<pid>/exe lies under its scratch folder after each timeout and stops them | offered
 - 2026-12-24 | 1k5ntzu0jhv verifier 8 | leorna (gates.md) | script: the native Windows runner (`winrun.sh`) refuses a break whose added text contains AllocConsole or SW_SHOW unless a flag allows it | offered
 - 2026-12-24 | 1k5ntzu0vj1 fixer 5 | mutation-testing-discipline | script: the break grader ends non-zero unless graded lines equal the ids asked for; runs at the end of each break list | offered
+- 2026-12-24 | video-channel | kit/pic README | test: `kit/pic/check.py` names any keyframe on render.motion_blur_shutter as 'has no effect'; runs with every check | offered
+- 2026-12-24 | video-channel | kit/pic README | script: `kit/pic/render.py` renders only the missing stretches instead of 1 to the end | offered
+- 2026-12-24 | video-channel | video-channel CLAUDE.md | script: `kit/pic/render.sh` syncs the output folder in its wait loop | offered
