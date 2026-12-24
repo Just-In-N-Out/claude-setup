@@ -121,6 +121,8 @@ to go RED on the old tree imports none of the fix's new exports: tests of a new
 helper go in their own file; site-menu fixer 1). Narrow or block,
 never rerun indefinitely.
 
+**Go: a last look after the subtests** (a deferred check over closures) reports on the outer `t`: `t.Errorf` on a finished subtest panics ("Fail in goroutine after … has completed"), so a real catch ends as a crash, not as the test's own assertion (1k5ntzu0vgd fixer 4).
+
 ### GREEN — Minimal Code
 
 Write the simplest code to pass the test. Nothing more.
