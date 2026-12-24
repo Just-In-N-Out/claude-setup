@@ -610,3 +610,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-23 | 1k5ntzu0vgc builder 2 | leorna (gates) | lint: evidence scripts with cp or rsync from "$var"/ without ${var:?} or a path test are flagged | offered
 - 2026-12-23 | video-channel | feature-dispatch | PreToolUse hook on Bash: refuse an `rm -rf` whose target is the session scratchpad itself or `scratchpad/*`; allow named subfolders | offered
 - 2026-12-23 | video-channel | video-channel CLAUDE.md | script: the voice-making script refuses to write words.json when a word's span holds no voice; runs at the end of the video's voice script | offered
+- 2026-12-23 | video-channel | video-channel CLAUDE.md | script: `kit/sound/mix.py` also lists words whose listed start is more than 0.15 s before their first voiced moment; runs with every mix | offered
