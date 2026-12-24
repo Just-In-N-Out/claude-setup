@@ -629,3 +629,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-24 | 1k5ntzu0jhu fixer 15 | mutation-testing-discipline | script: the shared break runner takes flock on <lane>/.lane-lock before its first edit and refuses to start if the page differs from the commit's; runs at the start of every break run | offered
 - 2026-12-24 | 1k5ntzu0vgc verifier 2 | mutation-testing-discipline | script: the break runner lists processes whose /proc/<pid>/exe lies under its scratch folder after each timeout and stops them | offered
 - 2026-12-24 | 1k5ntzu0jhv verifier 8 | leorna (gates.md) | script: the native Windows runner (`winrun.sh`) refuses a break whose added text contains AllocConsole or SW_SHOW unless a flag allows it | offered
+- 2026-12-24 | 1k5ntzu0vj1 fixer 5 | mutation-testing-discipline | script: the break grader ends non-zero unless graded lines equal the ids asked for; runs at the end of each break list | offered
