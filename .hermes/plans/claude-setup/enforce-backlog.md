@@ -619,3 +619,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-24 | 1k5ntzu0vgd fixer 1 | leorna (gates) | test: run the packages with only the program's clock 1 s back (overlay in fixer-1/clock-back) before a card is ready | offered
 - 2026-12-24 | 1k5ntzu0vgd fixer 1 | leorna (gates) | script: `tc-os.sh` (type check of all tests with cgo for macOS and Windows) as part of `make check` or a step before a commit | offered
 - 2026-12-24 | 1k5ntzu0vgd fixer 1 | test-driven-development | script: compare `-test.list` with the PASS and SKIP lines of a run split into parts | offered
+- 2026-12-24 | 1k5ntzu0vgc fixer 3 | leorna (gates) | script: `nonet.sh check` also fails when docker's socket or the systemd --user bus answers from inside, unless the caller names it as allowed; before every `nonet.sh run` | offered
