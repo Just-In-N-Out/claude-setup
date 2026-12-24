@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Acceptance tests for story pipeline-token-diet (~/.hermes/plans/claude-setup/pipeline-token-diet.md): the
 # pipeline's model routing and changed rules read the same in every file that states them. Since 2026-12-21 every
-# role runs on Opus 5.6, never Fable (brief: ~/.hermes/plans/claude-setup/briefs/all-opus-5-6-rules.md).
+# role runs on Opus 5.6, never Fable (brief: ~/.hermes/plans/claude-setup/briefs/all-opus-5-6-rules.md), and since
+# 2026-12-24 every role runs at high, never xhigh. Codex's own model setting (Sol, pipeline-model.toml) is not Claude's.
 #   bash pipeline-rules.test.sh                    the default run (routing_text_agrees)
 #   bash pipeline-rules.test.sh <test> [<test>…]   just those, numbered TAP: "ok 1 - <test>"
 # existing_suites_pass (the regression run of the other suites) runs only when named, with
@@ -23,7 +24,7 @@ FD=.hermes/skills/autonomous-ai-agents/feature-dispatch
 SD=.hermes/skills/software-development
 CLAUDE_MD=.claude/CLAUDE.md
 # the routing sentence; every file that states the routing carries it word for word
-ROUTING='planner Opus 5.6 high; builder Opus 5.6 xhigh; reviewer Opus 5.6 high, every round; fixer Opus 5.6 high; verifier Opus 5.6 high; AC auditor Opus 5.6 xhigh; finisher Opus 5.6 high; pipeline main session Opus 5.6 high'
+ROUTING='planner Opus 5.6 high; builder Opus 5.6 high; reviewer Opus 5.6 high, every round; fixer Opus 5.6 high; verifier Opus 5.6 high; AC auditor Opus 5.6 high; finisher Opus 5.6 high; pipeline main session Opus 5.6 high'
 # every file of "Where the rules are stated" (the Codex copy is built from CLAUDE.md and checked apart)
 RULE_FILES="$CLAUDE_MD
 $FD/SKILL.md
@@ -94,6 +95,15 @@ Opus or Fable
 Fable or Opus
 Fable and Opus share
 Reviewer, later rounds
+builder Opus 5.6 xhigh
+AC auditor Opus 5.6 xhigh
+Builder (Opus 5.6 xhigh)
+opus-5.6 xhigh
+`effort: "xhigh"` for the builder
+xhigh for builder and AC auditor
+builder and AC auditor xhigh
+fresh Opus 5.6 xhigh agent
+xhigh or high by role
 EOF
 }
 # where a pinned statement lives: the file of each key in prose() below
@@ -125,11 +135,11 @@ claude|**After a pure rebase (user, 2026-11-10):** a rebase receipt, not a new v
 fd|Mini (plan, build, one full fresh review, then the same loop of reviews of the fixes)
 fd|**Only these models.** Claude: **Opus 5.6** for every role (`claude-opus-5-6[1m]`), never Fable
 fd|`delegation.model 'claude-opus-5-6[1m]'`)
-fd|`model="opus-5.6 high"`, `model="opus-5.6 xhigh"`
+fd|`model="opus-5.6 high"`, `model="gpt sol-6.1 high"`
 fd|The planner does the architecture and design
 fd|no round cap (from round 3 a round with only P2 left asks Justin: fix or follow-up?), each role on the role table (every review and fix on Opus 5.6 high)
-fd|Reviewers, fixers and the verifier run on Opus 5.6 high, the AC auditor on Opus 5.6 xhigh (Justin, 2026-12-21).
-fd|(xhigh for builder and AC auditor; high for planner, every reviewer, fixer, verifier and finisher)
+fd|Reviewers, fixers, the verifier and the AC auditor run on Opus 5.6 high (Justin, 2026-12-24).
+fd|(high for every role, never xhigh: Justin, 2026-12-24)
 fd|  - model: Opus 5.6 high, a fresh agent. Board → `verifying`.
 fd|dispatch round 1 of the review loop, a fresh **Opus 5.6 high full review**
 fd|**REVIEW AGAIN** → an **Opus 5.6 high FIXER now**
@@ -138,7 +148,7 @@ fd|to the round-3 question ("only P2 left from round 3 on") his "fix" is `"conti
 fd|From round 3 a round with only P2 left is ASK JUSTIN (fix or follow-up?).
 fd|A pure rebase (the same patches in the same order, no merges: `ac-check.sh`'s test) needs no new verifier or auditor on any story since 2026-11-10
 mini|1. **Planner (Opus 5.6 high).**
-mini|2. **Builder (Opus 5.6 xhigh).**
+mini|2. **Builder (Opus 5.6 high).**
 mini|3. **Reviewer (fresh Opus 5.6 high).** Round 1 of the review loop
 mini|**REVIEW AGAIN** → an Opus 5.6 high finisher fixes the listed P0–P2
 mini|a fresh Opus 5.6 high delta reviewer (review only
@@ -146,21 +156,21 @@ mini|from round 3 (in Mini, the review of the second fix) a round with only P2 l
 mini|a pure rebase gets a rebase receipt and `ac-check.sh --rebase-receipt` (`ac-verification.md`), not a new verifier and auditor; a rebase that resolved conflicts takes the full path
 mini|no round cap, but Justin is asked from round 3 when only P2 is left
 mini|(usually a re-plan or the Full review order)
-mini|`opus-5.6 high (mini)`, `opus-5.6 xhigh (mini)`
+mini|`opus-5.6 high (mini)`, `gpt sol-6.1 high (mini)`
 mini|each role runs on Full's model and effort
 loop|- Every round is reviewed by a fresh Opus 5.6 high agent
 loop|"fix" → `{"words": "<his reply>", "continue": true}`, so REVIEW AGAIN
 loop|"follow-up" → `{"words": "<his reply>", "accept": ["R3-1", "R3-2"]}`, so those count as ACCEPTED
 loop|brake e (from round 3, only P2 left: the line ends `only P2 left from round 3 on (<ids>): fix or follow-up?`
 loop|A pure rebase (the finisher's, no conflict resolved) needs no new review (`--reviews` counts it as covered) and no new verifier or auditor
-acv|dispatch the **AC AUDITOR**: a fresh Opus 5.6 xhigh agent
+acv|dispatch the **AC AUDITOR**: a fresh Opus 5.6 high agent
 acv|Then the orchestrator reruns step 4's command with `--rebase-receipt <evidence>/rebase/receipt-<head7>.log` before the two reports.
 acv|so the two reports for the head they proved still count (2026-11-10): no new verifier or auditor.
 acv|needs a new rebase receipt (step 5), or, when it resolved conflicts, a new review, verifier and auditor
 acv|when the rebase resolved no conflict, the finisher writes a **rebase receipt**
 house|a pipeline main session runs on Opus 5.6 high. At step 1 it says which model and effort it is on and, when they differ, asks for `/model opus` and `/effort high`
 house|Past 300k tokens with no agent running, it asks once per quiet spell for a fresh session
-away|(Opus 5.6, xhigh or high by role, SKILL.md's role table)
+away|(Opus 5.6 high, SKILL.md's role table)
 leorna|  - fresh full review 1 → fresh fixer → fresh full review 2 → fresh fixer → fresh review of the fix commits → … until `review-check.sh` prints MOVE ON (`review-fix-cadence`; `feature-dispatch` references/review-loop.md) → fresh verifier → blind auditor → `ac-check.sh --reviews`;
 rfc|**plan → user go → build → fresh full review 1 → fresh fixer → fresh full review 2 → fresh fixer → fresh review of the fix commits → … until a review is clean (`review-check.sh`: MOVE ON) → fresh verifier → blind auditor → `ac-check.sh --reviews`
 rfc|**Dispatch a scoped fresh Opus fix promptly
@@ -178,11 +188,11 @@ header|| The per-role Claude models and efforts, and the pipeline main session o
 EOF
 }
 undated() { # undated <file>…: every line as "<file>:<line>: <text>", without its dated history: *Why …* notes,
-            # *(Superseded …)* notes and "supersedes the <date> table (…)".
+            # *(Superseded …)* notes, "supersedes the <date> table (…)" and "replaces the <date> size rule (…)".
   # A wrapped line (indented, not a list item or table row) is read with the line it continues.
   awk 'function put(l, at) {
     gsub(/\*Why[^*]*\*/, "", l); gsub(/\*\(Superseded[^)]*\)\*/, "", l)
-    gsub(/supersedes the [0-9-]+ table \([^)]*\)/, "", l)
+    gsub(/supersedes the [0-9-]+ table \([^)]*\)/, "", l); gsub(/replaces the [0-9-]+ size rule \([^)]*\)/, "", l)
     print at ": " l
   }
   FNR == 1 { if (buf != "") put(buf, at); buf = "" }
@@ -193,12 +203,12 @@ undated() { # undated <file>…: every line as "<file>:<line>: <text>", without 
   }
   END { if (buf != "") put(buf, at) }' "$@"
 }
-wrong_pairs() { # wrong_pairs <file>…: each clause that gives xhigh to a role that runs on high (every role but the
-                # builder and the AC auditor). Clauses end at ; , ( ) | → and ". ".
+wrong_pairs() { # wrong_pairs <file>…: each clause that gives xhigh to a pipeline role or to Opus. Clauses end at
+                # ; , ( ) | → and ". ". The one wording let through is the ban itself, "never xhigh".
   undated "$@" | awk '{
-    at = $1; n = split(substr($0, length($1) + 2), c, /[;,()|]|→|\. /)
+    at = $1; l = substr($0, length($1) + 2); gsub(/[Nn]ever xhigh/, "", l); n = split(l, c, /[;,()|]|→|\. /)
     for (i = 1; i <= n; i++)
-      if (c[i] ~ /[Pp]lanner|[Rr]eviewer|[Ll]ater[ -]rounds?|[Dd]elta|round 2|[Ff]ixe[rs]|[Vv]erifier|[Ff]inisher|main session/ && c[i] ~ /xhigh/)
+      if (c[i] ~ /[Oo]pus|[Ee]very role|[Pp]lanner|[Bb]uilder|[Aa]uditor|[Rr]eviewer|[Ll]ater[ -]rounds?|[Dd]elta|round 2|[Ff]ixe[rs]|[Vv]erifier|[Ff]inisher|main session/ && c[i] ~ /xhigh/)
         print at " [" c[i] "]"
   }'
 }
@@ -259,17 +269,16 @@ routing_text_agrees() {
   t=$(one $CLAUDE_MD '**The pipeline.**') || { echo "$t"; return 1; }
   holds "CLAUDE.md's **The pipeline.** paragraph" "$t" \
     '`model: "opus"` for every role, never Fable' \
-    '`effort: "xhigh"` for the builder and the AC auditor;' \
-    '`effort: "high"` for the planner, reviewers, fixers, verifier and finisher' || return 1
+    '`effort: "high"` for every role, never xhigh' || return 1
   echo "# 2. CLAUDE.md's pipeline paragraph gives each role its model: and effort: values"
   # 3. the two role tables
   for f in $FD/SKILL.md $FD/references/mini-pipeline.md; do
     row "$f" Planner '**Opus 5.6**' '**high**' -- xhigh || return 1
-    row "$f" Builder '**Opus 5.6**' '**xhigh**' || return 1
+    row "$f" Builder '**Opus 5.6**' '**high**' -- xhigh || return 1
     row "$f" Reviewer '**Opus 5.6**' '**high**' 'every round' -- xhigh || return 1
     row "$f" Fixer '**Opus 5.6**' '**high**' -- xhigh || return 1
     row "$f" Verifier '**Opus 5.6**' '**high**' -- xhigh || return 1
-    row "$f" 'AC auditor' '**Opus 5.6**' '**xhigh**' || return 1
+    row "$f" 'AC auditor' '**Opus 5.6**' '**high**' -- xhigh || return 1
   done
   row $FD/SKILL.md Finisher '**Opus 5.6**' 'high' -- xhigh || return 1
   echo "# 3. the role tables of SKILL.md and mini-pipeline.md give every role its model and effort"
@@ -279,7 +288,7 @@ routing_text_agrees() {
   t=$(one $CLAUDE_MD '7. **Finish:**') || { echo "$t"; return 1; }
   holds "CLAUDE.md step 7" "$t" '--rebase-receipt' 'pure rebase' || return 1
   t=$(one $CLAUDE_MD '- **Agent models') || { echo "$t"; return 1; }
-  holds "CLAUDE.md's Agent models bullet" "$t" '2026-12-21' || return 1
+  holds "CLAUDE.md's Agent models bullet" "$t" '2026-12-24' || return 1
   holds "CLAUDE.md" "$(cat "$SRC/$CLAUDE_MD")" '300k' || return 1
   holds "main-chat-housekeeping.md" "$(cat "$SRC/$FD/references/main-chat-housekeeping.md")" '300k' || return 1
   holds "review-loop.md" "$(cat "$SRC/$FD/references/review-loop.md")" 'only P2 left from round 3 on' 'follow-up' || return 1
@@ -287,7 +296,7 @@ routing_text_agrees() {
   holds "mini-pipeline.md" "$(cat "$SRC/$FD/references/mini-pipeline.md")" '--rebase-receipt' 'only P2' || return 1
   t=$(one $SD/review-fix-cadence/SKILL.md '  - (e)') || { echo "$t"; return 1; }
   holds "review-fix-cadence's brake (e)" "$t" 'only P2' || return 1
-  echo "# 4. the round-3 question, the rebase receipt, the 2026-12-21 date and the 300k rule are stated"
+  echo "# 4. the round-3 question, the rebase receipt, the 2026-12-24 date and the 300k rule are stated"
   # 5. no older pairing or replaced rule is left, in a rule file or a project's CLAUDE.md copy
   for f in $(scan_files); do   # read flat, so a phrase wrapped over two lines is still found
     t=$(flat "$SRC/$f")
@@ -309,10 +318,10 @@ $(prose)
 EOF
   [ $bad = 0 ] || return 1
   echo "# 6. the $(prose | grep -c '^') prose statements of a role's model, effort or changed rule read as pinned"
-  # 7. no clause anywhere else gives xhigh to a role that runs on high
+  # 7. no clause anywhere else gives xhigh to a pipeline role or to Opus
   p=$(cd "$SRC" && wrong_pairs $(scan_files)) || { fail "wrong_pairs did not run"; return 1; }
   [ -z "$p" ] || { fail "a role paired with the wrong effort: $p"; return 1; }
-  echo "# 7. no rule file or project CLAUDE.md copy gives xhigh to any role but the builder and the AC auditor"
+  echo "# 7. no rule file or project CLAUDE.md copy gives xhigh to any pipeline role or to Opus"
   # 8. no rule file names Fable or Opus 5.5 as a model to use now (dated history may)
   p=$(cd "$SRC" && old_models $(model_files)) || { fail "old_models did not run"; return 1; }
   [ -z "$p" ] || { fail "an old model named as one to use now: $p"; return 1; }

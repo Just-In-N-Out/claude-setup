@@ -5,7 +5,7 @@ metadata:
   type: feedback
 ---
 
-Every pipeline agent runs on Opus 5.6 (`model: "opus"`), never Fable: builder and AC auditor at xhigh, all other roles and the main session at high.
+Every pipeline agent runs on Opus 5.6 (`model: "opus"`), never Fable: every role and the main session at high, never xhigh (Justin, 2026-12-24: "switch all opus from now on to opus 5.6 high ok no more xhigh"; before that the builder and AC auditor ran at xhigh).
 
 **Why:** Justin, 2026-12-21, after Opus 5.6 came out: "from now own update the skill for it never to use fable switch everuything to opus 5.6 and the respective strength". The all-Opus choice for the ctxsw-batch1 conversation became the standing rule.
 

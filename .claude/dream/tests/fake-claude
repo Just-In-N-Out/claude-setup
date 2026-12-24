@@ -43,7 +43,7 @@ def arg(argv, name):
 USAGE = {"inputTokens": 12, "outputTokens": 1196, "cacheReadInputTokens": 25813, "cacheCreationInputTokens": 1972,
          "webSearchRequests": 0, "costUSD": 0.0449066, "contextWindow": 1000000, "maxOutputTokens": 128000,
          "thinkingTokens": 189, "cacheCreationEphemeral5mInputTokens": 0, "cacheCreationEphemeral1hInputTokens": 1972,
-         "canonicalModel": "claude-opus-5-5", "provider": "firstParty", "costBasis": "list"}
+         "canonicalModel": "claude-opus-5-6", "provider": "firstParty", "costBasis": "list"}
 
 
 def record(argv, stdin, role, start, settings, switch_on, flagged):
@@ -80,7 +80,7 @@ def main():
     except (KeyError, OSError, ValueError):
         sc = {}
     time.sleep(float(sc.get("sleep", {}).get(role, 0)))
-    model = arg(argv, "--model") or "claude-opus-5-5"
+    model = arg(argv, "--model") or "claude-opus-5-6"
     fail = sc.get("fail", {}).get(role, {})
     try:
         with open(arg(argv, "--settings") or "") as f:

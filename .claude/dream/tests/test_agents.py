@@ -14,7 +14,7 @@ from dreamlib import agents, extract, paths, run as runmod, state
 
 BASE = ["-p", "--no-session-persistence", "--safe-mode", "--setting-sources", "", "--settings", None,
         "--strict-mcp-config", "--disable-slash-commands", "--permission-prompts", "none", "--model",
-        "claude-opus-5-5", "--effort", "xhigh", "--output-format", "json"]
+        "claude-opus-5-6", "--effort", "high", "--output-format", "json"]
 
 
 def flag(argv, name):
@@ -129,6 +129,9 @@ class AgentTests(unittest.TestCase):
         for n in range(3, 10):
             self.assertIn("## %d. " % n, rules)
         self.assertIn("files_changed = 12", rules)
+        # with no models.conf, the default is the same pinned model and effort
+        (R.env.conf / "models.conf").unlink()
+        self.assertEqual(agents.models(R.env), (flag(BASE, "--model"), flag(BASE, "--effort")))
         self.assertIn("SKILL.md\t90000", rules)
         self.assertIn("PENDING\n- abc123: use tabs", calls["session-helper"]["stdin"])
         self.assertIn("uuid=u1", calls["session-helper"]["stdin"])
@@ -170,12 +173,12 @@ class AgentTests(unittest.TestCase):
                                         "to another model" % role)
         self.assertEqual([c["ok"] for c in R.calls], [False, False], "both are failed calls in the run's log")
         # still refused: a second model in modelUsage with no safety stop, and no model at all
-        h.scenario({"fail": {"editor": {"models": ["claude-opus-5-5", "claude-opus-4-8"]}}})
-        self.assertEqual(agents.editor(R).error, "editor ran on claude-opus-4-8, claude-opus-5-5, not claude-opus-5-5")
+        h.scenario({"fail": {"editor": {"models": ["claude-opus-5-6", "claude-opus-4-8"]}}})
+        self.assertEqual(agents.editor(R).error, "editor ran on claude-opus-4-8, claude-opus-5-6, not claude-opus-5-6")
         h.scenario({"fail": {"editor": {"models": ["claude-opus-4-8"]}}})
-        self.assertEqual(agents.editor(R).error, "editor ran on claude-opus-4-8, not claude-opus-5-5")
+        self.assertEqual(agents.editor(R).error, "editor ran on claude-opus-4-8, not claude-opus-5-6")
         h.scenario({"fail": {"editor": {"models": []}}})
-        self.assertEqual(agents.editor(R).error, "editor ran on no model, not claude-opus-5-5")
+        self.assertEqual(agents.editor(R).error, "editor ran on no model, not claude-opus-5-6")
         h.scenario({})
         self.assertTrue(agents.editor(R).ok, "an unflagged call on the pinned model alone is accepted")
 

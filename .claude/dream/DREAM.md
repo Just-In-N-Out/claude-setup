@@ -105,7 +105,7 @@ Keys, tokens, passwords, or personal details about other people. Digests are scr
 8. Live mode: a second pull, then under `sync.sh`'s own lock (held for seconds): no live file changed since the copy, the library clone has no commits, then the changes go live as one commit, `dream(<time>): …`, holding only the dream's paths, pushed by `sync.sh` to `main` of `Just-In-N-Out/claude-setup`. Never to a Leorna repo.
 9. The log entry is part of that commit; the session markers move only after it exists.
 
-Findings that fail to go live in two runs go on Justin's list ("could not apply automatically") and stop blocking. Modes (`local/mode`): `dry-run` (the default, also when the file is missing: everything up to step 7, then `would-apply.diff` and the would-be log entry under `~/.cache/dream/<run>/`, nothing live), `live`, `off`. Every dream agent runs on Opus 5.5 at xhigh.
+Findings that fail to go live in two runs go on Justin's list ("could not apply automatically") and stop blocking. Modes (`local/mode`): `dry-run` (the default, also when the file is missing: everything up to step 7, then `would-apply.diff` and the would-be log entry under `~/.cache/dream/<run>/`, nothing live), `live`, `off`. Every dream agent runs on Opus 5.6 at high (Justin, 2026-12-24).
 
 ## 11. The write ledger
 

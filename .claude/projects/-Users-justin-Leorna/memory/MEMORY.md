@@ -32,7 +32,7 @@
 - [Desktop freeze: Windows commit](desktop-freeze-windows-commit.md) — 2026-12-20 freeze was Windows commit 51.5/52.1 GB with WSL at 18 GB; earlyoom blind to it; SignalRgb leaked 12.6 GB of commit (2026-12-22)
 - [Setup repo pathspecs](setup-repo-pathspecs.md) — run archive/ls-tree on ~/.claude-setup.git from $HOME, or paths look missing
 - [Windows live checks by agent](leorna-windows-live-checks-by-agent.md) — Windows (live) ACs: agent runs the real app with a scratch setup, counts as proof; portable llvm-mingw build (2026-12-21)
-- [Opus 5.6 only, never Fable](opus-5-6-only-never-fable.md) — every pipeline role in every project, at its role's effort (2026-12-21); how to check what an agent runs on
+- [Opus 5.6 only, never Fable](opus-5-6-only-never-fable.md) — every pipeline role in every project at high, no more xhigh (2026-12-24); how to check what an agent runs on
 - [Codex flashing: version mismatch](codex-flashing-version-mismatch.md) — screen older than its self-updated server; plain npm -g updates the wrong copy (nvm one runs)
 - [No new cards unless big](no-new-cards-unless-big.md) — 2026-12-22: finish the cards in progress; small finds go to follow-ups without asking, a new card only for a pretty big issue
 - [Windows calls from WSL hang](wsl-windows-calls-hang.md) — "accept4 failed 110" = Ubuntu memory in small pieces; no-root one-liner fixes it in 2 s, no WSL restart needed

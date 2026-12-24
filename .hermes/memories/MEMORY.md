@@ -10,4 +10,4 @@ Usage data: `hermes usage` shows the Claude plan's 5-hour and weekly limits; `he
 §
 No fallback provider is configured: the claude-subscription-directsdk provider dropped connections repeatedly on 2026-10-21 (ECONNRESET/gaierror), killing running subagents. `hermes fallback add` would add one.
 §
-Agent routing (Justin, 2026-12-21, all repos incl. Leorna): every role on Opus 5.6, never Fable: builder and AC auditor xhigh, all others high. Opus at limit → ask Justin whether Sol 6.1 proceeds. Every job starts with a Full/Mini pick. Details: feature-dispatch.
+Agent routing (Justin, 2026-12-24, all repos incl. Leorna): every role on Opus 5.6 high, never Fable, never xhigh. Opus at limit → ask Justin whether Sol 6.1 proceeds. Every job starts with a Full/Mini pick. Details: feature-dispatch.

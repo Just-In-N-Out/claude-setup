@@ -52,7 +52,7 @@ def claude_bin(env):
 
 def models(env):
     kv = paths.read_kv(env.conf / "models.conf")
-    return kv.get("model", "claude-opus-5-5"), kv.get("effort", "xhigh")
+    return kv.get("model", "claude-opus-5-6"), kv.get("effort", "high")
 
 
 def missing_flags(env):
