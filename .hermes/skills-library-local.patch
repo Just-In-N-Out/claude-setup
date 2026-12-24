@@ -388,7 +388,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..700fe44 100644
+index f2d882d..e5cdee9 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -966,7 +966,7 @@ index f2d882d..700fe44 100644
     a probe that calls the function twice on one connection (easy to do via an
     `or`-fallback expression) double-applies a stateful operation and reports
     impossible results. Reproduce through the actual test before concluding the
-@@ -290,13 +652,126 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -290,13 +652,128 @@ transcripts in `references/blind-test-patterns.md`.
      another discovery test failing does not establish this method's sensitivity.
      Preserve the old and strengthened oracles, apply the identical production
      mutation to each, and report their distinct outcomes without retroactively
@@ -1082,6 +1082,8 @@ index f2d882d..700fe44 100644
 +18. **A value looked up per member of a set** (a stand-in box per width, a rule per tier) needs a fixture whose value differs across the set and a test line asserting it differs, or the mutant "the first member's value for every member" survives (site-reviews, 2026-11-09).
 +19. **A "can be pressed again" clause is proven only by pressing it and counting the effect** (requests at the server): a script re-entry flag left set (`started = true`) keeps the button looking enabled while the click sends nothing, so disabled/label/spinner checks pass (1k5ntztyunx auditor P6). **"No row", "prints no X", "changes nothing more":** list every place it can show (each table of the schema, stdout and stderr) and run one break per place; a read of one table or of stderr alone passed 7 visible breaks after six earlier rounds (1k5ntzu0jjv verifier 7). When a product works in several places (this computer, each WSL system) or has a table of states, list places × states per clause first, and run one break that acts only in the untested place (`&& place.Name == ""`) and one per untested state: breaks that act everywhere all die and hide the gap (1k5ntzu0jhu verifier 6: six survivors after 209 breaks in five earlier rounds). A clause about acting on one of several items (dismiss, accept, delete one row) needs the click while two are open and a check that the other is untouched, or an "acts on all" break passes (1k5ntzu0jhv verifier 6).
 +20. **"Changed elsewhere, then the tab is opened again" must wait for the first opening's own reading before it changes anything:** a page driver without a pause sends the change first, and the late first reading then shows the new state. Grade it with a break that spares the first opening and stops only the later ones (1k5ntzu0jhu review 20: survived 5 of 5).
++
++21. **A test that plays random or exhaustive sequences of steps logs, per kind of step, whether it did anything** (requests sent, rows changed): a step the product refuses passes silently and looks like coverage (1k5ntzu0vgd review 3: 120 "Upload now" steps sent nothing).
  
  ## Specialized harnesses
  
@@ -1095,7 +1097,7 @@ index f2d882d..700fe44 100644
  `references/mutation-evidence-validation.md` for copy-path checks, delegated
  controller qualification, diagnostic parsing, unittest subTest/exception
  behavior and compiled-function rebinding. Qualify those instruments before
-@@ -325,3 +800,11 @@ spending another product run; an unreadable report is not a failed product.
+@@ -325,3 +802,11 @@ spending another product run; an unreadable report is not a failed product.
  - Include and catch a widening mutation when permission/identity/input restrictions
    are in scope. Preserve failures and stop/narrow within the primary allowance;
    do not extend execution to make the selected mutation list green.
