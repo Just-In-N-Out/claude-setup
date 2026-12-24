@@ -19,14 +19,15 @@ index 7fc2b43..905e163 100644
  
  # Adversarial Verification Loop
 diff --git a/skills/authorized-write-safety/SKILL.md b/skills/authorized-write-safety/SKILL.md
-index 1c859a5..cd8e451 100644
+index 1c859a5..54668c1 100644
 --- a/skills/authorized-write-safety/SKILL.md
 +++ b/skills/authorized-write-safety/SKILL.md
-@@ -38,6 +38,7 @@ For ordinary pre-commit review of your own change, use `requesting-code-review`
+@@ -38,6 +38,8 @@ For ordinary pre-commit review of your own change, use `requesting-code-review`
  - **Offline artifacts are not acceptance.** Offline fixtures, forged journals, and model receipts are never provider receipts, product acceptance, or code acceptance. Label them that way in file names, docstrings, and evidence fields.
  - **Others' verification records.** A parent's or fixer's verification file, and their recorded mutant pins, are bounded local proof of record integrity. Produce your own fresh adversarial evidence and run the behavioral mutation witnesses yourself.
  - **Unsuccessful runs.** Failed, killed, timed-out, and RED-by-design runs are not passed. Preserve and disclose every one; never fold them into a PASS.
 +- **One `write()` is not all-or-nothing against `kill -9`.** A kill inside the call leaves a part (Leorna 1k5ntzu0vgc, aimed kills on Linux: 4 of 3,000 at 8 KB, 684 of 3,000 at 500 KB). Never promise "whole lines only" for a killed process: measure it, state the limit, and make the next run detect the half line and refuse.
++- **Order around a stop or a wait** (1k5ntzu0vgc). Save a privacy mark before the thing it protects exists, and never do a write the program still owes with the context Ctrl+C ends: a stop in between left an unmarked private copy for a background uploader. After a question or a wait, read again everything read before it (mark, length, place, mode).
  - **Test adaptations.** Test adaptations must never relax production checks. Label an isolated offline component witness as non-authorization.
  - **No fabrication.** Never invent numbers, assertions, or file contents. When a tool shows only an exit code or output size, read the result file.
  
