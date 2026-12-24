@@ -634,3 +634,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-24 | video-channel | kit/pic README | script: `kit/pic/render.py` renders only the missing stretches instead of 1 to the end | offered
 - 2026-12-24 | video-channel | video-channel CLAUDE.md | script: `kit/pic/render.sh` syncs the output folder in its wait loop | offered
 - 2026-12-24 | 1k5ntzu0vge verifier 3 | leorna | test: a native Windows test in chatupload with ~/.claude, ~/.codex and the home as links, plus a Linux stand-in that refuses links; runs with the native Windows tests (being built by vge fixer 5) | offered
+- 2026-12-24 | 1k5ntzu0vgd | leorna | test: `TestWSLScriptStartsNoToolOnAMalformedResult` sets its outside file to 644 itself (os.Chmod), so the caller's umask no longer matters | offered
