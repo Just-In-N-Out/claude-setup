@@ -615,3 +615,7 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-23 | video-channel | kit/pic README | script: kit/pic/check.py sets 1080x1920 right after build(), before the subject checks | given to the director of video 002
 - 2026-12-23 | video-channel | python-debugger | script: a measuring script asserts that each project module's `__file__` lies inside the folder under test and stops otherwise; runs at the start of every Blender or numpy check | offered
 - 2026-12-23 | 1k5ntzu0vgc verifier 1 | mutation-testing-discipline | script: the break runner (mutrun.py) marks a control NOT GREEN when its pattern has a subtest part and the output has no "=== RUN   <Test>/" line | offered
+- 2026-12-24 | 1k5ntzu0vgd fixer 1 | mutation-testing-discipline | script: the turn script refuses a break run in which the named control case did not fail | offered
+- 2026-12-24 | 1k5ntzu0vgd fixer 1 | leorna (gates) | test: run the packages with only the program's clock 1 s back (overlay in fixer-1/clock-back) before a card is ready | offered
+- 2026-12-24 | 1k5ntzu0vgd fixer 1 | leorna (gates) | script: `tc-os.sh` (type check of all tests with cgo for macOS and Windows) as part of `make check` or a step before a commit | offered
+- 2026-12-24 | 1k5ntzu0vgd fixer 1 | test-driven-development | script: compare `-test.list` with the PASS and SKIP lines of a run split into parts | offered

@@ -105,7 +105,7 @@ You MUST complete each phase before proceeding to the next.
 - Make the signal sharper: assert the exact symptom, not generic success.
 - Make it more deterministic: pin time, seed randomness, isolate filesystem, freeze network.
 
-For non-deterministic bugs, the immediate goal is a higher reproduction rate, not perfection. Run the trigger 100x, parallelize, add stress, narrow timing windows, or inject sleeps. A 50% flake is debuggable; a 1% flake usually is not.
+For non-deterministic bugs, the immediate goal is a higher reproduction rate, not perfection. Run the trigger 100x, parallelize, add stress, narrow timing windows, or inject sleeps. A 50% flake is debuggable; a 1% flake usually is not. "The PC was busy" is not a cause until the failing answer was recorded: a green rerun doesn't prove it (Leorna 1k5ntzu0vgd: load alone stayed green, a silent database gave the same page text).
 
 **Action:** Use the `terminal` tool to run the tight loop:
 
