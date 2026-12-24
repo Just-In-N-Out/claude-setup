@@ -19,3 +19,12 @@ belong to their builders: read their reports (in your start message); small faul
 No upload. Up to 7 GB of memory; one Blender render at a time. If the PC gets slow for the user, the render goes on but your other work waits.
 Stop at `ready-for-review` with `out/final.mp4`. Report: length, size, measurements, seconds a picture, what you looked at, every remark left and why, what is weak, `skill_lessons` (list of {skill, lesson,
 evidence, enforce}; empty is normal) and the line: MAIN SESSION: check and save these skill_lessons now.
+
+## Start of 2026-12-23, about 21:55: the set is done, the cast is still being finished
+- Set builder's hand-over: `setting.build(E, L, SECONDS, blade=cast.blade_middle)`; call `contacts(E, L)` and `CHECK(E, L)` after `build`; `CHECK["words"]` is empty: add the script's sentences; the loop is checked by comparing
+  the first and last picture (`loop=False`, the film ends at mom's copy); the lantern's lamp and the taco belong to the cast. The set's light constants are `AMBIENT, MOON, SUN` in `set_cart.py`: measure again with the people in.
+  Weak spots it named: smeared picture at 28.8 to 29.1, 63.6 to 64.9 and 66.9 to 67.3 s (slow these camera moves, clods fly up at 63.99); too dark at 17, 24 and 64.8 s; nothing new from 24.9 to 28.5 s unless the lantern carries it;
+  no real picture of the set exists yet, so judge materials, steam, moss, stars and moon in the first real ones. Its extra texts (the never-sent angry speech, "TACOS", "tacos / more tacos / also tacos") are approved.
+- **Two faults in `kit/pic/` are yours to fix first, each with a test, before any picture is rendered** (`render.sh` refuses to go on when the kit changes): `check.py` must set 1080x1920 right after `build()`, before the subject checks; and
+  `model.rounded_box((.62, .46, .035), .008, mat, corner=.03)` stops with "this outline crosses itself".
+- Work with the present `cast.py` as it is and don't edit it until the main session tells you that the cast is handed over. Until then: scene file, camera, light, `CHECK`, cues and mix. **Start the real render only after that message.**
