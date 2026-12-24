@@ -1,0 +1,23 @@
+# Fixer 7: 1k5ntzu0v9x, every missing everyday line in AC1's test chat (R8-1 to R8-3, tests only)
+
+**STATUS: waits for Justin's answer** (review 8 has no fewer P2 than review 7, so `review-check.sh` asks him). Dispatch only once `evidence/1k5ntzu0v9x/review-8/justin.json` holds his words; if he chose "one more round per card, then the follow-up list", say so in the dispatch.
+
+You are a fresh FIXER. Card 1k5ntzu0v9x (word-for-word switch), leorna-client. Worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0v9x-switch-word-for-word`, head `5a568e7ae215b933003de53dbf3039c479a3319c` (check the branch name with git). The program is right for every form tried: change test files and `internal/chattest` only.
+
+**Load with the Skill tool:** `leorna` (fixer), `engineering-best-practices`, `receiving-code-review`, `test-driven-development`, `mutation-testing-discipline`, `git-commit-rules`.
+**Read:** `leorna/references/gates.md`, both `references/repeat-mistakes.md` files (leorna, feature-dispatch); in `~/.hermes/plans/leorna/evidence/1k5ntzu0v9x/`: `plan-approved.md`, `justin-decisions.md`, `later-changes.md`, `review-8/` (`review.json`, `pairings.md` = the 21 lines with the text expected for each, `mutants/`, `tools/`), `review-7/review.json`, `fixer-6/`.
+
+## Do
+1. **R8-1 and R8-2:** all 21 lines of `pairings.md` in the test chats, each written the way the tool writes it (compare with the repo's own fixtures and the reader tests), each expected text typed by hand from the plan's words, never taken from the program's output. First the two everyday ones: the usage-limit notice (known by its mark, not by "API Error"), and his own command with words after it.
+2. **No new line covers an older one** (that was R7-1): run every break that an older chat killed (fixer 5's, fixer 6's and review 7's lists, 139 in all, plus review 8's 27) on the new chat: all die in AC1 itself.
+3. **R8-3, the guard** (`internal/chattest/chats_test.go`): it also sees a `<bash-input>` line, a two-part message, pasted text, a Codex `!` command and an asked plan standing twice, and a third line with the words of a named pair.
+4. **Codex's side too:** the same question for the Codex chat: which everyday form of its lines is missing? Add what `pairings.md` names.
+5. **AC7** compares the same chats on every route: still green, and n01 and n04 die there too.
+6. **Breaks of your own:** at least eight.
+7. **Tests:** AC1 to AC7 by exact name with -race and real test servers; `./internal/chattest`, `./toolconnector/...` whole; time of AC1 and AC7 before and after (the package has little to spare in CI); on the tree of `git merge-tree` with `b92fbc0b9f370e707f783a5241c478c828c3ab4c` say which files conflict (known: `chatupload/word_for_word_ac_test.go`, tested solution in `fixer-6/logs/join-resolution.diff`) and renew that solution if yours changes it; gofmt, lint, vet for Linux, Windows and darwin, gitleaks on the commit, authors, no `.github/` or `CLAUDE.md`. No `make check`.
+8. One commit, message `test(1k5ntzu0v9x): …`, plain git (no author override, no AI lines), from a shell with the normal HOME. No push.
+
+**Load on the PC:** heavy runs only through `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgc/planner/tools/turn.sh` with `TURN_WAIT=10800`, never `TURN_FIRST` or `TURN_ALONE`, at most two waiting at a time, many small jobs in one turn of about 10 minutes; tests run by hand under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0` with a short `-timeout` and an empty HOME (`empty-home.sh` in the same folder); start test programs with `env --default-signal=INT,QUIT,HUP`, never under `nohup`. One test program that holds many breaks where you can. Your own databases and containers (`xf7-*`); scratch `~/.cache/xf7/` and `TMPDIR=/tmp/xf7`, deleted at the end; folder variables as `"${dir:?}"`; exit 137, 143 or "Killed": check `journalctl -u earlyoom` first. Never `claude` or `codex`, no live server, no real chats, never `go clean -cache`, never `git stash`. Split slow commands into independent parts and run them side by side when memory allows. Don't end your turn while a run of yours is your only next step.
+
+**Evidence:** `~/.hermes/plans/leorna/evidence/1k5ntzu0v9x/fixer-7/`.
+**Report:** `status: ready-for-review`, commit, each point with red and green, what stays open and why, breaks with the line that caught them, `ac_status[]`, gates with exit codes, what you left behind, `skill_lessons[{skill, lesson, evidence, enforce}]` (empty is normal; never edit skills yourself). End with: `MAIN SESSION: check and save these skill_lessons now.`
