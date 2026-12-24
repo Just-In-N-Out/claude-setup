@@ -13,3 +13,5 @@ Cure without root, about 2 s: take about 1.5 GB in 2 MB pieces and give it back 
 `python3 -c "import mmap;L=[mmap.mmap(-1,50<<20,flags=mmap.MAP_PRIVATE|mmap.MAP_ANONYMOUS) for _ in range(30)];[(m.madvise(mmap.MADV_HUGEPAGE),[m.__setitem__(o,1) for o in range(0,50<<20,2<<20)]) for m in L]"`
 
 A long run with many Windows calls keeps one Windows helper process open and talks to it, instead of starting a new program each time. Not a fault of the app under test, and no reason to restart WSL. Related: [[desktop-freeze-windows-commit]], [[docker-desktop-crash-wsl]].
+
+**A watch over a Windows program must tell "gone" from "the call failed" (2026-12-24):** `tasklist.exe | grep -q <program> || gone` reported a closed window that was still open, because the call itself failed for a moment. Count it as gone only when the same output lists `explorer.exe`, and only after three misses in a row.
