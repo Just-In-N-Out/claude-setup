@@ -388,7 +388,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..e5cdee9 100644
+index f2d882d..6264353 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -423,7 +423,7 @@ index f2d882d..e5cdee9 100644
    RED/GREEN or run an exhaustive campaign on every small fix.
  - Select claim → mutation → expected diagnostic/controls before executing, within
    the primary workflow's remaining allowance. Missing required proof stays blocked.
-+  Run each test file's unmutated control first, in the same runner as the mutants (a runner started with `&` ignores SIGINT and so do its children: a test that sends Ctrl+C is then red on good code and every mutant looks killed; `signal.signal(SIGINT, SIG_DFL)` first, 1k5ntzu0vj1 review 4), and stop if it fails: an already-failing
++  Run each test file's unmutated control first, in the same runner as the mutants (a runner started with `&` ignores SIGINT and so do its children: a test that sends Ctrl+C is then red on good code and every mutant looks killed; the same with `nohup`, SIGHUP and tests that close a window; start test programs with `env --default-signal=INT,QUIT,HUP`, 1k5ntzu0vj1 review 4, 1k5ntzu0vge review 3), and stop if it fails: an already-failing
 +  control reports every mutant as killed while proving nothing (media-clickable: 16/16
 +  "killed" under a failing AC4 control). A refusal case gives only the steps a let-through run would need, with a short timeout: Before reporting a survivor on real inputs, hash the mutated output there: unchanged output means no test on that input can catch it (photo-image-all M09).
 +  steps answering a prompt only a let-through run shows turn a let-through mutant into a
