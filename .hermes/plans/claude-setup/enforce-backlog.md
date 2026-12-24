@@ -608,3 +608,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-23 | 1k5ntzu0vgc review 2 | mutation-testing-discipline | script: the mutant runner numbers its control logs instead of overwriting them | offered
 - 2026-12-23 | 1k5ntzu0vgc builder 2 | leorna (gates) | script: list the tests whose files name a function changed since the last green run, before a head is reported | offered
 - 2026-12-23 | 1k5ntzu0vgc builder 2 | leorna (gates) | lint: evidence scripts with cp or rsync from "$var"/ without ${var:?} or a path test are flagged | offered
+- 2026-12-23 | video-channel | feature-dispatch | PreToolUse hook on Bash: refuse an `rm -rf` whose target is the session scratchpad itself or `scratchpad/*`; allow named subfolders | offered

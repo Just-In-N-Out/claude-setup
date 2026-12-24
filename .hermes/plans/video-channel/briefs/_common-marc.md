@@ -9,6 +9,7 @@ always on him. Dark means gallows humour about the *conversation* dying; never s
 No realistic faces, no brand logos, no copy of a real app's screen (own chat design). No invented numbers: a number needs a source link.
 Limits: install nothing, spend nothing, no uploads, no accounts or sign-ins, never open or name the project's private folder. No personal details in web requests.
 Igloo files (`videos/001-igloo/`) are read-only: copy code out of there, change nothing. Drive C: has only 21 GB left: keep big files few, delete your own leftovers.
+Temporary files: your own `mktemp -d` folder in the scratchpad; delete only that one, never `scratchpad/*`.
 Under 4 GB of memory unless your brief says more. Exit 137 or 143: check `journalctl -u earlyoom --since "-30 min" -o short-iso | /usr/bin/grep -E 'sending SIG[A-Z]* to process'`
 before reading it as a result. Stop only programs you started. Keep commands short, run independent parts side by side, your own checks about a minute.
 Final message: what exists with full paths, what you checked and how, what is weak or unchecked, `skill_lessons` (list of {skill, lesson, evidence, enforce}; empty is
