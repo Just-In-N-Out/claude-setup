@@ -683,3 +683,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-24 03:05 local: **jhv review 18 on 94a0ea8: 2 P2 (AC3, AC7 histories), tests only**, standing word written. FIXER 14 started (brief ctxsw-batch1-fixer-14-jhv.md) -> review 19 from 94a0ea8 -> verifier 8 -> auditor-4 -> ac-check base 3f83b0c.
 - 2026-12-24 03:05 local: **vgc REVIEW 3 CLEAN on f6af94e (MOVE ON), 2 P3 = test holes.** FIXER 4 started (tests only, brief 1k5ntzu0vgc-switch-back-continues-fixer-4-words.md) -> delta review 4 from f6af94e -> verifier 2 -> auditor -> ac-check base 78b31d0.
 - 2026-12-24 03:07 local: v9x review 7 full report: same 3 findings; asked fixer 6 to add 2 more forms to AC1's chat (queued message with a picture, Codex message in two text parts). Its commit so far cc8ac3d (will be amended).
+- 2026-12-24 03:09 local: jhv review 18 full: 3 P2 (R18-3 = AC4/AC9 accepted offer used again later) + 2 P3; all sent to fixer 14.
