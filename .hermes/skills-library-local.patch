@@ -388,7 +388,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..77d038f 100644
+index f2d882d..c2d634d 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -975,7 +975,7 @@ index f2d882d..77d038f 100644
     a probe that calls the function twice on one connection (easy to do via an
     `or`-fallback expression) double-applies a stateful operation and reports
     impossible results. Reproduce through the actual test before concluding the
-@@ -290,13 +652,57 @@ transcripts in `references/blind-test-patterns.md`.
+@@ -290,13 +652,58 @@ transcripts in `references/blind-test-patterns.md`.
      another discovery test failing does not establish this method's sensitivity.
      Preserve the old and strengthened oracles, apply the identical production
      mutation to each, and report their distinct outcomes without retroactively
@@ -1022,6 +1022,7 @@ index f2d882d..77d038f 100644
 +20. **"Changed elsewhere, then the tab is opened again" must wait for the first opening's own reading before it changes anything:** a page driver without a pause sends the change first, and the late first reading then shows the new state. In leorna-client's window tests that is `answered("<bridge call>")` (`openTerminalTab` has it), needed before every change outside the page. Grade it with a break that spares the first opening and stops only the later ones, at normal speed and with that call held back 400 ms (1k5ntzu0jhu review 20: survived 5 of 5).
 +
 +21. **A test that plays random or exhaustive sequences of steps logs, per kind of step, whether it did anything** (requests sent, rows changed): a step the product refuses passes silently and looks like coverage (1k5ntzu0vgd review 3: 120 "Upload now" steps sent nothing).
++22. **Lines added to a shared fixture can cover for older ones:** run the breaks with the old fixture and the new one (a second `-overlay` that swaps only the fixture). Killed with the old, alive with the new = an added line hides an older one, which a table run only on the new fixture can't show (1k5ntzu0v9x review 7: all 115 died on the new chat, 2 of 20 others had died only with the old).
  
  ## Specialized harnesses
  
@@ -1035,7 +1036,7 @@ index f2d882d..77d038f 100644
  `references/mutation-evidence-validation.md` for copy-path checks, delegated
  controller qualification, diagnostic parsing, unittest subTest/exception
  behavior and compiled-function rebinding. Qualify those instruments before
-@@ -325,3 +731,11 @@ spending another product run; an unreadable report is not a failed product.
+@@ -325,3 +732,11 @@ spending another product run; an unreadable report is not a failed product.
  - Include and catch a widening mutation when permission/identity/input restrictions
    are in scope. Preserve failures and stop/narrow within the primary allowance;
    do not extend execution to make the selected mutation list green.
