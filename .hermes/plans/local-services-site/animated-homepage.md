@@ -307,8 +307,9 @@ Breaks the verifier and auditor repeat, each against its own test:
 
 ## Status
 
-Waiting for Justin's answers and "go".
+Approved 2026-12-24. Building.
 
 ## Justin's answers
 
 - 2026-12-24, while the plan was being written: "tell the agent to ask me questionj if needed for soemthing". Every later agent stops and returns a question when it reaches a decision that is Justin's, instead of guessing.
+- 2026-12-24: "go". The plan, AC1 to AC12 and every starred answer are approved: 1A (Gobetween as a stand-in name), 2A (pros send a price, the customer picks), 3A (preview form, nothing is sent), 4A (white and navy with safety yellow).
