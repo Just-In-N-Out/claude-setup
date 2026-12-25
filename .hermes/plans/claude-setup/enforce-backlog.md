@@ -653,3 +653,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-25 | 1k5ntzu0vj1 part 2 builder 2 | leorna | script: the end-to-end runner ends with every failed case and their count | offered
 - 2026-12-25 | 1k5ntzu0vj1 part 2 builder 3 | leorna | script: native-run wrapper refuses a test program unless `wsl.exe … printenv HOME` shows the made-up home and `command -v claude codex` finds nothing | offered
 - 2026-12-25 | local-services-site homepage-redesign | webapp-testing | script: load a page 10 times in a sandboxed iframe and fail if its animation state hasn't changed after 3 s; runs in the browser test step | offered
+- 2026-12-25 | ctxsw joined review 3 | mutation-testing-discipline | script: the break runner grades "dead" with reached=0 as UNRELATED-RED and keeps the whole log | offered
