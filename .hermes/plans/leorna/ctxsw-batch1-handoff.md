@@ -821,3 +821,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-25 03:26 local: part 2 builder 1: ruling A (no re-send after the update), see part2/later-changes.md.
 - 2026-12-25 03:30 local: vj1 part 1 fixer 11 may change ONE program line (`madeInATab`, switch_locate.go: a failed read after the first counts as the end of the file); so the next verifier and auditor judge program code too.
 - 2026-12-25 03:41 local: part 2 builder 2: tasks 12 (64ef489), 19 (0919f94, c5ed974) done, 15 readers in work. OPEN with Justin: four yes/no (subfolders, delete question, S18-S23, AC4 Escape before the first word).
+- 2026-12-25 03:41 local: part 2 builder 1: 80c47f2 = only new messages after the update; recordings clean of CLAUDE.md. Asked: does Import or Continue show the early answer above its question?
