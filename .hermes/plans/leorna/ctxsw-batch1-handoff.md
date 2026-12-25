@@ -846,3 +846,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-25 06:24 local: part 2 builder 2: a444922 (AC5 delete question, AC4 row), task 20 (AC23) = 572f3fc; now rows of 25, then xe6 app part. OPEN with Justin: subfolders of a switched-off folder (pick A: closed too).
 - 2026-12-25 06:27 local: vgc fixer 10: H1 done (762 of 3,234 pairs red before, 0 after; 277 lines, allowed), new hole 3 (crash hides that both chats went on) -> choice A.
 - 2026-12-25 06:40 local: part 2 builder 2: task 25 rows = 15868f6, 3fe4a16 (scrub check 172 s -> 47 s, route chats 26+22 s); now xe6 app part. For Justin LATER: Codex 0.179 shows 2 warnings on every start with -c (level can only be passed that way). leorna private says nothing about shares: stays.
+- 2026-12-25 07:01 local: part 2 builder 1: b6a503a (subfolders), 57eb54f (session_id), 9 nearly done, then 8, 11, 25. Owed: AC6, short run, random days on the newest commit; junction test native.
