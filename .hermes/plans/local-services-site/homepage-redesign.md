@@ -98,3 +98,11 @@ Status: waiting for Justin's pick. They're in the same concepts folder as before
 Both ran in Chromium at 390x664, 360x640 and 1440x800, inside a locked-down frame like the one a shared link uses. No page errors, no outside requests, no sideways scrolling. Dragging, tapping, scrolling and the reduced-motion version work. On a phone D loads about 0.7 MB in the first second and 1.7 MB in all; E about 1.4 MB and 3.1 MB.
 
 Not checked: a real phone, Safari, battery-saver mode, and the true frame rate (this PC's test browser has no graphics card access).
+
+## Where things stand (2026-12-25, for a fresh session)
+- Private pages only Justin can open: old page https://claude.ai/artifact/SBhgXUyt2Hv74bvZtNWsyR · A https://claude.ai/artifact/WybnYbTPdnSTqrQYuR2ajj · B https://claude.ai/artifact/P5KEcGVh4wm5yAsWpemQ1M · C https://claude.ai/artifact/5gk4V444GCZ628ZzPobvS7 · D https://claude.ai/artifact/CL3efQdquCQCEu7TDkidrZ · E https://claude.ai/artifact/R2GAv9WPSi7ReXP4ZjgrKN
+- D and E were sent to him; waiting for his pick and the real business name.
+- After the pick: a fresh planner writes the full build plan here with numbered ACs (Full pipeline), he says "go", then builder, first live run, reviews, verifier, auditor. Show him a private phone page at every look decision, before tests.
+- Reusable from the old build (`/home/justin/local-services-site`, branch `feat/animated-homepage` at 209c751, not merged; `main` is the blank base 8fe662f): the form, its tests, the font and loading fixes. Open points: `evidence/animated-homepage/follow-ups.md`.
+- Concept sources: `~/.cache/homepage-redesign/` and `~/.cache/homepage-redesign-2/`. Keep until the pick is built.
+- Heavy jobs run on processors 8-15 only, one at a time (the PC loses power by itself).

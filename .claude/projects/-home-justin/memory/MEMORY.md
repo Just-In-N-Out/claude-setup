@@ -15,3 +15,4 @@
 - [gh hides personal private repos](gh-personal-repos-hidden.md) — Justin-Leorna is active; list with GH_TOKEN=$(gh auth token --user Just-In-N-Out), never auth switch
 - [speak-coach v1 status](speak-coach-v1-status.md) — merged 2026-12-14 at 33fa7cc; live AC23–AC26 owed to Justin; follow-ups file
 - [Video channel project](video-channel-project.md) — /home/justin/video-channel; TikTok + YouTube 3D "build, break, fix" videos; quality bar = the viral references
+- [Local services site](local-services-site.md) — marketplace homepage redesign, waiting for his look pick; show visuals on a phone page before building
