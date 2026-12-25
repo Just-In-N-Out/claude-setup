@@ -1,0 +1,30 @@
+# PLANNER: 1k5ntzu0vj1 part 2, what Justin added, leorna-client
+
+You are a fresh PLANNER. You write a plan, no program code. Card [Small fixes in the context switch](https://app.clickup.com/t/1k5ntzu0vj1), part 2.
+
+**Load with the Skill tool:** `leorna` (planner; the shared notes it names), `engineering-best-practices`, `implementation-planning`, `systematic-debugging`, `security-best-practices`.
+**Read**, under `~/.hermes/plans/leorna/evidence/`: `1k5ntzu0vj1/plan-approved.md` (AC1, AC2, AC4 to AC11 and AC17 are approved and not built: part 2), `1k5ntzu0vj1/justin-decisions.md` (**the newest entry: his yes to four things**), `1k5ntzu0vj1/notes-for-the-builder.md` (everything noted for part 2), `1k5ntzu0vj1/part1/later-changes.md` and `follow-ups.md`, `1k5ntzu0vge/later-changes.md` and `1k5ntzu0vge/fixer-5/` (linked folders), `1k5ntzu0vgd/follow-ups.md`, `ctxsw-test-gaps-ruling.md`, `ctxsw-known-being-fixed.md`.
+**Code:** read only. A combine agent is joining all stories right now into `/home/justin/Leorna/leorna-client/.claude/worktrees/ctxsw-joined` (from `c38197c`); don't write there. Until it is done, read `c38197c` (worktree `1k5ntzu0vge-import-wsl-folders`) and, for vj1 part 1, the branch `feat/1k5ntzu0vj1-codex-settings`. Name files and functions, not line numbers alone, since lines will move.
+
+## What to plan
+1. **New ACs, numbered from AC18, one test each, named, marked (proposed):**
+   - linked tool folders for background upload, `leorna switch` and Continue from Windows (decision 2): which readers and writers, how often Ubuntu is asked, never starting a stopped system, what he reads when Windows can't follow a link;
+   - a chat that he writes in from a switched-off folder stops uploading (decision 4). **Privacy: be exact.** What counts as written from there (Claude Code's folder per line, Codex's per turn, a changed directory inside a session), chats that are already half uploaded, a switch, Continue, Share and "Upload now" of such a chat, the usage-limit offer, "new chats only", turning it on again, what "What uploads" shows, both PCs' homes and Ubuntu. First prove by a test on today's code that it uploads today: the claim was read, never run;
+   - the wording when a chat can't be opened (decision 1), word for word;
+   - one message over 1 MiB, or with a zero byte (`notes-for-the-builder.md`): the exact sentence he reads and what happens to the rest of the chat;
+   - with background upload off, Continue leaves text he took back on the server until a switch or a run: prove it first (real server started for the test), then the smallest cure.
+2. **The approved ACs 1, 2, 4 to 11 and 17:** check each against today's code. Is one already done by another story, or changed by one? Say it per AC, one line. Don't change approved words; where they no longer fit, propose the new words beside the old.
+3. **The small things in `notes-for-the-builder.md`** (test port, `WaitDelay`, clocks, test time at GitHub, Enter helper): one task each, without ACs of their own unless he sees a difference.
+4. **Split for building:** which tasks can two builders do side by side without touching the same files, and in what order; what must wait for the joined head. Aim for small steps: reviews of part 1 took twelve rounds because every rule on picking a chat had many states. For each new rule give the full table of states up front (tool, place, command, note there or not), and say which are out of scope.
+5. **Sentences he hasn't seen:** list each one word for word at the top, with a recommendation (also those waiting in `notes-for-the-builder.md` and `part1/follow-ups.md`: a program that is not running, a copy that may be in Leorna, a locked or old list of chats).
+6. **Questions** at the top, only those that are really his, each with a recommended answer; privacy choices are his. Plain English, short.
+7. The app part of [taking back a share](https://app.clickup.com/t/1k5ntzu0xe6) (AC6 and the wording for shared chats in `leorna private`, `~/.hermes/plans/leorna/evidence/1k5ntzu0xe6/`): say only whether it can be built side by side with part 2 and which files both touch.
+
+Small read-only probes and tests in your own `git clone --shared` are fine. Never his real chats, `~/.claude`, `~/.codex`, live server or Leorna app; made-up text only.
+
+**Load on the PC:** heavy runs only through `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgc/planner/tools/turn.sh` with `TURN_WAIT=10800`, never `TURN_FIRST` or `TURN_ALONE`, one waiting at a time, many small jobs in one turn of about 10 minutes; tests run by hand under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0` with a short `-timeout` and an empty HOME (`empty-home.sh` in the same folder); start test programs with `env --default-signal=INT,QUIT,HUP`, never under `nohup`. One test program that holds many breaks where you can. Your own databases and containers (`pplan2-*`); scratch `~/.cache/pplan2/` and `TMPDIR=/tmp/pplan2`, deleted at the end; folder variables as `"${dir:?}"`; exit 137, 143 or "Killed": check `journalctl -u earlyoom` first. Never `claude` or `codex`, no live server, no real chats, never `go clean -cache`, never `git stash`. Split slow commands into independent parts and run them side by side when memory allows. Don't end your turn while a run of yours is your only next step.
+
+Read the lengths or contents of no real chat file, not even as numbers.
+
+**Write** the plan to `~/.hermes/plans/leorna/1k5ntzu0vj1-part2.md`: playback, questions and sentences at the top, state per approved AC, the new ACs with tests, tables of states, tasks, split, risks, assumptions; probes in `~/.hermes/plans/leorna/evidence/1k5ntzu0vj1/planner-part2/`. Everything a builder with no context needs, nothing twice.
+**Report:** the questions, the new ACs (one line each), the new sentences, the state of the approved ACs in one table, the split, an estimate of the size in tasks (no dates), `skill_lessons[{skill, lesson, evidence, enforce}]` (empty is normal; never edit skills yourself). End with: `MAIN SESSION: check and save these skill_lessons now.`
