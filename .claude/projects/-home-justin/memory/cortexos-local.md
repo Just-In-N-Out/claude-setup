@@ -18,3 +18,5 @@ Justin runs CortexOS (LeornaAI/cortexos, ~/Leorna/cortexos) locally on the deskt
 
 **Why:** set up 2026-11-06; the memory-hook planner found the gate and logging the same day ([[desktop-docker-gotchas]]).
 **How to apply:** brief any CortexOS work with these; the memory hook plan is ~/.hermes/plans/claude-setup/cortexos-memory-hook.md.
+
+- **A shared one exists too (checked 2026-12-24):** Leorna's hosted CortexOS + Fleet run on Scaleway, reached through Fleet (`LeornaAI/ai-development-fleet`) with a leorna.com Google sign-in; this PC's CortexOS is separate from it. Fleet's newest work is on `fix/workspace-google-exchange` (0.6.20) while `main` is 0.4.1, so check the branch too. `LeornaAI/cortexos` and `telepathy` return "Repository not found" for Justin-Leorna, so the local clones stop at 2026-11-03: say so before calling CortexOS facts current.
