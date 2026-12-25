@@ -42,7 +42,7 @@ What was worth keeping: few words, one clear action, and a page that works for b
 
 - **Idea:** your phone screen is a front door. "Knock knock." The door swings open. "It's your plumber." Each trade has its own character and colour.
 - **What moves:** faces peek through the porthole, the door swings open, they wave. Drag the door shut or ring the bell and the next one knocks. Scroll and it flips for people selling a service: "Now you knock. It's your next job."
-- **How it was made:** six characters modelled in Blender and rendered as picture sequences, 48 frames each. About 0.8 MB per character on a phone, loaded one ahead.
+- **How it was made:** six characters modelled in Blender and rendered as picture sequences, 48 frames each. About 0.8 MB per character on a phone, loaded one ahead, so about 2.2 MB in the first ten seconds or so. The whole folder is bigger because it holds phone and wide versions of everyone.
 - **Risks:** the jokiest of the three, so it may feel young for a big or urgent job. You meet one trade at a time. Each new trade needs a new character and a render.
 - **Full build:** a character per trade, a poster set for adverts and social posts, and a calmer style for the form and account pages.
 
@@ -54,6 +54,6 @@ C is a close second and has the most personality, but its first two seconds are 
 
 ## What was checked
 
-All three ran in Chromium at 390x664, 360x640 and 1440x800, inside a locked-down frame like the one a shared link uses at phone sizes. No page errors, no outside requests, no sideways scrolling. Dragging, tapping and the reduced-motion version work.
+All three ran in Chromium at 390x664, 360x640 and 1440x800, inside a locked-down frame like the one a shared link uses. No page errors, no outside requests, no sideways scrolling. Dragging, tapping and the reduced-motion version work.
 
 Not checked: a real phone, Safari, and the true frame rate. This PC's test browser has no graphics card access, so its numbers say nothing about a phone.
