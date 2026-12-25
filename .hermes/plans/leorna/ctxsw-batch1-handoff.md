@@ -941,3 +941,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-25 17:46 local: JUSTIN APPROVED private/deleted fork behaviour. No question open with him.
 - 2026-12-25 17:52 local: combiner: TestAC14LeornaPrivateMarksTheChatOfThisTerminal red once on b5215a5 while preparing (its MongoDB gave no answer for 15 s under memory pressure 17:50:38); runs again whole. 190 pass, 10 skip, 1 red of 524 so far.
 - 2026-12-25 17:53 local: AC14 red explained: linux memory log has a 35 s hole 17:50:37-17:51:12 (all of Ubuntu stalled); check such holes for every 'no answer in 15 s' red.
+- 2026-12-25 17:54 local: **PART 2 REVIEW 1 = REVIEW AGAIN** (review-1/review.json, 2 P1 + 5 P2, all privacy, from half 1a). Builder 3 fixes on the branch (merge b5215a5 first): fork rule, R1a-9 links, R1a-6, R1a-5. Next: review 2 (full, round 2) on its head, then builder 3 long final run.
