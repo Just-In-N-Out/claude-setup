@@ -844,3 +844,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-25 06:00 local: part 2 builder 2: task 18 = 83b4a1c (AC24, AC27), merged 5e0ed35 = 0bc07df; now 20, then 25, then xe6 app part (AC6; sent).
 - 2026-12-25 06:04 local: **Justin: "yes" to all four** (subfolders A, delete question A, S18 to S23, AC4 Escape). Plan frozen as `evidence/1k5ntzu0vj1/part2/plan-approved.md`. Asked him next (not blocking): a subfolder of a switched-OFF folder without its own answer (plan: goes on uploading; pick: closed too).
 - 2026-12-25 06:24 local: part 2 builder 2: a444922 (AC5 delete question, AC4 row), task 20 (AC23) = 572f3fc; now rows of 25, then xe6 app part. OPEN with Justin: subfolders of a switched-off folder (pick A: closed too).
+- 2026-12-25 06:27 local: vgc fixer 10: H1 done (762 of 3,234 pairs red before, 0 after; 277 lines, allowed), new hole 3 (crash hides that both chats went on) -> choice A.
