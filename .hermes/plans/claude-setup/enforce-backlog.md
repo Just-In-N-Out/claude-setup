@@ -644,3 +644,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-25 | video-channel | video-channel briefs | script: a shared flock wrapper for Blender in kit/pic, so that a second run waits for the first | offered
 - 2026-12-25 | video-channel | kit/pic README | test: every videos/*/scene/test_cast.py includes a self-clearance check (arms, legs, hood) and one against each moving prop; run before the cast is handed over | offered
 - 2026-12-25 | local-services-site verifier | frontend-testing-workflow | test: the site's own suite holds the woff2 back and requires first-screen element positions to move at most 2 px at each phone width | offered
+- 2026-12-25 | 1k5ntzu0vj1 fixer 11 | receiving-code-review | lint: turn on `rowserrcheck` in leorna-client's golangci config, to find `rows.Next()` loops without `rows.Err()`; runs in `make lint` | offered
