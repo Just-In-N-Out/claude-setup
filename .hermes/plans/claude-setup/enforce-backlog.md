@@ -647,3 +647,5 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-25 | 1k5ntzu0vj1 fixer 11 | receiving-code-review | lint: turn on `rowserrcheck` in leorna-client's golangci config, to find `rows.Next()` loops without `rows.Err()`; runs in `make lint` | offered
 - 2026-12-25 | video-channel | kit/pic README | test: build the scene twice in separate Blender processes and fail if any mesh differs; fix `folds()` in kit/pic/model.py with a fixed seed; run before the full render | offered
 - 2026-12-25 | video-channel | kit/pic README | script: render-all.sh renders the last picture of the previous range again in each new run and stops below 50 dB | offered
+- 2026-12-25 | 1k5ntzu0vj1 part 2 builder 1 | test-driven-development | script: before hand-over, list changed *_test.go functions that call newE2E/signedInOnce and require a log with PASS for each | offered
+- 2026-12-25 | 1k5ntzu0vj1 part 2 builder 1 | leorna | script: list tests over 60 s from the -race log at the end of make check | offered
