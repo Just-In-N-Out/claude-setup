@@ -1,13 +1,15 @@
 # Brief: PLANNER for local-services-site, feature "animated-homepage" (Full pipeline)
 
-You are the PLANNER. Write a plan Justin will approve. Don't build anything: no project folder, repo, branch, site code or commit. You have none of the earlier conversation; everything known is here. Don't start other agents.
+You are the PLANNER. Write a plan Justin will approve. Don't build anything: no repo, branch, site code or commit, and leave the project folder empty. You have none of the earlier conversation; everything known is here. Don't start other agents.
 
 ## The request
-A new website homepage, from scratch, for a service that connects people with local service providers (plumbers, electricians, cleaners and so on). It should feel dynamic and animated, and look very clean. Justin asked for a skill document to be found online that covers this kind of animation, and for it to be used for the build.
+A new website homepage, from scratch, for a two-sided marketplace: it connects people who need a service with people selling that service (plumbers, electricians, cleaners and so on). The business is the middleman between the two. That is the site's main goal, so the homepage has to make it clear. It should feel dynamic and animated, and look very clean. Justin asked for a skill document to be found online that covers this kind of animation, and for it to be used for the build.
 
 Justin's words, verbatim: "Hey thsi is what Iw ant tyou to do . Create a dynamic website animation stytle make it clean af go onliine and find a skills document that will do it it should be liek dyanic animation homepage about contact people to services liek plumbers and everthign"
 
-- "contact people to services" is read as "connect people to services". If the plan depends on another reading, say so.
+His follow-up, verbatim, sent the same evening: "make a oprohject folder again the main goa  of teh swebsit eit conntects people to people sellign services we arter the middl eman"
+
+- "contact people to services" means "connect people to services"; his follow-up settles that.
 - He asked for a homepage. He gave no brand name, colours, stack, hosting, backend or acceptance criteria. Nothing else has been decided; where a choice is really his, make it a question.
 - If this brief and his words disagree, follow his words.
 
@@ -28,8 +30,8 @@ Also read, in `/home/justin/.hermes/skills/autonomous-ai-agents/feature-dispatch
 
 ## Where things go
 - Plan: `/home/justin/.hermes/plans/local-services-site/animated-homepage.md`
-- The site will live in a new folder under `/home/justin` (never `/mnt/c`). Propose the folder name; `/home/justin/local-services-site` is a placeholder.
-- No repo exists yet. The later checks compare the finished head against a base commit, so the plan must say how the repo and its base commit get created before the builder starts.
+- The site lives in `/home/justin/local-services-site`. The folder exists and is empty; Justin asked for it, but the name was picked for him, so it can change if he names the business.
+- It isn't a git repo yet. The later checks compare the finished head against a base commit, so the plan must say how the repo and its base commit get created before the builder starts.
 - Merges are local only. Nothing is pushed, deployed or published unless Justin asks.
 - Commits use the git identity already configured, with no author overrides and no AI co-author lines. A `CLAUDE.md` is never committed.
 
