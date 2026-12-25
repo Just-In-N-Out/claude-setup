@@ -320,3 +320,4 @@ Approved 2026-12-24. Building.
   - J4 (look): "Fill short laptops better". On short laptop screens the first picture uses the full width instead of shrinking to the left.
   - J5 (look): "Close the gap after step 4", the tall empty stretch between "How it works" and the services list, mostly on phones.
   - J6 (look): "Fix headline line break" in "Sell a service? Let the jobs come to you."
+- 2026-12-25, after opening the page on his phone (209c751): "Bro lmaoo? This does not look amazing or really good wtf is this?" AC12 is not accepted. This look is dropped; a redesign is being planned in `homepage-redesign.md`. The auditor was stopped before finishing.
