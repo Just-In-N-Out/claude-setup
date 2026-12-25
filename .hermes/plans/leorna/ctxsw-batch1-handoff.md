@@ -883,3 +883,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-25 12:01 local: part 2 lane 1: round on 015a3df green but for 3 own old expectations (real server); commit follows, to be merged by builder 3. README line on taken-back messages per tool: builder 3.
 - 2026-12-25 12:02 local: part 2 builder 3: task 23 committed; S24 asked (Justin, open); now 28, 24, 26.
 - 2026-12-25 12:08 local: part 2 builder 3: S24 built (54bd171 + test commit, one constant errChatsUnread, asked not approved), true on every way; other unclear messages -> part2/follow-ups.md; task 28 now.
+- 2026-12-25 12:36 local: part 2 lane 1: 7b35f36 (three corrected tests, tests only) = last commit; builder 3 must merge it (check: git merge-base --is-ancestor 7b35f36 feat/1k5ntzu0vj1-part2). Continue probe with uploads off green, both tools, four ways.
