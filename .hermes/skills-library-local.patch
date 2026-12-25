@@ -205,7 +205,7 @@ index 8d8968a..f0855d3 100644
    appear. Inspect incomplete axe results rather than treating them as passes.
    Add keyboard task completion, focus order/visibility/return, dialog escape,
 diff --git a/skills/frontend-testing-workflow/SKILL.md b/skills/frontend-testing-workflow/SKILL.md
-index 09f5d6e..968a291 100644
+index 09f5d6e..00f22ba 100644
 --- a/skills/frontend-testing-workflow/SKILL.md
 +++ b/skills/frontend-testing-workflow/SKILL.md
 @@ -38,7 +38,9 @@ contract cannot be declared proven solely by mocked component tests.
@@ -219,7 +219,7 @@ index 09f5d6e..968a291 100644
  
  ## Framework migration checks (only when applicable)
  
-@@ -48,12 +50,63 @@ implementation selectors.
+@@ -48,12 +50,68 @@ implementation selectors.
  
  ## Bounded execution and evidence
  
@@ -252,6 +252,9 @@ index 09f5d6e..968a291 100644
 +   non-scaling-stroke`: wider than its viewBox it stops short while `stroke-dashoffset`
 +   reads 0. Layout-shift entries miss shapes moving inside an SVG: hold the script back
 +   with `page.route` and compare the shapes' boxes before and after, over many sizes.
++   Never repeat a CSS breakpoint in JS: let the script read a custom property the query
++   sets. Chrome cuts a container to whole pixels before `@container (aspect-ratio)`, so
++   keep a threshold about 0.5% away from the real shape.
 +   A layout-shift check on localhost misses font-swap jumps (0.147 on a slow load that
 +   passed locally): hold the font back about 1.5 s with `page.route` and measure again.
 +   With an Arial stand-in on the WSL desktop (no Arial), first give the test browser
@@ -269,6 +272,8 @@ index 09f5d6e..968a291 100644
 +   click: time a stop from an in-app "listening" sign, or leave margin under load.
 +   In Chromium, `context.route` and the context `request` event also see a module
 +   worker's fetches, so a worker's model load can be failed or counted from the test.
++   To check an animation half-way on a busy machine, `page.clock.install()` before `goto`
++   and step with `page.clock.runFor(100)`: GSAP follows the fake clock.
 +   `page.clock.fastForward(ms)` fires each due timer once, not every interval tick:
 +   a countdown must derive its state from elapsed time, not by counting ticks.
 +   A test running far past its timeout with its worker at 100% CPU is a synchronous
