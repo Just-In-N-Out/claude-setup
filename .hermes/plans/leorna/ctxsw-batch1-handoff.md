@@ -837,3 +837,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-25 05:18 local: joined fixer 1: 5e0ed35 = R1-1 + R1-3 + guard; both part 2 lanes told to merge it. R1-2: real recordings do NOT fit review 1's expectation when both terminals are closed; more scenes running, rules come to the main session.
 - 2026-12-25 05:33 local: joined fixer 1, R1-2: RULE 1 chosen (ctxsw-joined/later-changes.md). Builder 1's second count must start at the same place after the merge.
 - 2026-12-25 05:47 local: part 2 builder 1: tasks 2 to 6 = 6bf43f0, a408038; merged 5e0ed35 = 0b7ca35; now runs, session_id, 9, 8, 11, 25. Code of 2 to 6 was written before its tests: reviewer looks at AC18, AC19 breaks.
+- 2026-12-25 05:53 local: joined fixer 1: ad2b61d (R1-5); rule 1 may be about 200 lines in windows.go, own commit.
