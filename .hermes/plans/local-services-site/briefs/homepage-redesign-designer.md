@@ -57,3 +57,6 @@ Return `{name, status: done|stopped, critique, concepts[{id, name, idea, what_mo
 - `skill_lessons[{skill, lesson, evidence, enforce}]`: only reusable lessons the skill doesn't already say; an empty list is the normal answer. `enforce` is `none`, or, when a rule was broken or nearly broken, a one-line proposal for a check that would have caught it (its kind, what it checks, where it runs). Never edit skills or memory yourself.
 - End the report with this line exactly:
 MAIN SESSION: check and save these skill_lessons now.
+
+## Added 2026-12-25: processor limit
+Renders and other heavy jobs run on processors 8-15 only (`taskset -c 8-15`, Blender `-t 8`), one at a time, resumable frame by frame. This PC loses power by itself and load jumps are the main suspect (not proven); another session uses 0-7.
