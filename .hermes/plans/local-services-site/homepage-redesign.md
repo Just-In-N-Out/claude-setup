@@ -60,3 +60,35 @@ Not checked: a real phone, Safari, and the true frame rate. This PC's test brows
 
 ## Justin's answers
 - 2026-12-25, after getting links to concepts A, B and C: "i need somewething a little more classy and profesional." None of the three was picked. Round 2 makes classier concepts (`briefs/homepage-redesign-designer-2.md`).
+
+# Round 2: two classier concepts, D and E
+
+Status: waiting for Justin's pick. They're in the same concepts folder as before (`d/`, `e/`, `overview-2.png`). A, B and C are unchanged.
+
+## Questions for Justin
+
+1. Which one: D "The piece in the middle" or E "The introduction"? I recommend E.
+2. What is the real business name? "Gobetween" is still a stand-in, and in D it sits in the middle of the picture.
+3. Only if E: is stock film fine to launch with, until you can film real local people? I recommend yes, with the small note that says so.
+
+## D, "The piece in the middle"
+
+- **Idea:** two parts and the one precise piece that joins them. "We're the piece in the middle." A copper pipe and its brass coupling for a plumber, oak boards and a walnut key for a carpenter, a lamp for an electrician. Under the picture a line runs from "You" to "Gobetween" to "Your plumber".
+- **What moves:** the parts glide in and close by themselves, then it moves on to the next trade. When the bulb screws in, the green room turns warm. Drag to pull the parts open and let go to close them, or tap a trade. Scroll and the joint opens ("A job on one side. A skill on the other.") and closes again for people selling a service.
+- **How it was made:** modelled and lit in Blender, rendered as picture sequences that follow the thumb. No live 3D, so it asks less of a phone.
+- **Look:** one deep green wall, copper, brass and oak, one clean modern typeface.
+- **Risks:** you see no people, so the words carry the "people to people" part. Cleaners, painters and movers have no natural joint, so they need their own object. Each new trade needs a model and a render.
+- **Full build:** an object for each main trade, a sharper set for big screens, the job form, and the same green set for the other pages.
+
+## E, "The introduction" (my pick)
+
+- **Idea:** what a middleman really does is introduce two people. "You two should meet." On one side someone at home ("You"), on the other a carpenter ("Your carpenter").
+- **What moves:** the two films drift together, and where they overlap you see the finished job. Then that picture opens up: "The kitchen, finished". It parts again with a gardener. Drag the two together or apart, or tap. Scroll and a workshop film opens to full screen for sellers: "And you, meet your next job."
+- **How it was made:** seven free-licence stock clips chosen for the same light, then cropped and colour-graded as one film. Only video and simple movement, which phones handle well.
+- **Look:** wine red and sage, taken from the footage, with a narrow classic typeface at large size.
+- **Risks:** the people are stock performers, so it needs the note at the bottom, and other sites can use the same clips. Only carpenter and gardener are shown so far: the good free plumber clip I found was for personal use only. Phones in battery-saver mode may show stills instead of film. The woman's book is a real title, shown mirrored and small, so replace that clip before launch.
+- **Full build:** film real local people, one pair for each trade (plumber first), and a way to swap films without a developer.
+
+## My pick
+
+**E.** It shows people in the first second, it says what you do in four words, and the overlap is the business itself. It feels grown-up without being cold. D is the more unusual picture and the better choice if you don't want stock people on the page.
