@@ -87,11 +87,11 @@ Word for word from `plan-approved.md`, but for the fifth (Q3 A) and the ninth (Q
   - Test: `TestSmallFixesAC2TheHelperFindsChatsAnOlderLeornaSent` (`chatupload/small_fixes_ac_test.go`)
   - Verify: the list of requests is compared whole; 21 candidates give 20 requests in the first round.
   - Live check (agent): make the old state with the base build, start the new helper, and see "In Leorna" with Delete.
-- AC4: Given a chat whose last answer is not finished (Claude Code: his message is last, or a tool step is last; Codex: a started turn without an end), when it is switched, then the switch goes on and says the D4 line once, with the right tool's name. A finished chat and an interrupted chat do not get the line, in both tools.
+- AC4: Given a chat whose last answer is not finished (Claude Code: his message is last, or a tool step is last; Codex: a started turn without an end), when it is switched, then the switch goes on and says the D4 line once, with the right tool's name. A finished chat and an interruption that the tool wrote down do not get the line, in both tools.
   - Test: `TestSmallFixesAC4SaysWhenTheLastAnswerWasNotFinished` (`chatupload/small_fixes_ac_test.go`)
   - Verify: four unfinished and four finished files, with line shapes taken from the real tools (task 2).
   - Live check (agent): switch from a second terminal while the real tool is answering slowly.
-- AC5: When he presses Ctrl+C at the list of chats, at each of the two upload questions and at the delete question of `leorna private`, then the command ends within 1 second without Enter, says as its last line "Stopped. Nothing was switched." (`leorna switch`), "Stopped. Nothing was imported." (`leorna import`) or "Stopped. Nothing changed." (`leorna private`), ends with exit code 1, sends nothing, writes no copy and changes no setting. It never says "not connected to your company". When Windows gives no answer about Ubuntu, the switch says the D6 sentence; when Windows says Ubuntu is not running, it says the old one.
+- AC5: When he presses Ctrl+C at the list of chats, at each of the two upload questions and at the delete question of `leorna private`, then the command ends within 1 second without Enter, says as its last line "Stopped. Nothing was switched." (`leorna switch`), "Stopped. Nothing was imported." (`leorna import`) or "Stopped. Nothing changed." (`leorna private`; at its delete question, where the chat is already private: "Stopped. The copy stays in Leorna."), ends with exit code 1, sends nothing, writes no copy and changes no setting. It never says "not connected to your company". When Windows gives no answer about Ubuntu, the switch says the D6 sentence; when Windows says Ubuntu is not running, it says the old one.
   - Test: `TestSmallFixesAC5ACtrlCStopsAndTheReasonIsTrue` (`chatupload/small_fixes_ac_test.go`)
   - Verify: the real program in a terminal made by the test, with a real Ctrl+C.
   - Live check (agent): the same by hand in an Ubuntu terminal.
@@ -187,6 +187,8 @@ Each "Live check" is done by an agent with test chats and made-up text, before a
 | ask me for each new folder | open | closed | waits (Q2 A) | asked, then waits |
 | only the folders I switch on | open | closed | closed | closed |
 | nothing chosen yet | nothing uploads at all, as today | | | |
+
+**Subfolders** (Justin, 2026-12-25, "yes"; wins over "compared exactly" and over the table above): a folder with no answer of its own, below a folder this chat already uses and that is open, counts as that folder, a worktree below it too. It is not asked for and does not stop the chat. A subfolder he switched off himself is closed.
 
 **What is remembered per chat and folder** (new table `chat_folders` in `chats.db`, made with `CREATE TABLE IF NOT EXISTS` like `sending`; `storeVersion` stays 1, so an older Leorna still opens the file). Key: company, server, source, tool, chat, folder. State:
 - `seen`: he wrote there while it was open. The chat is off while that folder is closed, and goes on when it is open again (as for the first folder today).
