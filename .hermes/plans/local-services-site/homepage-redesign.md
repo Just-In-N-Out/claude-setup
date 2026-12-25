@@ -92,3 +92,9 @@ Status: waiting for Justin's pick. They're in the same concepts folder as before
 ## My pick
 
 **E.** It shows people in the first second, it says what you do in four words, and the overlap is the business itself. It feels grown-up without being cold. D is the more unusual picture and the better choice if you don't want stock people on the page.
+
+## What was checked (D and E)
+
+Both ran in Chromium at 390x664, 360x640 and 1440x800, inside a locked-down frame like the one a shared link uses. No page errors, no outside requests, no sideways scrolling. Dragging, tapping, scrolling and the reduced-motion version work. On a phone D loads about 0.7 MB in the first second and 1.7 MB in all; E about 1.4 MB and 3.1 MB.
+
+Not checked: a real phone, Safari, battery-saver mode, and the true frame rate (this PC's test browser has no graphics card access).
