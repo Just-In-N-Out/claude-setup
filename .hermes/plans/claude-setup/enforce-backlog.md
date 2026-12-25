@@ -651,3 +651,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-25 | 1k5ntzu0vj1 part 2 builder 1 | leorna | script: list tests over 60 s from the -race log at the end of make check | offered
 - 2026-12-25 | 1k5ntzu0vj1 part 2 builder 2 | leorna | script: nonet-claude.sh refuses to run when a CLAUDE.md exists in any folder above the working folder | offered
 - 2026-12-25 | 1k5ntzu0vj1 part 2 builder 2 | leorna | script: the end-to-end runner ends with every failed case and their count | offered
+- 2026-12-25 | 1k5ntzu0vj1 part 2 builder 3 | leorna | script: native-run wrapper refuses a test program unless `wsl.exe … printenv HOME` shows the made-up home and `command -v claude codex` finds nothing | offered
