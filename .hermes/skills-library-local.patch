@@ -205,7 +205,7 @@ index 8d8968a..f0855d3 100644
    appear. Inspect incomplete axe results rather than treating them as passes.
    Add keyboard task completion, focus order/visibility/return, dialog escape,
 diff --git a/skills/frontend-testing-workflow/SKILL.md b/skills/frontend-testing-workflow/SKILL.md
-index 09f5d6e..00f22ba 100644
+index 09f5d6e..4ac6cb6 100644
 --- a/skills/frontend-testing-workflow/SKILL.md
 +++ b/skills/frontend-testing-workflow/SKILL.md
 @@ -38,7 +38,9 @@ contract cannot be declared proven solely by mocked component tests.
@@ -219,7 +219,7 @@ index 09f5d6e..00f22ba 100644
  
  ## Framework migration checks (only when applicable)
  
-@@ -48,12 +50,68 @@ implementation selectors.
+@@ -48,12 +50,71 @@ implementation selectors.
  
  ## Bounded execution and evidence
  
@@ -259,7 +259,10 @@ index 09f5d6e..00f22ba 100644
 +   passed locally): hold the font back about 1.5 s with `page.route` and measure again.
 +   With an Arial stand-in on the WSL desktop (no Arial), first give the test browser
 +   `arial.ttf`/`arialbd.ttf` from `/mnt/c/Windows/Fonts` through a `FONTCONFIG_FILE`,
-+   or it reports false jumps (0.145 became 0).
++   or it reports false jumps (0.145 became 0). Then repeat with Roboto (Android) at 360,
++   375, 384, 390, 393, 402 and 412 wide, and compare element positions: a limit of 0.05
++   let a 37 px drop at exactly 390 through (0.0356). `page.screenshot` waits for a held
++   font; CDP `Page.captureScreenshot` doesn't.
 +   Swapping a form for a shorter answer shortens the page and moves the scroll (247 px):
 +   compare `scrollY` before and after sending. `focus()` centres an off-screen element,
 +   so use `focus({preventScroll: true})` plus `scrollIntoView({block: 'nearest'})`.
