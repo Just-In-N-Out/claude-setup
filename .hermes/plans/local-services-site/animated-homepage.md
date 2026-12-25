@@ -313,3 +313,10 @@ Approved 2026-12-24. Building.
 
 - 2026-12-24, while the plan was being written: "tell the agent to ask me questionj if needed for soemthing". Every later agent stops and returns a question when it reaches a decision that is Justin's, instead of guessing.
 - 2026-12-24: "go". The plan, AC1 to AC12 and every starred answer are approved: 1A (Gobetween as a stand-in name), 2A (pros send a price, the customer picks), 3A (preview form, nothing is sent), 4A (white and navy with safety yellow).
+- 2026-12-25, after the first live run (none of these changes an approved AC):
+  - J1 (P3, short phones): "Wait, then play". The first-screen animation starts when the picture scrolls into view. The approved look stays the same.
+  - J2 (P4, form): "Yes, if they picked it". A service the visitor chose themselves at the top is already chosen in the form after "Post a job". The default Plumber alone doesn't count.
+  - J3 (look): "Different picture per trade". Each trade gets its own icon instead of the same van.
+  - J4 (look): "Fill short laptops better". On short laptop screens the first picture uses the full width instead of shrinking to the left.
+  - J5 (look): "Close the gap after step 4", the tall empty stretch between "How it works" and the services list, mostly on phones.
+  - J6 (look): "Fix headline line break" in "Sell a service? Let the jobs come to you."

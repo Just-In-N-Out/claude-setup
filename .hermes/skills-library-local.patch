@@ -205,7 +205,7 @@ index 8d8968a..f0855d3 100644
    appear. Inspect incomplete axe results rather than treating them as passes.
    Add keyboard task completion, focus order/visibility/return, dialog escape,
 diff --git a/skills/frontend-testing-workflow/SKILL.md b/skills/frontend-testing-workflow/SKILL.md
-index 09f5d6e..0bb8336 100644
+index 09f5d6e..7804dd9 100644
 --- a/skills/frontend-testing-workflow/SKILL.md
 +++ b/skills/frontend-testing-workflow/SKILL.md
 @@ -38,7 +38,9 @@ contract cannot be declared proven solely by mocked component tests.
@@ -219,7 +219,7 @@ index 09f5d6e..0bb8336 100644
  
  ## Framework migration checks (only when applicable)
  
-@@ -48,12 +50,53 @@ implementation selectors.
+@@ -48,12 +50,56 @@ implementation selectors.
  
  ## Bounded execution and evidence
  
@@ -250,6 +250,9 @@ index 09f5d6e..0bb8336 100644
 +   With an Arial stand-in on the WSL desktop (no Arial), first give the test browser
 +   `arial.ttf`/`arialbd.ttf` from `/mnt/c/Windows/Fonts` through a `FONTCONFIG_FILE`,
 +   or it reports false jumps (0.145 became 0).
++   Swapping a form for a shorter answer shortens the page and moves the scroll (247 px):
++   compare `scrollY` before and after sending. `focus()` centres an off-screen element,
++   so use `focus({preventScroll: true})` plus `scrollIntoView({block: 'nearest'})`.
 +   Chrome restores radio/select choices after Back, once module scripts have run: re-sync
 +   UI on `pageshow`, and test with `goto('about:blank')` + `goBack()`, not `reload()`.
 +   Probe a third-party wasm/worker library under the app's real CSP headers, not a
