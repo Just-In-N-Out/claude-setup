@@ -86,7 +86,7 @@ Status: waiting for Justin's pick. They're in the same concepts folder as before
 - **What moves:** the two films drift together, and where they overlap you see the finished job. Then that picture opens up: "The kitchen, finished". It parts again with a gardener. Drag the two together or apart, or tap. Scroll and a workshop film opens to full screen for sellers: "And you, meet your next job."
 - **How it was made:** seven free-licence stock clips chosen for the same light, then cropped and colour-graded as one film. Only video and simple movement, which phones handle well.
 - **Look:** wine red and sage, taken from the footage, with a narrow classic typeface at large size.
-- **Risks:** the people are stock performers, so it needs the note at the bottom, and other sites can use the same clips. Only carpenter and gardener are shown so far: the good free plumber clip I found was for personal use only. Phones in battery-saver mode may show stills instead of film. The woman's book is a real title, shown mirrored and small, so replace that clip before launch.
+- **Risks:** the people are stock performers, so it needs the note at the bottom, and other sites can use the same clips. Only carpenter and gardener are shown so far: the good free plumber clip I found was for personal use only. Phones in battery-saver mode may show stills instead of film.
 - **Full build:** film real local people, one pair for each trade (plumber first), and a way to swap films without a developer.
 
 ## My pick
