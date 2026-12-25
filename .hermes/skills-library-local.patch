@@ -205,7 +205,7 @@ index 8d8968a..f0855d3 100644
    appear. Inspect incomplete axe results rather than treating them as passes.
    Add keyboard task completion, focus order/visibility/return, dialog escape,
 diff --git a/skills/frontend-testing-workflow/SKILL.md b/skills/frontend-testing-workflow/SKILL.md
-index 09f5d6e..93185b2 100644
+index 09f5d6e..07a21fa 100644
 --- a/skills/frontend-testing-workflow/SKILL.md
 +++ b/skills/frontend-testing-workflow/SKILL.md
 @@ -38,7 +38,9 @@ contract cannot be declared proven solely by mocked component tests.
@@ -219,7 +219,7 @@ index 09f5d6e..93185b2 100644
  
  ## Framework migration checks (only when applicable)
  
-@@ -48,12 +50,77 @@ implementation selectors.
+@@ -48,12 +50,79 @@ implementation selectors.
  
  ## Bounded execution and evidence
  
@@ -266,6 +266,8 @@ index 09f5d6e..93185b2 100644
 +   A font inlined as a `data:` URL still misses Chrome's first frame: hand it over with
 +   `new FontFace(name, bytes)` in a script at the top of `<body>`, and record positions
 +   from the first `requestAnimationFrame`, not from first-contentful-paint.
++   Headless Playwright hides scrollbars, so a jump from the scrollbar appearing is unseen:
++   for desktop loading checks launch with `ignoreDefaultArgs: ['--hide-scrollbars']` too.
 +   Swapping a form for a shorter answer shortens the page and moves the scroll (247 px):
 +   compare `scrollY` before and after sending. `focus()` centres an off-screen element,
 +   so use `focus({preventScroll: true})` plus `scrollIntoView({block: 'nearest'})`.

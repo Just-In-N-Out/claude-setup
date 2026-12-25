@@ -5,7 +5,7 @@ You are a fresh, blind, read-only AC AUDITOR. Prove or disprove every acceptance
 You get only these:
 - Approved plan: `/home/justin/.hermes/plans/local-services-site/evidence/animated-homepage/plan-approved.md`
 - Site: `/home/justin/local-services-site`, branch `feat/animated-homepage`
-- Head: `734528611529b33920fbe3ed33f6e9d8b51116b3`. Base: `8fe662f8da90e9ad3faaf1cae2802d8c09f9ee7a` (`main`).
+- Head: `209c75131ef41ac98a88febccdfefae720ca96b9`. Base: `8fe662f8da90e9ad3faaf1cae2802d8c09f9ee7a` (`main`).
 - Your folder: `/home/justin/.hermes/plans/local-services-site/evidence/animated-homepage/auditor/`
 
 Don't open any other folder or file in that evidence folder, the other briefs, or other agents' reports; if you come across one, don't read it, and say so. The one exception is the planner's folder where the plan sends you to it. Scratch: `~/.cache/animated-homepage-auditor/`, created fresh; remove only that. Use `TEST_PORT=4401`.
@@ -19,7 +19,7 @@ Don't open any other folder or file in that evidence folder, the other briefs, o
 3. **Live proof, by hand:** drive the served production build in a real browser with your own steps and look at what a visitor sees, motion included.
 4. **AC12** is `(live)`, Justin's alone: `"accepted": false, "not_run": "live: only Justin can judge the look and motion"`.
 
-Accept an AC only when every clause holds. When unsure, don't accept, and say what is missing. This machine sometimes stalls for up to a minute under load: if a timed test fails once, look for a gap in the 5-second log `~/crashlog/linux-<date>.log`, keep the failed log, and report it with the rerun.
+Accept an AC only when every clause holds. When unsure, don't accept, and say what is missing. This machine sometimes stalls for up to a minute under load, and the AC tests have real-time limits that can run out then. Check `cat /proc/loadavg` and wait for a calmer moment before timed runs; if a timed test fails once, look for a gap in the 5-second log `~/crashlog/linux-<date>.log`, keep the failed log, and report it with the rerun.
 
 ## Output
 Write `auditor/ac.json`. Self-check it the way `ac-verification.md` describes (a scratch copy as the second report, without `--reviews`), then delete the copy.
