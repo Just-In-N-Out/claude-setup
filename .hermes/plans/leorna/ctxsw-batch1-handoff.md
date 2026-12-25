@@ -882,3 +882,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-25 11:55 local: builder 2 runs six turns on 46fd39f (31 packages + vgc AC4, 87 e2e tests (not 95), chatupload whole). Real tools for the last part 2 head: builder-2/live-steps.md; AC7 of vgc with real tools MUST run there (its screen comparison was changed by the join).
 - 2026-12-25 12:01 local: part 2 lane 1: round on 015a3df green but for 3 own old expectations (real server); commit follows, to be merged by builder 3. README line on taken-back messages per tool: builder 3.
 - 2026-12-25 12:02 local: part 2 builder 3: task 23 committed; S24 asked (Justin, open); now 28, 24, 26.
+- 2026-12-25 12:08 local: part 2 builder 3: S24 built (54bd171 + test commit, one constant errChatsUnread, asked not approved), true on every way; other unclear messages -> part2/follow-ups.md; task 28 now.
