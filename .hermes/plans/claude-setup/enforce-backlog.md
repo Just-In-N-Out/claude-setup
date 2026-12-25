@@ -636,3 +636,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-24 | 1k5ntzu0vge verifier 3 | leorna | test: a native Windows test in chatupload with ~/.claude, ~/.codex and the home as links, plus a Linux stand-in that refuses links; runs with the native Windows tests (being built by vge fixer 5) | offered
 - 2026-12-24 | 1k5ntzu0vgd | leorna | test: `TestWSLScriptStartsNoToolOnAMalformedResult` sets its outside file to 644 itself (os.Chmod), so the caller's umask no longer matters | offered
 - 2026-12-24 | 1k5ntzu0vj1 fixer 9 | mutation-testing-discipline | script: the shared Mut() helper writes a marker when it fires, and the grader prints INVALID, not SURVIVED, without one | offered
+- 2026-12-24 | 1k5ntzu0vge auditor 2 | feature-dispatch | script: ac-check.sh warns when a base_log's build errors name no line of the file with the cited test | offered
