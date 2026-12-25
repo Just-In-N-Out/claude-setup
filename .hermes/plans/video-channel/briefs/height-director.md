@@ -10,3 +10,12 @@ First `_height-build.md` beside this file and everything it names, then `no-repl
   folded and crawling poses, hard shadows that look like objects, pale dots, clock against daylight. Nothing else heavy runs beside the render.
 - Finish: `out/final.mp4`, `final.srt`, `cover.jpg`, `post.md` (sources in the description as in `script.md`). `sync` afterwards. No upload.
 Send the main session one line when the render runs (seconds a picture, end time) and one when `final.mp4` can be shown. Report as in `no-reply-director.md`, step "Stop".
+
+## Start, 2026-12-25 about 00:55: the set is done, the cast is still being finished
+- Set: `set.py` with `build`, `contacts` (57 moments), `CHECK`, `loop_faults`; `set_view.py --cast` draws moments from the numbers. Read the dated changes at the top of `layout.py`. The full check passed on the set alone, never with the cast. Seconds a picture and graphics
+  memory are unknown until the first real pictures. `CHECK` has no `words` list: add it.
+- Weak spots it named, yours to solve: the open flap at 43.5 s is at the right edge, half behind his hood (this is the turning point: it must be plain); his hood covers part of the FRI leaf and touches the couple card at 28.4 s; the lower 40% is empty dark road during
+  the hat trick (32 to 38 s): move closer or lower; the bowling front is at the lower limit of brightness at 60 to 62 s although it should be the warmest picture; nothing new from 46.7 to 52.9 and 55.1 to 60.3 s unless the people carry it.
+- In the first picture the street is not seen behind the flap: check that a stranger still notices that the box is open. Women moved three places in the hat instead of the script's order: fine (nine of ten stay taller). Extra texts ("HOW TALL ARE YOU REALLY?", "BOWLING", marks down to 4 FT 10) are approved.
+- **One Blender at a time over all agents** (`flock /tmp/blender-003.lock <command>` for every start): the cast builder uses it too.
+- Work with the present `cast.py` and don't edit it until the main session says that the cast is handed over. **The real render starts only after that message.**
