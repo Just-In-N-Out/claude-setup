@@ -639,3 +639,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-24 | 1k5ntzu0vge auditor 2 | feature-dispatch | script: ac-check.sh warns when a base_log's build errors name no line of the file with the cited test | offered
 - 2026-12-24 | 1k5ntzu0vj1 fixer 10 | test-driven-development | test script: run the chatupload tests once with the program's clock 1 s back and fail on any red row | offered
 - 2026-12-24 | video-channel | video-channel CLAUDE.md | script: the voice `build.py` warns when a word start moves more than 0.2 s into a gap shorter than 0.15 s; runs at every voice build | offered
+- 2026-12-25 | local-services-site live run | frontend-testing-workflow | test: the site's width test loops 320 to 440 and asserts the header button's right edge stays inside the side margin | offered

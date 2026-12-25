@@ -205,7 +205,7 @@ index 8d8968a..f0855d3 100644
    appear. Inspect incomplete axe results rather than treating them as passes.
    Add keyboard task completion, focus order/visibility/return, dialog escape,
 diff --git a/skills/frontend-testing-workflow/SKILL.md b/skills/frontend-testing-workflow/SKILL.md
-index 09f5d6e..7f35de6 100644
+index 09f5d6e..0bb8336 100644
 --- a/skills/frontend-testing-workflow/SKILL.md
 +++ b/skills/frontend-testing-workflow/SKILL.md
 @@ -38,7 +38,9 @@ contract cannot be declared proven solely by mocked component tests.
@@ -219,7 +219,7 @@ index 09f5d6e..7f35de6 100644
  
  ## Framework migration checks (only when applicable)
  
-@@ -48,12 +50,48 @@ implementation selectors.
+@@ -48,12 +50,53 @@ implementation selectors.
  
  ## Bounded execution and evidence
  
@@ -242,9 +242,14 @@ index 09f5d6e..7f35de6 100644
 +   build and preview `--bypass-lock` and their own `--outDir` (local-services-site).
 +   A "no sideways scroll" check (`scrollWidth`) misses content cut off inside an
 +   `overflow: hidden` section: also check each text and control box is within the viewport,
-+   and give button labels `white-space: nowrap`, or a wrapped label spills unseen.
++   and give button labels `white-space: nowrap`, or a wrapped label spills unseen. Step
++   through every width from 320 to 440, and check header buttons against the side margin:
++   a `max-width: 359px` fix left 360 to 380 broken while 320 and 390 passed.
 +   A layout-shift check on localhost misses font-swap jumps (0.147 on a slow load that
 +   passed locally): hold the font back about 1.5 s with `page.route` and measure again.
++   With an Arial stand-in on the WSL desktop (no Arial), first give the test browser
++   `arial.ttf`/`arialbd.ttf` from `/mnt/c/Windows/Fonts` through a `FONTCONFIG_FILE`,
++   or it reports false jumps (0.145 became 0).
 +   Chrome restores radio/select choices after Back, once module scripts have run: re-sync
 +   UI on `pageshow`, and test with `goto('about:blank')` + `goBack()`, not `reload()`.
 +   Probe a third-party wasm/worker library under the app's real CSP headers, not a
@@ -1216,7 +1221,7 @@ index 9c5f05f..703a3a6 100644
  warns against contradiction/redundancy; [state snapshots](https://react.dev/learn/state-as-a-snapshot)
  explain that event handlers capture a render's state. Functional updates help some stale
 diff --git a/skills/webapp-testing/SKILL.md b/skills/webapp-testing/SKILL.md
-index 75d3985..06e3a66 100644
+index 75d3985..826c3af 100644
 --- a/skills/webapp-testing/SKILL.md
 +++ b/skills/webapp-testing/SKILL.md
 @@ -89,7 +89,10 @@ with sync_playwright() as p:
@@ -1231,8 +1236,9 @@ index 75d3985..06e3a66 100644
  
  ## Reference Files
  
-@@ -105,3 +108,4 @@ with sync_playwright() as p:
+@@ -105,3 +108,5 @@ with sync_playwright() as p:
  - Extract the offline bundle into a task-owned directory and exercise the actual file:// reader before delivery. Verify production-byte identity, fonts, keyboard focus, core interactions, detailed pages, no-JS reading and request/error boundaries; then verify final ZIP CRC, declared entry counts and member hashes.
  - Check relative-link closure for the declared native reading pages and optional included readers. Do not treat immutable raw vendor HTML captures as part of the native application: their original asset references remain archival, while native evidence should link to saved plaintext. Disclose preserved workstation-specific archival links without rewriting originals.
  - Retire exact task-owned browser profiles, npm/font environments and extracted probe copies after verified use. Preserve recipes, small decisive screenshots, command receipts, original evidence and frozen reviews; never terminate unrelated processes or delete shared binaries. An archive cannot contain its own digest, so keep a member manifest inside it and the whole-archive checksum adjacent to it.
++- To test the scroll position Back returns to, click a sticky header with `page.mouse.click(x, y)`: `locator.click()` can scroll the page first, which reads as a wrong Back position (456 px off, local-services-site live run).
 +- **Video on the Windows desktop:** `recordVideo` works on the **Ubuntu** side (playwright-core 1.66.0, chromium-1259, `chromium.launch({channel:'chromium', headless:true})`, `LD_LIBRARY_PATH=~/.cache/chrome-libs/root/usr/lib/x86_64-linux-gnu`, `env -u DISPLAY -u WAYLAND_DISPLAY`, a short TMPDIR; without `channel` it asks for a missing headless shell, without the library path Chrome exits 127; videos-s12 planner probe 2026-12-15); `recordVideo` and CDP screencast frames are in CSS pixels, so `deviceScaleFactor` doesn't sharpen them: for crisp 1920×1080 of a 1280-wide layout use a 1920×1080 viewport plus `body{zoom:1.5}`, with any pointer overlay on `<html>` outside the zoom. The screencast only sends frames on change and stops after a navigation: restart it on load and hold the last frame to the take's end. Filmed pointer: a fixed per-step glide runs ~0.5 s long (each `mouse.move` ~20 ms), so place it from the eased position at elapsed wall-clock time; rest the ring just beside words (a Range over the text gives the spot), never on them; show a `<select>` pick by focusing it and typing its first letter, since headless Chrome's native popup isn't filmed; a page that centres content in `100vh` gets a 1620 px layout under the 1.5 zoom, so scroll the content's top to ~50 px before the used part of the take and keep key text above the caption pill; videos-s12 v1–v4). Under **Windows Node**, playwright-core 1.65's `recordVideo` writes no file and fails silently (it wants ffmpeg-1013, only ffmpeg-1009 is installed). Record with CDP `Page.startScreencast` frames instead, joined on Ubuntu with `~/.cache/ms-playwright/ffmpeg-1013/ffmpeg-linux -f image2pipe -c:v mjpeg -i pipe:0 -c:v libvpx-vp9` (no concat demuxer, no `-` input). Ubuntu env vars don't reach `node.exe`: set them inside the script (sprint12 batch-4 AC7 live).
