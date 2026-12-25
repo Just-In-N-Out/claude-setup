@@ -21,6 +21,8 @@ Don't open any other folder or file in that evidence folder, the other briefs, o
 
 Accept an AC only when every clause holds. When unsure, don't accept, and say what is missing. This machine sometimes stalls for up to a minute under load, and the AC tests have real-time limits that can run out then. Check `cat /proc/loadavg` and wait for a calmer moment before timed runs; if a timed test fails once, look for a gap in the 5-second log `~/crashlog/linux-<date>.log`, keep the failed log, and report it with the rerun.
 
+Keep commands quick where it costs no reliability: run checks that don't depend on each other side by side (each with its own port and folder, at most two browsers at once), and keep your own probes to about a minute. Run the timed AC tests one at a time.
+
 ## Output
 Write `auditor/ac.json`. Self-check it the way `ac-verification.md` describes (a scratch copy as the second report, without `--reviews`), then delete the copy.
 
