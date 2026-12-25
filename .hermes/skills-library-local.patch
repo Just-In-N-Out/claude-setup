@@ -205,7 +205,7 @@ index 8d8968a..f0855d3 100644
    appear. Inspect incomplete axe results rather than treating them as passes.
    Add keyboard task completion, focus order/visibility/return, dialog escape,
 diff --git a/skills/frontend-testing-workflow/SKILL.md b/skills/frontend-testing-workflow/SKILL.md
-index 09f5d6e..4ac6cb6 100644
+index 09f5d6e..93185b2 100644
 --- a/skills/frontend-testing-workflow/SKILL.md
 +++ b/skills/frontend-testing-workflow/SKILL.md
 @@ -38,7 +38,9 @@ contract cannot be declared proven solely by mocked component tests.
@@ -219,7 +219,7 @@ index 09f5d6e..4ac6cb6 100644
  
  ## Framework migration checks (only when applicable)
  
-@@ -48,12 +50,71 @@ implementation selectors.
+@@ -48,12 +50,77 @@ implementation selectors.
  
  ## Bounded execution and evidence
  
@@ -263,6 +263,9 @@ index 09f5d6e..4ac6cb6 100644
 +   375, 384, 390, 393, 402 and 412 wide, and compare element positions: a limit of 0.05
 +   let a 37 px drop at exactly 390 through (0.0356). `page.screenshot` waits for a held
 +   font; CDP `Page.captureScreenshot` doesn't.
++   A font inlined as a `data:` URL still misses Chrome's first frame: hand it over with
++   `new FontFace(name, bytes)` in a script at the top of `<body>`, and record positions
++   from the first `requestAnimationFrame`, not from first-contentful-paint.
 +   Swapping a form for a shorter answer shortens the page and moves the scroll (247 px):
 +   compare `scrollY` before and after sending. `focus()` centres an off-screen element,
 +   so use `focus({preventScroll: true})` plus `scrollIntoView({block: 'nearest'})`.
@@ -276,7 +279,10 @@ index 09f5d6e..4ac6cb6 100644
 +   In Chromium, `context.route` and the context `request` event also see a module
 +   worker's fetches, so a worker's model load can be failed or counted from the test.
 +   To check an animation half-way on a busy machine, `page.clock.install()` before `goto`
-+   and step with `page.clock.runFor(100)`: GSAP follows the fake clock.
++   and step with `page.clock.runFor(100)`: GSAP follows the fake clock. In real time GSAP
++   counts any frame gap over 500 ms as 33 ms, so a 3 s motion outlasts a 6 s wait on a
++   stalled machine; prove a test is free of that by wrapping `requestAnimationFrame` in a
++   600 ms `setTimeout`.
 +   `page.clock.fastForward(ms)` fires each due timer once, not every interval tick:
 +   a countdown must derive its state from elapsed time, not by counting ticks.
 +   A test running far past its timeout with its worker at 100% CPU is a synchronous
