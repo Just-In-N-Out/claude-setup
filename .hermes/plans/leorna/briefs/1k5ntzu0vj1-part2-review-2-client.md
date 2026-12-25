@@ -14,6 +14,8 @@ You are a fresh REVIEWER. You change nothing in the repo.
 2. **The trap:** a switch never takes a fork for Leorna's own copy and never adds to it (`switch_back.go`, `ReadOrigin`).
 3. **The other direction:** no chat is held or private for no reason, no approved test expects something looser, nothing already sent goes up again after the update, and one chat that can never be read stops neither the round nor the others.
 4. **Linked folders** noted while open and switched off later; **Upload now** covers only the folders read at the click.
+   Reading at the click stops after 3 s for all ticked chats together ("Add older chats" with hundreds of MB): the click is always saved, the window answers in time, and nothing of a switched-off folder goes up from a chat that was not read in time.
+   The helper that finds its settings file busy at its start waits and tries again (`chatupload/process.go`), sends nothing while the choice can't be read, and still ends for today's reasons.
 5. **Merge of the joined head** 1d24be5: nothing of either side lost.
 6. What he reads for a held fork is an approved sentence and true.
 7. The cost with 500 chats and a 100 MB chat against 7498302 (switch 2.2 to 3.4 s, quiet round 19 to 28 ms).
