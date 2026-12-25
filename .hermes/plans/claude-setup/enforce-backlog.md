@@ -642,3 +642,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-25 | local-services-site live run | frontend-testing-workflow | test: the site's width test loops 320 to 440 and asserts the header button's right edge stays inside the side margin | offered
 - 2026-12-25 | video-channel | kit/pic README | script: `kit/pic/check.py` lists a movement fault with no point in sight as a remark (rays to a few points); runs in every full check | offered
 - 2026-12-25 | video-channel | video-channel briefs | script: a shared flock wrapper for Blender in kit/pic, so that a second run waits for the first | offered
+- 2026-12-25 | video-channel | kit/pic README | test: every videos/*/scene/test_cast.py includes a self-clearance check (arms, legs, hood) and one against each moving prop; run before the cast is handed over | offered
