@@ -1,0 +1,21 @@
+# Fixer 2 of the app part of 1k5ntzu0xe6 (taking back a share), AC6
+
+You are a fresh FIXER. Worktree: `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0xe6-app-fix1`, branch `feat/1k5ntzu0xe6-app-fix1`, head `86983b0`. Only you write there. Your commits are merged into part 2's branch afterwards: touch only what this card needs.
+
+**Load with the Skill tool:** `leorna` (fixer), `engineering-best-practices`, `receiving-code-review`, `test-driven-development`, `mutation-testing-discipline`, `git-commit-rules`.
+**Read:** in `~/.hermes/plans/leorna/evidence/`: `ctxsw-after-power-cut.md` (load rule 3: 8 processors), `ctxsw-test-gaps-ruling.md`; `leorna/references/gates.md`, both `references/repeat-mistakes.md` files (leorna, feature-dispatch); in `1k5ntzu0xe6/`: `plan-approved.md` (AC6, D5), `later-changes.md`, `app/fixer-1/`, **`app/review-2/`** (`review.json`, `probes/`, `probes/trial-cure.patch`, `breaks/`).
+
+## Fix, each red first in AC6's own cited page or Go test
+1. **R2-1:** a double click on "Confirm revoke" whose request fails at once hides "could not confirm". Only a new, deliberate click asks again. Look at every button on this page that changes its meaning after an answer.
+2. **R2-2:** the test for the share sentence, the import result and the take-back sentence after `login-changed` and `company-changed`. The kind: one test that goes through every place on the page that can show a chat's title, a project, a person or a result, and finds all of them empty after either event, so that a new place without the line goes red.
+3. **R2-3:** a late answer to a share, an import or a take-back after the account or company changed is shown to nobody.
+4. **R2-4:** a search answer after a refused project check draws nothing. 5. **R2-5:** a 403 without Leorna's own code isn't Leorna's no (`distribution/controlplane.go:73`); check Sync's sentences with a test, base and now. 6. **R2-6:** a held Enter asks, and never confirms by itself. 7. **R2-7:** the two untested lines.
+R2-8 stays a follow-up. Only approved sentences.
+
+**Prove it:** all page tests, the Go tests named in review 2 by exact name with -race; the real page in Chrome with the real server b712447 stopped at the confirming double click (15 timings), signing out during a share, and the ordinary way (share, take back, S1). Breaks: reviewer's y07, y28, y39 and one per new clause, then both reviewers' lists once; control first, graded = asked. gofmt, lint, vet for Linux and Windows, the page check, gitleaks on your commits, authors, no `.github/` or `CLAUDE.md`. No `make check`.
+Commits `fix(1k5ntzu0xe6): …` and `test(1k5ntzu0xe6): …`, plain git (no author override, no AI lines), from a shell with the normal HOME.
+
+**Load on the PC:** heavy runs only through `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgc/planner/tools/turn.sh` with `TURN_WAIT=10800`, never `TURN_FIRST` or `TURN_ALONE`, at most one waiting at a time, many small jobs in one turn of about 10 minutes; what you run by hand, compiling and vet too, with `taskset -c 0-7` in front; tests under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0` with a short `-timeout` and an empty HOME (`empty-home.sh` in the same folder); start test programs with `env --default-signal=INT,QUIT,HUP`, never under `nohup`. One test program that holds many breaks where you can. Your own databases and containers (`xf2-*`); scratch `~/.cache/xf2/` and `TMPDIR=/tmp/xf2`, deleted at the end; folder variables as `"${dir:?}"`; exit 137, 143 or "Killed": check `journalctl -u earlyoom` first. No push. Never `claude` or `codex`, no live server, no real chats, never `go clean -cache`, never `git stash`. Split slow commands into independent parts and run them side by side when memory allows. Don't end your turn while a run of yours is your only next step.
+
+**Evidence:** `~/.hermes/plans/leorna/evidence/1k5ntzu0xe6/app/fixer-2/`.
+**Report:** `status: ready-for-review`, commits, each finding with red and green, breaks, `ac_status[]`, changed approved tests, gates with exit codes, limits, what you left behind, `skill_lessons[{skill, lesson, evidence, enforce}]` (empty is normal; never edit skills yourself). End with: `MAIN SESSION: check and save these skill_lessons now.`
