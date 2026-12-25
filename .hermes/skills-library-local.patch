@@ -205,7 +205,7 @@ index 8d8968a..f0855d3 100644
    appear. Inspect incomplete axe results rather than treating them as passes.
    Add keyboard task completion, focus order/visibility/return, dialog escape,
 diff --git a/skills/frontend-testing-workflow/SKILL.md b/skills/frontend-testing-workflow/SKILL.md
-index 09f5d6e..b015b6c 100644
+index 09f5d6e..7f35de6 100644
 --- a/skills/frontend-testing-workflow/SKILL.md
 +++ b/skills/frontend-testing-workflow/SKILL.md
 @@ -38,7 +38,9 @@ contract cannot be declared proven solely by mocked component tests.
@@ -219,7 +219,7 @@ index 09f5d6e..b015b6c 100644
  
  ## Framework migration checks (only when applicable)
  
-@@ -48,12 +50,43 @@ implementation selectors.
+@@ -48,12 +50,48 @@ implementation selectors.
  
  ## Bounded execution and evidence
  
@@ -241,7 +241,12 @@ index 09f5d6e..b015b6c 100644
 +   port (Playwright only says `config.webServer was not able to start`): give the test
 +   build and preview `--bypass-lock` and their own `--outDir` (local-services-site).
 +   A "no sideways scroll" check (`scrollWidth`) misses content cut off inside an
-+   `overflow: hidden` section: also check each text and control box is within the viewport.
++   `overflow: hidden` section: also check each text and control box is within the viewport,
++   and give button labels `white-space: nowrap`, or a wrapped label spills unseen.
++   A layout-shift check on localhost misses font-swap jumps (0.147 on a slow load that
++   passed locally): hold the font back about 1.5 s with `page.route` and measure again.
++   Chrome restores radio/select choices after Back, once module scripts have run: re-sync
++   UI on `pageshow`, and test with `goto('about:blank')` + `goBack()`, not `reload()`.
 +   Probe a third-party wasm/worker library under the app's real CSP headers, not a
 +   bare page: emscripten/embind code calls `new Function`, so without 'unsafe-eval'
 +   it throws EvalError and the model silently never loads (speak-coach F2: vosk-browser).
