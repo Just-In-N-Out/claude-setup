@@ -205,7 +205,7 @@ index 8d8968a..f0855d3 100644
    appear. Inspect incomplete axe results rather than treating them as passes.
    Add keyboard task completion, focus order/visibility/return, dialog escape,
 diff --git a/skills/frontend-testing-workflow/SKILL.md b/skills/frontend-testing-workflow/SKILL.md
-index 09f5d6e..f558897 100644
+index 09f5d6e..b015b6c 100644
 --- a/skills/frontend-testing-workflow/SKILL.md
 +++ b/skills/frontend-testing-workflow/SKILL.md
 @@ -38,7 +38,9 @@ contract cannot be declared proven solely by mocked component tests.
@@ -219,7 +219,7 @@ index 09f5d6e..f558897 100644
  
  ## Framework migration checks (only when applicable)
  
-@@ -48,12 +50,38 @@ implementation selectors.
+@@ -48,12 +50,43 @@ implementation selectors.
  
  ## Bounded execution and evidence
  
@@ -237,6 +237,11 @@ index 09f5d6e..f558897 100644
 +   with a centre wedge that grows from 0° to 360° every 0.6 s: for a detail check read
 +   the top-left band (corner square and clock, region 0,0,640,120), never an area near
 +   the wedge (speak-coach AC2 flake: flat in 19 of 59 frames).
++   Vite 8.4 refuses a second dev/preview server in the same folder, even on another
++   port (Playwright only says `config.webServer was not able to start`): give the test
++   build and preview `--bypass-lock` and their own `--outDir` (local-services-site).
++   A "no sideways scroll" check (`scrollWidth`) misses content cut off inside an
++   `overflow: hidden` section: also check each text and control box is within the viewport.
 +   Probe a third-party wasm/worker library under the app's real CSP headers, not a
 +   bare page: emscripten/embind code calls `new Function`, so without 'unsafe-eval'
 +   it throws EvalError and the model silently never loads (speak-coach F2: vosk-browser).
