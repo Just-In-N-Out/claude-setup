@@ -205,7 +205,7 @@ index 8d8968a..f0855d3 100644
    appear. Inspect incomplete axe results rather than treating them as passes.
    Add keyboard task completion, focus order/visibility/return, dialog escape,
 diff --git a/skills/frontend-testing-workflow/SKILL.md b/skills/frontend-testing-workflow/SKILL.md
-index 09f5d6e..4f57aea 100644
+index 09f5d6e..968a291 100644
 --- a/skills/frontend-testing-workflow/SKILL.md
 +++ b/skills/frontend-testing-workflow/SKILL.md
 @@ -38,7 +38,9 @@ contract cannot be declared proven solely by mocked component tests.
@@ -219,7 +219,7 @@ index 09f5d6e..4f57aea 100644
  
  ## Framework migration checks (only when applicable)
  
-@@ -48,12 +50,59 @@ implementation selectors.
+@@ -48,12 +50,63 @@ implementation selectors.
  
  ## Bounded execution and evidence
  
@@ -248,6 +248,10 @@ index 09f5d6e..4f57aea 100644
 +   For hundreds of widths, resize a same-origin iframe inside one `page.evaluate`: 1,600
 +   `setViewportSize` calls ran past 45 s, the iframe took 13 s. Boxes don't show what an SVG
 +   mask or clip cuts off: after resizing a drawing, compare a screenshot patch as well.
++   Same for a line drawn with `pathLength` + `stroke-dasharray` + `vector-effect:
++   non-scaling-stroke`: wider than its viewBox it stops short while `stroke-dashoffset`
++   reads 0. Layout-shift entries miss shapes moving inside an SVG: hold the script back
++   with `page.route` and compare the shapes' boxes before and after, over many sizes.
 +   A layout-shift check on localhost misses font-swap jumps (0.147 on a slow load that
 +   passed locally): hold the font back about 1.5 s with `page.route` and measure again.
 +   With an Arial stand-in on the WSL desktop (no Arial), first give the test browser
