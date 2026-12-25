@@ -57,3 +57,6 @@ C is a close second and has the most personality, but its first two seconds are 
 All three ran in Chromium at 390x664, 360x640 and 1440x800, inside a locked-down frame like the one a shared link uses. No page errors, no outside requests, no sideways scrolling. Dragging, tapping and the reduced-motion version work.
 
 Not checked: a real phone, Safari, and the true frame rate. This PC's test browser has no graphics card access, so its numbers say nothing about a phone.
+
+## Justin's answers
+- 2026-12-25, after getting links to concepts A, B and C: "i need somewething a little more classy and profesional." None of the three was picked. Round 2 makes classier concepts (`briefs/homepage-redesign-designer-2.md`).
