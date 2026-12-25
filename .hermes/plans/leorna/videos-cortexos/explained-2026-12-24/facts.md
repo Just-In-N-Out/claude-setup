@@ -1,0 +1,6 @@
+# What the video says, and where it comes from (checked 2026-12-24)
+- CortexOS, local clone 262cf33 (2026-11-03): not a model, does not record chats by itself (README.md); redaction of recognized secrets, embed, insert (docs/how-it-works.md "Write path", main.rs redact_sensitive_text); one PostgreSQL with pgvector (README.md); L0 private, L1 project, L2 workspace (main.rs:7552); 0.6 words + 0.4 meaning by default (main.rs:17771-17776); context pack with citations, 4,000 characters by default (main.rs:17894); search drops notes sharing no word with the question (relevance_gate_query_rows); MCP is a private alpha (docs/cortexos-mcp-private-alpha.md).
+- Telepathy, local clone 3d54b09: handoff messages travel through CortexOS /v1/telepathy/messages (README.md).
+- Leorna: messages in ClickHouse, summaries in MongoDB, shared copies in Postgres (../../videos-context-switching/architecture-2026-12-23/facts.md 6.2-6.4). Chat sharing merged 2026-12-14 (client #50, control plane #194); newest release v0.2.0 is from 2026-11-12, so it is not in a release.
+- Not connected: no mention of CortexOS or Telepathy in leorna-client or leorna-control-plane at main (local, 2026-12-16).
+- Sam, Maya, the login bug, the notes and the example scores are made up.
