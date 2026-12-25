@@ -5,7 +5,7 @@ You get only:
 - the approved plan `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgc/plan-approved.md` and `justin-decisions.md` beside it;
 - the words approved after it: `approved-later-words.md` beside it; they win over the plan where they differ, a later line wins over an earlier one, and each everyday rule there is a clause of AC6 (sentences: of AC4);
 - the two rules every judge has: `/home/justin/.hermes/plans/leorna/evidence/ctxsw-test-gaps-ruling.md` (**its newest rule at the top comes first:** refuse only for everyday use, privacy, or a test that can't fail; rare cases go to `follow_up[]`) and `/home/justin/.hermes/plans/leorna/evidence/ctxsw-known-being-fixed.md`;
-- **head** `a5dfb8fdfb847ee8d7b3480ec8c1b05fbb53247a` in the worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0vj1-context-switching-joined` (read only), **base** `78b31d079af058deb3824e79e9e4a9eeb30f7bb1`, never main; run everything in your own `git clone --shared` copies;
+- **head** `b5215a5d86fa4533a70b29e5f7743c297ed195de` in the worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0vj1-context-switching-joined` (read only), **base** `78b31d079af058deb3824e79e9e4a9eeb30f7bb1`, never main; run everything in your own `git clone --shared` copies;
 - your own folder `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgc/auditor-1/`. ACs: AC1 to AC7; AC8 is live: `not_run`.
 
 **Never open** any other file or folder of any story's evidence (`builder*/`, `review-*/`, `fixer-*/`, `verifier*/`, `ctxsw-joined/`, `live*/`, `follow-ups.md`, `later-changes.md`), the handoff notes, other briefs, or other roles' scratch folders in `~/.cache`. The tool scripts named below are allowed.
