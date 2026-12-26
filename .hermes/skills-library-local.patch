@@ -430,7 +430,7 @@ index df130e1..ea9d1f8 100644
  ## Core Workflow
  
 diff --git a/skills/mutation-testing-discipline/SKILL.md b/skills/mutation-testing-discipline/SKILL.md
-index f2d882d..75e5864 100644
+index f2d882d..4d0256d 100644
 --- a/skills/mutation-testing-discipline/SKILL.md
 +++ b/skills/mutation-testing-discipline/SKILL.md
 @@ -22,7 +22,7 @@ A green suite is evidence for its observed cases, not proof it detects a specifi
@@ -469,7 +469,7 @@ index f2d882d..75e5864 100644
 +  control reports every mutant as killed while proving nothing (media-clickable: 16/16
 +  "killed" under a failing AC4 control). A refusal case gives only the steps a let-through run would need, with a short timeout: Before reporting a survivor on real inputs, hash the mutated output there: unchanged output means no test on that input can catch it (photo-image-all M09).
 +  steps answering a prompt only a let-through run shows turn a let-through mutant into a
-+  "hung" timeout instead of an assertion kill (media-avif-alt M3a: 325 s hung, then 13 s by exit code).
++  "hung" timeout instead of an assertion kill (media-avif-alt M3a: 325 s hung, then 13 s by exit code). The same when a break makes the program ask a new question: rows that type into a real terminal wait until `-test.timeout`, so grade it on the rows with scripted input (`-run '^TestX$/^<rows>$'`; 1k5ntzu0vj1 AC12).
 +  A within-tolerance assertion needs a fixture pair that is really apart: assert the
 +  distance is above 0 as well as within tolerance, or an exact-match mutant survives
 +  (web-compare: two pictures that fingerprinted identically). A wrapper that checks and then execs a hand-over (a global git hook chaining to a
@@ -1084,10 +1084,10 @@ index f2d882d..75e5864 100644
 +- **Renaming/regrouping mutants** survive when the changed element sits in another section from the names it could shift: put both in one section, two alike, so a shared and a split class give different answers (photo-box-image fixer 1, F2).
 +- **Grade node TAP kills by each failing test's YAML `code:`**, never a crash pattern holding `ERR_`: node writes every assertion failure as `code: 'ERR_ASSERTION'`, so `/TypeError|ERR_/` calls real kills crashes (link-keeps-name builder: M1 graded CRASH, then 26/26 killed by assertion). In a browser test, a step that waits (`until(...)`) on the very effect a mutant removes kills it by the wait's time limit, not an assertion: wait for the action's own completion signal, then assert the effect (media-reuse fixer 2).
 diff --git a/skills/mutation-testing-discipline/references/blind-test-patterns.md b/skills/mutation-testing-discipline/references/blind-test-patterns.md
-index a536548..c0da648 100644
+index a536548..0387b9f 100644
 --- a/skills/mutation-testing-discipline/references/blind-test-patterns.md
 +++ b/skills/mutation-testing-discipline/references/blind-test-patterns.md
-@@ -332,3 +332,15 @@ a once-only decision can still authorize the wrong queued request.
+@@ -332,3 +332,19 @@ a once-only decision can still authorize the wrong queued request.
     core evidence only; every native adapter with an unexecuted or failing
     callback path remains unverified. Synthetic card selections establish local
     integration behavior, not actual human consent or remote delivery.
@@ -1103,6 +1103,10 @@ index a536548..c0da648 100644
 +- Break a guard in a shared helper once per route that calls it: two routes had no test until each was broken alone.
 +- An id in the list is used once; a second edit under the same id silently replaces or joins the first.
 +- A control run that is not green keeps its log under its own name: the retry that overwrites it destroys the only evidence of a flaky test.
++
++## The expected text came from the product's own function, and the fallback was the same
++
++A test that asks the product function for the expected command stays green when the caller drops the call, as long as the function would have given the same fallback on that computer. Run the break once where the function's answer differs from the fallback (1k5ntzu0vj1 AC3 on Windows: a bare `claude --resume` survived with no tool installed and turned 3 tests red with stand-in installs in the made-up home).
 diff --git a/skills/perf-regression-hunter/SKILL.md b/skills/perf-regression-hunter/SKILL.md
 index d75578d..3403455 100644
 --- a/skills/perf-regression-hunter/SKILL.md
