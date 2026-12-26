@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: a9335c8b-35f9-4848-b6b7-031b4326a629
-  modified: 2026-11-07T01:50:41.182Z
+  modified: 2026-12-26T03:35:39.000Z
 ---
 
 Justin runs CortexOS (LeornaAI/cortexos, ~/Leorna/cortexos) locally on the desktop since 2026-11-06, for trying it with Claude Code; he doesn't want branches/pushes for it.
@@ -24,3 +24,5 @@ Justin runs CortexOS (LeornaAI/cortexos, ~/Leorna/cortexos) locally on the deskt
 - **Fleet install (2026-12-25):** client 0.6.20 installed on the Windows side only (`%LOCALAPPDATA%\ai-development-fleet-client`); signed in and Connected the same day; Windows Claude, Codex and Hermes are configured. Justin said he'd just run it on Windows if Ubuntu doesn't work out. Ubuntu costs: keyring to install and unlock, auto memory turned off, and Fleet's block in CLAUDE.md/settings.json would sync to the Mac. Settings backup from before: `~/backups/fleet-before-2026-12-25` (private, not synced). Ubuntu/WSL has no Secret Service keyring, which the Ubuntu installer requires (`gnome-keyring` not installed), so Ubuntu Claude/Codex are not connected.
 
 - **Cortex benchmark (Dec 2026):** `C:\Users\Admin\cortex-benchmark` (findings in `VIDEO-NOTES.md`; its `config` and `results` folders hold account/device details). Next: teammate test on the MacBook. Fleet `recall` is exact-substring only (checked live 2026-12-25: one word finds a note, several usually do not), newest 8 notes; notes follow the Workspace account, not the computer. Fleet on the Mac would write into the synced `CLAUDE.md`/`settings.json`; its code honours `CLAUDE_CONFIG_DIR` and `CODEX_HOME` (untested). `Justin-Leorna` still got 404 on `cortexos` and `telepathy` on 2026-12-25; Fleet gives developers no Telepathy key.
+
+- **Where the Fleet installer comes from (2026-12-25):** no GitHub releases; the zips are build artifacts of the "Developer installer smoke tests" runs in `LeornaAI/ai-development-fleet` (`fleet-standard` = Mac M-chip/Windows/Ubuntu/Fedora plus SHA256SUMS, `fleet-macos-intel` = Intel Macs), kept 7 days: `gh api repos/LeornaAI/ai-development-fleet/actions/artifacts/<id>/zip`. First setup sets `autoMemoryEnabled: false` in `~/.claude/settings.json` and adds a CortexOS block to `CLAUDE.md`, both synced; `fleet/registration.py` sets the memory switch only on first setup, so turning it back on afterwards should stick (read in code, not tried). `fleet disconnect` undoes both. Mac settings backup: `~/backups/fleet-before-2026-12-25-mac` (not synced).
