@@ -1001,3 +1001,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-26 14:28 local: five real-tool parts refused 14:25-14:27 (Windows control program did not start, WSL link), builder repeats them; nothing about the product.
 - 2026-12-26 14:31 local: Windows link repaired (drop go-build file cache + 4.5 GB); link-repair-2.sh replaces the old loop; memory note updated. Deleting Go cache unused for a day (~80 GB inside Ubuntu).
 - 2026-12-26 14:58 local: **REVIEW 10 CLEAN: MOVE ON at 3a82428.** Final verifier dispatched (three sets), then the blind auditor (`approved-limits.md` made), then three ac-check runs. Builder 3 goes on with last.sh (five real-tool parts again, make check on 3a82428).
+- 2026-12-26 15:22 local: ALL REAL-TOOL PARTS GREEN on 707bc63 (2.1.358, 0.179, 2.1.310). last.sh: parts 462/607, 0 red. Two final verifiers running: af5f988471122d5a5 (set B), acd809fe9744c9cd0 (sets A, C).
