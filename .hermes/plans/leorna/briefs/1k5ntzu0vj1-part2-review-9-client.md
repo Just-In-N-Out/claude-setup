@@ -1,0 +1,27 @@
+# Review 9 of part 2 of 1k5ntzu0vj1 (small fixes): one lookup for every sender, report only
+
+You are a fresh REVIEWER. You change nothing in the repo.
+- Worktree (read only; breaks and probes in your own `git clone --shared` under `~/.cache/rp9/`): `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0vj1-part2`. **Range: `55afe977c63bf735d99d3ab525f9ea232fc08e6b..<head>`** and what those lines touch.
+- Review 8 found one rare leak: the window's question before Continue and Share takes a fork of a private chat for not private (R8-1), because only `leorna switch` got the file list. The range gives it to the lookup that all senders share, adds two missing test rows (R8-2, R8-3) and a small cure for forks by Claude Code 2.1.310 (`known-limits.md` case 6, half a).
+
+**Load with the Skill tool:** `leorna` (reviewer; skip ClickUp and hand-over), `engineering-best-practices`, `requesting-code-review`, `code-review-practice`, `mutation-testing-discipline`, `privacy-compliance-guard`.
+**Read first:** in `~/.hermes/plans/leorna/evidence/`: `ctxsw-after-power-cut.md` (load rule 3: 8 processors), `ctxsw-test-gaps-ruling.md`, `ctxsw-known-being-fixed.md`; `leorna/references/gates.md`, both `references/repeat-mistakes.md` files (leorna, feature-dispatch).
+**The newest rule comes first:** the top of `ctxsw-test-gaps-ruling.md`: P0 to P2 only for what somebody meets in everyday use, and for privacy however rare; rare cases are P3 with scenario and cure.
+**Then the approved words:** in `1k5ntzu0vj1/part2/`: `plan-approved.md`, `later-changes.md` (the fork lines of 2026-12-25 at its end); `1k5ntzu0vj1/justin-decisions.md` (17:46: private and deleted). Only after your own look at the diff: `review-8/` and `review-7/` (`review.json`, probes, breaks), `builder-3/` (`held-for-no-reason.md`: twelve cases that are held on purpose), `follow-ups.md`.
+
+## Look at (a small review, about half an hour of reading and one or two turns in the queue)
+1. Is R8-1 closed, for every caller of that lookup? Check the builder's table of callers against the code, and run review 8's probes again through Continue, Share, the offer, Upload now, Add older chats, `leorna private`, `leorna switch` and the helper.
+2. Ordinary use: the 162 everyday fork rows and the 486 ordinary switches as on 55afe97; Continue and Share of plain chats, copies and forks in open folders ask nothing more and mark nothing private. Time of the window's answer and of a switch with 2,000 chats Leorna has not met, against 55afe97.
+3. The case 6(a) cure in `madeIn`: does it hold an ordinary fork, a chat after `/clear` or one after `/resume`?
+4. 4,000 grid seeds nobody has used and 500 random days: explain each difference from 55afe97.
+About eight breaks on the new lines; control first, graded = asked. By exact name, once, with -race and real servers: AC18, AC19, AC20, AC26 and the tests of Continue, Share, private, switch and forks the range touches. No real tools, no live server, no `make check`. Every grid goes through the queue.
+**Report everything you see.** For each finding give the steps one by one with the time window, how many of them are unusual with today's Codex (0.179) and Claude Code (2.1.358), and whether it is new in this range or older.
+**Send a P0 or P1 to "main" at once.**
+
+**Load on the PC:** heavy runs only through `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgc/planner/tools/turn.sh` with `TURN_WAIT=10800`, never `TURN_FIRST` or `TURN_ALONE`, at most one waiting at a time, many small jobs in one turn of about 10 minutes; what you run by hand, compiling and vet too, with `taskset -c 0-7` in front; tests under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0` with a short `-timeout` and an empty HOME (`empty-home.sh` in the same folder); start test programs with `env --default-signal=INT,QUIT,HUP`, never under `nohup`. One test program that holds many breaks where you can. Your own databases and containers (`rp9-*`); scratch `~/.cache/rp9/` and `TMPDIR=/tmp/rp9`, deleted at the end; folder variables as `"${dir:?}"`; exit 137, 143 or "Killed": check `journalctl -u earlyoom` first. No commit, no push, nothing changed in the worktree. Never `claude` or `codex`, no live server, no real chats, never `go clean -cache`, never `git stash`. Split slow commands into independent parts and run them side by side when memory allows. Don't end your turn while a run of yours is your only next step.
+
+**Write** `~/.hermes/plans/leorna/evidence/1k5ntzu0vj1/part2/review-9/review.json` in the format of `feature-dispatch/references/review-loop.md` (`"round": 9`, `"scope": "delta"`, `from` `55afe977c63bf735d99d3ab525f9ea232fc08e6b`, the head; findings with `id` R9-1…, `severity`, `file_line`, `claim`, `scenario`), with `breaks/`, `probes/`, `logs/` beside it, and run `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/scripts/review-check.sh --repo <worktree> --base 1d24be5aff27ed7700692cc22ecabcdb912700ac ~/.hermes/plans/leorna/evidence/1k5ntzu0vj1/part2`; quote its last line. **If you refuse, list everything you know in one go,** with scenario and smallest cure.
+**Report:** verdict, findings, each point answered, `ac_status[]` for the ACs run, breaks asked and graded, what you left behind, `skill_lessons[{skill, lesson, evidence, enforce}]` (empty is normal; never edit skills yourself). Never push, post or commit. End with: `MAIN SESSION: check and save these skill_lessons now.`
+
+
+
