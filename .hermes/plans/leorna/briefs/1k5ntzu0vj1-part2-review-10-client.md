@@ -24,3 +24,8 @@ You are a fresh REVIEWER. You change nothing in the repo.
 
 
 
+
+## Added when the head was known (3a82428; 9 test files, +270/-128)
+- `TestContinueAndShareFindTheChatAForkWasMadeFrom` was removed; its content is now in AC21's test. Compare the two row by row: every door, both tools, one and two messages, 0 requests.
+- The builder names two old breaks that no AC's own test catches: `s21-noted-twice` (only `TestTheFolderBehindALink`) and `u05-switch-finds-alone` (only the large random run). Judge: would a real mistake there stay green in the normal suite, and does it touch an approved rule?
+- The newest papers are in `builder-3/final/3a82428/` (use its `words.md`).
