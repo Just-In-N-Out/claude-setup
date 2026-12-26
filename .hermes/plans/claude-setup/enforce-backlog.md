@@ -660,3 +660,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-25 | 1k5ntzu0vj1 part 2 live run | feature-dispatch | script: the live-check terminal helper refuses to open a session when the tmux server's /proc/<pid>/ns/net is not the closed network's | offered
 - 2026-12-25 | 1k5ntzu0vj1 part 2 live run | leorna | test: for each tool a fork of a private chat, of a stopped chat and of a copy sends 0 messages (is being built as part of the fix) | offered
 - 2026-12-25 | 1k5ntzu0vgc verifier 4 | feature-dispatch | script: the builder's gate greps each AC's -v log for `--- SKIP` before ready-for-review | offered
+- 2026-12-25 | ctxsw combine-2 | mutation-testing-discipline | script: one shared overlay helper for breaks and changed builds that exits non-zero unless the old text occurs exactly once and the diff is not empty | offered
