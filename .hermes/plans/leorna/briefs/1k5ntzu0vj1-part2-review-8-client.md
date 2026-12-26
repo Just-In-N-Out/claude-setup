@@ -23,3 +23,8 @@ About eight breaks on the new lines; control first, graded = asked. By exact nam
 **Report:** verdict, findings, each point answered, `ac_status[]` for the ACs run, breaks asked and graded, what you left behind, `skill_lessons[{skill, lesson, evidence, enforce}]` (empty is normal; never edit skills yourself). Never push, post or commit. End with: `MAIN SESSION: check and save these skill_lessons now.`
 
 
+
+## Added when the head was known (55afe97; +19/-8 product lines)
+- `known-limits.md` case 6 is new and known (Claude Code 2.1.310 only, one unanswered question from a closed folder); the builder tries a cure for its half (a) as a patch. Not a finding.
+- One break on the new lines survives and was taken off the list ("the file list in the step that finds the chat changes nothing"): check that reasoning.
+- The switch now looks at the file list: what does it do when a folder in it can't be read, or with 2,000 chats?
