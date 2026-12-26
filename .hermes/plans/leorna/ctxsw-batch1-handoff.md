@@ -1004,3 +1004,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-26 15:22 local: ALL REAL-TOOL PARTS GREEN on 707bc63 (2.1.358, 0.179, 2.1.310). last.sh: parts 462/607, 0 red. Two final verifiers running: af5f988471122d5a5 (set B), acd809fe9744c9cd0 (sets A, C).
 - 2026-12-26 15:39 local: builder 3 may run the three older real-tool tests in the closed network, after parts.
 - 2026-12-26 15:58 local: **FINAL VERIFIER SET B CLEAN (21 of 21, AC10 live)** on 3a82428. Blind auditor for set B dispatched. Verifier for sets A and C still running.
+- 2026-12-26 16:21 local: **FINAL VERIFIER SETS A AND C CLEAN** (part 1: 6 of 6; xe6 AC6). Blind auditor for A and C dispatched (a5a6e47c0a46e44e5), auditor for B = aa038ef949939a544. Then ac-check three times on 3a82428. PLAN: a test-only patch (Windows wording test, R10-2..4, "yep", 32 MB rows) becomes the last commit AFTER ac-check; the recheck of all stories runs on that final head.
