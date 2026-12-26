@@ -27,5 +27,5 @@ Build your chat files from the real shapes (`gates.md`, "What a real fork file l
 ## Added when the head was known (d704b72)
 - The builder also changed: what he decided about a chat counts in a second place too (a8782d6, for forks and for Leorna's own copies). Look at both directions: an "on" that wins, and a "private" or "deleted" that is never lost in the second place.
 - Five commits: 8d3ae26 (two race tests), 825e3cc (R2-1 to R2-4), e307b37 (R2-5, R2-10), a8782d6, d704b72 (two leaks found by breaks, clauses removed: check that nothing useful went with them).
-- Not findings: `builder-3/known-limits.md`, `held-for-no-reason.md` (8 cases; say so if one of them is everyday use after all). `builder-3/held/survivors.md` lists 12 surviving breaks explained mostly by reading: run those yourself that guard privacy.
+- Not findings: `builder-3/known-limits.md`, `held-for-no-reason.md` (8 cases; say so if one of them is everyday use after all). `builder-3/held/survivors.md` lists 13 surviving breaks (127 different ones asked) explained mostly by reading: run those yourself that guard privacy.
 - Privacy is judged however rare, but say for each finding how likely it is for somebody with today's Claude Code (2.1.358) and Codex (0.179).
