@@ -1009,3 +1009,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-26 17:23 local: **PART 1: ALL ACCEPTED 6 of 6 on 3a82428; xe6 AC6 ACCEPTED on 3a82428 (server ACs on b712447): 1k5ntzu0xe6 is complete** (review chain noted). xe6 -> in verification + poster. Only auditor B (aa038ef949939a544) is missing for vj1.
 - 2026-12-26 17:21 local: 1k5ntzu0xe6 status IN VERIFICATION (14 of 16), poster dispatched. Waiting for auditor B, then vj1.
 - 2026-12-26 local: 1k5ntzu0xe6 evidence POSTED (13 pictures, comment 1800650000128531). Open small count (133 vs 138 tool lines at an import) noted for the live run. Still running: auditor B (aa038ef949939a544), builder 3 (last.sh, patch).
+- 2026-12-26 18:02 local: auditor B opened an empty Chrome for Testing window on Justin's desktop 17:57-18:01 by mistake (closed; told Justin). Its profile ~/.config/google-chrome-for-testing stays: Justin decides.
