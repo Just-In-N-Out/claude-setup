@@ -1000,3 +1000,4 @@ Model rule this conversation: Opus only (builders/auditors xhigh, others high).
 - 2026-12-26 14:24 local: **PART 2 HEAD 3a82428** (tests only on 707bc63). Review 10 dispatched. Real tools on 707bc63: ac7, path, plans green; ac6, fork, above, two, old Claude Code to come; make check last, on 3a82428.
 - 2026-12-26 14:28 local: five real-tool parts refused 14:25-14:27 (Windows control program did not start, WSL link), builder repeats them; nothing about the product.
 - 2026-12-26 14:31 local: Windows link repaired (drop go-build file cache + 4.5 GB); link-repair-2.sh replaces the old loop; memory note updated. Deleting Go cache unused for a day (~80 GB inside Ubuntu).
+- 2026-12-26 14:58 local: **REVIEW 10 CLEAN: MOVE ON at 3a82428.** Final verifier dispatched (three sets), then the blind auditor (`approved-limits.md` made), then three ac-check runs. Builder 3 goes on with last.sh (five real-tool parts again, make check on 3a82428).

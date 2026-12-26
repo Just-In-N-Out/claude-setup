@@ -1,5 +1,4 @@
 # AC AUDITOR brief (blind): small fixes, both parts, plus the app half of "taking back a share" — leorna-client
-STATUS: DRAFT until the head is filled in (`<HEAD>`) and the accepted limits are copied (`approved-limits.md`).
 
 **Role:** blind AC auditor, report only: change no repo file, commit nothing.
 You get only:
@@ -12,7 +11,7 @@ You get only:
 
 - `justin-decisions.md` beside each plan. The later words win over the plan, a later line over an earlier one. `approved-limits.md` holds cases the main session accepted as limits: don't refuse for them, but say so if one of them is everyday use.
 - The two rules every judge has: `/home/justin/.hermes/plans/leorna/evidence/ctxsw-test-gaps-ruling.md` (**its newest rule at the top comes first:** refuse only for everyday use, privacy, or a test that can't fail; rare cases go to `follow_up[]`) and `/home/justin/.hermes/plans/leorna/evidence/ctxsw-known-being-fixed.md`.
-- **Head** `<HEAD>` in the worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0vj1-part2` (read only; never main); run everything in your own `git clone --shared` copies.
+- **Head** `3a824289faaf29cfa1ea121f4234a9bdc2865ed8` in the worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0vj1-part2` (read only; never main); run everything in your own `git clone --shared` copies.
 
 **Never open** any other file or folder of any story's evidence (`builder*/`, `review-*/`, `fixer-*/`, `verifier*/`, `final-verifier/`, `live*/`, `follow-ups.md`, `later-changes.md`, `ac-check-*.txt`, `ctxsw-joined/`), the handoff notes, other briefs, or other roles' scratch folders in `~/.cache`. The tool scripts named below are allowed.
 

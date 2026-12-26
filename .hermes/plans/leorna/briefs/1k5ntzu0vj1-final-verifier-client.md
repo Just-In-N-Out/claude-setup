@@ -1,8 +1,7 @@
 # VERIFIER brief: small fixes, part 1 and part 2 together, plus the app half of "taking back a share" — leorna-client
-STATUS: DRAFT until the head is filled in (`<HEAD>`, after review-check prints MOVE ON).
 
 **Role:** independent VERIFIER, read-only: change no source, commit nothing. Fresh. Paths under `/home/justin/.hermes/plans/leorna/` unless they start with `~` or `/`.
-**Head** `<HEAD>` in the worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0vj1-part2` (read only). Never compare with main.
+**Head** `3a824289faaf29cfa1ea121f4234a9bdc2865ed8` in the worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0vj1-part2` (read only). Never compare with main.
 
 | Set | Plan | Words after it | ACs | Base | Your report |
 |---|---|---|---|---|---|
@@ -14,7 +13,7 @@ STATUS: DRAFT until the head is filled in (`<HEAD>`, after review-check prints M
 Part 1 was refused once, on `bb129c3` (`part1/ac-check-bb129c3.txt`: 2 of 6, AC16 among them): show for each of those holes the line of the cited test that closes it now.
 
 ## Do
-1. Per `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/ac-verification.md`: each AC's named test alone, exact anchored name, on head, and on its base with the head's test files. Start from the builder's table in `part2/builder-3/final/<head7>/`, and trust no row you did not run.
+1. Per `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/references/ac-verification.md`: each AC's named test alone, exact anchored name, on head, and on its base with the head's test files. Start from the builder's table in `part2/builder-3/final/3a82428/`, and trust no row you did not run. Its long run used 707bc63 for most parts: 3a82428 differs only in nine `_test.go` files (check it).
 2. **AC25's test runs twice:** with -race, and without (`go test -mod=vendor -count=1 -timeout 20m -run '^TestSmallFixesAC25OneLongMessageNoLongerStopsAChat$' ./desktop`); both must hold. AC11, AC12 and AC22 need `LEORNA_TEST_CHROME_BIN`; a SKIP in a cited test is a refusal. AC12 once with `LEORNA_FULL_TABLE=1`, without -race.
 3. **Every sentence and number approved after the plan is held by its own AC's cited test.** Check the builder's `words.md` against the tests, not against its own claims.
 4. **Hold every line of both `follow-ups.md` files against the AC words** and probe the doubtful ones: is one of them everyday use or privacy after all?
