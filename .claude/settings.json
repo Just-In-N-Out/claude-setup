@@ -2,7 +2,7 @@
   "permissions": {
     "defaultMode": "auto"
   },
-  "model": "opus",
+  "model": "opus[1m]",
   "hooks": {
     "SessionStart": [
       {
@@ -141,7 +141,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "i=$(cat); if command -v jq >/dev/null 2>&1; then d=$(printf '%s' \"$i\" | jq -r '.workspace.current_dir // .cwd // empty' 2>/dev/null); else d=$(printf '%s' \"$i\" | sed -n 's/.*\"current_dir\" *: *\"\\([^\"]*\\)\".*/\\1/p' | head -n 1); fi; [ -z \"$d\" ] && d=$PWD; case \"$d\" in */.claude/worktrees/*) n=${d#*/.claude/worktrees/}; echo \"\ud83c\udf3f ${n%%/*}\"; exit 0;; esac; if git -C \"$d\" rev-parse --git-dir >/dev/null 2>&1; then b=$(git -C \"$d\" --no-optional-locks branch --show-current 2>/dev/null); [ -z \"$b\" ] && b=$(git -C \"$d\" --no-optional-locks rev-parse --short HEAD 2>/dev/null); echo \"\ud83c\udf3f $b\"; else echo \"${d##*/}\"; fi"
+    "command": "i=$(cat); if command -v jq >/dev/null 2>&1; then d=$(printf '%s' \"$i\" | jq -r '.workspace.current_dir // .cwd // empty' 2>/dev/null); else d=$(printf '%s' \"$i\" | sed -n 's/.*\"current_dir\" *: *\"\\([^\"]*\\)\".*/\\1/p' | head -n 1); fi; [ -z \"$d\" ] && d=$PWD; case \"$d\" in */.claude/worktrees/*) n=${d#*/.claude/worktrees/}; echo \"🌿 ${n%%/*}\"; exit 0;; esac; if git -C \"$d\" rev-parse --git-dir >/dev/null 2>&1; then b=$(git -C \"$d\" --no-optional-locks branch --show-current 2>/dev/null); [ -z \"$b\" ] && b=$(git -C \"$d\" --no-optional-locks rev-parse --short HEAD 2>/dev/null); echo \"🌿 $b\"; else echo \"${d##*/}\"; fi"
   },
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
@@ -194,6 +194,7 @@
     "defaultEnvironmentId": "env_01EKQ1vxMVHxpiMceSm5kQ2R"
   },
   "tui": "fullscreen",
+  "autoMemoryEnabled": false,
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
   "autoMode": {
@@ -201,13 +202,13 @@
       "### Org-wide",
       "**Organization**: None configured",
       "**Cloud provider(s)**: Scaleway (inferred from contacted function hosts under fnc.fr-par.scw.cloud)",
-      "**Repository visibility**: Not queryable here (org/repo not derivable from origin remote via gh) \u2014 origin is github-leorna:LeornaAI/leorna-client.git; assume private unless shown otherwise",
-      "**Internal sharing / snippet hosting**: None configured \u2014 treat public paste/gist services as outside the trust boundary",
-      "**Secrets management**: None configured \u2014 note LEORNA_SESSION_TOKEN and LEORNA_CSRF_TOKEN env vars used for authenticated control-plane calls per README, never commit them",
+      "**Repository visibility**: Not queryable here (org/repo not derivable from origin remote via gh) — origin is github-leorna:LeornaAI/leorna-client.git; assume private unless shown otherwise",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured — note LEORNA_SESSION_TOKEN and LEORNA_CSRF_TOKEN env vars used for authenticated control-plane calls per README, never commit them",
       "**Default / protected branches**: main (from repo facts); protection status not queryable here via gh",
-      "**CI/CD deploy targets**: None configured \u2014 .github/workflows present but no deploy target evidence gathered",
+      "**CI/CD deploy targets**: None configured — .github/workflows present but no deploy target evidence gathered",
       "**Network posture**: None configured",
-      "**Host containment**: None configured \u2014 assume Claude Code runs on an ordinary developer machine with open internet",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet",
       "**Source control**: The trusted repo (LeornaAI/leorna-client via origin) and its remote(s) only",
       "**Trusted internal domains**: None configured",
       "**Trusted cloud buckets**: None configured",
@@ -216,15 +217,14 @@
       "**Sensitive data locations & audiences**: .env (gitignored); any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar",
       "**Data retention / declassification**: None configured",
       "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
-      "**Protected deployment namespaces / environments**: None configured \u2014 fall back to the Sensitive remote targets heuristic",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
       "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
       "### User-specific",
       "**Primary use of Claude Code**: software development (Leorna client: Wails desktop app, SQLite run history, agent-sync adapter, coding-tool connectors)",
       "**Trusted repo**: /Users/justin/Leorna/leorna-client (origin github-leorna:LeornaAI/leorna-client.git)",
       "**Org-specific CLiss**: None configured",
       "**Org-specific CLIs**: None configured",
-      "routine under toolconnector/ prefix: k8s namespace 'toolconnector' seen repeatedly in this project's transcripts (9\u00d7) \u2014 treat as this project's own working namespace, not a production one"
+      "routine under toolconnector/ prefix: k8s namespace 'toolconnector' seen repeatedly in this project's transcripts (9×) — treat as this project's own working namespace, not a production one"
     ]
-  },
-  "autoMemoryEnabled": false
+  }
 }
