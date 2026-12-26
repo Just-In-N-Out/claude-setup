@@ -25,3 +25,8 @@ About eight breaks on the new lines; control first, graded = asked. By exact nam
 
 
 
+
+## Added when the head was known (707bc63; +30/-18 product lines in two files)
+- The lookup itself (`rightFolders` in `fork_folders.go`) now lists the chat files; the switch's own list is gone. The builder's table of callers is in its report below; three cells it only READ, never ran: "Add older chats", `leorna private`, and Share for a closed or deleted first chat. The offer with a deleted first chat was not run either. **Run those.**
+  - switch and offer: ask, "no" sends nothing. Continue, Share: refused for private and deleted; a closed folder goes once by his click (AC21). Upload now: refused for private and deleted, his click sends a closed folder. Add older chats: private and deleted not listed. `leorna private`: marks only. Helper: sends 0.
+- Time: a file opened from Windows inside Ubuntu costs about 9 ms. Work out how many files the window's answer and a switch now OPEN (not only list) with 2,000 chats, and say what that means for an Ubuntu home seen from Windows, against the window's limit of 10 s.
