@@ -1,8 +1,7 @@
 # AC AUDITOR brief (blind): finished stories on the final version, group g2-switch — leorna-client
-STATUS: DRAFT until `<HEAD>` is filled in.
 
 **Role:** blind AC auditor, report only: change no repo file, commit nothing. Paths under `/home/justin/.hermes/plans/leorna/`.
-**Head** `<HEAD>` in the worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu13x7-mac-joined` (read only; never main). It is the one branch with all 16 stories (the Mac card 1k5ntzu13x7 joined too); the small fixes (1k5ntzu0vj1) and the share page (1k5ntzu0xe6) were accepted on 3a82428, before it.
+**Head** `4a2bbfb4e4a0c98086b98a58622427be555971d9` in the worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu13x7-mac-joined` (read only; never main). It is the one branch with all 16 stories (the Mac card 1k5ntzu13x7 joined too); the small fixes (1k5ntzu0vj1) and the share page (1k5ntzu0xe6) were accepted on 3a82428, before it.
 
 You get only:
 
@@ -41,4 +40,4 @@ One `ac.json` per set, in your folder of that set, in the format at the top of `
 Return `{verdict, ac_status[{ac, accepted, test, evidence, screenshot}], ac_json, stand_ins[], follow_up[], found_else[], skill_lessons[{skill, lesson, evidence, enforce}]}` (empty is normal), ending with `MAIN SESSION: check and save these skill_lessons now.`
 
 ## Rules
-Never push, post, commit, or touch Justin's live server or any other server, the story branches, his real `~/.claude`/`~/.codex` or chats (never run `claude`/`codex` with the real HOME, not even `--version`), or his Leorna app. Never open `server.env`. Stop only what you start.
+Never push, post, commit, or touch Justin's live server or any other server, the story branches, his real `~/.claude`/`~/.codex` or chats (never run `claude`/`codex` with the real HOME, not even `--version`), or his Leorna app. Never open `server.env`. Never print the whole environment into a log or a report: it holds this session's token. Stop only what you start.
