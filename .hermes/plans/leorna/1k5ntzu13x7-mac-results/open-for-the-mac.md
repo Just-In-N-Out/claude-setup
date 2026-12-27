@@ -28,7 +28,7 @@ Each row is one fact about macOS that the code takes for granted. "Right" means 
 | 13 | Claude Code's record of a running chat has a start time in a form not seen yet; until then any program with that number counts | `toolconnector/internal/chat/add_other.go:15` (`programRuns`) | With the form known: `add_darwin.go` compares it with the process's start. Today Leorna can at worst ask about a chat that is closed. |
 | 14 | Codex locks an open chat so that `flock` sees it | `toolconnector/internal/chat/add_unix.go:29` (`tryLock`) | If it uses another lock, the switch back can write into an open chat. **Stop and report.** |
 | 15 | A folder entered in the wrong case or accent form is recorded as typed, by both tools; Leorna compares the names without case and in one accent form | `toolconnector/mac_folder.go`; `chatupload/switch.go:1091` (`folder`) | If a tool records the real spelling, nothing changes: both compare equal. |
-| 16 | Claude Code names a chat's folder after the spelling it recorded | `chatupload/switch_locate.go`, `chatupload/switch_back.go` (`projectFolderNames`) | Another name: the chat is not found from the other spelling. Add the name there. |
+| 16 | Claude Code names a chat's folder after the spelling it recorded | `toolconnector/claudecode/chats.go` (`MacProjectOf`; until 2026-12-26 `projectFolderNames` in `chatupload`) | Another name: the chat is not found from the other spelling. Add the name there. |
 
 ## What macOS asks
 | # | The code takes for granted | Where | If it is not so |
