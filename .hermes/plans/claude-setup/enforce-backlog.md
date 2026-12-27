@@ -666,3 +666,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-26 | 1k5ntzu0vj1 part 2 review 5 | leorna | script: one shared start-test-servers script (create, cp, start) that stops when the database is missing | offered
 - 2026-12-26 | 1k5ntzu0vj1 final verifier | leorna | script in the builder's gates: list every *_windows_test.go changed since the base or holding a string the diff removed, fail without a passing native log on this head | offered
 - 2026-12-26 | 1k5ntzu0vj1 final auditor | leorna | Claude Code hook (PreToolUse Bash): refuse sourcing a file with `exec …/chrome` and starting chrome-for-testing without both --headless and --user-data-dir | offered
+- 2026-12-26 | 1k5ntzu13x7 | leorna | TestMain in chatupload/command that unsets ZDOTDIR and XDG_CONFIG_HOME, so an installer test never writes outside its made-up home | being built in the story itself (fixer 2)
