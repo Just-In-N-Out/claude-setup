@@ -680,3 +680,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-27 | ctxsw-final g2 auditor | mutation-testing-discipline | script: the shared break runner refuses an id that `strings -a` does not find in the test program | offered
 - 2026-12-27 | ctxsw-final g5 auditor | mutation-testing-discipline | script: ac-check.sh refuses a base_log whose only build errors are "redeclared in this block" | offered
 - 2026-12-27 | ctxsw-final real tools | leorna | test helper: after answerAboveItsQuestion edits the file, fail with its own sentence when a parentUuid names a missing line (chatupload real-tool tests) | offered
+- 2026-12-27 | 1k5ntzu13x7 mac paper | leorna | script: paper.py (raw launchctl/security, names without :?, blocks that do not source the helper file, zsh -n) run on every run paper before hand-over | offered
