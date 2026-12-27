@@ -36,8 +36,7 @@
             "async": true
           }
         ]
-      },
-      {"hooks": [{"type": "command", "command": "\"$HOME/.local/bin/leorna\" hook claude-code 2>/dev/null || true", "timeout": 5}]}
+      }
     ],
     "PostToolUse": [
       {
