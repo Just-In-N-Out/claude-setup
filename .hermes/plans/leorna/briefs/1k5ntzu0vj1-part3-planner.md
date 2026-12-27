@@ -1,0 +1,24 @@
+# Planner brief: small fixes part 3, after the big live run (card 1k5ntzu0vj1), Mini pipeline
+
+**Role:** planner, fresh. You write a plan, no code. Paths under `/home/justin/.hermes/plans/leorna/`. Plan file: `1k5ntzu0vj1-part3-after-live-run.md`.
+**Base:** `4a2bbfb4e4a0c98086b98a58622427be555971d9`, branch `feat/1k5ntzu13x7-mac-joined`, worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu13x7-mac-joined` (read only for you). Stories stack: never bring in main, never rebase.
+
+**THE LIVE RUN IS USING THE SCREEN AND THE PC RIGHT NOW** (`evidence/ctxsw-batch1/SCREEN`): only read. No tests, no build, no Chrome, no Windows program. **Never run `sync.sh`** (Leorna's hook lines stand in the synced settings until the run has cleaned up), nor anything that commits or pushes.
+
+## What Justin approved (2026-12-27 about 12:35, "Yes" to these three in one small new version)
+1. **"shows a list when Leorna isn't sure which Codex chat you mean, instead of taking the newest one".** The live find: hook on, Codex never ran it (hook not trusted), two Codex chats of one folder, his own quiet for over 10 minutes: `leorna switch claude` in his tab switched the other tab's chat, twice. Picture `evidence/ctxsw-live-final/pics/partB/b06-took-other.png`. `evidence/1k5ntzu0vj1/part1/plan-approved.md` AC12 (line 76, newer) asks for the list, `evidence/1k5ntzu0b0t/plan-approved.md` AC4 (line 104, older) for the newest chat "after Codex never ran the hook". The newer one wins. Code: `chatupload/terminal_pick.go` (`whyNeverRan`, `unsureOf`, `unnoted`), and `leorna private` (`private_here.go`, about line 294).
+2. **The sentence on the page where he chooses what uploads** (`cmd/leorna-client/frontend/dist/index.html`, about line 289). "Only you can read your chats." becomes exactly: "Your teammates can't read your chats unless you share them. The people who run your company's Leorna server can. If your company turns on AI summaries, an AI service gets the text too."
+3. **When he makes a chat private or deletes it, in the app and the terminal,** exactly: "If you shared this chat, your team still has that copy until you take the share back."
+4. Test only, no approval needed: `TestAC7RealClaudeCodeShowsAnAnswerSavedAboveItsQuestion` is red by chance with Claude Code 2.1.310 (`evidence/1k5ntzu0vgc/follow-ups.md`, last entries, with the cure).
+More finds of the run may come: "main" sends them to you or adds them later. Read `evidence/ctxsw-live-final/RESULTS.md` once at the end for them.
+
+## Work out
+- **1:** the root cause with file:line. Every other state in which the hook is on and Leorna can't know (no record of this terminal, chat of another folder, notes unreadable, Claude Code instead of Codex, with and without a terminal, `leorna private`, Windows, Ubuntu, Mac): what happens today, what the approved words ask for, what stays as it is and why. Justin's words: "If it could be more than one chat, it shows a list and you choose." But a new terminal in a folder with one present chat and many old ones must not become a nuisance: use the program's present limit for the length of the list, and name what a person sees. A state you'd change beyond the live find goes to `questions[]`, it is not approved. The line above the list must be true ("Until then Leorna looks at the newest chats of this folder").
+- **2 and 3:** every place where the sentence stands or should (page, terminal, README, tests, other pages that say who can read chats), which of the "private" and "delete" ways get the line (app: Keep private, Delete, delete a folder's chats; terminal: `leorna private`, `leorna delete`, Ctrl+C at the question), and where it would be wrong (a chat that was never in Leorna, a private chat Leorna knows was never shared, the copy of an imported chat). The approved text doesn't change; if it can't be true somewhere, say so in `questions[]`.
+- ACs numbered on from part 2 (AC29 …), marked "(approved in words 2026-12-27)", each with one named test, its deliberate breaks, both sides of each number, and one picture. Which older ACs' sentences and tests change (0b0t AC4, 0b0u, vj1 AC12, others): write the amendments out, for the same go.
+- Which stories have to be judged again on the new head, and which of their ACs' tests or code change; which steps of the live run have to be seen again (as few as is honest).
+- Size: Mini pipeline (one builder, one full review, fixes until clean, verifier, blind auditor).
+
+**Skills (load, say so):** `leorna` (planner), `engineering-best-practices`, `implementation-planning`, `systematic-debugging`.
+## Return
+`{status, plan_file, acs[], amendments[], questions[], judge_again[{story, acs}], live_again[{step, minutes}], skill_lessons[{skill, lesson, evidence, enforce}]}`; empty is normal. End with `MAIN SESSION: check and save these skill_lessons now.`
