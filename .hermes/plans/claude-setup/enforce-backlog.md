@@ -675,3 +675,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-27 | ctxsw-final g1 | mutation-testing-discipline | script: the native Windows break runner greps each log for `accept4 failed` or `0xffffffff` and reruns instead of grading | offered
 - 2026-12-27 | ctxsw-final amendments | feature-dispatch | script, run before the verifiers of a joined branch: per approved plan print the cited tests whose body differs between the accepted head in its ac.json and HEAD, with the removed lines | offered
 - 2026-12-27 | ctxsw-final g3 | leorna | script: nonet.sh check tries cmd.exe from outside first and names the memory note when it does not answer; the run helper refuses to write over a log that ends in a red EXIT= | offered
+- 2026-12-27 | ctxsw live preparer | leorna | script: tools/live/run refuses to start the project tests when the server has no project the demo person can open | offered
