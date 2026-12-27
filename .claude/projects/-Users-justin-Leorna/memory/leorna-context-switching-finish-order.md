@@ -18,3 +18,5 @@ The order, for the 16 context-switching cards:
 **Why:** he wants one version that is proven as a whole and seen working live before it is shown to anybody.
 
 **How to apply:** don't stop between the steps to ask whether to go on. Still ask for or announce the time right before an agent takes his screen, never push or open a PR without "make a PR", and never upload the video. A code change after step 4 means the stories it touches are checked again. Run list: `~/.hermes/plans/leorna/evidence/ctxsw-live-joined-2/next-joined-run.md`; state: `~/.hermes/plans/leorna/ctxsw-batch1-handoff.md`. See [[leorna-live-server-for-agent-checks]], [[leorna-context-switching-stacked-no-main]], [[update-videos-short]].
+
+2026-12-27, his words: "forget the mac and run everything live, pause the mac stuff." The Mac card (1k5ntzu13x7) is paused until he brings it up again; its code stays in the joined branch, and the finish order goes on without the MacBook test.
