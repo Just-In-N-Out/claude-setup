@@ -670,3 +670,5 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-27 | 1k5ntzu13x7 fixer 2 | leorna | script: decoy.sh over the changed packages, run once per story by the verifier; fails when a test writes anything but go-build or go/telemetry into a second home reached by ZDOTDIR, XDG_*, CLAUDE_CONFIG_DIR, CODEX_HOME, BASH_ENV, ENV | offered
 - 2026-12-27 | 1k5ntzu0vj1 review 13 | leorna | script: check-github.sh stops when GOFLAGS contains -exec | being built in the story itself (builder 3)
 - 2026-12-27 | 1k5ntzu13x7 fixer 2 | memory zsh-bash-tool-gotchas | Claude Code hook (PreToolUse Bash): warn when one string holds `$(…)` followed by `$?` | offered
+- 2026-12-27 | 1k5ntzu0vj1 builder 3 | engineering-best-practices | script: the secret scan of setup sync refuses `CLAUDE_CODE_MESSAGING_TOKEN=` in any file | offered
+- 2026-12-27 | 1k5ntzu0vj1 builder 3 | git-commit-rules | git hook (pre-commit): refuse a commit when the origin is a LeornaAI repo or a path under ~/Leorna and the email is not the Leorna one (scratch clones elsewhere sign with the personal identity) | offered
