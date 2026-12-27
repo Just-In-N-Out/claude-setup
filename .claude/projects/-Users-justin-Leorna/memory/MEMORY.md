@@ -26,6 +26,7 @@
 - [Desktop video toolchain](desktop-video-toolchain.md) — Kokoro venv, static ffmpeg, videos-s12 scripts on the WSL desktop; uv/spaCy/BtbN gotchas
 - [Context-switching design sources](leorna-context-switching-design-sources.md) — real handoff design docs; *-handoff.md plans are session notes; autoswitch research path
 - [Context-switching stories stack, no main](leorna-context-switching-stacked-no-main.md) — the 5 cards build on each other; never merge or bring in main (2026-12-18)
+- [Context switching: finish order](leorna-context-switching-finish-order.md) — faster tests → all stories on one branch → big recorded live run → recheck on the final version → live run → video (2026-12-26)
 - [ClickUp evidence and status as you go](leorna-clickup-evidence-and-status-as-you-go.md) — status in progress → in verification → complete; upload verified evidence when verified, not after merge (2026-12-18)
 - [Medium findings get fixed](medium-findings-get-fixed.md) — round-3+ "only P2 left: fix or follow-up?" → fix without asking (2026-12-19); context switching: small test gaps get one more round per card, then follow-ups (2026-12-24); since 2026-12-25 only everyday bugs and privacy, rare cases → follow-ups
 - [Tool hooks and terminals](tool-hooks-and-terminals.md) — Claude Code/Codex SessionStart hooks run with no terminal; Codex daemon and trust step; fake-terminal test tricks
