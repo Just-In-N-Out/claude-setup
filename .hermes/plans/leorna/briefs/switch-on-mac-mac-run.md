@@ -15,13 +15,13 @@ The branch is on no server. It is in one file on the PC, a git bundle (13MB, the
 ```
 F=~/Downloads/1k5ntzu13x7-mac-joined-8a1d4c0.bundle
 REPO=~/Leorna/leorna-client; W=$REPO/.claude/worktrees
-shasum -a 256 "$F"        # f675bf9389678a2f1d8f4bad477a6a8a16b9633d193fa528a3e9c4f2b1bb40e9
+shasum -a 256 "$F"
 git -C "$REPO" bundle verify "$F"
 git -C "$REPO" fetch "$F" feat/1k5ntzu13x7-mac-joined:feat/1k5ntzu13x7-mac-joined
 git -C "$REPO" worktree add "$W/1k5ntzu13x7-mac-joined" feat/1k5ntzu13x7-mac-joined
-git -C "$W/1k5ntzu13x7-mac-joined" rev-parse HEAD      # 8a1d4c02dd2d7faed527838d1676a5a31f5bbdd8
+git -C "$W/1k5ntzu13x7-mac-joined" rev-parse HEAD
 ```
-Another checksum or another head: stop, the copy is not whole or not the right one. The way back: `git -C "$REPO" worktree remove "$W/1k5ntzu13x7-mac-joined"`, then `git -C "$REPO" branch -D feat/1k5ntzu13x7-mac-joined`, only once the results and any fixes are on the PC. `main` stays as it is, and an older worktree `1k5ntzu13x7-switch-on-mac` too: don't use it. Go must be 1.27.5 (`go.mod` names it).
+`shasum` must say `f675bf9389678a2f1d8f4bad477a6a8a16b9633d193fa528a3e9c4f2b1bb40e9`, and the last line `8a1d4c02dd2d7faed527838d1676a5a31f5bbdd8`. Another checksum or another head: stop, the copy is not whole or not the right one. The way back: `git -C "$REPO" worktree remove "$W/1k5ntzu13x7-mac-joined"`, then `git -C "$REPO" branch -D feat/1k5ntzu13x7-mac-joined`, only once the results and any fixes are on the PC. `main` stays as it is, and an older worktree `1k5ntzu13x7-switch-on-mac` too: don't use it. Go must be 1.27.5 (`go.mod` names it).
 
 ## This run is M0, the first look
 Do the plan's section "M0, in this order", points 1 to 7, and "The tests, in this order" below as its point 1. **First do "Before anything starts" and "The scratch home" below.** Where the plan and this paper differ, this paper counts. Nothing else is judged yet. For each point: **works, broken or confusing**, with the measured facts.
@@ -63,7 +63,10 @@ plutil -replace EnvironmentVariables -json "{\"HOME\":\"$S/home\",\"CFFIXED_USER
 cp "$S/$L.plist" "$S/$L-try.plist"
 plutil -replace Label -string "$L-try" "$S/$L-try.plist"
 plutil -replace ProgramArguments -json "[\"/bin/sh\",\"-c\",\"echo \$HOME > $S/home-said\"]" "$S/$L-try.plist"
-plutil -p "$S/$L.plist"; plutil -p "$S/$L-try.plist"      # read both before the next line
+plutil -p "$S/$L.plist"; plutil -p "$S/$L-try.plist"
+```
+Read both before the next lines:
+```
 launchctl bootstrap "$U" "$S/$L-try.plist"; sleep 3; cat "$S/home-said"; launchctl bootout "$U/$L-try"
 ```
 `home-said` must be exactly `$S/home`. Anything else, or no file: stop, load nothing more.
@@ -94,9 +97,9 @@ Each row with a chat of Claude Code and one of Codex, all new, and with the uplo
 **The way back:** the helper out (above); in Leorna delete the uploaded made-up chats, by their exact ids; `rm "$D/short"` if you made it; `rmdir "$D/open" "$D/secret" "$D"`. Only `rmdir`: it refuses when something is in there, and then you ask. If Justin pressed something for Leorna, the answer stays in System Settings → Privacy & Security → Files and Folders. With his yes, and only if Leorna was not in that list before: `tccutil reset SystemPolicyDocumentsFolder com.leorna.client`. That forgets Leorna's answer about Documents and no other program's.
 
 ## The tests, in this order
-In the new worktree, with `S` from "The scratch home". The programs get an empty home, Go itself keeps its caches:
+In the new worktree, with `S` from "The scratch home". The programs get an empty home, Go itself keeps its caches. The variables `T` takes away lead past that home; VS Code's own terminal sets `ZDOTDIR` to his real one, and then a test would write into his `~/.zshrc`. So run a test only through `T`:
 ```
-T() { rm -rf "${S:?}/h"; mkdir -p "$S/h"; env -u CLAUDE_CONFIG_DIR -u CODEX_HOME go test -mod=vendor -count=1 -exec "env HOME=$S/h" "$@"; }
+T() { rm -rf "${S:?}/h"; mkdir -p "$S/h"; env -u CLAUDE_CONFIG_DIR -u CODEX_HOME -u ZDOTDIR -u XDG_CONFIG_HOME -u BASH_ENV -u ENV go test -mod=vendor -count=1 -exec "env HOME=$S/h" "$@"; }
 T ./chatupload/command ./chatupload/terminals ./chatupload/startup ./chatupload/toolhooks ./toolconnector/...
 T -v -run '^TestMac' ./chatupload ./desktop
 T -timeout 40m ./chatupload
@@ -118,11 +121,12 @@ T -timeout 40m ./desktop
 
 And tell him: "If macOS asks something, don't press anything; I tell you what it is."
 
-**The guard** is `~/.hermes/plans/leorna/1k5ntzu13x7-mac-results/m0-guard.sh`. Read it once; it was tried on the PC in a made-up home, not yet on a Mac. It works on his real files, so it is the only thing that runs with his real home:
-- `m0-guard.sh before`, after his yes and after the setup was pulled, before anything is built or started. It copies the files to `~/leorna-m0-backup` and notes the checksums, the two keychain settings and the number of chats. "NOT whole" or "has its folder open": stop there. If only Leorna's helper still runs, ask him; he can close it with `launchctl bootout gui/$(id -u)/com.leorna.chat-upload` and gets it back with `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.leorna.chat-upload.plist`.
+**The guard** is `~/.hermes/plans/leorna/1k5ntzu13x7-mac-results/m0-guard.sh`. Read it once; it was tried on the PC in made-up homes and with the Mac's old bash (3.2), not yet on a Mac. It works on his real files, so it is the only thing that runs with his real home:
+- `m0-guard.sh before`, after his yes and after the setup was pulled, before anything is built or started. It copies the files to `~/leorna-m0-backup` and notes the checksums, the two keychain settings and the number of chats. A start or settings file of his that is a link (into a dotfiles folder) is copied with the file it leads to, and `back` puts both back. "Only the link itself can be put back" names what it cannot do that for: Leorna's own command is expected there; for anything else tell him the name and ask before you go on. "NOT whole" or "has its folder open": stop there ("NOT whole": `m0-guard.sh done` takes the half copy away again). If only Leorna's helper still runs, ask him; he can close it with `launchctl bootout gui/$(id -u)/com.leorna.chat-upload` and gets it back with `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.leorna.chat-upload.plist`.
 - `m0-guard.sh check` **after each step**: after the build, the tests, the keychain, the first start of the app, each real tool, row 19, and at the end. Among its places are the window's own data in `~/Library` (`WebKit`, `Caches`, `HTTPStorages`, `Preferences`, `Saved Application State`), which macOS may keep by account and not by home: if one of these changes, that is a finding for `m0.md`.
-- Something is different: stop your programs. If Justin may have changed it himself (or Claude Code its own `settings.json`), ask him. Otherwise `m0-guard.sh back "<name>"`, then `check` again, and write down which step did it.
-- `m0-guard.sh done` at the very end. It deletes the copy only when all is as before.
+- Something is different: stop your programs. If Justin may have changed it himself (or Claude Code its own `settings.json`), ask him. Otherwise `m0-guard.sh back "<name>"`, then `check` again, and write down which step did it. `back` sets aside what was there, in the backup folder. "NOT put back": stop and tell him.
+- `chats` among the names means that chats are gone. Claude Code itself deletes its chats after 30 days, so this can be nobody's fault: ask him; there is no copy of chats.
+- `m0-guard.sh done` at the very end. It deletes the copy only when all is as before and nothing is set aside. Otherwise it names what is different and each version set aside (`found/…`) and stops. Ask him about all of them in one message, by name: is it your own change, and may the version set aside go? A version set aside that he wants: he copies it out of `~/leorna-m0-backup` himself. Then `m0-guard.sh done "<name>" "<name>"` with exactly the names he said yes to. Never a name he has not answered.
 
 - Everything else runs in the scratch home, with made-up chats and stand-ins for the AI. His real `~/.claude`, `~/.codex`, `~/.zshrc`, chats and Leorna settings: never written, never printed, and copied by the guard alone. **Leorna's own folder above all:** this version writes its `chats.db` in a newer form, so it must never open his real one.
 - Never run `claude` or `codex` with his real HOME, not even `--version`; this session itself is the only exception. Don't update his tools: Claude Code gets `DISABLE_AUTOUPDATER=1` and `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` each time.
@@ -140,8 +144,9 @@ cat > "$S/tab" <<END
 cd "$S/home" && exec env -i HOME="$S/home" CFFIXED_USER_HOME="$S/home" USER="$USER" LOGNAME="$USER" SHELL=/bin/zsh LANG=en_US.UTF-8 \\
   TERM="\${TERM:-xterm-256color}" TERM_PROGRAM="\$TERM_PROGRAM" TMPDIR="$S/tmp" PATH=/usr/bin:/bin:/usr/sbin:/sbin "\${@:-/bin/zsh}"
 END
-chmod 700 "$S/tab"; "$S/tab" /usr/bin/env      # HOME must be the scratch home, and nothing of his is in the list
+chmod 700 "$S/tab"; "$S/tab" /usr/bin/env
 ```
+`HOME` must be the scratch home, and nothing of his is in the list.
 - **Each new tab or window for the run starts with `$S/tab`**, typed as its first line; in VS Code and tmux too (`tmux -L m0`, started in such a tab, so that no session of his is touched). A tab without it is in his real home: there you type nothing of Leorna, Claude Code or Codex. Before each start look once: `echo $HOME`.
 - The tools in the scratch home: `mkdir "$S/bin"`, in it links to the real `claude`, `codex`, `node` (if Codex needs it) and `tmux`, and `echo "export PATH=\"\$PATH:$S/bin\"" > "$S/home/.zprofile"`. Never put his `~/.local/bin` on that PATH: a `leorna` of his could be in there.
 - `CFFIXED_USER_HOME` is meant for the window's own data. Not proven; the guard shows it.
@@ -166,5 +171,5 @@ chmod 700 "$S/tab"; "$S/tab" /usr/bin/env      # HOME must be the scratch home, 
 - Evidence stays on the MacBook: `~/.hermes/plans/leorna/evidence/1k5ntzu13x7/mac-m0/`.
 - For the PC: `~/.hermes/plans/leorna/1k5ntzu13x7-mac-results/m0.md` (the nine answers, versions of macOS, Claude Code, Codex and Go, what is broken, what is confusing) and a few small pictures, each looked at first: no address, email, computer name, user name or id in them. Then `~/.claude/setup/sync.sh`.
 - Fixes: a small fault that stops M0 may be repaired by a fixer here (test first, commit `fix(1k5ntzu13x7): …`, no author override, no AI lines). **Nothing is pushed.** The commits go back as a file too: `git bundle create ~/.hermes/plans/leorna/1k5ntzu13x7-mac-results/mac-fixes.bundle 8a1d4c02dd2d7faed527838d1676a5a31f5bbdd8..feat/1k5ntzu13x7-mac-joined`, which syncs with the results. Everything else goes into `m0.md`; the PC's session decides. Never a pull request, a merge or a post.
-- **Clean up, in this order:** the made-up chats out of Leorna by their ids; row 19's way back; `remove` in the scratch home; your programs stopped by number; the scratch keychain deleted; disk images detached (`mount | grep "$S"` shows nothing); the guard's `check`, then `done`; `rm -rf "${S:?}"`; `launchctl list | grep com.leorna` as before the run. The app in `build/bin`, the worktree and the bundle in Downloads stay until the PC has the results; then Justin deletes the bundle.
+- **Clean up, in this order:** the made-up chats out of Leorna by their ids; row 19's way back; `remove` in the scratch home; your programs stopped by number; the scratch keychain deleted; disk images detached (`mount | grep "$S"` shows nothing); the guard's `check`, then `done` (it may need his word for some names, see the guard above); `rm -rf "${S:?}"`; `launchctl list | grep com.leorna` as before the run. The app in `build/bin`, the worktree and the bundle in Downloads stay until the PC has the results; then Justin deletes the bundle.
 - At the end tell Justin in three sentences: what works, what doesn't, and "tell the session on your PC that the Mac results are there".
