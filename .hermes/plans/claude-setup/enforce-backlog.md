@@ -682,3 +682,6 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-27 | ctxsw-final real tools | leorna | test helper: after answerAboveItsQuestion edits the file, fail with its own sentence when a parentUuid names a missing line (chatupload real-tool tests) | offered
 - 2026-12-27 | 1k5ntzu13x7 mac paper | leorna | script: paper.py (raw launchctl/security, names without :?, blocks that do not source the helper file, zsh -n) run on every run paper before hand-over | offered
 - 2026-12-27 | ctxsw live run | leorna | script: sync.sh refuses (one line, exit 1) while evidence/ctxsw-batch1/SCREEN exists or Leorna's hook line stands in ~/.claude/settings.json or ~/.codex/hooks.json | offered
+- 2026-12-27 | ctxsw live run | leorna | script: the live `run` wrapper compares the server's chat count before and after each test and fails when they differ | offered
+- 2026-12-27 | ctxsw live run | leorna | script: the live kit's key helper refuses Enter unless the expected words are on the screen and "Update now" is not | built in this kit, offered for the shared one
+- 2026-12-27 | ctxsw live run | leorna | test: the clean-up script gets a row of the user's whose folder holds the marker word and must keep it | offered
