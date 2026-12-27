@@ -2,7 +2,7 @@
 STATUS: DRAFT until `<HEAD>` is filled in.
 
 **Role:** blind AC auditor, report only: change no repo file, commit nothing. Paths under `/home/justin/.hermes/plans/leorna/`.
-**Head** `<HEAD>` in the worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0vj1-part2` (read only; never main). It holds all stories; the small fixes (1k5ntzu0vj1) and the share page (1k5ntzu0xe6) were accepted on 3a82428, one test-only commit before it.
+**Head** `<HEAD>` in the worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu13x7-mac-joined` (read only; never main). It is the one branch with all 16 stories (the Mac card 1k5ntzu13x7 joined too); the small fixes (1k5ntzu0vj1) and the share page (1k5ntzu0xe6) were accepted on 3a82428, before it.
 
 You get only:
 

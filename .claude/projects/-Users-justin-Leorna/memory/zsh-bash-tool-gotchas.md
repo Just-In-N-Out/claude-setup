@@ -41,3 +41,4 @@ ugrep also rejects lookaheads `(?!…)` in `grep -E` and large `.{0,N}` ("exceed
 
 - Counting matches in big chat `.jsonl` files: use `/usr/bin/grep -a`; without `-a` files grep takes for binary are skipped silently and the count is low (1k5ntzu0jhv planner: 13 vs 17).
 - In every script that copies or deletes, write folder variables as `"${dir:?}"`: an empty one turned `cp -r "$dir/"` into a copy of `/` (2026-12-22, 756 MB with `~/.ssh` in it, before the agent stopped it), and `rm -rf "$dir/"*` would be worse.
+- `echo "$(basename x) EXIT=$?"` always prints 0: the substitution resets `$?`. Save the code first (`cmd; c=$?`) and compare it with the log's own last line (1k5ntzu13x7 fixer 2: five red breaks and five runs that never started all printed EXIT=0).

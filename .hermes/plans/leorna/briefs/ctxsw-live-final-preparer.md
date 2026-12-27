@@ -1,0 +1,26 @@
+# PREPARER brief: the big recorded live run of all 16 context-switching stories — everything that needs no screen
+
+**Role:** you prepare; you do not run it. Fresh agent. Paths under `/home/justin/.hermes/plans/leorna/` unless they start with `~` or `/`.
+**Justin's words (2026-12-26):** "after you're done with this faster testing, combine all the stories into one, and then do the big live run on screen recording and all. Check all stories one more time on final version. Do a live run on them, and then we make a video and all."
+**Version:** `feat/1k5ntzu13x7-mac-joined`, head `4a2bbfb4e4a0c98086b98a58622427be555971d9`, worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu13x7-mac-joined` (read only; build in your own `git clone --shared` under `~/.cache/lp1/`). A review of it runs; if a commit follows, "main" tells you and you build again.
+
+## Never (he is asleep and his screen is not yours)
+No window on his screen, no Leorna app started, no `claude` or `codex` started with his real home (not even `--version`), no change to his Claude, Codex or Leorna settings, no recording. **Nothing is written to his live test server:** at most the read-only check in step 2. No other server of anybody. Nothing pushed, posted, uploaded. No server address, user name, computer name, e-mail or token in any file but the private one; never print the whole environment.
+
+## Do
+1. **One run paper out of many:** read `evidence/ctxsw-live-joined-2/next-joined-run.md` whole, every `LIVE.md` it names, and the newest `LIVE.md` or `live-steps.md` of each story (`evidence/1k5ntzu0*/final-verifier/**/LIVE.md`, `evidence/1k5ntzu0xe6/app/final-verifier/LIVE.md`, `part1/builder/live-steps.md`, the newest verifier's for the 13 others). Write `evidence/ctxsw-live-final/RUN.md`:
+   - a table story → criterion → what somebody sees when it works → step number → already proven live on which build → still owed. Nothing owed may be missing; say what can't be shown here and why (a Mac, a second person, stopping Ubuntu).
+   - the steps in ONE order that needs his screen for the shortest time: **part A** without his screen (scratch homes, terminals of our own, headless), **part B** on his screen (the real app, Windows Terminal, PowerShell), **part C** clean-up. Each step: what is typed or clicked, what must be seen, picture name, time; steps that belong together share one made-up chat. Give a time for each part and for the whole.
+   - the rules that hold (from `next-joined-run.md` and `leorna/references/live-acceptance-setup.md`): made-up chats only, his uploads counted before and after, everything the run makes is listed and taken back, nothing for the whole server, stop at any sign-in or code. What needs his word is one list at the top, in plain words.
+2. **Is the server the right one?** Read-only, output private and masked: does it answer, does it run the version the branch needs (`b712447c65b95ba4453e70b873df1e1ebad1c762`)?
+3. **Build** the Windows app and the Ubuntu helper from that head as the last run did (`evidence/ctxsw-live-joined-2/`, `evidence/1k5ntzu0vj1/`), with checksums and the version written in; the app is not started. Is the build stamped, and does it know nothing of our test settings?
+4. **The scripts:** backup and restore of his settings (tried on a made-up home, then compared byte for byte), the made-up chats (they read well: ordinary work texts, short, long and summarized ones, a chat that went back, a fork, Codex helper threads, an accent and a space in a folder name), the click and type scripts from the last run brought up to this version, `win-state.py`.
+5. **The recording** (`team-video` skill, "While recording"; `videos-context-switching/progress-2026-12-23/scripts/`): the whole of part B in one recording plus one file per step, the terminal size, what is covered so that nothing private is in a frame that leaves this PC. Prepare the scripts and check them without recording his screen (a test picture as source).
+6. A dry run of everything in part A that can be done with scratch homes and a server started here for the test, so the run doesn't fail on our own scripts. What is broken in a script: cure it. **What looks like a fault of Leorna: write it down with a way to repeat it and tell "main" at once.**
+
+## Load on the PC
+Heavy runs only through `evidence/1k5ntzu0vgc/planner/tools/turn.sh` with `TURN_WAIT=10800`, at most one waiting, short turns; by hand `taskset -c 0-7` and `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0`; real tools only through the `nonet` scripts in the same folder, `check` green first. Another reviewer and a builder use the queue. Read `evidence/ctxsw-after-power-cut.md`.
+## Skills (load, say so)
+`leorna` (live run rules), `engineering-best-practices`, `team-video`, `privacy-compliance-guard`. Read both `references/repeat-mistakes.md` files (leorna, feature-dispatch).
+## Return
+`{status, run_paper, minutes: {A, B, C}, needs_his_word[], server_ok, builds[{file, sha256}], scripts_tried[], dry_run[], faults_of_leorna[], not_ready[], skill_lessons[{skill, lesson, evidence, enforce}]}`; never edit skills or memory; an empty list is normal. Clean your scratch, keep the builds. End with `MAIN SESSION: check and save these skill_lessons now.`

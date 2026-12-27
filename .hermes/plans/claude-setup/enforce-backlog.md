@@ -669,3 +669,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-26 | 1k5ntzu13x7 | leorna | TestMain in chatupload/command that unsets ZDOTDIR and XDG_CONFIG_HOME, so an installer test never writes outside its made-up home | being built in the story itself (fixer 2)
 - 2026-12-27 | 1k5ntzu13x7 fixer 2 | leorna | script: decoy.sh over the changed packages, run once per story by the verifier; fails when a test writes anything but go-build or go/telemetry into a second home reached by ZDOTDIR, XDG_*, CLAUDE_CONFIG_DIR, CODEX_HOME, BASH_ENV, ENV | offered
 - 2026-12-27 | 1k5ntzu0vj1 review 13 | leorna | script: check-github.sh stops when GOFLAGS contains -exec | being built in the story itself (builder 3)
+- 2026-12-27 | 1k5ntzu13x7 fixer 2 | memory zsh-bash-tool-gotchas | Claude Code hook (PreToolUse Bash): warn when one string holds `$(…)` followed by `$?` | offered
