@@ -7,13 +7,13 @@ You are the Claude Code session on Justin's MacBook. For this job **you are the 
 **The three rules of this run:** (1) nothing opens his real Leorna, chats or settings; (2) after each step the guard says "all as before", or you put back what it names before you go on; (3) a question to him only where this paper says so, and all of them in one message.
 
 **Read first:** the plan `~/.hermes/plans/leorna/1k5ntzu13x7-switch-on-mac.md` (approved 2026-12-23 with every ⭐ A), above all "The run on the MacBook" and "Design"; skills `leorna`, `systematic-debugging`; `leorna/references/live-acceptance-setup.md`.
-**Branch:** `feat/1k5ntzu13x7-mac-joined`, head `8a1d4c02dd2d7faed527838d1676a5a31f5bbdd8`. It is the Mac work on top of the final version of the other cards, so what you test is what ships. The Mac work alone was `4aaaa6ae033f1049198b56480fe89011415993c2`; the old code for comparisons is `4477ecf73b679ccca569c6220a41bdc9d0351c1c`. Both are in the same file.
+**Branch:** `feat/1k5ntzu13x7-mac-joined`, head `547e60c2d76f038704a4320a7951c686dba48ca2`. It is the Mac work on top of the final version of the other cards, so what you test is what ships. The Mac work alone was `4aaaa6ae033f1049198b56480fe89011415993c2`; the old code for comparisons is `4477ecf73b679ccca569c6220a41bdc9d0351c1c`. Both are in the same file.
 
 ## How the branch gets onto the MacBook: one file
 The branch is on no server. It is in one file on the PC, a git bundle (13MB, the whole history, nothing else is needed):
-`/home/justin/.hermes/plans/leorna/evidence/1k5ntzu13x7/1k5ntzu13x7-mac-joined-8a1d4c0.bundle`, in Windows' Explorer `\\wsl.localhost\Ubuntu\home\justin\.hermes\plans\leorna\evidence\1k5ntzu13x7\`. That folder does not sync. Justin copies the file (USB stick, AirDrop or a cloud drive of his; he has not chosen yet) to `~/Downloads` on the MacBook. It is the company's code: no public link, and he deletes the copy on the way afterwards. Then, in zsh:
+`/home/justin/.hermes/plans/leorna/evidence/1k5ntzu13x7/1k5ntzu13x7-mac-joined-547e60c.bundle`, in Windows' Explorer `\\wsl.localhost\Ubuntu\home\justin\.hermes\plans\leorna\evidence\1k5ntzu13x7\`. That folder does not sync. Justin copies the file (USB stick, AirDrop or a cloud drive of his; he has not chosen yet) to `~/Downloads` on the MacBook. It is the company's code: no public link, and he deletes the copy on the way afterwards. Then, in zsh:
 ```
-F=~/Downloads/1k5ntzu13x7-mac-joined-8a1d4c0.bundle
+F=~/Downloads/1k5ntzu13x7-mac-joined-547e60c.bundle
 REPO=~/Leorna/leorna-client; W=$REPO/.claude/worktrees
 shasum -a 256 "$F"
 git -C "$REPO" bundle verify "$F"
@@ -21,7 +21,7 @@ git -C "$REPO" fetch "$F" feat/1k5ntzu13x7-mac-joined:feat/1k5ntzu13x7-mac-joine
 git -C "$REPO" worktree add "$W/1k5ntzu13x7-mac-joined" feat/1k5ntzu13x7-mac-joined
 git -C "$W/1k5ntzu13x7-mac-joined" rev-parse HEAD
 ```
-`shasum` must say `f675bf9389678a2f1d8f4bad477a6a8a16b9633d193fa528a3e9c4f2b1bb40e9`, and the last line `8a1d4c02dd2d7faed527838d1676a5a31f5bbdd8`. Another checksum or another head: stop, the copy is not whole or not the right one. The way back: `git -C "$REPO" worktree remove "$W/1k5ntzu13x7-mac-joined"`, then `git -C "$REPO" branch -D feat/1k5ntzu13x7-mac-joined`, only once the results and any fixes are on the PC. `main` stays as it is, and an older worktree `1k5ntzu13x7-switch-on-mac` too: don't use it. Go must be 1.27.5 (`go.mod` names it).
+`shasum` must say `a994f74a61e69c59514e7fc76520f3a7e3d6e63f8f867133956da4203081ecc7`, and the last line `547e60c2d76f038704a4320a7951c686dba48ca2`. Another checksum or another head: stop, the copy is not whole or not the right one. The way back: `git -C "$REPO" worktree remove "$W/1k5ntzu13x7-mac-joined"`, then `git -C "$REPO" branch -D feat/1k5ntzu13x7-mac-joined`, only once the results and any fixes are on the PC. `main` stays as it is, and an older worktree `1k5ntzu13x7-switch-on-mac` too: don't use it. Go must be 1.27.5 (`go.mod` names it).
 
 ## This run is M0, the first look
 Do the plan's section "M0, in this order", points 1 to 7, and "The tests, in this order" below as its point 1. **First do "Before anything starts" and "The scratch home" below.** Where the plan and this paper differ, this paper counts. Nothing else is judged yet. For each point: **works, broken or confusing**, with the measured facts.
@@ -170,6 +170,6 @@ chmod 700 "$S/tab"; "$S/tab" /usr/bin/env
 ## Give the results back
 - Evidence stays on the MacBook: `~/.hermes/plans/leorna/evidence/1k5ntzu13x7/mac-m0/`.
 - For the PC: `~/.hermes/plans/leorna/1k5ntzu13x7-mac-results/m0.md` (the nine answers, versions of macOS, Claude Code, Codex and Go, what is broken, what is confusing) and a few small pictures, each looked at first: no address, email, computer name, user name or id in them. Then `~/.claude/setup/sync.sh`.
-- Fixes: a small fault that stops M0 may be repaired by a fixer here (test first, commit `fix(1k5ntzu13x7): …`, no author override, no AI lines). **Nothing is pushed.** The commits go back as a file too: `git bundle create ~/.hermes/plans/leorna/1k5ntzu13x7-mac-results/mac-fixes.bundle 8a1d4c02dd2d7faed527838d1676a5a31f5bbdd8..feat/1k5ntzu13x7-mac-joined`, which syncs with the results. Everything else goes into `m0.md`; the PC's session decides. Never a pull request, a merge or a post.
+- Fixes: a small fault that stops M0 may be repaired by a fixer here (test first, commit `fix(1k5ntzu13x7): …`, no author override, no AI lines). **Nothing is pushed.** The commits go back as a file too: `git bundle create ~/.hermes/plans/leorna/1k5ntzu13x7-mac-results/mac-fixes.bundle 547e60c2d76f038704a4320a7951c686dba48ca2..feat/1k5ntzu13x7-mac-joined`, which syncs with the results. Everything else goes into `m0.md`; the PC's session decides. Never a pull request, a merge or a post.
 - **Clean up, in this order:** the made-up chats out of Leorna by their ids; row 19's way back; `remove` in the scratch home; your programs stopped by number; the scratch keychain deleted; disk images detached (`mount | grep "$S"` shows nothing); the guard's `check`, then `done` (it may need his word for some names, see the guard above); `rm -rf "${S:?}"`; `launchctl list | grep com.leorna` as before the run. The app in `build/bin`, the worktree and the bundle in Downloads stay until the PC has the results; then Justin deletes the bundle.
 - At the end tell Justin in three sentences: what works, what doesn't, and "tell the session on your PC that the Mac results are there".
