@@ -1,0 +1,27 @@
+# Review 13 of part 2 of 1k5ntzu0vj1 (small fixes): how `make test` runs, report only
+
+You are a fresh REVIEWER. You change nothing in the repo.
+- Worktree (read only; breaks and probes in your own `git clone --shared` under `~/.cache/rp13/`): `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu0vj1-part2`, head `07249d60d364a68fca8ed002039117773767d701`. **Range: `35840bc6e3f1a97699b84339ba06a423c7b3952f..07249d6`**, one commit: `make test` keeps the tests' own files in memory (`scripts/in-memory.sh`), `scripts/big-rows.py` sees whether every row pattern matched, two tests ask the list (`chattest.BigTable`). It may change only `_test.go` files, `Makefile`, `scripts/`, `internal/chattest`: check that first. Review 12 was clean on 35840bc.
+
+**Load with the Skill tool:** `leorna` (reviewer; skip ClickUp and hand-over), `engineering-best-practices`, `requesting-code-review`, `code-review-practice`, `mutation-testing-discipline`, `privacy-compliance-guard`.
+**Read first:** in `~/.hermes/plans/leorna/evidence/`: `ctxsw-after-power-cut.md` (load rule 3: 8 processors), `ctxsw-test-gaps-ruling.md` (its newest rule at the top comes first: P0 to P2 only for everyday use, for privacy however rare, or a test that is missing, skipped or can't fail; the rest P3 with scenario and cure), `ctxsw-known-being-fixed.md`; `leorna/references/gates.md`, both `references/repeat-mistakes.md` files (leorna, feature-dispatch).
+**Only after your own look at the diff:** `1k5ntzu0vj1/part2/review-12/review.json`, `builder-3/fast/`, `builder-3/known-limits.md`.
+
+## Look at (a very small review: about 20 minutes and one or two turns in the queue)
+1. **`scripts/in-memory.sh`, line by line:** can it ever remove a folder that isn't its own (names of other users or programs, a process id used again, a link, an empty variable, two runs at once)? Does it give back Go's own exit code in every case, also when stopped, and does a red test stay red through `big-rows.py` and any pipe? With no `/dev/shm`, with `noexec`, too little room or memory, on a Mac: does it run as before and say so? Is anything of the caller's changed (TMPDIR, GOTMPDIR, HOME, GOCACHE, signals)?
+2. **`scripts/big-rows.py`:** a pattern that matches nothing is red; a panic, a build error, a test killed by the time limit, an output line that looks like a result: still red? Can it turn a red run green?
+3. **Does a test prove less in memory than on the disk?** Tests about power cuts, saving (`synchronous FULL`), file rights, links, a full disk, renames between file systems. The builder compares all names and results with and without the memory folder at this moment; read his result if it is there, otherwise name what you would look for.
+4. **The list's own test** knows the new form of the lines: a line without `in-memory.sh`, one commented out, one with `-`: red. `chattest.BigTable` in the two tests: delete one of the three lines: red.
+5. The tests of `internal/chattest`, `handoff` and the long-message test of `chatupload` once by name; gofmt, vet, lint for what changed.
+**Not yours:** whether GitHub's job is long enough (known: about 21 minutes here on 2 processors; Justin decides about splitting it), real tools, a live server, native Windows, a whole `make check`.
+**Report everything you see. Send a P0 or P1 to "main" at once.**
+
+**Load on the PC:** heavy runs only through `/home/justin/.hermes/plans/leorna/evidence/1k5ntzu0vgc/planner/tools/turn.sh` with `TURN_WAIT=10800`, never `TURN_FIRST` or `TURN_ALONE`, at most one waiting at a time, many small jobs in one turn of about 10 minutes; what you run by hand, compiling and vet too, with `taskset -c 0-7` in front; tests under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0` with a short `-timeout` and an empty HOME (`empty-home.sh` in the same folder); start test programs with `env --default-signal=INT,QUIT,HUP`, never under `nohup`. One test program that holds many breaks where you can. Your own databases and containers (`rp13-*`); scratch `~/.cache/rp13/` and `TMPDIR=/tmp/rp13`, deleted at the end; folder variables as `"${dir:?}"`; exit 137, 143 or "Killed": check `journalctl -u earlyoom` first. No commit, no push, nothing changed in the worktree. Never `claude` or `codex`, no live server, no real chats, never `go clean -cache`, never `git stash`. Split slow commands into independent parts and run them side by side when memory allows. Don't end your turn while a run of yours is your only next step.
+
+**Write** `~/.hermes/plans/leorna/evidence/1k5ntzu0vj1/part2/review-13/review.json` in the format of `feature-dispatch/references/review-loop.md` (`"round": 13`, `"scope": "delta"`, `from` `35840bc6e3f1a97699b84339ba06a423c7b3952f`, the head; findings with `id` R13-1…, `severity`, `file_line`, `claim`, `scenario`), with `breaks/`, `probes/`, `logs/` beside it, and run `~/.hermes/skills/autonomous-ai-agents/feature-dispatch/scripts/review-check.sh --repo <worktree> --base 1d24be5aff27ed7700692cc22ecabcdb912700ac ~/.hermes/plans/leorna/evidence/1k5ntzu0vj1/part2`; quote its last line. **If you refuse, list everything you know in one go,** with scenario and smallest cure.
+**Report:** verdict, findings, each point answered, `ac_status[]` for the ACs run, breaks asked and graded, what you left behind, `skill_lessons[{skill, lesson, evidence, enforce}]` (empty is normal; never edit skills yourself). Never push, post or commit. End with: `MAIN SESSION: check and save these skill_lessons now.`
+
+
+
+
+
