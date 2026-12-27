@@ -13,7 +13,7 @@ The branch is on no server. It is in one file on the PC, a git bundle (13MB, the
 ```
 F=~/Downloads/1k5ntzu13x7-mac-joined-4fadde1.bundle
 REPO=~/Leorna/leorna-client; W=$REPO/.claude/worktrees
-shasum -a 256 "$F"        # 2b093307ab65d4a4d5de81919cb7a7e87391a4b2e6bddfb4f178422914fee30c
+shasum -a 256 "$F"        # d9be134e05fd8ff30f3a4c15a7cbaba2b6322578536deb6d45f11f219649f2c5
 git -C "$REPO" bundle verify "$F"
 git -C "$REPO" fetch "$F" feat/1k5ntzu13x7-mac-joined:feat/1k5ntzu13x7-mac-joined
 git -C "$REPO" worktree add "$W/1k5ntzu13x7-mac-joined" feat/1k5ntzu13x7-mac-joined
