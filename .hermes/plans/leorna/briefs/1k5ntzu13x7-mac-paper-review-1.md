@@ -1,0 +1,17 @@
+# Review brief: the MacBook paper and its scripts, before they touch Justin's Mac (card 1k5ntzu13x7)
+
+**Role:** fresh reviewer, report only. You change nothing. Paths under `/home/justin/.hermes/plans/leorna/`.
+**What:** `evidence/1k5ntzu13x7/mac-paper/`: `switch-on-mac-mac-run.md`, `m0-guard.sh`, `m1-tools.sh`, `m1_test.go.txt` (its tests in `guard-test/`, `helpers-test/`). A Claude Code session on Justin's own MacBook will follow the paper step by step. The present versions: `briefs/switch-on-mac-mac-run.md`, `1k5ntzu13x7-mac-results/m0-guard.sh`. The plan: `evidence/1k5ntzu13x7/plan-approved.md`. The code: head `4a2bbfb4e4a0c98086b98a58622427be555971d9` in `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu13x7-mac-joined` (read only). Server: `b712447c65b95ba4453e70b873df1e1ebad1c762` in `/home/justin/Leorna/leorna-control-plane`.
+
+**This Mac holds his real chats, his real sign-ins and his real Leorna.** So the first question for every step and every script line: can it read, change, upload, move or delete something of his, also when a step fails in the middle, a variable is empty, he has files where we don't expect them, or the session runs a line twice?
+
+Check:
+1. **His things.** Every line that starts the app, the helper, `leorna`, `claude`, `codex`, `launchctl`, `defaults`, `rm`, `mv`, `cp`: which home, which target, what if it fails. launchd ignores HOME: is the entry ever loaded in a way that starts the helper with his real chats? Are wrappers, the closed box and the login-shell tab really unable to reach his real home (his own `.zprofile`, `/etc/zprofile`, ZDOTDIR, a claude alias, the Keychain, a running real Leorna or real Codex daemon)? Does the box fail closed?
+2. **The way back:** `before`, `back`, `done` of the guard: any state in which it restores something older over his newer work, or reports "as before" when it is not?
+3. **What goes to a server:** only made-up chats, only his own test server; nothing of the address, tenant or a token printed, pictured or written into a synced folder.
+4. **Is each AC1 to AC10 clause proven by a step that can fail?** Compare with the plan's words and with the code's real words and options at the head (each quoted sentence and flag exists). The writer did not find the page "Chats stored" on the server's `main`: look at `b712447`, the version his server runs.
+5. **Can a session follow it?** Order, missing commands, macOS' own tools (bash 3.2, BSD `stat`, `sed`, `date`), a question asked twice, minutes.
+You can try scripts here in scratch homes (`~/.cache/mrev/`, deleted at the end; zsh and bash 3.2: see `gates.md`, last lines). No heavy runs, no window on his screen, never `claude` or `codex` with the real HOME.
+**Severity:** P1 = could touch, upload or lose something of his, or a false proof; P2 = a step a session would plausibly get wrong or that can't fail; P3 = the rest. Each with file:line, a concrete scenario, the smallest cure.
+**Skills (load, say so):** `leorna`, `requesting-code-review`, `code-review-practice`, `privacy-compliance-guard`.
+Write `evidence/1k5ntzu13x7/mac-paper/review-1.md`. Return `{verdict, findings[], questions_that_can_go[] (can the paper answer one of its five questions itself?), ac_status[{ac, steps_can_fail}], skill_lessons[{skill, lesson, evidence, enforce}]}`; an empty list is normal. End with `MAIN SESSION: check and save these skill_lessons now.`
