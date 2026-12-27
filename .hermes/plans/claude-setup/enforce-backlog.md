@@ -681,3 +681,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-27 | ctxsw-final g5 auditor | mutation-testing-discipline | script: ac-check.sh refuses a base_log whose only build errors are "redeclared in this block" | offered
 - 2026-12-27 | ctxsw-final real tools | leorna | test helper: after answerAboveItsQuestion edits the file, fail with its own sentence when a parentUuid names a missing line (chatupload real-tool tests) | offered
 - 2026-12-27 | 1k5ntzu13x7 mac paper | leorna | script: paper.py (raw launchctl/security, names without :?, blocks that do not source the helper file, zsh -n) run on every run paper before hand-over | offered
+- 2026-12-27 | ctxsw live run | leorna | script: sync.sh refuses (one line, exit 1) while evidence/ctxsw-batch1/SCREEN exists or Leorna's hook line stands in ~/.claude/settings.json or ~/.codex/hooks.json | offered
