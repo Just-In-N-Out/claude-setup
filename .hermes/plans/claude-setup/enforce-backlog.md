@@ -685,3 +685,4 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-27 | ctxsw live run | leorna | script: the live `run` wrapper compares the server's chat count before and after each test and fails when they differ | offered
 - 2026-12-27 | ctxsw live run | leorna | script: the live kit's key helper refuses Enter unless the expected words are on the screen and "Update now" is not | built in this kit, offered for the shared one
 - 2026-12-27 | ctxsw live run | leorna | test: the clean-up script gets a row of the user's whose folder holds the marker word and must keep it | offered
+- 2026-12-27 | showcase video | team-video | script: at the end of clips.py cut, text recognition on every mpdecimate frame for /home/, C:\Users, wsl.localhost and session ids; a hit fails | offered
