@@ -1,4 +1,4 @@
-# FIXER brief: 1k5ntzu0vj1 part 3, fix 1 (ONLY AFTER JUSTIN'S YES to R1-1)
+# (SUPERSEDED 2026-12-28 by part 4: briefs/1k5ntzu0vj1-part4-planner.md) # FIXER brief: 1k5ntzu0vj1 part 3, fix 1 (ONLY AFTER JUSTIN'S YES to R1-1)
 
 **Role:** FIXER, fresh. Same worktree, load, tools, privacy and commit rules as `briefs/1k5ntzu0vj1-part3-builder.md` ("How" and "Where"); base of this fix `503f4d371929b2dbad9b301578e84684b9a75cfc`; scratch `~/.cache/p3f/`, `/tmp/p3f`. Findings: `evidence/1k5ntzu0vj1/part3/review-1/review.json`. Your evidence: `evidence/1k5ntzu0vj1/part3/fixer-1/`.
 **Approved words:** see the handoff note of that day (R1-1: with one Codex chat used after his own Claude Code chat, `leorna private` asks too, his own chat in the list, no default).
