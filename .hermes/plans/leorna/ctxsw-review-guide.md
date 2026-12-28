@@ -10,7 +10,7 @@ Codex with the same messages on screen; the way back works too. The app does the
 has allowed it. Every route goes through the company's Leorna server, and things that look like
 secrets are removed on the computer first.
 
-**Where it stands** (code of `503f4d3`; this guide is the only commit after it):
+**Where it stands** (code of `503f4d3`; only commits of this guide come after it):
 
 | Point | State |
 | --- | --- |
@@ -20,8 +20,14 @@ secrets are removed on the computer first.
 | Seen live | On `4a2bbfb`, on Windows with Ubuntu, with a test server that has since been deleted [notes] |
 | The nine commits after `4a2bbfb` | Small fixes. Reviewed once, `make check` green. **Not** verified by a second pair, **not** seen live |
 | Mac | Code is built and its tests pass on Linux. **Never run on a real Mac.** Paused by Justin |
-| Server part | Branch `feat/1k5ntzu0xe6-revoke-deletes-copy` of `leorna-control-plane`, head `b712447`. **Not pushed yet**, so you can't open it on GitHub today |
 | Pull request | None yet, in either repository |
+
+**How to get both parts.** Both branches are on GitHub:
+
+| Repository | Branch | Code head |
+| --- | --- | --- |
+| `LeornaAI/leorna-client` | `feat/1k5ntzu13x7-mac-joined` | `503f4d3`, with this guide's commits on top |
+| `LeornaAI/leorna-control-plane` | `feat/1k5ntzu0xe6-revoke-deletes-copy` | `b712447` |
 
 **What we ask of you**
 
@@ -50,8 +56,9 @@ can't be checked in the code.
 ## 2. Scope
 
 **Size.** 873 commits and 818 changed files against `main` (`df3d620`): 177,170 lines added, 1,220
-removed. About 129,500 of the added lines are tests and test helpers, about 39,000 are Go program
-code and about 1,900 are the app's pages. Read by package, not by commit.
+removed. Of the added lines about 130,000 are tests and test helpers, 34,000 are our Go program code,
+1,200 are generated, 4,500 are vendored libraries, 1,900 are the app's pages and 5,100 are documents,
+scripts and the like. Read by package, not by commit.
 
 "Accepted" means accepted on `4a2bbfb` by the automated checks described above [notes].
 
@@ -111,15 +118,18 @@ sequenceDiagram
     L->>P: open the other tool with that chat
 ```
 
-Before the consent step nothing about the chat has left the computer (`chatupload/switch.go:647`).
+Before the consent step the switch has sent nothing about the chat (`chatupload/switch.go:647`).
 What the switch writes is what the server gave back, not the local text.
 
 ### Background upload
 
 ```mermaid
 flowchart TD
-    A[Every 3 min, plus or minus 30 s] --> B{Signed in? Company switch on?<br/>Mode chosen? Not paused?}
-    B -- no --> Z[No chat file is even listed]
+    A[Every 3 min, plus or minus 30 s] --> S{Signed in?}
+    S -- no --> W[Nothing happens until the next round]
+    S -- yes --> K[Clean-up of older versions, see below]
+    K --> B{Company switch on?<br/>Mode chosen? Not paused?}
+    B -- no --> Z[No chat text is read for upload or sent]
     B -- yes --> C[Look at the chat files]
     C --> D{Rule table for each chat<br/>decide.go}
     D -- skip or ask --> Y[Nothing is sent]
@@ -129,6 +139,16 @@ flowchart TD
     G -- yes --> H[Send with message numbers]
     H --> I[Save the position only after the server's OK]
 ```
+
+**The clean-up runs before the choices are checked** (`chatupload/runner.go:251`, `:259`). So it also
+runs while uploads are paused, when the company switched them off, and before a mode is chosen:
+
+- It deletes Codex helper threads that an older Leorna uploaded (`chatupload/helper_threads.go`).
+- When Leorna knows of chats with nothing sent, it reads the first lines of the chat files to find which
+  chats a copy names. It asks the server for up to 20 of those chats per round, **by chat id, private
+  chats included** (`chatupload/sent_before.go:13`, `:65`). No chat text is sent.
+
+The comment at `chatupload/runner.go:268` ("no chat file is even listed") says more than the code does.
 
 Limits: 16 MiB per chat and 64 MiB per round, 60 seconds per round (`chatupload/runner.go:60`). After
 a failure it waits 3, 6, 12, 24, then 30 minutes.
@@ -151,23 +171,40 @@ sequenceDiagram
     Note over T: a copy that was imported before stays
 ```
 
+### What the app puts on a computer at every start
+
+A release build does this before the person has chosen anything (`desktop/helper_entry_production.go:19`):
+
+| What | Where |
+| --- | --- |
+| Start at sign-in, and the helper itself | Windows: the user's `Run` key. Mac: a LaunchAgent. Linux: a systemd user unit (`chatupload/startup/entries.go`) |
+| The `leorna` command | Windows: `%LOCALAPPDATA%\Leorna\bin`, and that folder on the user's PATH. **Every running WSL system:** `~/.local/bin/leorna`. Mac: a link in `~/.local/bin` |
+| The name and link of notifications (Windows) | The user's registry: `AppUserModelId\Leorna.Client` and `leorna-offer` (`chatupload/limits/notify_windows.go:49`) |
+
+The hook isn't in this list: it needs a yes (D8). `leorna-client.exe --chat-upload-helper remove` takes the
+Windows parts away and leaves the scripts in WSL; the next start of the app writes everything again
+(`README.md:1339`).
+
 ### Which data lies where
 
 | Data | Where | How long | Protection |
 | --- | --- | --- | --- |
 | The original chats | The tools' own folders on this computer | As long as the tool keeps them | Unchanged by us, except for additions (section 4, D4 and D5) |
 | Upload choices and progress | `chats.db` in the app's settings folder. Ids, folder names, counters and hashes, no chat text (`chatupload/store.go:32`) | Until deleted | File mode 600 |
-| Terminal notes | `terminals.jsonl`: chat id, time, terminal (`chatupload/terminals/notes.go`) | Trimmed to the newest 256 KiB once past 1 MiB | Mode 600, never sent |
+| Terminal notes | `terminals.jsonl`: chat id, time, terminal, process numbers, and for open Codex screens a hash of the folder name and when the terminal was last typed in (`chatupload/terminals/notes.go:47`). Inside Ubuntu it lies in `~/.local/state/leorna` | Trimmed to the newest 256 KiB once past 1 MiB | Mode 600, never sent |
 | Offers | `limit-offers.json`: ids, folder, times, no title or text | Pruned (`chatupload/limits/book.go:192`) | Mode 600, never sent |
 | Sign-in | Windows Credential Manager, macOS Keychain or Linux Secret Service (`login/store.go`) | Until signed out | The system's own store; at most 2,048 bytes |
 | Uploaded messages | Server, ClickHouse table `session_messages_v1` (`server:internal/knowledge/clickhouse/store.go`) | One year after the chat's last upload (`server:internal/knowledge/retention/purge.go:15`) | Owner-only through the API. Stored as plain text |
 | Summary and pack | Server, MongoDB | Same | Same |
+| Nightly digests: one per chat, **and one per day and per project that mix the chats of several people** | Server, MongoDB (`server:internal/knowledge/compaction/memory.go:56`, `:66`). Made without an AI key too | Deleting a chat also deletes the mixed digests it fed | No page and no client request returns the mixed ones (`server:internal/web/context_memory.go:82`) |
+| Search vectors of the digests | Server, ClickHouse. Only with an AI key | With the digests | Same |
 | Who owns a chat | Server, Postgres `context_private_sessions` | Same | Same |
 | Shared copies | Server, Postgres `context_shares` and its messages | One year after sharing, or until taken back | Project members |
-| Computers signed in | Server, Postgres `client_device_sessions`: SHA-256 hashes only | Until signed out, then 30 days | An administrator can list and end them |
+| Computers signed in | Server, Postgres `client_device_sessions`: **the computer's name**, its system, sign-in and last renewal in plain text; the secret and the proofs only as SHA-256 hashes | Until signed out, then 30 days | An administrator sees them with the person's name and email, and can end them |
 
 **On the way.** The app accepts only an `https` server address (`onboarding/resolve.go:51`), and every
-request carries a one-hour pass. Folder paths are not sent.
+request with chat data carries a one-hour pass. A chat's folder is not sent as a field, but a path that
+stands inside a message goes along as text.
 
 ## 4. Design decisions
 
@@ -183,8 +220,8 @@ and secrets are. *Turned down:* translating tool calls. *Cost:* the other AI doe
 were read. *Where:* the two readers, `toolconnector/codex/chats.go` and `toolconnector/claudecode/`.
 
 **D3. The person sees everything, the AI gets the newest part.**
-On screen every message is there. The AI is given the newest text up to 256 KiB plus the chat's own
-summary. *Why:* a long chat would fill the other model's window at once. *Where:*
+On screen every message is there. The AI is given up to 256 KiB: the newest text and, inside that
+limit, up to 32 KiB of the chat's own summary. *Why:* a long chat would fill the other model's window at once. *Where:*
 `toolconnector/internal/chat/split.go:14` and `:48`.
 
 **D4. Through the server, not straight from file to file.**
@@ -200,7 +237,7 @@ Leorna finds the chat it came from through a hidden sentence in the copy
 exactly as long as when it was compared, end with a whole line and be no link. Leorna takes a lock,
 hashes the old bytes before and after, and cuts off its own lines if anything went wrong
 (`toolconnector/internal/chat/add.go:75` to `:94` says the rules). In every doubt it writes a new
-chat. *Turned down:* always a new chat (people ended up with a row of copies), and rewriting the file.
+chat. *What remains:* a power cut or a kill in the middle of that one write can leave a part of a line. *Turned down:* always a new chat (people ended up with a row of copies), and rewriting the file.
 
 **D6. Never write into a chat that Codex made.**
 Codex numbers the lines of its own chats and can't open one any more once it holds a line without a
@@ -222,12 +259,15 @@ The hook always ends with success, so it can't block a tool. *Turned down:* addi
 `TestAC6TheHookIsAddedOnlyAfterAYes`.
 
 **D9. Nothing uploads until the person has chosen.**
-Three modes: only folders I choose, ask me for each new folder, all new chats. On top: pause, private
+Three modes: only folders I choose, ask me for each new folder, all new chats. **"All new chats" is
+ticked when the card opens** (`cmd/leorna-client/frontend/dist/index.html:294`); nothing counts until
+Save. The company's switch is on by default
+(`server:internal/store/postgres/migrations/000041_chat_upload.up.sql:2`). On top: pause, private
 chats, folders that are off, and older chats that are only sent when picked. One table decides
 (`chatupload/decide.go:60`); a second one says what a switch asks (`:120`). Tests:
 `TestDecideFollowsTheTableInOrder`, `TestSwitchConsentTable`.
 
-**D10. The permission is asked again before every request.**
+**D10. The permission is asked again before every request that sends a chat.**
 A person can mark a chat private while it is being sent. So each request asks first, and once more
 when its body starts to go out. No answer means no (`handoff/allowed.go:24`). Test:
 `TestEveryRequestThatSendsAChatAsksFirst`.
@@ -294,7 +334,7 @@ Neither tool documents its chat files. We tested with Claude Code 2.1.358 and 2.
 | `wsl.exe --list --running` and the `\\wsl.localhost` share work | Ubuntu's chats aren't found | `TestAC10WindowsHelperFindsChatsInsideWSL` (Windows only) |
 | The server has Postgres, ClickHouse and MongoDB | It answers 503 and the client tries again later | The end-to-end tests |
 | The server is awake at the clean-up hour (04:00 UTC by default) | Expired chats stay longer | `TestRetentionSchedulerHourAndNextRun` (server) covers only the clock |
-| Each company is one tenant, and every query names it | Data could cross companies | `TestChatUploadIsTenantAndOwnerIsolated`, `TestClientDeviceSessionsAreTenantIsolated` (server) |
+| Each company is one tenant, and every query for a person names it. The nightly digests and the clean-up go through all companies on purpose | Data could cross companies | `TestChatUploadIsTenantAndOwnerIsolated`, `TestClientDeviceSessionsAreTenantIsolated` (server) |
 
 ## 6. Security and privacy
 
@@ -304,9 +344,9 @@ Neither tool documents its chat files. We tested with Claude Code 2.1.358 and 2.
 | --- | --- |
 | The person | Their own uploaded chats |
 | A teammate | Nothing, unless a chat is shared to a project they can open. Then the whole shared copy |
-| An administrator, in the console | How many chats and people, the list of signed-in computers, and the titles of shares in the change history [notes]. No page shows chat text |
+| An administrator, in the console | How many chats and people, the list of signed-in computers, with names and emails, and the titles of shares in the change history (`server:internal/store/postgres/context_shares.go:90`). A title is usually the start of the first message. No page shows the rest of a chat |
 | **Whoever runs the server or its databases** | **All stored text.** It isn't encrypted by the application |
-| **The AI service, if the company sets `LEORNA_GENAI_API_KEY`** | Up to 96 KiB of each chat, for summaries (`server:internal/knowledge/compaction/model.go:22`). Off without the key |
+| **The AI service, if the company sets `LEORNA_GENAI_API_KEY`** | Up to 96 KiB of each chat, for summaries (`server:internal/knowledge/compaction/model.go:22`); the digests, for search vectors; and what a person types into context search. Off without the key |
 | The other tool's maker | The part of the chat its AI is given, as if the person had typed it there |
 
 The app now says the two bold lines on the card where a person chooses
@@ -315,9 +355,9 @@ The app now says the two bold lines on the card where a person chooses
 
 ### What to look at hardest
 
-1. **Ownership on the server.** Every read and delete goes through the person's own row:
-   `server:internal/store/postgres/context_private_sessions.go`. Is there a path to messages that
-   doesn't?
+1. **Ownership on the server.** What a person reads or deletes goes through their own row:
+   `server:internal/store/postgres/context_private_sessions.go`. Shared copies, the nightly digests and
+   the clean-up have their own paths. Is there another path to messages?
 2. **Shares.** `server:internal/web/context_shares.go`: project access is checked for create, list,
    open and take back. Only the sharer may take back, or an administrator once the sharer has lost access.
 3. **Delete racing with an upload.** `server:internal/web/context_ingest.go` checks ownership again
@@ -388,15 +428,17 @@ say so. Measured numbers are [notes].
 | B15 | Text is kept a year; the change history keeps a share's title; disks and backups follow later |
 | B16 | `leorna private` can mark another chat than the one meant, in rare cases. **Partly cured** (`8de96e4`, `40e9170`): it now shows a list when Codex never ran the hook. See R1 in section 8 |
 | B17 | Forks and copies listed before a chat was made private keep their old state |
-| B18, B19 | A switched-off folder reached through a link that Leorna can't read, or that is gone |
-| B20 to B27 | Rare forks whose first chat is gone, older Claude Code versions, a clock set back |
+| B18, B19 | A chat in a switched-off folder goes up when the folder was reached through a link that Leorna can't read, or that is gone |
+| B20 to B27 | Chats that should be held back go up: rare forks whose first chat is gone, forks by older Claude Code versions, a clock set back |
 | B28 | Text taken back in Codex can stay until the next message |
 | B29, B30 | "Private" in the very second of sending; a part that went up and isn't shown after a crash |
 | B31 | Deleting while the server works on the chat can leave text on its disk that no clean-up finds |
-| B32 | If Leorna's own database can't be read, the "private" check says no; never seen |
+| B32 | If Leorna's own database can't be read, the check of Continue and Share takes a private chat for "not private" (`chatupload/view_private.go:18`). It is asked again before each request; never seen |
 | B33 | Older test copies can be readable for other users of the same Ubuntu |
-| B34 | An older Leorna doesn't know the newer stops; a very old server can't delete a chat |
+| B34 | An older Leorna doesn't know the newer stops; a very old server can't delete a chat; chats that early test versions uploaded without asking stay until deleted |
 | B35 | Upload now works before a mode is chosen |
+| B36 | Chat ids, private ones included, can go to the server while uploads are paused or off (section 3, "Background upload") |
+| B37 | The nightly digests mix the chats of several people per day and per project, and exist without an AI key. They were on `main` before; background upload feeds them far more chats |
 
 ### (c) Rare cases, in short
 
@@ -466,7 +508,7 @@ without a last line break; on plain Linux the helper can stop after an update un
 | A run with Codex 0.180.0 | Not started |
 | Steps only a person can do: sign out, and sign in again with a code | Open |
 | `make check` took about 22 minutes in surroundings like GitHub's [notes]; the job stops at 20 (`.github/workflows/ci.yml:16`) | Proposal: split it into two jobs. Nothing was changed |
-| Pushing the server branch, renumbering its migrations, two pull requests | See section 9 |
+| Bringing `main` into the server branch, renumbering its migrations, two pull requests | See section 9 |
 
 ## 9. How the two repositories fit together
 
@@ -479,7 +521,7 @@ The client's `api/control-plane.openapi.yaml` is byte for byte the server branch
 
 **Server first:**
 
-1. Push the branch (not done yet).
+1. The branch is on GitHub; it has no pull request yet.
 2. Bring in `main`: the branch is 34 commits behind and 43 ahead. Four files conflict:
    `server:cmd/devdeploy/main_test.go`, `server:delivery/stories.json`,
    `server:internal/store/postgres/migration_version_test.go`, `server:internal/store/postgres/store_test.go`.
@@ -515,7 +557,7 @@ their year starts then (`server:internal/store/postgres/migrations/000041_chat_u
 **Build** (Go 1.27.5, see `go.mod`):
 
 ```bash
-go build ./cmd/leorna                       # the command alone
+go build -o /tmp/leorna ./cmd/leorna        # the command alone, kept out of the repository
 go test -mod=vendor -run '^$' ./...         # everything compiles, no test runs
 scripts/build-windows-client.ps1            # the Windows app, on Windows
 ```
@@ -572,8 +614,9 @@ cases.
    do you want the client branch in several parts, although the stories build on each other?
 2. **Who can read chats.** Is it acceptable that operators of the server can read stored text, now that
    the app says so? Or do you want encryption or an access log first?
-3. **AI summaries.** With `LEORNA_GENAI_API_KEY` set, chat text goes to the AI service at night. Should a
-   person have to agree to that separately?
+3. **AI summaries and digests.** With `LEORNA_GENAI_API_KEY` set, chat text goes to the AI service at
+   night. Should a person have to agree to that separately? And should the digests that mix several
+   people's private chats be made at all?
 4. **Keeping time.** One year after the last upload is a constant. Does a company need to choose it?
 5. **Release.** A merge to `main` publishes the edge program. Is that fine before the Mac has been
    tried, or should this stay behind a switch until then?
