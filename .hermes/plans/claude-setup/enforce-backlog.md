@@ -690,3 +690,5 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-28 | review guide | code-review-practice | test: in leorna-client, a runner cycle with uploads paused, the company switch off or nothing chosen makes no chat request to the server | offered
 - 2026-12-28 | 1k5ntzu0vj1 part 4 | leorna | git hook: pre-commit in leorna-client runs golangci-lint and `go vet` for GOOS=windows and darwin on the packages of staged .go files | offered
 - 2026-12-28 | 1k5ntzu0vj1 part 4 | leorna | test: TestBigTables fails when a test marked `.` skips as a whole with -race, or one marked `-` calls needsNoRace | offered
+- 2026-12-28 | Codex 0.180.0 check | engineering-best-practices | Claude Code hook (PreToolUse on Bash): for `kill <pid>`, read /proc/<pid>/cmdline and ask when it isn't this agent's own process and names another job's folder | offered
+- 2026-12-28 | Codex 0.180.0 check | memory desktop-freeze-windows-commit | script: the Windows memory logger also writes the free space on C, and gate.sh closes under 15 GB | offered
