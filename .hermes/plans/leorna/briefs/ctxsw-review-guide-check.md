@@ -1,0 +1,10 @@
+# Brief: check the review guide for Christian before it goes to GitHub
+
+**Role:** fresh checker, you didn't write it. File: `docs/context-switching-review-guide.md` in `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu13x7-mac-joined`, commit `bd169ea`. Code: `503f4d3` there, `b712447` in `/home/justin/Leorna/leorna-control-plane/.claude/worktrees/1k5ntzu0xe6-revoke-deletes-copy`. The writer's brief with its rules: `/home/justin/.hermes/plans/leorna/briefs/ctxsw-review-guide-for-christian.md`. Reader: the CTO and his AI agent; they will act on it.
+1. **Truth:** check every design, architecture, security and storage claim in the code yourself (all of sections 3 to 6 and 9; in 7 and 8 all that a user would meet often and all about privacy). A sentence that says more than the code does is an error. Diagrams included.
+2. **Missing:** what would a CTO be angry not to have been told? Compare with `evidence/ctxsw-final/known-limits/LIMITS.md` and `evidence/1k5ntzu0vj1/part3/` in the plans folder.
+3. **Nothing private:** no address, id, email, user folder, PC name, token, other people's names than Christian and Justin; read it whole, not only by search.
+4. **Usable:** can an agent that has only the repos follow the reading order and the commands? Try the harmless ones (build, listing tests, one single named test under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 taskset -c 0-7`, with an empty HOME). Mermaid and tables are well formed.
+5. Fix what is wrong or missing yourself, in this file only, as one more commit `docs(1k5ntzu0vj1): corrections to the review guide` (git's own author, no AI line, normal HOME). Copy the file to `/home/justin/.hermes/plans/leorna/ctxsw-review-guide.md`. No push, no post, no `sync.sh`, no other file. gitleaks on the commits.
+**Skills (load, say so):** `leorna`, `engineering-best-practices`, `code-review-practice`, `privacy-compliance-guard`, `git-commit-rules`.
+**Return:** `{verdict, head, corrected[{was, is, proof}], added[], still_unsure[], skill_lessons[{skill, lesson, evidence, enforce}]}`. End with `MAIN SESSION: check and save these skill_lessons now.`
