@@ -4,7 +4,7 @@ Written 2026-12-28 by a fresh planner. Plan only: nothing is built. Mini pipelin
 
 **Base:** `0b5f73c` (part 4, reviewed clean, "MOVE ON"), branch `feat/1k5ntzu13x7-mac-joined`, worktree `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu13x7-mac-joined` (program code as at `751b502`; the probes ran on `38ef8d1`, and only one test, one scripts list and the CTO's guide changed since). Never bring in main, never rebase. Client only: no server change, no API change, nothing under `.github/`. Never `sync.sh`.
 
-**How far this is proven:** the bug was seen on the base with the real Codex 0.180.0 and 0.179.0, on Linux, in a closed network with made-up chats. The cure was tried in a throwaway copy: 45 to 48 and 50 to 53 are red on the base and green with it, and the real tools were asked again with it. Probes, logs, the tried cure and a first version of the tests: `evidence/1k5ntzu0vj1/part5/planner/` (`probes/prototype.patch` is a sketch, not the code to commit). Not tried: anything on Windows itself.
+**How far this is proven:** the bug was seen on the base with the real Codex 0.180.0 and 0.179.0, on Linux, in a closed network with made-up chats. The cure was tried in a throwaway copy: 45 to 48 and 50 to 53 are red on the base and green with it, and the real tools were asked again with it. 49 is not written yet; its cases are the probes `new-busy-180`, `new-busy-179` and `quit-busy`. Probes, logs, the tried cure and a first version of the tests: `evidence/1k5ntzu0vj1/part5/planner/` (`probes/prototype.patch` and `probes/review-tasks.patch` are a sketch, not the code to commit). Not tried: anything on Windows itself.
 
 **Real use:** Justin gives Codex a long task. While it answers he types `/new` and asks something else there. A minute later the long answer is ready in the first chat. He leaves Codex and types `leorna private` for the chat on his screen. Today Leorna marks the other one, says so in one line, and goes on uploading the one he meant.
 
@@ -22,7 +22,7 @@ His words, 2026-12-28: go on with the rest of the open work, Codex 0.180.0 inclu
 
 ## Causes
 
-**1. An answer counts as being there.** Leorna takes the chat that was "surely used here last" (`chatupload/terminal_pick.go:112`, `surely`; the choice in `:127`, `inThisTab`). That moment is the chat's last message, his **or the AI's** (`chatupload/chat_time.go:70`, `toolconnector/codex/chats.go:180`). It was true as long as an answer only came in the chat on the screen. Codex 0.180.0 lets him type `/new` and `/resume` while an answer comes, and the answer goes on in the chat he left. It ends later than his last message in the new chat, so the old chat wins, without a question. `leorna switch` and `leorna private` use the same function, so both are wrong.
+**1. An answer counts as being there.** Leorna takes the chat that was "surely used here last" (`chatupload/terminal_pick.go:103`, `surely`; the choice in `:126`, `inThisTab`). That moment is the chat's last message, his **or the AI's** (`chatupload/chat_time.go:76`, `toolconnector/codex/chats.go:202`). It was true as long as an answer only came in the chat on the screen. Codex 0.180.0 lets him type `/new` and `/resume` while an answer comes, and the answer goes on in the chat he left. It ends later than his last message in the new chat, so the old chat wins, without a question. `leorna switch` and `leorna private` use the same function, so both are wrong.
 - **0.179.0 has it too**, by another way: Ctrl+C during an answer, then "Run in background", then `codex` again. (0.179.0 refuses `/new`: "'/new' is disabled while a task is in progress.")
 
 **2. A summary counts as opening the chat.** When Codex sums up the chat he left, it runs Leorna's hook again with `"source":"compact"`. `ParseInput` (`chatupload/terminals/notes.go:82`) and the Ubuntu script (`chatupload/command/wsl.go:181`, `leorna_hook`) don't look at the source. So the chat he left gets the newest note.
@@ -36,8 +36,8 @@ His words, 2026-12-28: go on with the rest of the open work, Codex 0.180.0 inclu
 **Claude Code doesn't have it.** Real 2.1.358 and 2.1.310: `/clear` and `/resume` typed during an answer wait until the answer is there ("Queued"), and each writes its note then. `/bg` moves the answer into a new chat in the background; with a new chat in the same terminal Leorna took the new one, both versions. Nothing changes for Claude Code.
 
 **From part 4's review** (small, all older than part 4 or left by it; each seen on the base):
-- **R1-1, privacy:** Codex never ran the hook, and the folder's Claude Code chat has no note because it was open before the hook. `leorna private` then takes the chat used last, a script's too (`chatupload/private_here.go:402`, `:358`), although nothing says it is his.
-- **R1-3, privacy, ids only:** a round reads "paused" and the company's switch once, at its start (`chatupload/runner.go:264`). He pauses after the first question about a chat sent before, and the others still go out, 6 of 6 in the test (`chatupload/sent_before.go:62`; the deletes in `chatupload/helper_threads.go:86` too).
+- **R1-1, privacy:** Codex never ran the hook, and the folder's Claude Code chat has no note because it was open before the hook. `leorna private` then takes the chat used last, a script's too (`chatupload/private_here.go:403`, `:358`), although nothing says it is his.
+- **R1-3, privacy, ids only:** a round reads "paused" and the company's switch once, at its start (`chatupload/runner.go:242`). He pauses after the first question about a chat sent before, and the others still go out, 6 of 6 in the test (`chatupload/sent_before.go:62`; the deletes in `chatupload/helper_threads.go:87` too).
 - **R1-4:** the count for the 16 MB limit takes 1 MiB of each message (`toolconnector/internal/chat/chat.go:33`), but of a message with many `<`, `>` or `&` less is sent. Eighteen pasted web pages would fit and are refused.
 - **R1-6:** `leorna status` says "off by company" for a server from before chat upload (`chatupload/status.go:48`): only "off" is stored, not why.
 - **R1-2, R1-5, R1-8:** a sentence in the CTO's guide, missing rows in two tests, a test row that can skip itself.
@@ -54,13 +54,13 @@ His words, 2026-12-28: go on with the rest of the open work, Codex 0.180.0 inclu
 | "Run in background", then `codex` and a new chat (`quit-busy`, both versions) | as the first row | **wrong**, both commands | asks |
 | he left the chat, and it sums itself up in the background (`bg-compact`) | the hook runs again, `compact` | **wrong**, both commands | the new chat; asks once the old answer ends after his last message |
 | `/compact` or a summary in the chat on the screen (`compact`) | the hook runs with his next message, `compact` | right | right: his message counts, the note isn't needed |
-| `/resume` by name or id, then a message there (`resume-name`) | that message begins a turn; for a chat that wasn't loaded the hook runs too | @RESNAME@ |
-| back to a chat whose answer still comes, nothing typed (`back-busy`) | nothing at all | the chat with the last line, right or wrong by chance | asks |
+| `/resume` by name or id, then a message there (`back-busy-typed`) | that message begins a turn; for a chat that wasn't loaded the hook runs too | right | right |
+| back to a chat whose answer still comes, nothing typed (`back-busy`; by name `resume-name`) | nothing at all | the chat with the last line, right or wrong by chance | asks |
 | back to a quiet chat, nothing typed (`resume-quiet`, both versions) | nothing at all | the chat he typed in last | the same, named in the line (Q1) |
 | `/fork`, nothing typed in it (`fork`) | the new chat's file is there at once, with two lines and no message; no hook, no note | `leorna switch`: the chat it was made from; `leorna private`: asks, the copy as "Untitled chat" | the same: this one can be on the screen, so it stays in the list |
 | words typed with Enter during an answer, then `/new` (`queued`) | the words stand in the old chat 30 s later, with no turn of their own | **wrong**: `leorna switch` | asks |
 | words put in the queue with Tab, then `/new` (`queued-tab`) | Codex drops them: they never come | **wrong**, because of the late answer | asks |
-| Esc, then `/new` (`esc`) | @ESC@ |
+| Esc, then `/new` (`esc`) | the old chat gets `turn_aborted`, no late answer | `leorna switch`: right; `leorna private`: asks, only because of an empty chat (last row) | right, no question |
 | the overview, `/agents` (`agents`) | choosing a chat there only shows it: nothing is written, both versions | as "back to a chat" above | as above |
 | a side chat, `/side` (`side`) | the hook runs (`fork`), and the file's first line says that it is a side chat | passed over: the main chat | the same (read in the code and its tests; the probe could not leave the side chat) |
 | pasted text | an ordinary message | right | right |
@@ -68,7 +68,7 @@ His words, 2026-12-28: go on with the rest of the open work, Codex 0.180.0 inclu
 | `codex exec` | belongs to no terminal, as today | right | right |
 | `leorna switch` twice | what Leorna wrote doesn't count, as today; a copy with nothing typed keeps the time of its note | right | right |
 | one chat open in two terminals, then `/new` in the first and a message in the second (`two-tabs`) | the second terminal gives no note, because Codex has the chat loaded already | **wrong** in the first terminal | the same: not cured, see "Not in this part" |
-| Codex opened and left with nothing typed (`empty-left`, both versions) | a file with one line, a minute later | asks, with "Untitled chat" | no question |
+| Codex opened and left with nothing typed (`empty-left`, both versions) | a file with one line, a minute later; Codex wrote such files in ordinary runs too (`esc`, `resume-quiet`, `resume-name`) | `leorna private` asks, with "Untitled chat" | no question |
 
 ## Design
 
@@ -130,7 +130,7 @@ Justin's rule: a criterion counts only when it was also seen live. Pictures show
   - Live check (agent): L14.
 - AC46 (proposed): Given a Codex chat he left that sums itself up, when Codex runs Leorna's hook for the summary, then no note is written, by the program and by the script in Ubuntu, and the chat he typed in last is taken with no question. A summary in Claude Code still makes a note, and so does every other start in Codex.
   - Test: `TestSmallFixesAC46ASummaryIsNoStartOfAChat` (`chatupload/small_fixes_left_chat_ac_test.go`; make the script's half, a function of its own in the first version, a part of it)
-  - Verify: the lines of the notes file, for both tools, sources `startup`, `resume`, `clear`, `compact`, with and without spaces around the colon, and a folder that has the words "source" and "compact" in its name.
+  - Verify: the lines of the notes file, for both tools, sources `startup`, `resume`, `fork`, `clear`, `compact`, with and without spaces around the colon, and a folder that has the words "source" and "compact" in its name.
   - Picture: `ac46-taken.png`.
   - Live check (agent): L15.
 - AC47 (proposed): Given words he typed into a running answer in Codex, which Codex writes down only after he began a turn in another chat, when he types `leorna switch claude` or `leorna private`, then Leorna asks about both chats as in the 45th; when that answer's own turn began after everything he typed in the other chat, then its chat is taken with no question.
@@ -219,13 +219,12 @@ The installed copies `evidence/<id>/plan-approved.md` get them as before, each c
 | part 1, `approved-later-words.md`, 2026-12-22 22:12 | "'a message later than that note' means a message … of his or of the AI" | the same, and: "In Codex an answer says only that the chat *can* have been on the screen; surely used here means the message with which he began a turn (part 5, D36)" |
 | the same, 2026-12-23 03:25, "In one sentence" | "for each chat known here, the earliest and the latest moment it can have been used here last" | the same, and: "in Codex the earliest is the message that began its last turn, the latest its last message of either side" |
 | part 1, D13 | "every chat of this folder whose note may belong to this terminal, whatever its age" | the same, and: "A Codex chat with nothing in it is not in the list (part 5, D38)" |
-
 | part 3, Q1 ⭐ A and D20's table, "No note of this terminal, both tools: stays (Q1)" | "takes the newest chat when no other changed in the last 10 minutes" | the same, and: "With `leorna private`, while Codex has not run the hook, the 10 minutes count across both tools, and a script's chat used last is asked about (part 5, D40)" |
 | part 4, criterion 42 | names `leorna switch`, "Upload now" and the switched-off button | stays; `leorna status` is the 53rd |
 
 **These stay word for word, and hold:** part 1's 12th, 14th and 16th, part 3's 29th, part 4's 33rd and 34th, and 1k5ntzu0jhu ("a switch takes the chat of the terminal you type in … If it could be more than one chat, it shows a list and you choose"). This part makes 16 true where it wasn't.
 
-**Approved tests that change.** Tried with the cure (`logs/older-tests-with-the-fixture.log`). Any further one is reported to the main session before it is touched.
+**Approved tests that change.** Tried with the cure: every test of `chatupload` that runs without a server and without real tools, in two parts, with one red, the first row here (`logs/full-chatupload-first-part.log`, `logs/full-chatupload-the-rest.log`); the pick table ran with its old model. Any further one is reported to the main session before it is touched.
 
 | Test | Change |
 | --- | --- |
