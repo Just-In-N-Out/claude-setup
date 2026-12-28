@@ -688,3 +688,5 @@ One line each, newest last: `- <date> | <story> | <skill> | <proposal> | offered
 - 2026-12-27 | showcase video | team-video | script: at the end of clips.py cut, text recognition on every mpdecimate frame for /home/, C:\Users, wsl.localhost and session ids; a hit fails | offered
 - 2026-12-27 | 1k5ntzu0vj1 part 3 | leorna | script: the builder's gate script fails when the evidence holds no with-server run of ./chatupload on the head | offered
 - 2026-12-28 | review guide | code-review-practice | test: in leorna-client, a runner cycle with uploads paused, the company switch off or nothing chosen makes no chat request to the server | offered
+- 2026-12-28 | 1k5ntzu0vj1 part 4 | leorna | git hook: pre-commit in leorna-client runs golangci-lint and `go vet` for GOOS=windows and darwin on the packages of staged .go files | offered
+- 2026-12-28 | 1k5ntzu0vj1 part 4 | leorna | test: TestBigTables fails when a test marked `.` skips as a whole with -race, or one marked `-` calls needsNoRace | offered
