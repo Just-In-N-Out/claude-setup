@@ -1,0 +1,22 @@
+# Planner brief: which Codex chat belongs to this terminal, with Codex 0.180.0 (card 1k5ntzu0vj1, part 5), Mini pipeline
+
+**Role:** planner, fresh. You write a plan, no code in the shared worktree. Paths under `/home/justin/.hermes/plans/leorna/`. Plan file: `1k5ntzu0vj1-part5-codex-0180.md`.
+**Base:** branch `feat/1k5ntzu13x7-mac-joined` in `/home/justin/Leorna/leorna-client/.claude/worktrees/1k5ntzu13x7-mac-joined`, code head `751b502` (part 4; its builder is still running gates there and may add test or guide commits: read only, work from a clone of your own under `~/.cache/p5p/`). Never main, no rebase, nothing under `.github/`, never `sync.sh`.
+**His words 2026-12-28:** go on with the rest of the open work, Codex 0.180.0 included. An everyday wrong chat and anything about privacy is fixed now (his rule of 2026-12-25); no new card.
+
+## Proven by a tester (`evidence/ctxsw-codex-0180/`, logs `new-0180`, `res-0180`, `newsum-0180`, controls `more-0180`, `stop-0180`, `new-0179`)
+With Codex 0.180.0 `/new` and `/resume <name>` work while an answer is still running; the old chat A goes on in the background. If A's answer ends after the last message in the new chat B, `leorna switch claude` takes A without a question. Also when A summarizes itself in the background: Codex then runs the start hook for A again, after B's. Rule: `inThisTab` (`chatupload/terminal_pick.go:100-155`), times from `toolconnector/codex/chats.go:185-225` (the model's answer counts), notes from `chatupload/terminals/notes.go` `ParseInput` (ignores `source`).
+The tester's idea, untested: for Codex only what the person typed counts; a start hook with source `compact` doesn't make a chat newer that this terminal already has a note of.
+
+## Work out
+1. The cause yourself, with a probe that is red on the base. Does `leorna private` take the wrong chat too (privacy: the chat on the screen stays public, another one is marked)? The usage-limit offer? The app's pick?
+2. The right rule for "the chat last on this terminal's screen", for `/new`, `/resume` by name and by id (with and without typing after it), `/fork`, side chats, going back, a chat that summarizes itself in front and in the background, two terminals with the same chat, `leorna switch` twice, helper threads, a pasted or queued message, Esc. What does the chat file or the hook say in each case, in 0.179.0 and 0.180.0? Where nothing can tell, is a question better than a guess (as in part 4, `leorna private` asks)? The person must never get another chat silently in an everyday case.
+3. Does the same exist in Claude Code (background work, `/resume`, `/clear` during an answer)? A probe with the two installed test versions; only if it is real does it belong here.
+4. How older approved rows and tests change (part 1 AC12, AC14, AC16, part 3 AC29, part 4 AC33, AC34, 1k5ntzu0b0t, 1k5ntzu0jhu), each with old and new text.
+5. The tests' text "GPT-6-Astra default" (`real_tools_ac_test.go:281`, `mac_real_tools_ac_test.go:187`): fits both versions.
+**Real Codex and Claude Code only** through `nonet.sh`, `nonet-codex.sh`, `nonet-claude.sh` (`evidence/1k5ntzu0vgc/planner/tools/`, after `check`), made-up chats, own HOME, own socket; Codex 0.180.0 is in `~/.cache/c180/tool` (the tester uses it too: copy it, don't change it). Heavy runs through `turn.sh`, one queue with the builder and the tester; stop only processes whose whole command line names your own folder.
+## The plan
+Playback; cause with file and line; ACs numbered from AC45, "(proposed)", each with one named test, breaks, a picture and a "Live check (agent)" line; new sentences word for word, short and plain; the table of cases with what is taken, asked or refused; amendments; tasks; which stories are judged again; what the live run has to show (add to part 4's `live-steps.md`). Questions at the top with a ⭐ answer, only real ones.
+**Skills (load, say so):** `leorna` (planner), `engineering-best-practices`, `implementation-planning`, `systematic-debugging`, `privacy-compliance-guard`. **Load on the PC:** processors 0 to 7, probes under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0`, empty HOME.
+## Return
+`{status, plan_file, acs[], case_table, sentences[], amendments[], questions[], judge_again[], live_again[], skill_lessons[{skill, lesson, evidence, enforce}]}`; empty is normal. End with `MAIN SESSION: check and save these skill_lessons now.`
