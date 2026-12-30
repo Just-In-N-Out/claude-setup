@@ -22,4 +22,6 @@ Kept: tool caches in `~/.cache` (chrome-for-testing, chrome-libs, google-chrome-
 
 **Why:** deleting inside Linux doesn't shrink the vhdx. C: only gets the space back after `fstrim`, `wsl --shutdown` and diskpart `compact vdisk`, and Docker's vhdx needs the same.
 
-**How to apply:** when C: is low, check these folders first and compact afterwards. See [[desktop-freezes-under-agent-load]].
+**2026-12-29:** C: had 24G free again; vhdx 740G for 431G of data, `go-build` back at 146G (cleared, `fuzz` kept, Ubuntu now 284G). `C:\Users\Admin\shrink-ubuntu-disk.ps1` (admin PowerShell) does the trim, shutdown and compact for both vhdx files; not yet run by Justin when this was written. Left alone: 512 FigmaToBricksV2 worktrees (about 90G; over half of the 123 checked are on a detached HEAD, so check for unsaved commits first) and `~/.hermes/plans` evidence (62G).
+
+**How to apply:** compare the vhdx size with `df /` first, since the gap comes back without deleting anything. When C: is low, check these folders first and compact afterwards. See [[desktop-freezes-under-agent-load]].
